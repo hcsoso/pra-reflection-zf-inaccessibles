@@ -308,8 +308,14 @@ the translated ZF addition and multiplication formulas. The successor
 case assumes a trace ending at the previous value and a correct value
 update. It keeps earlier transitions and uses functionality at the
 old endpoint for the new one. The multiplication update requires
-addition with the previous value as its first operand. Numerical
-induction and the converse extraction of values remain open.
+addition with the previous value as its first operand.
+
+[Numerical induction](TimeTravelZF/TraceConstruction.lean) supplies
+these premises for any representatives of the two inputs and the
+correct arithmetic result. At a least failure, the predecessor trace
+exists even for fresh representatives chosen in the deduction. Extending
+it contradicts the failure. This gives addition first and then
+multiplication. Extracting values from arbitrary traces remains open.
 
 ## Reuse and limits
 

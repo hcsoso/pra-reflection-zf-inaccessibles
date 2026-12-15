@@ -36,3 +36,4 @@ import TimeTravelZF.VariableRows
 import TimeTravelZF.GraphFunctionality
 import TimeTravelZF.AddedEntries
 import TimeTravelZF.TraceGrowth
+import TimeTravelZF.TraceConstruction

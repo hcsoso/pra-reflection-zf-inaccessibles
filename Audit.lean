@@ -349,3 +349,16 @@ open TimeTravelZF
 #print axioms Aux.Trace.Run.allSteps
 #print axioms Aux.Trace.Run.finish
 #print axioms Aux.Trace.grow
+#print axioms Aux.Trace.relabel
+#print axioms Aux.Trace.usingLabel
+#print axioms Aux.Trace.Op.atZero
+#print axioms Aux.Trace.Op.atSucc
+#print axioms Aux.Trace.Op.timesSupply
+#print axioms Aux.Trace.Op.previous
+#print axioms Aux.Trace.Op.openFailure
+#print axioms Aux.Trace.Op.baseCase
+#print axioms Aux.Trace.Op.extendAt
+#print axioms Aux.Trace.Op.stepCase
+#print axioms Aux.Trace.Op.construct
+#print axioms Aux.Trace.Op.addition
+#print axioms Aux.Trace.Op.multiplication
