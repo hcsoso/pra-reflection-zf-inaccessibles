@@ -310,3 +310,17 @@ open TimeTravelZF
 #print axioms Aux.Trace.compareValues
 #print axioms Aux.Trace.terminal
 #print axioms Aux.Trace.readTerminal
+#print axioms Aux.Trace.identifyFirst
+#print axioms Aux.Trace.identifySecond
+#print axioms Aux.Trace.identify
+#print axioms Aux.Trace.coveredIndex
+#print axioms Aux.Trace.entryIndex
+#print axioms Aux.Trace.oldEntry
+#print axioms Aux.Trace.freshIndex
+#print axioms Aux.Trace.Adjunction.existsAdded
+#print axioms Aux.Trace.withAdded
+#print axioms Aux.Trace.keepEntry
+#print axioms Aux.Trace.newEntry
+#print axioms Aux.Trace.classify
+#print axioms Aux.Trace.equivalentEntry
+#print axioms Aux.Trace.entryLaw

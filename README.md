@@ -286,6 +286,15 @@ arbitrary numerical binders. [Graph functionality](TimeTravelZF/GraphFunctionali
 then identifies the output of a given graph from an entry at any equivalent
 terminal index. Constructing and reading the whole trace remains open.
 
+To extend a graph by one entry, we first need to exclude any old entry
+at the new index. [Coordinate uniqueness](TimeTravelZF/GraphCoordinates.lean)
+and [domain coverage](TimeTravelZF/GraphDomain.lean) give this exclusion
+even when an entry and the coverage proof use different decompositions
+of the same ordered pair. [Adjunction](TimeTravelZF/GraphAdjunction.lean)
+constructs the enlarged set by pure Separation in a transitive envelope.
+[The entry law](TimeTravelZF/AddedEntries.lean) characterizes its entries
+as the old ones together with those equivalent to the new pair.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
