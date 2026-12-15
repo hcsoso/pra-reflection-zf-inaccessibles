@@ -151,3 +151,14 @@ open TimeTravelZF
 #print axioms ZF.ObjectTranslation.rename
 #print axioms ZF.ObjectTranslation.instantiate
 #print axioms ZF.ObjectTranslation.close
+#print axioms ZF.Bisimulation.holds_equality
+#print axioms ZF.Bisimulation.holds_membership
+#print axioms ZF.Bisimulation.scoped_selectPair
+#print axioms ZF.Bisimulation.encode
+#print axioms ZF.Bisimulation.same_of_matches
+#print axioms ZF.Bisimulation.same_refl
+#print axioms ZF.Bisimulation.same_symm
+#print axioms ZF.Bisimulation.same_trans
+#print axioms ZF.Bisimulation.same_congr
+#print axioms ZF.Bisimulation.belongs_congr
+#print axioms ZF.Bisimulation.ext

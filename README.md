@@ -141,6 +141,15 @@ all eleven script constructors **given** target rule implementations,
 including the translated axiom derivations. Instantiating this interface
 for the auxiliary theory and verifying the compiler inside PRA remain open.
 
+[Bisimulation](TimeTravelZF/Bisimulation.lean) supplies the two fixed
+formulas and checks the orientation of both matching clauses.
+[LocalCoding](TimeTravelZF/LocalCoding.lean) restricts a formula to a
+bounded square using two covers and pure Separation.
+[QuotientChecks](TimeTravelZF/QuotientChecks.lean) checks equivalence,
+congruence and Extensionality under explicit assumptions on raw membership.
+These are semantic checks. The target calculus still needs syntactic
+derivations for these formulas.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
