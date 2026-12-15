@@ -203,11 +203,25 @@ are the raw members of `a` that belong to `X` in the interpretation.
 have the same interpreted members, so Extensionality identifies them.
 Only `q` needs to lie inside the roof.
 
-The interpreter's four remaining `Obligations` are Infinity, Regularity,
-Separation and Replacement. The auxiliary calculus still needs the
-other nonlogical rules, including Collection,
-Regularity, arithmetic and the row axioms. Numerical compilation and its
-PRA verification are separate steps.
+[Separation](TimeTravelZF/InterpretedSeparation.lean) handles every
+well-scoped matrix and parameter count. When interpreted membership
+supplies a raw representative, [formula transport](TimeTravelZF/AuxTransport.lean)
+changes the argument of the test while retaining all its parameters.
+The proof uses the logical rules independently of any axiom cases.
+
+[Regularity](TimeTravelZF/InterpretedRegularity.lean) separates the
+interpreted members inside a transitive envelope. A raw minimal element
+of that set is interpreted minimal because a common interpreted member
+would have a representative in the same envelope.
+
+[Collection](TimeTravelZF/AuxCollection.lean) derives rules for choosing
+one collecting set and obtaining a witness for a later input from it.
+The auxiliary calculus includes equations (3) and (4) of the paper as
+raw axiom rules. Their implementation by game moves remains open.
+
+The interpreter's two remaining `Obligations` are Infinity and Replacement.
+The auxiliary calculus still needs arithmetic and the row axioms.
+Numerical compilation and its PRA verification are separate steps.
 
 ## Reuse and limits
 

@@ -18,6 +18,23 @@ def defineAt (i b : Nat) (C : ZF.Formula) : F :=
   ex (conj (prec (i+1) 0) (conj (prec 0 (b+1))
     (all (iff (mem 0 1) (conj (prec 0 1) ((embed C).rename (ZF.up Nat.succ)))))))
 
+namespace Relation
+open ZF
+def args (i j r : Nat) := push i (push j (fun k => k+r))
+def atPair (A : Formula) (i j r : Nat) := embed (A.rename (args i j r))
+end Relation
+
+/-- Equation (3). The matrix has inputs [x,y,parameters]. In both
+inner existentials the new order is [y,x,Q,parameters]. -/
+def collect (a : Nat) (C : ZF.Formula) : F :=
+  let D := Relation.atPair C 1 0 3
+  ex (neg (ex (conj (mem 0 (a+2)) (conj (ex D) (neg (ex (conj (mem 0 2) D)))))))
+
+def rawOverlap (a y : Nat) := ex (conj (mem 0 (a+1)) (mem 0 (y+1)))
+
+/-- The consequent of (4). The premise specifies a starting member. -/
+def minimal (a : Nat) := ex (conj (mem 0 (a+1)) (rawOverlap (a+1) 0).neg)
+
 def banks := ex (bank 0)
 
 inductive Der : Nat → Nat → Ctx → Type where
@@ -48,6 +65,9 @@ inductive Der : Nat → Nat → Ctx → Type where
   | commonRoof {n m Γ i j} : (common i j).neg ∈ Γ → Der n m Γ
   | insert {n m Γ i b C} : ZF.Formula.Scoped (n+1) C →
       F.roof b ∈ Γ → F.prec i b ∈ Γ → (defineAt i b C).neg ∈ Γ → Der n m Γ
+  | collection {n m Γ a C} : a < n → ZF.Formula.Scoped (n+2) C →
+      (collect a C).neg ∈ Γ → Der n m Γ
+  | regular {n m Γ x a} : x < n → a < n → F.mem x a ∈ Γ → (minimal a).neg ∈ Γ → Der n m Γ
   | bankExists {n m Γ} : banks.neg ∈ Γ → Der n m Γ
 
 namespace Der

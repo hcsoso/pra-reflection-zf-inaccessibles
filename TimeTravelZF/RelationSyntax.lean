@@ -8,9 +8,6 @@ set_option autoImplicit false
 namespace TimeTravelZF.Aux.Relation
 open ZF F
 
-def args (i j r : Nat) := push i (push j (fun k => k+r))
-def atPair (A : Formula) (i j r : Nat) := embed (A.rename (args i j r))
-
 def domain (A : Formula) (v i j r : Nat) :=
   conj (mem i (v+r)) (conj (mem j (v+r)) (atPair A i j r))
 

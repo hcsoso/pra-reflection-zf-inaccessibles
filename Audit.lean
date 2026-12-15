@@ -217,3 +217,16 @@ open TimeTravelZF
 #print axioms Aux.Power.forward
 #print axioms Aux.Power.backward
 #print axioms Aux.Power.powerSet
+#print axioms Aux.transportRules
+#print axioms Aux.transportMatrix
+#print axioms Aux.openSchema
+#print axioms Aux.Selection.transfer
+#print axioms Aux.Selection.forward
+#print axioms Aux.Selection.backward
+#print axioms Aux.Selection.separation
+#print axioms Aux.Foundation.withMinimal
+#print axioms Aux.Foundation.regularity
+#print axioms Aux.Collection.fits
+#print axioms Aux.Collection.liftBound
+#print axioms Aux.Collection.choose
+#print axioms Aux.Collection.lookup
