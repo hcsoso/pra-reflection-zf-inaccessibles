@@ -219,7 +219,16 @@ one collecting set and obtaining a witness for a later input from it.
 The auxiliary calculus includes equations (3) and (4) of the paper as
 raw axiom rules. Their implementation by game moves remains open.
 
-The interpreter's two remaining `Obligations` are Infinity and Replacement.
+[Replacement](TimeTravelZF/InterpretedReplacement.lean) uses interpreted
+Separation on the collecting set. The test asks whether the candidate
+is an output at some interpreted member of the domain. For any such
+output, [transport](TimeTravelZF/CollectedOutput.lean) moves its input to
+a raw representative. Collection finds another output for that same
+input inside the collecting set. [Functionality](TimeTravelZF/FunctionalImage.lean)
+identifies both outputs with the one named by the uniqueness premise.
+All parameters are preserved, including when there are none.
+
+Infinity is the interpreter's remaining axiom case.
 The auxiliary calculus still needs arithmetic and the row axioms.
 Numerical compilation and its PRA verification are separate steps.
 

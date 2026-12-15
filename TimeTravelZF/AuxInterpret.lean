@@ -1,4 +1,4 @@
-import TimeTravelZF.AuxCollection
+import TimeTravelZF.InterpretedReplacement
 
 /-! Assemble the source translation from the independently constructed
 logical rules and the derivations of individual axiom families. -/
@@ -9,7 +9,6 @@ open ZF ZF.Bisimulation ZF.ObjectTranslation
 
 structure Obligations where
   infinity : AxiomProof .infinity
-  replacement : ∀ k A, Formula.Scoped (k+2) A → AxiomProof (.replacement k A)
 
 def interpreter (P : Obligations) : Interpretation templates Target where
   toRules := transportRules
@@ -25,7 +24,7 @@ def interpreter (P : Obligations) : Interpretation templates Target where
     | infinity => exact P.infinity h
     | regularity => exact Foundation.regularity h
     | separation k A => exact Selection.separation sc h
-    | replacement k A => exact P.replacement k A sc h
+    | replacement k A => exact Image.replacement sc h
   clash := fun {_ _ A} a b => Der.clash (A := F.embed A) (mapped a) (mapped b)
   cut := fun {_ _ _} sc l r => Der.cut (F.embed_fits sc 0) l r
   fresh := by

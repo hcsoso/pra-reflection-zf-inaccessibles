@@ -230,3 +230,11 @@ open TimeTravelZF
 #print axioms Aux.Collection.liftBound
 #print axioms Aux.Collection.choose
 #print axioms Aux.Collection.lookup
+#print axioms Aux.Image.liftFunctional
+#print axioms Aux.Image.identify
+#print axioms Aux.Image.coincide
+#print axioms Aux.Image.skipPair
+#print axioms Aux.Image.collected
+#print axioms Aux.Image.filterBody
+#print axioms Aux.Image.translate
+#print axioms Aux.Image.replacement
