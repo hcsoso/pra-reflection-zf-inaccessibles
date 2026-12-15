@@ -271,6 +271,15 @@ shows that every least inductive set has exactly the representatives as
 its interpreted members. The proof permits a different bank when choosing
 the index of a given member.
 
+[Successor](TimeTravelZF/RepresentativeSuccessor.lean) identifies the empty
+ordinal with representatives of zero. Given a representative of a number,
+its interpreted successors are exactly the representatives of the next
+number. The proof keeps the predecessor fixed while changing the output
+to an equivalent row. [Numerals](TimeTravelZF/NumeralRows.lean) iterates
+this construction for the actual ZF numeral formula in both directions.
+[Variables](TimeTravelZF/VariableRows.lean) treats input slots and connects
+the numeral construction with term evaluation at arbitrary offsets.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
