@@ -147,8 +147,26 @@ formulas and checks the orientation of both matching clauses.
 bounded square using two covers and pure Separation.
 [QuotientChecks](TimeTravelZF/QuotientChecks.lean) checks equivalence,
 congruence and Extensionality under explicit assumptions on raw membership.
-These are semantic checks. The target calculus still needs syntactic
-derivations for these formulas.
+These are semantic checks.
+
+[AuxSyntax](TimeTravelZF/AuxSyntax.lean) separates object and number
+variables. [AuxRules](TimeTravelZF/AuxRules.lean) implements a fragment
+of the one-sided calculus of §4 as finite derivation trees. Its object
+construction rule accepts a pure matrix with unrestricted parameters.
+[AuxBounds](TimeTravelZF/AuxBounds.lean) gives derived rules for choosing
+a roof, inserting a set and comparing two universal assertions.
+[AuxSeparation](TimeTravelZF/AuxSeparation.lean),
+[AuxCover](TimeTravelZF/AuxCover.lean) and
+[AuxPairs](TimeTravelZF/AuxPairs.lean) derive the four raw bounds used
+above. The cover witness is fixed before introducing the subset.
+
+[AuxInterpret](TimeTravelZF/AuxInterpret.lean) supplies the logical rules
+for the structural translation, including fresh object introduction at
+depth zero. Its `Obligations` still require derivations of reflexivity,
+atomic congruence and the translated axiom instances. The auxiliary
+calculus still needs the other nonlogical rules, including Collection,
+Regularity, arithmetic and the row axioms. Numerical compilation and its
+PRA verification are separate steps.
 
 ## Reuse and limits
 

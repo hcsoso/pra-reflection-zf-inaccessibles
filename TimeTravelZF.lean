@@ -15,6 +15,7 @@ import TimeTravelZF.ConcreteReplay
 import TimeTravelZF.ObjectTranslation
 import TimeTravelZF.InterpretScript
 import TimeTravelZF.QuotientChecks
+import TimeTravelZF.AuxInterpret
 import TimeTravelZF.Minimum
 import TimeTravelZF.PiOne
 import TimeTravelZF.ProperProgram

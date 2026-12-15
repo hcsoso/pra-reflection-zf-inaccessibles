@@ -162,3 +162,15 @@ open TimeTravelZF
 #print axioms ZF.Bisimulation.same_congr
 #print axioms ZF.Bisimulation.belongs_congr
 #print axioms ZF.Bisimulation.ext
+#print axioms Aux.F.commute
+#print axioms Aux.F.embed_rename
+#print axioms Aux.Der.fresh
+#print axioms Aux.Der.trim
+#print axioms Aux.Der.separate
+#print axioms Aux.Der.copySubset
+#print axioms Aux.Der.getCover
+#print axioms Aux.Der.getEnvelope
+#print axioms Aux.Der.pairing
+#print axioms Aux.interpreter
+#print axioms Aux.refute
+#print axioms Aux.translateProof
