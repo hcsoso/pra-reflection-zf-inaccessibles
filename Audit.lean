@@ -121,3 +121,14 @@ open TimeTravelZF
 #print axioms Arithmetic.Program.eval_shiftedEdges
 #print axioms Arithmetic.Program.eval_carryDots
 #print axioms Arithmetic.Program.eval_pasteDots
+#print axioms Arithmetic.Program.Lists.eval_indices
+#print axioms Arithmetic.Program.Lists.eval_selectBy
+#print axioms Arithmetic.Program.Lists.eval_existsIn
+#print axioms Arithmetic.Program.Diagram.eval_select
+#print axioms Arithmetic.Program.Diagram.eval_closeEdges
+#print axioms Arithmetic.Program.Diagram.eval_saturate
+#print axioms Arithmetic.Program.eval_roofFlag
+#print axioms Arithmetic.Program.eval_ceilings
+#print axioms Arithmetic.Program.Diagram.eval_birthEdges
+#print axioms Arithmetic.Program.Diagram.eval_birthGraph
+#print axioms Arithmetic.Program.eval_birth

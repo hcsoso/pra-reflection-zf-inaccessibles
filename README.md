@@ -104,7 +104,19 @@ replay of arbitrary history codes to the two local board operations.
 [CompanionProgram](TimeTravelZF/CompanionProgram.lean) checks companions and
 the two graph relations. [CarryProgram](TimeTravelZF/CarryProgram.lean)
 computes the slot list after a trip, including the history shifts and credit cap.
-The full graph update and both move programs remain open. Their
+[EdgeSelect](TimeTravelZF/EdgeSelect.lean) enumerates edges in row order.
+[Saturate](TimeTravelZF/Saturate.lean) computes the exact code of
+`Dots.Graph.saturate` for arbitrary glue and arrow lists. The first closure
+identifies vertices. A strict step must use a supplied arrow between the
+two equivalence classes. The second closure concatenates these steps.
+[Ceilings](TimeTravelZF/Ceilings.lean) filters the slots above the base
+to get the roofs used by Draw.
+
+[BirthGraph](TimeTravelZF/BirthGraph.lean) computes the graph after
+each birth, including both an insertion above a base and a new roof.
+[Birth](TimeTravelZF/Birth.lean) also saves the old page, sets the new
+dot's tick to the old archive length and preserves the controls.
+The trip edge lists, guards and remaining state updates are open. The
 required equations and the remaining proof obligations are visible in
 [Targets](TimeTravelZF/Targets.lean). In particular, no inhabitant of
 `MovePrograms` or of the strategy's `Progress` type is supplied yet.
