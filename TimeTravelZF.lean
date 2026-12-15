@@ -19,6 +19,7 @@ import TimeTravelZF.AuxInterpret
 import TimeTravelZF.CalculationSound
 import TimeTravelZF.AuxInput
 import TimeTravelZF.NoSelf
+import TimeTravelZF.OmegaCoverage
 import TimeTravelZF.Minimum
 import TimeTravelZF.PiOne
 import TimeTravelZF.ProperProgram

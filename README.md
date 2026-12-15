@@ -255,6 +255,22 @@ equivalent to a given object within a transitive envelope. This excludes
 interpreted self-membership and proves that strictly ordered indices
 have inequivalent representatives.
 
+[Mixed induction](TimeTravelZF/MixedInduction.lean) derives an induction
+rule with arbitrary parameters from least number. The proof tracks both
+the minimum and its predecessor. [Comparability](TimeTravelZF/Comparable.lean)
+uses it to rule out a least number incomparable with another number.
+[Row reflection](TimeTravelZF/RowReflection.lean) then identifies interpreted
+equality and membership with numerical equality and strict order.
+[Representatives](TimeTravelZF/Representatives.lean) extends the result
+to objects equivalent to labeled rows.
+
+[Inductive rows](TimeTravelZF/InductiveRows.lean) proves that every inductive
+set contains every row. Thus the bank witnesses the translated least
+inductive set formula. [Omega coverage](TimeTravelZF/OmegaCoverage.lean)
+shows that every least inductive set has exactly the representatives as
+its interpreted members. The proof permits a different bank when choosing
+the index of a given member.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
