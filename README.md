@@ -137,9 +137,15 @@ binary formulas for the two source atoms and proves compatibility with
 renaming and binding. [TemplateCongruence](TimeTravelZF/TemplateCongruence.lean)
 reduces equality replacement to congruence for those two formulas.
 [InterpretScript](TimeTravelZF/InterpretScript.lean) recursively transforms
-all eleven script constructors **given** target rule implementations,
-including the translated axiom derivations. Instantiating this interface
-for the auxiliary theory and verifying the compiler inside PRA remain open.
+all eleven script constructors. [AuxInterpret](TimeTravelZF/AuxInterpret.lean)
+implements every required rule, including all nine ZF axiom families.
+`Aux.compileCode` takes a natural number and returns an optional derivation
+of the empty sequent in the auxiliary calculus. `Aux.compileCode_exact`
+proves that it returns a derivation exactly when the numerical ZF
+contradiction checker accepts. `Aux.translateCode` takes a checked proof
+of a sentence to a derivation refuting its translated negation.
+These are Lean functions on syntax. Their numerical implementation and
+the proof of correctness inside PRA remain open.
 
 [Bisimulation](TimeTravelZF/Bisimulation.lean) supplies the two fixed
 formulas and checks the orientation of both matching clauses.
@@ -228,9 +234,16 @@ input inside the collecting set. [Functionality](TimeTravelZF/FunctionalImage.le
 identifies both outputs with the one named by the uniqueness premise.
 All parameters are preserved, including when there are none.
 
-Infinity is the interpreter's remaining axiom case.
-The auxiliary calculus still needs arithmetic and the row axioms.
-Numerical compilation and its PRA verification are separate steps.
+[Infinity](TimeTravelZF/InterpretedInfinity.lean) uses the bank as its
+witness. [Row equivalence](TimeTravelZF/RowEquivalence.lean) applies
+mixed least number to a putative index carrying two inequivalent
+representatives. A challenge to agreement gives a smaller such index.
+[Number order](TimeTravelZF/NumberOrder.lean) derives the four order
+facts needed for the zero and successor rows, using finite arithmetic
+[certificates](TimeTravelZF/CalculationSound.lean). [Bank successor](TimeTravelZF/BankSuccessor.lean)
+passes from a labeled representative to an arbitrary equivalent object.
+The row predicate occurs in mixed induction and stays out of the pure
+object construction scheme.
 
 ## Reuse and limits
 
@@ -243,8 +256,9 @@ bounds. [Budget](TimeTravelZF/Budget.lean) checks the numerical part of a
 possible comparison with initial control 3N+2. The direct replay uses no
 transfer of termination from that game.
 
-The outstanding work includes the interpretation of ZF
-in the auxiliary calculus, the compiled strategy and its PRA progress
+The outstanding work includes verifying the numerical interpretation
+in PRA, translating arithmetic on finite ordinals back to number formulas,
+the compiled strategy and its PRA progress
 derivations, and the bounded counterexample deductions. Full reflection also
 requires the local history-family deductions for all formulas and parameters,
 a numerical U-proof checker and a uniform proof in PRA

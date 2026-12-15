@@ -37,6 +37,36 @@ def minimal (a : Nat) := ex (conj (mem 0 (a+1)) (rawOverlap (a+1) 0).neg)
 
 def banks := ex (bank 0)
 
+def supply (i : Num) (b : Nat) := ex (conj (mem 0 (b+1)) (row i 0))
+def lowerRow (i : Num) (x : Nat) :=
+  exN (conj (lt (.var 0) (subTerm nextVar i)) (row (.var 0) x))
+
+/-- In the second test the bound number stays at slot zero. The original
+parameters move past the newly chosen minimum. -/
+def leastNumber (P : F) :=
+  exN (conj P (neg (exN (conj (lt (.var 0) (.var 1)) (P.substN (under nextVar))))))
+
+def predecessor (i : Num) :=
+  neg (conj (numEq i .zero).neg (exN (numEq (subTerm nextVar i) (.succ (.var 0)))).neg)
+
+def gap (i j : Num) :=
+  exN (numEq (.add (subTerm nextVar i) (.succ (.var 0))) (subTerm nextVar j))
+
+/-- Explicit equation certificates for the elementary number axioms. -/
+inductive Calculation (Γ : Ctx) : Num → Num → Type where
+  | hyp {a b} : numEq a b ∈ Γ → Calculation Γ a b
+  | refl (a) : Calculation Γ a a
+  | symm {a b} : Calculation Γ a b → Calculation Γ b a
+  | trans {a b c} : Calculation Γ a b → Calculation Γ b c → Calculation Γ a c
+  | succ {a b} : Calculation Γ a b → Calculation Γ (.succ a) (.succ b)
+  | inject {a b} : Calculation Γ (.succ a) (.succ b) → Calculation Γ a b
+  | add {a b c d} : Calculation Γ a b → Calculation Γ c d → Calculation Γ (.add a c) (.add b d)
+  | mul {a b c d} : Calculation Γ a b → Calculation Γ c d → Calculation Γ (.mul a c) (.mul b d)
+  | addZero (a) : Calculation Γ (.add a .zero) a
+  | addSucc (a b) : Calculation Γ (.add a (.succ b)) (.succ (.add a b))
+  | mulZero (a) : Calculation Γ (.mul a .zero) .zero
+  | mulSucc (a b) : Calculation Γ (.mul a (.succ b)) (.add (.mul a b) a)
+
 inductive Der : Nat → Nat → Ctx → Type where
   | clash {n m Γ A} : A ∈ Γ → F.neg A ∈ Γ → Der n m Γ
   | keep {n m Γ Δ} : (∀ A ∈ Δ, A ∈ Γ) → Der n m Δ → Der n m Γ
@@ -69,6 +99,22 @@ inductive Der : Nat → Nat → Ctx → Type where
       (collect a C).neg ∈ Γ → Der n m Γ
   | regular {n m Γ x a} : x < n → a < n → F.mem x a ∈ Γ → (minimal a).neg ∈ Γ → Der n m Γ
   | bankExists {n m Γ} : banks.neg ∈ Γ → Der n m Γ
+  | bankMember {n m Γ b x} : F.bank b ∈ Γ → F.mem x b ∈ Γ →
+      F.neg (.exN (.row (.var 0) x)) ∈ Γ → Der n m Γ
+  | bankSupply {n m Γ b i} : width i ≤ m → F.bank b ∈ Γ → (supply i b).neg ∈ Γ → Der n m Γ
+  | rowDown {n m Γ x y i} : width i ≤ m → F.row i x ∈ Γ → F.mem y x ∈ Γ →
+      (lowerRow i y).neg ∈ Γ → Der n m Γ
+  | rowUp {n m Γ x i j} : width j ≤ m → F.row i x ∈ Γ → F.lt j i ∈ Γ →
+      (supply j x).neg ∈ Γ → Der n m Γ
+  | least {n m Γ P t} : F.Fits n (m+1) P → width t ≤ m → P.instN t ∈ Γ →
+      (leastNumber P).neg ∈ Γ → Der n m Γ
+  | calculate {n m Γ a b} : Calculation Γ a b → F.neg (.numEq a b) ∈ Γ → Der n m Γ
+  | nonzero {n m Γ a} : Calculation Γ (.succ a) .zero → Der n m Γ
+  | rowEq {n m Γ a b x} : F.row a x ∈ Γ → Calculation Γ a b →
+      F.neg (.row b x) ∈ Γ → Der n m Γ
+  | pred {n m Γ i} : width i ≤ m → (predecessor i).neg ∈ Γ → Der n m Γ
+  | order {n m Γ i j} : width i ≤ m → width j ≤ m → ((F.lt i j).iff (gap i j)).neg ∈ Γ →
+      Der n m Γ
 
 namespace Der
 variable {n m : Nat} {Γ : Ctx}
