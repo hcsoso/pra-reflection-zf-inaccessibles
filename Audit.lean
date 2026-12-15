@@ -96,3 +96,17 @@ open TimeTravelZF
 #print axioms Arithmetic.MovePrograms.consistency
 #print axioms Arithmetic.MovePrograms.piOne
 #print axioms Arithmetic.MovePrograms.reflect
+#print axioms ZF.prfZF_indicesInRange
+#print axioms ZF.contradictionZF_indicesInRange
+#print axioms Coding.tupleCode_surjective
+#print axioms Arithmetic.Program.eval_tupleLength
+#print axioms Arithmetic.Program.eval_wrapTuple
+#print axioms Arithmetic.Program.ArithmeticTranslation.eval_bodyAt
+#print axioms Arithmetic.Program.conclusionAt_total
+#print axioms Arithmetic.Program.singleton_agrees
+#print axioms Arithmetic.PRLogic.Formula.holds_close
+#print axioms Arithmetic.PRA.Proof.close
+#print axioms Arithmetic.HistoryInduction.Proof.close
+#print axioms ZF.reflAt_one
+#print axioms Arithmetic.Reflection.tuple_specification
+#print axioms Arithmetic.Reflection.deriveAt

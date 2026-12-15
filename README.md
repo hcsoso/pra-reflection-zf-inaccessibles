@@ -71,6 +71,9 @@ Processing one branch lowers the sum of pending proof codes, so the input code
 bounds the number of steps. A nonempty stack at the end is a rejection, even
 if every remaining code is zero. The [numerical rules](TimeTravelZF/RuleProgram.lean)
 implement all eleven cases, including the schema and eigenvariable checks.
+[ScriptScope](TimeTravelZF/ScriptScope.lean) proves that an accepted proof
+or refutation keeps every variable in scope. At the equality leaves the
+required bounds follow from membership in the current context.
 
 [ReflectionCodes](TimeTravelZF/ReflectionCodes.lean) instantiates both function
 symbols of the reflection sentence. The translation accepts a formula with at
@@ -80,6 +83,14 @@ shifts the index of omega under a binder. Invalid inputs return zero.
 [ClosedProof](TimeTravelZF/ClosedProof.lean) constructs a PRA deduction of the
 correct sign for each closed quantifier-free instance. This includes the
 ground proof-checking premise of reflection.
+
+[TupleReflection](TimeTravelZF/TupleReflection.lean) extends the statement
+to any finite number of parameters. The proof code occupies slot zero, then
+come the parameter variables in order. Adding a parameter puts its numeral
+binder outside the preceding ones. The translation program also covers the
+empty tuple. For a singleton it produces exactly the original conclusion
+code. [Closure](TimeTravelZF/Closure.lean) universally closes formulas and
+open proofs in both arithmetic calculi.
 
 [BoardCodes](TimeTravelZF/BoardCodes.lean) computes the exact initial state
 for every budget. [ReplayProgram](TimeTravelZF/ReplayProgram.lean) reduces
@@ -102,7 +113,7 @@ transfer of termination from that game.
 The outstanding work includes the two move programs, interpretation of ZF
 in the auxiliary calculus, the compiled strategy and its PRA progress
 derivations, and the bounded counterexample deductions. Full reflection also
-requires the local history-family deductions, the handling of arbitrary
-number parameters, a numerical U-proof checker and a uniform proof in PRA
+requires the local history-family deductions for all formulas and parameters,
+a numerical U-proof checker and a uniform proof in PRA
 that the generator succeeds. The fixed-instance deductions do not give this
 uniform proof.

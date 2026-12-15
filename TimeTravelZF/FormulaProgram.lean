@@ -6,10 +6,10 @@ import TimeTravelZF.ArithmeticCodes
 
 In an atom the term on the left must use slot one and the term on the
 right must use slot zero. Once both terms have been translated, the only
-parameter that changes with formula depth is the index of omega. An entry
-with initial allowance B and remaining allowance r uses slot 1 + (B − r).
-In particular an existential quantifier shifts omega before it introduces
-the membership guard.
+parameter that changes with formula depth is the index of omega. With k
+parameters and initial code e, fix B = e + k and start the remaining allowance
+r at e. The slot B − r starts at k, including when k = 0. An existential
+quantifier decreases r and uses the new slot in its membership guard.
 -/
 
 set_option autoImplicit false
@@ -51,7 +51,7 @@ def step (u : Program 1) : Program 3 :=
   let tag := leftCode.apply₁ t
   let p := rightCode.apply₁ t
   let get := fun x y ↦ readTable.apply₃ i (.proj 1) (pairCode.apply₂ x y)
-  let w := add.apply₂ (constNat 3 1) (sub.apply₂ (.proj 2) r)
+  let w := sub.apply₂ (.proj 2) r
   let guardP := nodeCode.apply₂ (constNat 3 1)
     (pairCode.apply₂ (constNat 3 0) (add.apply₂ w (constNat 3 1)))
   ifLt tag (constNat 3 1) ((atomProgram u).apply₁ p)
@@ -69,7 +69,7 @@ theorem entry_node (u : Program 1) (c p r B : Nat) :
       else if c < 2 then node 2 (entry u p r B)
       else if c < 3 then
         node 3 (pair (entry u (unpair p).1 r B) (entry u (unpair p).2 r B))
-      else node 4 (node 3 (pair (node 1 (pair 0 (1 + (B - r) + 1)))
+      else node 4 (node 3 (pair (node 1 (pair 0 (B - r + 1)))
         (entry u p (r - 1) B))) := by
   have ht := right_lt_node c p
   have ha := Nat.lt_of_le_of_lt (unpair_fst_le p) ht
@@ -87,7 +87,7 @@ theorem entry_node (u : Program 1) (c p r B : Nat) :
 
 theorem entry_correct (u : Program 1) (h : Values u) (A : Signed.Formula) (r B : Nat)
     (fits : A.code ≤ r) (bound : r ≤ B) :
-    entry u A.code r B = (translate (1 + (B-r)) A).code := by
+    entry u A.code r B = (translate (B - r) A).code := by
   induction A generalizing r with
   | atom d =>
     rw [Signed.Formula.code, entry_node, translate]
@@ -106,19 +106,28 @@ theorem entry_correct (u : Program 1) (h : Values u) (A : Signed.Formula) (r B :
   | ex A ih =>
     have lt : A.code < r := Nat.lt_of_lt_of_le (right_lt_node 3 A.code) fits
     have child := ih (r - 1) (by omega) (by omega)
-    rw [show 1 + (B - (r - 1)) = 1 + (B - r) + 1 by omega] at child
+    rw [show B - (r - 1) = B - r + 1 by omega] at child
     rw [Signed.Formula.code, entry_node, translate, child]
     rfl
 
+/-- Inputs are the number of parameter slots and the arithmetic formula code. -/
+def bodyAt (u : Program 1) : Program 2 :=
+  let e : Program 2 := .proj 1
+  (paramCourse (step u)).apply₂ (pairCode.apply₂ e e) (add.apply₂ e (.proj 0))
+
+theorem eval_bodyAt (u : Program 1) (h : Values u) (k : Nat) (A : Signed.Formula) :
+    (bodyAt u).eval (two k A.code) = (translate k A).code := by
+  have correct := entry_correct u h A A.code (A.code + k) (Nat.le_refl _) (by omega)
+  rw [show A.code + k - A.code = k by omega] at correct
+  simp only [bodyAt, app₂, project, first₂, last₂, eval_pairCode, eval_add]
+  exact correct
+
 def body (u : Program 1) : Program 1 :=
-  (paramCourse (step u)).apply₂ (pairCode.apply₂ (.proj 0) (.proj 0)) (.proj 0)
+  (bodyAt u).apply₂ (constNat 1 1) (.proj 0)
 
 theorem eval_body (u : Program 1) (h : Values u) (A : Signed.Formula) :
-    (body u).eval (Fin.cases A.code Fin.elim0) = (translate 1 A).code := by
-  have correct := entry_correct u h A A.code A.code (Nat.le_refl _) (Nat.le_refl _)
-  rw [Nat.sub_self, Nat.add_zero] at correct
-  rw [body, app₂, app₂, eval_pairCode]
-  exact correct
+    (body u).eval (Fin.cases A.code Fin.elim0) = (translate 1 A).code :=
+  eval_bodyAt u h 1 A
 
 end ArithmeticTranslation
 end TimeTravelZF.Arithmetic.Program
