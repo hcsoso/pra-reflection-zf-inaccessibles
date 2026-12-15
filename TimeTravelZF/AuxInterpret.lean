@@ -1,10 +1,9 @@
-import TimeTravelZF.Diagonal
+import TimeTravelZF.InterpretedExtensionality
 import TimeTravelZF.InterpretScript
 import TimeTravelZF.Bisimulation
 
-/-! Instantiate the structural part of the source translation. The two
-remaining obligations require actual derivations, not model-theoretic
-implications. Each applies to the fixed formulas from Bisimulation. -/
+/-! Atomic transport in the source interpretation. The remaining obligations
+are derivations for the translated set axioms. -/
 
 set_option autoImplicit false
 
@@ -14,10 +13,7 @@ open ZF ZF.Bisimulation ZF.ObjectTranslation
 def Target (n : Nat) (Γ : Context) := Der n 0 (Γ.map F.embed)
 
 structure Obligations where
-  atomic : ∀ {n Γ D i j k l}, (D = same ∨ D = belongs) →
-    i < n → j < n → k < n → l < n → templates.Related Γ i k → templates.Related Γ j l →
-    atom D i j ∈ Γ → (atom D k l).neg ∈ Γ → Target n Γ
-  axiomCase : ∀ {n Γ} (I : AxiomInstance), I.WellScoped →
+  axiomCase : ∀ {n Γ} (I : AxiomInstance), I ≠ .extensionality → I.WellScoped →
     (templates.translate I.formula).neg ∈ Γ → Target n Γ
 
 private theorem shift (Γ : Context) :
@@ -29,10 +25,45 @@ private theorem shift (Γ : Context) :
 private theorem mapped {A : Formula} {Γ : Context} (h : A ∈ Γ) :
     F.embed A ∈ Γ.map F.embed := List.mem_map_of_mem h
 
+private def normalize {n i j : Nat} {Γ : Context} {Δ : Ctx}
+    (hi : i < n) (hj : j < n) (e : templates.Related Γ i j)
+    (sub : ∀ A ∈ Γ.map F.embed, A ∈ Δ)
+    (next : Der n 0 (sameAt i j :: Δ)) : Der n 0 Δ := by
+  refine Der.assertSame hi hj ?_ next
+  by_cases ident : i = j
+  · subst j
+    exact Der.sameRefl hi (List.mem_cons_self ..)
+  by_cases forward : atom same i j ∈ Γ
+  · exact Der.clash (A := sameAt i j) (List.mem_cons_of_mem _ (sub _ (mapped forward)))
+      (List.mem_cons_self ..)
+  have rev : atom same j i ∈ Γ := (e.resolve_left ident).resolve_left forward
+  exact Der.sameSymm hj hi (List.mem_cons_of_mem _ (sub _ (mapped rev))) (List.mem_cons_self ..)
+
 def interpreter (P : Obligations) : Interpretation templates Target where
-  atomic := P.atomic
+  atomic := by
+    intro n Γ D i j k l kind hi hj hk hl e₁ e₂ pos neg
+    unfold Target
+    apply normalize hk hi e₁.symm (fun _ h => h)
+    apply normalize hj hl e₂ (fun _ h => List.mem_cons_of_mem _ h)
+    by_cases h : D = same
+    · subst D
+      exact Der.sameCongr hi hj hk hl
+        (List.mem_cons_of_mem _ (List.mem_cons_self ..)) (List.mem_cons_self ..)
+        (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (mapped pos)))
+        (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (mapped neg)))
+    · have hb : D = belongs := kind.resolve_left h
+      subst D
+      exact Der.belongsCongr hi hj hk hl
+        (List.mem_cons_of_mem _ (List.mem_cons_self ..)) (List.mem_cons_self ..)
+        (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (mapped pos)))
+        (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (mapped neg)))
   refl := fun {_ _ i} hi h => Der.sameRefl (i := i) hi (mapped h)
-  axiomCase := P.axiomCase
+  axiomCase := by
+    intro n Γ I sc h
+    by_cases isExt : I = .extensionality
+    · subst I
+      exact Agreement.extensionality (mapped h)
+    · exact P.axiomCase I isExt sc h
   clash := fun {_ _ A} a b => Der.clash (A := F.embed A) (mapped a) (mapped b)
   cut := fun {_ _ _} sc l r => Der.cut (F.embed_fits sc 0) l r
   doubleNeg := fun {_ _ A} h d => Der.doubleNeg (A := F.embed A) (mapped h) d

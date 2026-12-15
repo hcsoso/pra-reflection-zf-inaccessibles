@@ -187,3 +187,17 @@ open TimeTravelZF
 #print axioms Aux.Relation.encode
 #print axioms Aux.Der.diagonalBisim
 #print axioms Aux.Der.sameRefl
+#print axioms Aux.Der.replyLeft
+#print axioms Aux.Der.replyRight
+#print axioms Aux.Join.bisim
+#print axioms Aux.Der.sameJoin
+#print axioms Aux.Der.sameSymm
+#print axioms Aux.Der.sameTrans
+#print axioms Aux.Der.transportLeft
+#print axioms Aux.Der.transportRight
+#print axioms Aux.Der.belongsCongr
+#print axioms Aux.Der.sameCongr
+#print axioms Aux.Agreement.ofSame
+#print axioms Aux.Agreement.bisim
+#print axioms Aux.Agreement.sameOfAgree
+#print axioms Aux.Agreement.extensionality

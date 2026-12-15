@@ -170,11 +170,25 @@ to obtain a relation code for every pure matrix on a bounded square.
 [Diagonal](TimeTravelZF/Diagonal.lean) takes the matrix to be raw equality
 and proves that the resulting code on a transitive envelope witnesses
 interpreted reflexivity.
+[JoinMatches](TimeTravelZF/JoinMatches.lean) codes the relation obtained
+by joining two bisimulations at a common right coordinate.
+[InterpretedEquality](TimeTravelZF/InterpretedEquality.lean) uses the join
+to derive symmetry and transitivity. [InterpretedMembership](TimeTravelZF/InterpretedMembership.lean)
+then derives congruence in both arguments of each interpreted atom.
+
+[InterpretedExtensionality](TimeTravelZF/InterpretedExtensionality.lean)
+derives the translated Extensionality axiom in the auxiliary calculus.
+On a transitive envelope, code the pairs that agree on interpreted members.
+A raw member of one endpoint gives an interpreted member of the other.
+Opening that membership supplies a raw reply that is equivalent to the
+challenge. Congruence gives agreement for the new pair, and transitivity
+of the envelope keeps both objects in the coded domain.
 
 [AuxInterpret](TimeTravelZF/AuxInterpret.lean) supplies the logical rules
 for the structural translation, including fresh object introduction at
-depth zero. Its `Obligations` still require derivations of atomic
-congruence and the translated axiom instances. The auxiliary
+depth zero. It handles both atomic cases and Extensionality directly.
+Its `Obligations` still require derivations for the other eight axiom
+families. The auxiliary
 calculus still needs the other nonlogical rules, including Collection,
 Regularity, arithmetic and the row axioms. Numerical compilation and its
 PRA verification are separate steps.
