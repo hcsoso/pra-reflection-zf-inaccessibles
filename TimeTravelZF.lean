@@ -2,6 +2,8 @@ import TimeTravelZF.Applications
 import TimeTravelZF.Archive
 import TimeTravelZF.ArityProgram
 import TimeTravelZF.Budget
+import TimeTravelZF.CompanionProgram
+import TimeTravelZF.CarryProgram
 import TimeTravelZF.EvaluationProof
 import TimeTravelZF.Induction
 import TimeTravelZF.Minimum

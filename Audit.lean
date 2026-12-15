@@ -110,3 +110,14 @@ open TimeTravelZF
 #print axioms ZF.reflAt_one
 #print axioms Arithmetic.Reflection.tuple_specification
 #print axioms Arithmetic.Reflection.deriveAt
+#print axioms Arithmetic.Program.Lists.fold_cons
+#print axioms Arithmetic.Program.Lists.eval_append
+#print axioms Arithmetic.Program.Lists.eval_transform
+#print axioms Arithmetic.Program.Lists.eval_size
+#print axioms Arithmetic.Program.Lists.eval_lookup
+#print axioms Arithmetic.Program.Lists.eval_companionTest
+#print axioms Arithmetic.Program.eval_below
+#print axioms Arithmetic.Program.eval_same
+#print axioms Arithmetic.Program.eval_shiftedEdges
+#print axioms Arithmetic.Program.eval_carryDots
+#print axioms Arithmetic.Program.eval_pasteDots

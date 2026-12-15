@@ -99,7 +99,12 @@ open proofs in both arithmetic calculi.
 
 [BoardCodes](TimeTravelZF/BoardCodes.lean) computes the exact initial state
 for every budget. [ReplayProgram](TimeTravelZF/ReplayProgram.lean) reduces
-replay of arbitrary history codes to the two local board operations. Their
+replay of arbitrary history codes to the two local board operations.
+[ListPrograms](TimeTravelZF/ListPrograms.lean) supplies numerical lookup and traversal.
+[CompanionProgram](TimeTravelZF/CompanionProgram.lean) checks companions and
+the two graph relations. [CarryProgram](TimeTravelZF/CarryProgram.lean)
+computes the slot list after a trip, including the history shifts and credit cap.
+The full graph update and both move programs remain open. Their
 required equations and the remaining proof obligations are visible in
 [Targets](TimeTravelZF/Targets.lean). In particular, no inhabitant of
 `MovePrograms` or of the strategy's `Progress` type is supplied yet.
