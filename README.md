@@ -284,7 +284,7 @@ the numeral construction with term evaluation at arbitrary offsets.
 the index of an entry while retaining its graph and value. It works under
 arbitrary numerical binders. [Graph functionality](TimeTravelZF/GraphFunctionality.lean)
 then identifies the output of a given graph from an entry at any equivalent
-terminal index. Constructing and reading the whole trace remains open.
+terminal index.
 
 To extend a graph by one entry, we first need to exclude any old entry
 at the new index. [Coordinate uniqueness](TimeTravelZF/GraphCoordinates.lean)
@@ -294,6 +294,22 @@ of the same ordered pair. [Adjunction](TimeTravelZF/GraphAdjunction.lean)
 constructs the enlarged set by pure Separation in a transitive envelope.
 [The entry law](TimeTravelZF/AddedEntries.lean) characterizes its entries
 as the old ones together with those equivalent to the new pair.
+
+[Functionality](TimeTravelZF/ExtendedFunction.lean) and
+[coverage](TimeTravelZF/ExtendedGraph.lean) show that adjoining a pair
+at the successor gives a graph on the enlarged domain.
+[Pair witnesses](TimeTravelZF/TracePairs.lean) and the
+[one-pair graph](TimeTravelZF/InitialGraph.lean) supply the objects
+needed by the trace construction.
+
+[The base case](TimeTravelZF/TraceBase.lean) and
+[the successor case](TimeTravelZF/TraceGrowth.lean) are deductions for
+the translated ZF addition and multiplication formulas. The successor
+case assumes a trace ending at the previous value and a correct value
+update. It keeps earlier transitions and uses functionality at the
+old endpoint for the new one. The multiplication update requires
+addition with the previous value as its first operand. Numerical
+induction and the converse extraction of values remain open.
 
 ## Reuse and limits
 
