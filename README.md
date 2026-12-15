@@ -146,6 +146,11 @@ contradiction checker accepts. `Aux.translateCode` takes a checked proof
 of a sentence to a derivation refuting its translated negation.
 These are Lean functions on syntax. Their numerical implementation and
 the proof of correctness inside PRA remain open.
+[AuxInput](TimeTravelZF/AuxInput.lean) connects the primitive recursive
+refutation test to this interpreter and accepts the proof-checking premise
+for arithmetic reflection at any well-scoped tuple. It yields the proof
+tree for the translated set sentence. Turning this into a proof of the
+arithmetic sentence on the number sort is a further step.
 
 [Bisimulation](TimeTravelZF/Bisimulation.lean) supplies the two fixed
 formulas and checks the orientation of both matching clauses.
@@ -244,6 +249,11 @@ facts needed for the zero and successor rows, using finite arithmetic
 passes from a labeled representative to an arbitrary equivalent object.
 The row predicate occurs in mixed induction and stays out of the pure
 object construction scheme.
+
+[NoSelf](TimeTravelZF/NoSelf.lean) applies raw Regularity to the objects
+equivalent to a given object within a transitive envelope. This excludes
+interpreted self-membership and proves that strictly ordered indices
+have inequivalent representatives.
 
 ## Reuse and limits
 

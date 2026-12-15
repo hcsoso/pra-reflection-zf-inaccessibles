@@ -17,6 +17,8 @@ import TimeTravelZF.InterpretScript
 import TimeTravelZF.QuotientChecks
 import TimeTravelZF.AuxInterpret
 import TimeTravelZF.CalculationSound
+import TimeTravelZF.AuxInput
+import TimeTravelZF.NoSelf
 import TimeTravelZF.Minimum
 import TimeTravelZF.PiOne
 import TimeTravelZF.ProperProgram

@@ -263,3 +263,9 @@ open TimeTravelZF
 #print axioms Aux.translateCode
 #print axioms Aux.compileCode
 #print axioms Aux.compileCode_exact
+#print axioms Aux.Singleton.noSelf
+#print axioms Aux.Rows.distinct
+#print axioms Aux.accepted
+#print axioms Aux.refutationInput
+#print axioms Aux.reflectionInput_iff
+#print axioms Aux.reflectionInput
