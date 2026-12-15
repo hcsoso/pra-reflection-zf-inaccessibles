@@ -1,0 +1,14 @@
+name = "time-travel-zf"
+version = "0.1.0"
+defaultTargets = ["TimeTravelZF"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Dots"
+srcDir = "vendor/PTO-ZF"
+roots = ["Dots.Graph"]
+
+[[lean_lib]]
+name = "TimeTravelZF"
