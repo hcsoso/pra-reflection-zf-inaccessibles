@@ -119,10 +119,27 @@ dot's tick to the old archive length and preserves the controls.
 [DrawIteration](TimeTravelZF/DrawIteration.lean) proves both repeated updates.
 [DrawProgram](TimeTravelZF/DrawProgram.lean) checks both guards and implements
 the refill and the two runs. Its correctness equation covers rejected draws.
-The trip edge lists, guards and trip state update are open. The
-required equations and the remaining proof obligations are visible in
-[Targets](TimeTravelZF/Targets.lean). In particular, no inhabitant of
-`MovePrograms` or of the strategy's `Progress` type is supplied yet.
+[ZipProgram](TimeTravelZF/ZipProgram.lean) pairs histories up to their
+shorter length. [PasteProgram](TimeTravelZF/PasteProgram.lean) computes
+the two gluings and the strict bridge, then restores the past controls.
+[TripProgram](TimeTravelZF/TripProgram.lean) checks each lookup and guard
+before returning the code of the resulting state.
+
+[ConcreteReplay](TimeTravelZF/ConcreteReplay.lean) combines the two equations
+into `boardMoves`. For every budget and every natural number supplied as a
+history code, `legal_correct` proves that the numerical program accepts
+exactly when `legalCode` does. The stopping scheme tests prefixes of an
+individual stream. History induction tests arithmetic families of histories.
+Neither correctness equation establishes the corresponding principle.
+
+[ObjectTranslation](TimeTravelZF/ObjectTranslation.lean) substitutes arbitrary
+binary formulas for the two source atoms and proves compatibility with
+renaming and binding. [TemplateCongruence](TimeTravelZF/TemplateCongruence.lean)
+reduces equality replacement to congruence for those two formulas.
+[InterpretScript](TimeTravelZF/InterpretScript.lean) recursively transforms
+all eleven script constructors **given** target rule implementations,
+including the translated axiom derivations. Instantiating this interface
+for the auxiliary theory and verifying the compiler inside PRA remain open.
 
 ## Reuse and limits
 
@@ -135,7 +152,7 @@ bounds. [Budget](TimeTravelZF/Budget.lean) checks the numerical part of a
 possible comparison with initial control 3N+2. The direct replay uses no
 transfer of termination from that game.
 
-The outstanding work includes the two move programs, interpretation of ZF
+The outstanding work includes the interpretation of ZF
 in the auxiliary calculus, the compiled strategy and its PRA progress
 derivations, and the bounded counterexample deductions. Full reflection also
 requires the local history-family deductions for all formulas and parameters,

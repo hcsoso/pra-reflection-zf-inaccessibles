@@ -11,6 +11,9 @@ import TimeTravelZF.BirthGraph
 import TimeTravelZF.Ceilings
 import TimeTravelZF.Saturate
 import TimeTravelZF.DrawProgram
+import TimeTravelZF.ConcreteReplay
+import TimeTravelZF.ObjectTranslation
+import TimeTravelZF.InterpretScript
 import TimeTravelZF.Minimum
 import TimeTravelZF.PiOne
 import TimeTravelZF.ProperProgram
