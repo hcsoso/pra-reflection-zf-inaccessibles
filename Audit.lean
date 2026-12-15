@@ -132,3 +132,6 @@ open TimeTravelZF
 #print axioms Arithmetic.Program.Diagram.eval_birthEdges
 #print axioms Arithmetic.Program.Diagram.eval_birthGraph
 #print axioms Arithmetic.Program.eval_birth
+#print axioms Arithmetic.Program.Draw.eval_insertRun
+#print axioms Arithmetic.Program.Draw.eval_roofRun
+#print axioms Arithmetic.Program.Draw.correct

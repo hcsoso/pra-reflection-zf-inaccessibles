@@ -10,6 +10,7 @@ import TimeTravelZF.Birth
 import TimeTravelZF.BirthGraph
 import TimeTravelZF.Ceilings
 import TimeTravelZF.Saturate
+import TimeTravelZF.DrawProgram
 import TimeTravelZF.Minimum
 import TimeTravelZF.PiOne
 import TimeTravelZF.ProperProgram

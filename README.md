@@ -116,7 +116,10 @@ to get the roofs used by Draw.
 each birth, including both an insertion above a base and a new roof.
 [Birth](TimeTravelZF/Birth.lean) also saves the old page, sets the new
 dot's tick to the old archive length and preserves the controls.
-The trip edge lists, guards and remaining state updates are open. The
+[DrawIteration](TimeTravelZF/DrawIteration.lean) proves both repeated updates.
+[DrawProgram](TimeTravelZF/DrawProgram.lean) checks both guards and implements
+the refill and the two runs. Its correctness equation covers rejected draws.
+The trip edge lists, guards and trip state update are open. The
 required equations and the remaining proof obligations are visible in
 [Targets](TimeTravelZF/Targets.lean). In particular, no inhabitant of
 `MovePrograms` or of the strategy's `Progress` type is supplied yet.
