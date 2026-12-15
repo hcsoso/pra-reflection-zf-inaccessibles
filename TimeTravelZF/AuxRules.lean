@@ -40,6 +40,11 @@ inductive Der : Nat → Nat → Ctx → Type where
   | cover {n m Γ i b} : F.roof b ∈ Γ → F.prec i b ∈ Γ → F.neg (.mem i b) ∈ Γ → Der n m Γ
   | eqMember {n m Γ i j b} : F.eq i j ∈ Γ → F.mem j b ∈ Γ → F.neg (.mem i b) ∈ Γ →
       Der n m Γ
+  | refl {n m Γ i} : F.neg (.eq i i) ∈ Γ → Der n m Γ
+  | eqContainer {n m Γ i j a} : F.eq i j ∈ Γ → F.mem a j ∈ Γ → F.neg (.mem a i) ∈ Γ →
+      Der n m Γ
+  | eqCoord {n m Γ i j k} : F.eq i j ∈ Γ → F.eq i k ∈ Γ → F.neg (.eq j k) ∈ Γ →
+      Der n m Γ
   | commonRoof {n m Γ i j} : (common i j).neg ∈ Γ → Der n m Γ
   | insert {n m Γ i b C} : ZF.Formula.Scoped (n+1) C →
       F.roof b ∈ Γ → F.prec i b ∈ Γ → (defineAt i b C).neg ∈ Γ → Der n m Γ

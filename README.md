@@ -160,10 +160,21 @@ a roof, inserting a set and comparing two universal assertions.
 [AuxPairs](TimeTravelZF/AuxPairs.lean) derive the four raw bounds used
 above. The cover witness is fixed before introducing the subset.
 
+[PairCoordinates](TimeTravelZF/PairCoordinates.lean) recovers the two
+coordinates of an ordered pair without raw Extensionality.
+[BoundedOrdered](TimeTravelZF/BoundedOrdered.lean) constructs a representative
+inside the second cover. [RawTransport](TimeTravelZF/RawTransport.lean)
+transfers a pure test along both coordinate equalities.
+[RelationCoding](TimeTravelZF/RelationCoding.lean) uses these derivations
+to obtain a relation code for every pure matrix on a bounded square.
+[Diagonal](TimeTravelZF/Diagonal.lean) takes the matrix to be raw equality
+and proves that the resulting code on a transitive envelope witnesses
+interpreted reflexivity.
+
 [AuxInterpret](TimeTravelZF/AuxInterpret.lean) supplies the logical rules
 for the structural translation, including fresh object introduction at
-depth zero. Its `Obligations` still require derivations of reflexivity,
-atomic congruence and the translated axiom instances. The auxiliary
+depth zero. Its `Obligations` still require derivations of atomic
+congruence and the translated axiom instances. The auxiliary
 calculus still needs the other nonlogical rules, including Collection,
 Regularity, arithmetic and the row axioms. Numerical compilation and its
 PRA verification are separate steps.

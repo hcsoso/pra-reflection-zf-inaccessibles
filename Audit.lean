@@ -174,3 +174,16 @@ open TimeTravelZF
 #print axioms Aux.interpreter
 #print axioms Aux.refute
 #print axioms Aux.translateProof
+#print axioms Aux.Der.pairPut
+#print axioms Aux.Der.pairCases
+#print axioms Aux.Der.coordinates
+#print axioms Aux.Der.getBoundedPair
+#print axioms Aux.Der.getBoundedOrdered
+#print axioms Aux.Raw.transportTest
+#print axioms Aux.Relation.criterionInst
+#print axioms Aux.Relation.readLaw
+#print axioms Aux.Relation.forward
+#print axioms Aux.Relation.backward
+#print axioms Aux.Relation.encode
+#print axioms Aux.Der.diagonalBisim
+#print axioms Aux.Der.sameRefl

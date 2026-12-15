@@ -1,8 +1,8 @@
-import TimeTravelZF.AuxPairs
+import TimeTravelZF.Diagonal
 import TimeTravelZF.InterpretScript
 import TimeTravelZF.Bisimulation
 
-/-! Instantiate the structural part of the source translation. The three
+/-! Instantiate the structural part of the source translation. The two
 remaining obligations require actual derivations, not model-theoretic
 implications. Each applies to the fixed formulas from Bisimulation. -/
 
@@ -17,7 +17,6 @@ structure Obligations where
   atomic : ∀ {n Γ D i j k l}, (D = same ∨ D = belongs) →
     i < n → j < n → k < n → l < n → templates.Related Γ i k → templates.Related Γ j l →
     atom D i j ∈ Γ → (atom D k l).neg ∈ Γ → Target n Γ
-  refl : ∀ {n Γ i}, i < n → (atom same i i).neg ∈ Γ → Target n Γ
   axiomCase : ∀ {n Γ} (I : AxiomInstance), I.WellScoped →
     (templates.translate I.formula).neg ∈ Γ → Target n Γ
 
@@ -32,7 +31,7 @@ private theorem mapped {A : Formula} {Γ : Context} (h : A ∈ Γ) :
 
 def interpreter (P : Obligations) : Interpretation templates Target where
   atomic := P.atomic
-  refl := P.refl
+  refl := fun {_ _ i} hi h => Der.sameRefl (i := i) hi (mapped h)
   axiomCase := P.axiomCase
   clash := fun {_ _ A} a b => Der.clash (A := F.embed A) (mapped a) (mapped b)
   cut := fun {_ _ _} sc l r => Der.cut (F.embed_fits sc 0) l r
