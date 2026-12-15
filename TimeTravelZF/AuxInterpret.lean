@@ -1,4 +1,4 @@
-import TimeTravelZF.InterpretedExtensionality
+import TimeTravelZF.InterpretedPairs
 import TimeTravelZF.InterpretScript
 import TimeTravelZF.Bisimulation
 
@@ -13,7 +13,8 @@ open ZF ZF.Bisimulation ZF.ObjectTranslation
 def Target (n : Nat) (Γ : Context) := Der n 0 (Γ.map F.embed)
 
 structure Obligations where
-  axiomCase : ∀ {n Γ} (I : AxiomInstance), I ≠ .extensionality → I.WellScoped →
+  axiomCase : ∀ {n Γ} (I : AxiomInstance), I ≠ .extensionality → I ≠ .empty →
+    I ≠ .pairing → I.WellScoped →
     (templates.translate I.formula).neg ∈ Γ → Target n Γ
 
 private theorem shift (Γ : Context) :
@@ -63,7 +64,13 @@ def interpreter (P : Obligations) : Interpretation templates Target where
     by_cases isExt : I = .extensionality
     · subst I
       exact Agreement.extensionality (mapped h)
-    · exact P.axiomCase I isExt sc h
+    by_cases isEmpty : I = .empty
+    · subst I
+      exact Interpreted.empty (mapped h)
+    by_cases isPair : I = .pairing
+    · subst I
+      exact Interpreted.pairing (mapped h)
+    exact P.axiomCase I isExt isEmpty isPair sc h
   clash := fun {_ _ A} a b => Der.clash (A := F.embed A) (mapped a) (mapped b)
   cut := fun {_ _ _} sc l r => Der.cut (F.embed_fits sc 0) l r
   doubleNeg := fun {_ _ A} h d => Der.doubleNeg (A := F.embed A) (mapped h) d

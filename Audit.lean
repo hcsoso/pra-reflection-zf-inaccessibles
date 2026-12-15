@@ -201,3 +201,6 @@ open TimeTravelZF
 #print axioms Aux.Agreement.bisim
 #print axioms Aux.Agreement.sameOfAgree
 #print axioms Aux.Agreement.extensionality
+#print axioms Aux.Interpreted.replaceRight
+#print axioms Aux.Interpreted.empty
+#print axioms Aux.Interpreted.pairing

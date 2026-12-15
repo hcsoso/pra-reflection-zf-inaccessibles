@@ -186,8 +186,11 @@ of the envelope keeps both objects in the coded domain.
 
 [AuxInterpret](TimeTravelZF/AuxInterpret.lean) supplies the logical rules
 for the structural translation, including fresh object introduction at
-depth zero. It handles both atomic cases and Extensionality directly.
-Its `Obligations` still require derivations for the other eight axiom
+depth zero. It handles both atomic cases, Extensionality, and the
+[Empty Set and Pairing](TimeTravelZF/InterpretedPairs.lean) derivations.
+Empty Set uses raw Separation with a contradictory condition. Pairing
+uses raw equality to substitute in the interpreted equality formula.
+Its `Obligations` still require derivations for the other six axiom
 families. The auxiliary
 calculus still needs the other nonlogical rules, including Collection,
 Regularity, arithmetic and the row axioms. Numerical compilation and its
