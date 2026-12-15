@@ -1,7 +1,14 @@
 import TimeTravelZF.Applications
 import TimeTravelZF.Archive
+import TimeTravelZF.ArityProgram
 import TimeTravelZF.Budget
+import TimeTravelZF.EvaluationProof
 import TimeTravelZF.Induction
+import TimeTravelZF.Minimum
+import TimeTravelZF.PiOne
+import TimeTravelZF.ProperProgram
+import TimeTravelZF.Regularity
 import TimeTravelZF.Return
-import TimeTravelZF.SetSyntax
-import TimeTravelZF.Stopping
+import TimeTravelZF.Schemes
+import TimeTravelZF.SignedProof
+import TimeTravelZF.TranslationCheck

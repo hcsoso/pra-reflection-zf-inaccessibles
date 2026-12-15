@@ -30,8 +30,11 @@ Lean 4.36.0 is pinned. For an existing checkout, run
   first. [Archive](TimeTravelZF/Archive.lean) proves that histories of every
   successful replay refer to the correct saved pages and point equality
   preserves birth ticks.
-* [Return](TimeTravelZF/Return.lean) checks the geometry of return, opening a
-  membership certificate and Collection under explicit board invariants.
+* [ConcreteReturn](TimeTravelZF/ConcreteReturn.lean) proves the two gluings for
+  a membership certificate and Collection on the board.
+  [DrawReturn](TimeTravelZF/DrawReturn.lean) treats an intervening legal suffix.
+  [Minimum](TimeTravelZF/Minimum.lean) checks the adjacent pairs used for a
+  minimum search.
 * [Induction](TimeTravelZF/Induction.lean) constructs legal histories at budget
   m+1 and derives ordinary induction from maximality on families of failures.
 * [Signed](TimeTravelZF/Signed.lean) generates the numerical clauses of §8 and
@@ -44,8 +47,20 @@ Lean 4.36.0 is pinned. For an existing checkout, run
   [Stopping](TimeTravelZF/Stopping.lean) constructs object-level proofs of
   uniform finite prefixes and the ensuing consistency implication, conditional
   on PRA derivations of the initial and successor invariants.
-* [SetSyntax](TimeTravelZF/SetSyntax.lean) implements the relational language
-  of ZF and checks variable binding and substitution.
+* [SetCodes](TimeTravelZF/SetCodes.lean) connects numerical ZF proof codes to
+  [proof scripts](TimeTravelZF/SetProof.lean) with the fixed axioms, Separation
+  and functional Replacement. [TranslationCheck](TimeTravelZF/TranslationCheck.lean)
+  checks the arithmetic translation semantically under its hypotheses on omega.
+* [ArityProgram](TimeTravelZF/ArityProgram.lean) verifies a primitive recursive
+  program for arithmetic formula recognition on every numerical input.
+  [ProperProgram](TimeTravelZF/ProperProgram.lean) checks strict extension on
+  encoded histories. [EvaluationProof](TimeTravelZF/EvaluationProof.lean)
+  constructs a PRA derivation of a fixed program's value on numerals.
+* [Schemes](TimeTravelZF/Schemes.lean) specifies the two termination principles.
+  [Reflection](TimeTravelZF/Reflection.lean) derives the final object deduction
+  from local proof obligations and gives its meaning under representation
+  hypotheses. [PiOne](TimeTravelZF/PiOne.lean) uses a separate hypothesis
+  producing a proof of contradiction from a bounded counterexample.
 
 ## Reuse and limits
 
@@ -58,8 +73,9 @@ bounds. [Budget](TimeTravelZF/Budget.lean) checks the numerical part of a
 possible comparison with initial control 3N+2. The direct replay uses no
 transfer of termination from that game.
 
-The outstanding work includes the concrete ZF interpretation, the compiled
-checker and its progress derivations, the arithmetization of replay and proof
-checking, bounded counterexample deductions, and the uniform syntactic check
-in PRA of the full reflection proof generator. The semantic implications in
-Lean leave these obligations open.
+The outstanding work includes the interpretation of ZF in the auxiliary
+calculus, the compiled strategy and its PRA progress derivations, primitive
+recursive programs for legal replay, proof checking and translation, and the
+bounded counterexample deductions. The full reflection target also needs a
+code for U-proofs and a uniform proof in PRA that the generator succeeds.
+The fixed-program evaluation procedure alone does not give this uniform proof.
