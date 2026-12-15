@@ -7,8 +7,10 @@ import TimeTravelZF.Induction
 import TimeTravelZF.Minimum
 import TimeTravelZF.PiOne
 import TimeTravelZF.ProperProgram
+import TimeTravelZF.ReflectionCodes
 import TimeTravelZF.Regularity
 import TimeTravelZF.Return
 import TimeTravelZF.Schemes
 import TimeTravelZF.SignedProof
+import TimeTravelZF.Targets
 import TimeTravelZF.TranslationCheck

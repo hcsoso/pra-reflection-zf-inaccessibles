@@ -1,5 +1,6 @@
 import TimeTravelZF.Course
 import TimeTravelZF.ArityLaws
+import TimeTravelZF.SetArityLaws
 
 /-!
 # A primitive recursive test for arithmetic formula codes
@@ -208,5 +209,68 @@ theorem eval_validArith (e : Nat) :
     show formulaArity.eval ρ = f e from eval_formula e]
   change (if f e = 0 then 0 else if f e < 3 then 1 else 0) = (1 : Nat) ↔ _
   split <;> first | omega | split <;> omega
+
+namespace ArityProgram
+
+/-- Atomic ZF formulas carry two raw indices, each starting at zero. -/
+private def indexBound : Program 2 :=
+  succ.apply₁ (succ.apply₁ (ifLt left right right left))
+
+private theorem eval_indexBound (ρ : Fin 2 → Nat) :
+    indexBound.eval ρ = max (left.eval ρ) (right.eval ρ) + 2 := by
+  rw [indexBound, eval_succ, eval_succ, eval_ifLt]
+  split <;> omega
+
+private def setBranches : List (Program 2) :=
+  [indexBound, indexBound, read field, join (read left) (read right), bindArity (read field)]
+
+/-- Zero for malformed ZF formulas and one plus the free-variable bound otherwise. -/
+def setArity : Program 1 := course (atNode setBranches)
+
+theorem eval_setArity (i : Nat) : setArity.eval (Fin.cases i Fin.elim0) = ZF.Arity.f i := by
+  change run setArity i = _
+  induction i using Nat.strongRecOn with
+  | ind i ih =>
+    cases i with
+    | zero => exact (at_zero setBranches).trans ZF.Arity.f_zero.symm
+    | succ i =>
+      obtain ⟨c, p, eq⟩ : ∃ c p, i + 1 = node c p :=
+        ⟨_, _, congrArg Nat.succ (pair_unpair i).symm⟩
+      rw [eq] at ih ⊢
+      let g := atNode setBranches
+      have bounds := smaller g c p
+      have sub (x : Program 2) (h : x.eval (args g (node c p)) < node c p) :
+          (read x).eval (args g (node c p)) = ZF.Arity.f (x.eval (args g (node c p))) :=
+        (read_val g x _ h).trans (ih _ h)
+      rw [setArity, at_node, ZF.Arity.f_node]
+      change (setBranches.map (fun x ↦ x.eval (args g (node c p)))).getD c 0 = _
+      simp only [setBranches, List.map_cons, List.map_nil, eval_indexBound, eval_join, eval_bind,
+        sub field bounds.1, sub left bounds.2.1, sub right bounds.2.2,
+        field_val, left_val, right_val]
+
+end ArityProgram
+
+/-- Test whether the second input codes a ZF formula scoped by the first input. -/
+def scopedZF : Program 2 :=
+  let bound := setArity.apply₁ (.proj 1)
+  let limit := succ.apply₁ (succ.apply₁ (Program.proj (n := 2) 0))
+  zeroIf bound (.zero 2) (ifLt bound limit (succ.apply₁ (.zero 2)) (.zero 2))
+
+theorem eval_scopedZF_result (n e : Nat) :
+    scopedZF.eval (two n e) = if 0 < ZF.Arity.f e ∧ ZF.Arity.f e ≤ n + 1 then 1 else 0 := by
+  have bound : (setArity.apply₁ (.proj 1)).eval (two n e) = ZF.Arity.f e := eval_setArity e
+  simp only [scopedZF, eval_zeroIf, eval_ifLt, eval_zero, eval_succ, bound]
+  change (if ZF.Arity.f e = 0 then 0 else if ZF.Arity.f e < n + 2 then 1 else 0) = _
+  split <;> split <;> first | omega | split <;> omega
+
+theorem eval_scopedZF (n e : Nat) :
+    scopedZF.eval (two n e) = 1 ↔ ∃ A : ZF.Formula, A.code = e ∧ A.Scoped n := by
+  rw [eval_scopedZF_result, ← ZF.Arity.f_iff]
+  split <;> simp_all
+
+theorem eval_scopedZF_zero (n e : Nat) :
+    scopedZF.eval (two n e) = 0 ↔ ¬ ∃ A : ZF.Formula, A.code = e ∧ A.Scoped n := by
+  rw [← eval_scopedZF, eval_scopedZF_result]
+  split <;> decide
 
 end TimeTravelZF.Arithmetic.Program

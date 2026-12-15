@@ -62,6 +62,32 @@ Lean 4.36.0 is pinned. For an existing checkout, run
   hypotheses. [PiOne](TimeTravelZF/PiOne.lean) uses a separate hypothesis
   producing a proof of contradiction from a bounded counterexample.
 
+## Which computations are now primitive recursive?
+
+[Checker](TimeTravelZF/Checker.lean) supplies the actual programs for proof
+checking and refutation. The correctness theorems quantify over every input
+code. A pending branch stores its proof code, variable count and context.
+Processing one branch lowers the sum of pending proof codes, so the input code
+bounds the number of steps. A nonempty stack at the end is a rejection, even
+if every remaining code is zero. The [numerical rules](TimeTravelZF/RuleProgram.lean)
+implement all eleven cases, including the schema and eigenvariable checks.
+
+[ReflectionCodes](TimeTravelZF/ReflectionCodes.lean) instantiates both function
+symbols of the reflection sentence. The translation accepts a formula with at
+most one free variable. The [term program](TimeTravelZF/ValueProgram.lean)
+keeps the two result positions distinct, and the [formula program](TimeTravelZF/FormulaProgram.lean)
+shifts the index of omega under a binder. Invalid inputs return zero.
+[ClosedProof](TimeTravelZF/ClosedProof.lean) constructs a PRA deduction of the
+correct sign for each closed quantifier-free instance. This includes the
+ground proof-checking premise of reflection.
+
+[BoardCodes](TimeTravelZF/BoardCodes.lean) computes the exact initial state
+for every budget. [ReplayProgram](TimeTravelZF/ReplayProgram.lean) reduces
+replay of arbitrary history codes to the two local board operations. Their
+required equations and the remaining proof obligations are visible in
+[Targets](TimeTravelZF/Targets.lean). In particular, no inhabitant of
+`MovePrograms` or of the strategy's `Progress` type is supplied yet.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
@@ -73,9 +99,10 @@ bounds. [Budget](TimeTravelZF/Budget.lean) checks the numerical part of a
 possible comparison with initial control 3N+2. The direct replay uses no
 transfer of termination from that game.
 
-The outstanding work includes the interpretation of ZF in the auxiliary
-calculus, the compiled strategy and its PRA progress derivations, primitive
-recursive programs for legal replay, proof checking and translation, and the
-bounded counterexample deductions. The full reflection target also needs a
-code for U-proofs and a uniform proof in PRA that the generator succeeds.
-The fixed-program evaluation procedure alone does not give this uniform proof.
+The outstanding work includes the two move programs, interpretation of ZF
+in the auxiliary calculus, the compiled strategy and its PRA progress
+derivations, and the bounded counterexample deductions. Full reflection also
+requires the local history-family deductions, the handling of arbitrary
+number parameters, a numerical U-proof checker and a uniform proof in PRA
+that the generator succeeds. The fixed-instance deductions do not give this
+uniform proof.
