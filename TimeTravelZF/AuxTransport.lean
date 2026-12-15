@@ -10,6 +10,8 @@ set_option autoImplicit false
 namespace TimeTravelZF.Aux
 open ZF ZF.Bisimulation ZF.ObjectTranslation
 
+def AtDepth (m n : Nat) (Γ : Context) := Der n m (Γ.map F.embed)
+
 def Target (n : Nat) (Γ : Context) := Der n 0 (Γ.map F.embed)
 
 def AxiomProof (I : AxiomInstance) :=
@@ -24,10 +26,10 @@ theorem shiftContext (Γ : Context) :
 theorem mapped {A : Formula} {Γ : Context} (h : A ∈ Γ) :
     F.embed A ∈ Γ.map F.embed := List.mem_map_of_mem h
 
-private def normalize {n i j : Nat} {Γ : Context} {Δ : Ctx}
+private def normalize {n m i j : Nat} {Γ : Context} {Δ : Ctx}
     (hi : i < n) (hj : j < n) (e : templates.Related Γ i j)
     (sub : ∀ A ∈ Γ.map F.embed, A ∈ Δ)
-    (next : Der n 0 (sameAt i j :: Δ)) : Der n 0 Δ := by
+    (next : Der n m (sameAt i j :: Δ)) : Der n m Δ := by
   refine Der.assertSame hi hj ?_ next
   by_cases ident : i = j
   · subst j
@@ -38,10 +40,10 @@ private def normalize {n i j : Nat} {Γ : Context} {Δ : Ctx}
   have rev : atom same j i ∈ Γ := (e.resolve_left ident).resolve_left forward
   exact Der.sameSymm hj hi (List.mem_cons_of_mem _ (sub _ (mapped rev))) (List.mem_cons_self ..)
 
-def transportRules : templates.Rules Target where
+def transportAt (m : Nat) : templates.Rules (AtDepth m) where
   atomic := by
     intro n Γ D i j k l kind hi hj hk hl e₁ e₂ pos neg
-    unfold Target
+    unfold AtDepth
     apply normalize hk hi e₁.symm (fun _ h => h)
     apply normalize hj hl e₂ (fun _ h => List.mem_cons_of_mem _ h)
     by_cases h : D = same
@@ -61,7 +63,7 @@ def transportRules : templates.Rules Target where
   split := fun {_ _ A B} h l r => Der.split (A := F.embed A) (B := F.embed B) (mapped h) l r
   witness := by
     intro n Γ A h d
-    unfold Target at d
+    unfold AtDepth at d
     rw [List.map_cons, shiftContext] at d
     exact Der.witness (A := F.embed A) (mapped h) d
   instanceAt := by
@@ -70,13 +72,15 @@ def transportRules : templates.Rules Target where
     rw [F.inst, F.embed_rename]
     exact d
 
+def transportRules : templates.Rules Target := transportAt 0
+
 /-- Change any selected occurrences of a single coordinate. Parameters
 outside those occurrences retain exactly the same values. -/
-def transportMatrix {n k i j : Nat} {A : Formula} {Δ : Ctx} {σ τ : Nat → Nat}
+def transportMatrix {n m k i j : Nat} {A : Formula} {Δ : Ctx} {σ τ : Nat → Nat}
     (sc : A.Scoped k) (hs : ∀ r, r < k → σ r < n) (ht : ∀ r, r < k → τ r < n)
     (matchSlots : ∀ r, r < k → σ r = τ r ∨ (σ r = i ∧ τ r = j) ∨ (σ r = j ∧ τ r = i))
     (e : sameAt i j ∈ Δ) (yes : F.embed ((templates.translate A).rename σ) ∈ Δ)
-    (no : (F.embed ((templates.translate A).rename τ)).neg ∈ Δ) : Der n 0 Δ := by
+    (no : (F.embed ((templates.translate A).rename τ)).neg ∈ Δ) : Der n m Δ := by
   let Γ := [atom same i j, (templates.translate A).rename σ, ((templates.translate A).rename τ).neg]
   have rel : ∀ r, r < k → templates.Related Γ (σ r) (τ r) := by
     intro r hr
@@ -86,7 +90,7 @@ def transportMatrix {n k i j : Nat} {A : Formula} {Δ : Ctx} {σ τ : Nat → Na
       exact Or.inr (Or.inl (List.mem_cons_self ..))
     · rw [a, b]
       exact Or.inr (Or.inr (List.mem_cons_self ..))
-  refine Der.keep (Δ := Γ.map F.embed) ?_ (congruence transportRules A sc hs ht rel
+  refine Der.keep (Δ := Γ.map F.embed) ?_ (congruence (transportAt m) A sc hs ht rel
     (List.mem_cons_of_mem _ (List.mem_cons_self ..))
     (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))))
   intro X hx

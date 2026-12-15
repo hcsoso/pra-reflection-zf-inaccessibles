@@ -280,6 +280,12 @@ this construction for the actual ZF numeral formula in both directions.
 [Variables](TimeTravelZF/VariableRows.lean) treats input slots and connects
 the numeral construction with term evaluation at arbitrary offsets.
 
+[Graph transport](TimeTravelZF/GraphTransport.lean) lets a deduction change
+the index of an entry while retaining its graph and value. It works under
+arbitrary numerical binders. [Graph functionality](TimeTravelZF/GraphFunctionality.lean)
+then identifies the output of a given graph from an entry at any equivalent
+terminal index. Constructing and reading the whole trace remains open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

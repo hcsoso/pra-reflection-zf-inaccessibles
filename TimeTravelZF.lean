@@ -33,3 +33,4 @@ import TimeTravelZF.Targets
 import TimeTravelZF.TranslationCheck
 import TimeTravelZF.TupleReflection
 import TimeTravelZF.VariableRows
+import TimeTravelZF.GraphFunctionality

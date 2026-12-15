@@ -302,3 +302,11 @@ open TimeTravelZF
 #print axioms Aux.Rows.giveVariable
 #print axioms Aux.Rows.translateVariable
 #print axioms Aux.Rows.translateCount
+#print axioms Aux.transportAt
+#print axioms Aux.transportMatrix
+#print axioms Aux.Trace.Relation.move
+#print axioms Aux.Trace.Relation.moveMiddle
+#print axioms Aux.Trace.translateGraph
+#print axioms Aux.Trace.compareValues
+#print axioms Aux.Trace.terminal
+#print axioms Aux.Trace.readTerminal
