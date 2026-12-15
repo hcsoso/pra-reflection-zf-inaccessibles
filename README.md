@@ -190,9 +190,22 @@ depth zero. It handles both atomic cases, Extensionality, and the
 [Empty Set and Pairing](TimeTravelZF/InterpretedPairs.lean) derivations.
 Empty Set uses raw Separation with a contradictory condition. Pairing
 uses raw equality to substitute in the interpreted equality formula.
-Its `Obligations` still require derivations for the other six axiom
-families. The auxiliary
-calculus still needs the other nonlogical rules, including Collection,
+
+[Union](TimeTravelZF/InterpretedUnion.lean) takes a raw union inside a
+transitive envelope. In the reverse direction, transport the inner
+membership to the actual representative of the intermediate set.
+
+[Power Set](TimeTravelZF/InterpretedPowerSet.lean) fixes a roof above
+`a` and separates out the raw subsets of `a` inside it. Given a later
+interpreted subset `X`, insert a representative `q` whose raw members
+are the raw members of `a` that belong to `X` in the interpretation.
+[Agreement](TimeTravelZF/PowerAgreement.lean) proves that `q` and `X`
+have the same interpreted members, so Extensionality identifies them.
+Only `q` needs to lie inside the roof.
+
+The interpreter's four remaining `Obligations` are Infinity, Regularity,
+Separation and Replacement. The auxiliary calculus still needs the
+other nonlogical rules, including Collection,
 Regularity, arithmetic and the row axioms. Numerical compilation and its
 PRA verification are separate steps.
 

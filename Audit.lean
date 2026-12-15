@@ -204,3 +204,16 @@ open TimeTravelZF
 #print axioms Aux.Interpreted.replaceRight
 #print axioms Aux.Interpreted.empty
 #print axioms Aux.Interpreted.pairing
+#print axioms Aux.Der.withSeparated
+#print axioms Aux.Union.choose
+#print axioms Aux.Union.put
+#print axioms Aux.Union.forward
+#print axioms Aux.Union.backward
+#print axioms Aux.Union.union
+#print axioms Aux.Power.rawSubset
+#print axioms Aux.Power.admit
+#print axioms Aux.Power.agrees
+#print axioms Aux.Power.represents
+#print axioms Aux.Power.forward
+#print axioms Aux.Power.backward
+#print axioms Aux.Power.powerSet

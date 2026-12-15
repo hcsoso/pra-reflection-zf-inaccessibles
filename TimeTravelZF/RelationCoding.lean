@@ -34,7 +34,7 @@ private def verify (sc : A.Scoped (n+2)) (hc : c < n) (hd : d < n)
       (by simp only [List.mem_cons, List.map_cons, old law, or_true])
       (List.mem_cons_self ..) (List.mem_cons_of_mem _ (List.mem_cons_self ..))
 
-private theorem fitSep {B : ZF.Formula} (sc : B.Scoped (n+1)) (hd : d < n) :
+theorem fitSep {B : ZF.Formula} (sc : B.Scoped (n+1)) (hd : d < n) :
     (separation d B).Fits n m := by
   have hs : ((test d B).rename (ZF.up Nat.succ)).Scoped (n+2) := by
     have ok : (test d B).Scoped (n+1) := by simp [test, sc, hd]

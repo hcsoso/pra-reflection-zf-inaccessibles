@@ -1,4 +1,4 @@
-import TimeTravelZF.InterpretedPairs
+import TimeTravelZF.InterpretedPowerSet
 import TimeTravelZF.InterpretScript
 import TimeTravelZF.Bisimulation
 
@@ -12,10 +12,14 @@ open ZF ZF.Bisimulation ZF.ObjectTranslation
 
 def Target (n : Nat) (Γ : Context) := Der n 0 (Γ.map F.embed)
 
+def AxiomProof (I : AxiomInstance) :=
+  ∀ {n : Nat} {Γ : Context}, (templates.translate I.formula).neg ∈ Γ → Target n Γ
+
 structure Obligations where
-  axiomCase : ∀ {n Γ} (I : AxiomInstance), I ≠ .extensionality → I ≠ .empty →
-    I ≠ .pairing → I.WellScoped →
-    (templates.translate I.formula).neg ∈ Γ → Target n Γ
+  infinity : AxiomProof .infinity
+  regularity : AxiomProof .regularity
+  separation : ∀ k A, Formula.Scoped (k+1) A → AxiomProof (.separation k A)
+  replacement : ∀ k A, Formula.Scoped (k+2) A → AxiomProof (.replacement k A)
 
 private theorem shift (Γ : Context) :
     (Γ.map Formula.lift).map F.embed = (Γ.map F.embed).map F.lift := by
@@ -61,16 +65,16 @@ def interpreter (P : Obligations) : Interpretation templates Target where
   refl := fun {_ _ i} hi h => Der.sameRefl (i := i) hi (mapped h)
   axiomCase := by
     intro n Γ I sc h
-    by_cases isExt : I = .extensionality
-    · subst I
-      exact Agreement.extensionality (mapped h)
-    by_cases isEmpty : I = .empty
-    · subst I
-      exact Interpreted.empty (mapped h)
-    by_cases isPair : I = .pairing
-    · subst I
-      exact Interpreted.pairing (mapped h)
-    exact P.axiomCase I isExt isEmpty isPair sc h
+    cases I with
+    | extensionality => exact Agreement.extensionality (mapped h)
+    | empty => exact Interpreted.empty (mapped h)
+    | pairing => exact Interpreted.pairing (mapped h)
+    | union => exact Union.union (mapped h)
+    | powerSet => exact Power.powerSet (mapped h)
+    | infinity => exact P.infinity h
+    | regularity => exact P.regularity h
+    | separation k A => exact P.separation k A sc h
+    | replacement k A => exact P.replacement k A sc h
   clash := fun {_ _ A} a b => Der.clash (A := F.embed A) (mapped a) (mapped b)
   cut := fun {_ _ _} sc l r => Der.cut (F.embed_fits sc 0) l r
   doubleNeg := fun {_ _ A} h d => Der.doubleNeg (A := F.embed A) (mapped h) d
