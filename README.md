@@ -17,11 +17,16 @@ git clone --recurse-submodules https://github.com/hcsoso/time-travel-zf-lean.git
 cd time-travel-zf-lean
 lake build
 lake env lean Audit.lean
+lake env lean AuditAll.lean
 ```
 
 Lean 4.36.0 is pinned. For an existing checkout, run
 `git submodule update --init` first. The aggregate module is `TimeTravelZF.lean`.
-`Audit.lean` lists the trust dependencies of selected results.
+`Audit.lean` lists the trust dependencies of selected results. `AuditAll.lean`
+checks every declaration loaded from the project and `Dots.Graph`, including
+private and generated ones. It fails on dependencies outside `propext`,
+`Quot.sound` and `Classical.choice`. An axiom audit does not discharge the
+explicit hypotheses of the theorems.
 
 ## What has been checked
 
