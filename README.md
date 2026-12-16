@@ -153,11 +153,17 @@ The global source of the goal's credit bound remains open.
 For each index through the final draw, Minimum.checkedAt now constructs
 a denial leaf with the exact saved frame, object rows and log reference.
 It proves all four checks for that leaf given the goal budget, live rows
-and scope bound. Combining these leaves into one saved context remains open.
+and scope bound.
 Minimum.saveEarlier writes the old bound as a numeral in the comparison.
 Minimum.recoverEarlier checks the original denial again in its own number
 environment. Both work with an arbitrary archived source, preserving the
-payload and the packet fields. The list induction is still outstanding.
+payload and the packet fields.
+Minimum.startRows and Minimum.growOnDraw give the base and successor
+for the whole list of checked proof leaves. The successor uses the real
+log append and changes every owner by a primitive recursive map.
+Minimum.answerFromStack and Minimum.offerFromStack obtain the selected
+denial by index. The simultaneous recursion for log, annotations, references
+and proof trees, its PRA induction and the archive checks remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
