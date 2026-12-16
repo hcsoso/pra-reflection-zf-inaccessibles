@@ -241,9 +241,16 @@ log position. Invocation retrieves its saved check using the selected
 receiver's index. A cut appends the current trees checked at the
 intermediate page. The [insertion and collection draw sequences](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalTriggers.lean)
 append empty contexts for the new triggers and preserve earlier entries.
-These proofs still require the source state and the relevant validity
-checks. Constructing the set arguments and proving the invariant for
-the entire compiler remain open.
+The [insertion proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerBetween.lean)
+unfolds both insertion steps. The second point lies above the base by
+transitivity and below the original ceiling by the birth rule. Both
+edges survive the roof draws and the two subsequent triggers.
+The [argument trees](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetTrees.lean)
+use that second point and the collection point at offset five.
+[Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetInvoke.lean)
+checks the resulting return at the actual log and packet positions,
+assuming the three saved callers. Deriving these caller checks and
+proving the invariant for the entire compiler remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
