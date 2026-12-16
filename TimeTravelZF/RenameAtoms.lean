@@ -25,10 +25,10 @@ def actEq {s : Program 2} {a r k i : Term n} {p : Program 3}
     (binaryComp .sub _ _ xs (unaryComp .leftCode _ xs b) (allowance s _ _ _))
     (unaryComp .rightCode _ xs b)
 
-def chooseAtom (j : Nat) (lt : j < 2) {xs : Fin 3 → Term n} {u a : Program 3}
-    (b : Program 3) {v : Term n} (t : Proof Δ (.eq (.app u xs) (.numeral j)))
+def chooseAtom (j : Nat) (lt : j < 2) {q : Nat} {xs : Fin q → Term n} {u a : Program q}
+    (b : Program q) {v : Term n} (t : Proof Δ (.eq (.app u xs) (.numeral j)))
     (out : Proof Δ (.eq (.app a xs) v)) :
-    Proof Δ (.eq (.app (ifLt u (constNat 3 2) a b) xs) v) := by
+    Proof Δ (.eq (.app (ifLt u (constNat q 2) a b) xs) v) := by
   match j with
   | 0 =>
     have pos := (binaryComp .sub _ _ xs (numeralEquation xs 2) t).eqTrans (subZero _)

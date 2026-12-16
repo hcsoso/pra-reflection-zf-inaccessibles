@@ -875,6 +875,17 @@ Context lifting preserves scope as well. The two guarded child rows for
 rules 4 and 7 are available under the actual source checker assumptions.
 Commuting translation with lifting remains open.
 
+[TemplateRender](TimeTravelZF/TemplateRender.lean) checks the two quotient
+templates with arbitrary input terms, including coincident indices. Under a
+binder, slot zero is fixed and both supplied indices shift by one.
+[RenderedAction](TimeTravelZF/RenderedAction.lean) checks the target program
+on the image of the translation and on tag 4 bank atoms.
+[RenderSync](TimeTravelZF/RenderSync.lean) proves the local PRA equations
+for all five source constructors. Source and target tables have independent
+allowances. Subtracting the remaining allowance from its initial value
+gives the same binder depth on both sides. A uniform descent on numerical
+formula codes and the corresponding context equation remain to be checked.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
