@@ -1770,10 +1770,16 @@ tripSaved and returnTail preserve its check through the page operations.
 Only the incoming argument is sent. Its rank pays for the copy in
 the clash, split and compatible instance cases. Batch.splice joins a
 saved coordinate to the copied argument through three edges in the
-new graph, including coincident intermediate vertices. Applying this
-to all formula occurrences and tracking ordinary receivers remain open.
-Batch.returnPage still requires the incoming row in the receiver's
-bindings and the saved check for the particular page.
+new graph, including coincident intermediate vertices.
+
+ObjectWalk.Triple.atReturn extends the three-edge calculation to
+arbitrary formula codes by quantifier-free induction. The receiver
+and the argument compare with the same live formula. Their depths
+are synchronized under object binders, with separate scope checks.
+Batch.resumeClash derives the incoming row in the receiver's bindings
+and joins it to the saved context. It still requires the receiver's
+object comparison, history and archived page check. Establishing these
+premises for ordinary receivers throughout execution remains open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
