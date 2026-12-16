@@ -1634,9 +1634,19 @@ instantiation on either side, using symmetry. TripAgreementMixedAtom
 checks the mixed row's numerical field separately. Occurrence.copiedInstance
 uses an in-range argument and two in-range body indices to compare both
 object fields of the actual instantiated equality, membership or precedence
-atom on the restored board. These are coordinate conclusions. A recursive
-comparison for compound formulas and its use at scanner transitions
-remain to be established.
+atom on the restored board. These are coordinate conclusions.
+
+ObjectWalk now gives a primitive recursive comparison of object occurrences
+in compound formulas. Its two formula codes have independent allowances.
+Only an object quantifier lowers the allowances. Both constructor and
+elimination proofs use strictly earlier table entries for the children.
+Numerical fields remain the responsibility of the separate numerical
+projection. For the code of ∃v. v ∈ x, exampleIntro and exampleElim
+identify the exact test with agreement of the first free arguments.
+rejectUnderBinder rules out matching two copies of this code with
+inequivalent first arguments. The comparison still needs a uniform
+preservation proof across transformations of arbitrary formulas and
+integration with the scanner.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
