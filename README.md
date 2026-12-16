@@ -1673,6 +1673,17 @@ Joint.frozenOpen apply the resulting rules to object witnesses.
 A frozen environment compared with a separately shifted caller still
 requires a link between their bindings.
 
+ObjectWalk.Mixed records the exact live image of each saved coordinate
+in the key history. At a free occurrence the left variable selects
+that image. The caller's variable can have a different index. The
+live comparison joins the image to the caller's point, and the return
+joins the saved point to the shifted caller. Joint.underHyp keeps the
+history evidence available throughout quantifier-free induction.
+Mixed.afterCopy and Mixed.sealed prove the mixed return from this
+live comparison. Mixed.reversedReturn checks the two fields when the
+caller swaps the arguments of membership. The scanner still needs to
+establish the live comparison when it transforms a formula.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for

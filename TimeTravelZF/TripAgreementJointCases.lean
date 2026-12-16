@@ -46,7 +46,7 @@ def Frame.run : Proof Δ (ObjectWalk.check f r g t w) := by
   have l := children H.A
   have q := children H.B
   refine pack (.conjIntro H.tag (.conjIntro (.conjLeft A)
-    (.conjIntro (H.rule.atoms (.conjLeft (.conjRight A)) (.conjLeft (.conjRight B)))
+    (.conjIntro (H.rule.atoms H.evidence (.conjLeft (.conjRight A)) (.conjLeft (.conjRight B)))
       (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ((H.weaken _).both assumeEq))
         (.conjIntro (.impIntro ((H.weaken _).object assumeEq)) (.impIntro ?_)))))))
   · exact (H.weaken _).single (m := 7) assumeEq
