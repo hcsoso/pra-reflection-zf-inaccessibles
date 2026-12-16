@@ -52,7 +52,7 @@ theorem four (s : State) (N : Nat) (lt : a < params.length)
   have ha : params.getD a 0 < s.now.dots.length := by
     rw [List.getD,List.getElem?_eq_getElem lt]
     exact bound _ (List.getElem_mem lt)
-  refine ⟨Nat.zero_lt_succ _,Nat.zero_lt_succ _,lt,scopeOK,
+  refine ⟨Nat.zero_lt_succ _,Nat.zero_lt_succ _,lt,scopeOK,by simpa [List.all_eq_true] using bound,
     old (old (born s N none) N none) N none,ha,?_⟩
   have pass := roof_pass N 2 p 0
   exact pass.below (by rw [len]; exact Nat.lt_succ_of_lt ha) (by rw [len]; omega) (under_roof N ha)

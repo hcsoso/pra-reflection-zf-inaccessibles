@@ -18,6 +18,7 @@ def specialTest (N v k : Nat) (L : Ledger) (C : ZF.Formula) (params : List Nat)
   | .left | .right => decide (L[k]? = some (some (.insert C params)) ∧
       C.Scoped (params.length+1))
   | .collectAt a => decide (0 < v ∧ 0 < k ∧ a < params.length ∧ C.Scoped (params.length+2) ∧
+      params.all (fun i => decide (i < v-1)) = true ∧
       past.dots[v-1]? = some (dot N (v-1) (k-1)) ∧ params.getD a 0 < v-1 ∧
       past.below (params.getD a 0) (v-1) = true)
 

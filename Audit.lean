@@ -587,6 +587,17 @@ open TimeTravelZF
 #print axioms Aux.Replay.rightCall_correct
 #print axioms Aux.Replay.separation_correct
 #print axioms Aux.Replay.remaining_after_separation
+#print axioms Aux.Replay.Trigger.pair_eq
+#print axioms Aux.Replay.Trigger.target_grade
+#print axioms Aux.Replay.Trigger.target_width
+#print axioms Aux.Replay.Trigger.collection_input
+#print axioms Aux.Replay.Trigger.hit_value
+#print axioms Aux.Replay.Trigger.prepareCollect
+#print axioms Aux.Replay.Trigger.ReadyCollect.crossing
+#print axioms Aux.Replay.Trigger.ReadyCollect.finish
+#print axioms Aux.Replay.collectionResponse_correct
+#print axioms Aux.Replay.response_correct
+#print axioms Aux.Replay.remaining_induction
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

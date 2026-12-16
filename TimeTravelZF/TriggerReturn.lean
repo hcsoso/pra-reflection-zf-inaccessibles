@@ -56,8 +56,8 @@ theorem Support.firstReturn (h : Support N v k s L C params t)
     | left | right => exact special
     | collectAt a =>
       simp only [specialTest,decide_eq_true_eq] at special ⊢
-      obtain ⟨hv,hk,ha,scopeOK,roof,lt,edge⟩ := special
-      exact ⟨hv,hk,ha,scopeOK,d.past_lookup roof,lt,
+      obtain ⟨hv,hk,ha,scopeOK,early,roof,lt,edge⟩ := special
+      exact ⟨hv,hk,ha,scopeOK,early,d.past_lookup roof,lt,
         (Graded.restored d (recorded_run ok) 0).below
           (by change params.getD a 0 < p.dots.length; omega)
           (by change v-1 < p.dots.length; omega) edge⟩
