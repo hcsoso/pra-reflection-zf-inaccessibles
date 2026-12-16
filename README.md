@@ -10,6 +10,19 @@ extension U the final target is a primitive recursive function f together with a
 PRA proof that f(e) is a U-proof of the corresponding reflection sentence for
 every arithmetic formula code e.
 
+## Iterated Mahlo extension
+
+[MahloGame](TimeTravelZF/MahloGame.lean) implements the separate game of
+*Returning below the key*, §2. Slot zero is the permanent boundary. Its
+copies coincide, while ordinary slots on the two sides of a trip remain
+distinct individuals. A mark stores a ceiling coordinate on the original
+page. [MahloTravel](TimeTravelZF/MahloTravel.lean) checks the first example
+by execution and proves general lemmas about the three travel generators.
+This extension reuses the pinned graph closure. The translation from
+ZFC with iterated Mahlo cardinals, its PRA reduction and the termination
+and rank arguments remain open. The manuscript's consistency implication
+does not supply the full arithmetic reflection generator.
+
 ## Reproducing the checks
 
 ```sh

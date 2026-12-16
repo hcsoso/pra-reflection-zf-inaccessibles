@@ -45,7 +45,7 @@ def key (n : Nat) (s : Edges) (i : Nat) := (rowOf n s i).headD i
 
 variable {n i j : Nat} {g e : Edges}
 
-private theorem key_mem (hi : i < n) :
+theorem key_mem (hi : i < n) :
     (i, key n (saturate n g e).same i) ∈ (saturate n g e).same := by
   let s := (saturate n g e).same
   have hm : key n s i ∈ rowOf n s i := by

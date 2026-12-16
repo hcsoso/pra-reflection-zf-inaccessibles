@@ -42,3 +42,5 @@ import TimeTravelZF.GroundInstance
 import TimeTravelZF.CompilerInput
 import TimeTravelZF.ReplayMatch
 import TimeTravelZF.ReplayAlignment
+import TimeTravelZF.BirthLabels
+import TimeTravelZF.MahloTravel
