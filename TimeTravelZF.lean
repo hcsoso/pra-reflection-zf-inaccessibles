@@ -103,5 +103,6 @@ import TimeTravelZF.AxiomRows
 import TimeTravelZF.CloseFamily
 import TimeTravelZF.RaiseBases
 import TimeTravelZF.MatrixRow
+import TimeTravelZF.MatrixContext
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

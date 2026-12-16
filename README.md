@@ -968,6 +968,15 @@ context and checks each of its three entries in the parent. Compare.assemble
 reduces structural checking to the two schema bases and a deduction for the
 two instances of one formula. That last matrix deduction is still required.
 
+The PRA equations for all five matrix branches now identify the actual
+recursive calls. The launch uses the paired input code as its allowance.
+Each parent pair bounds both coordinate squares. A child pair lies below
+the next square of its larger coordinate, even when negation exchanges
+the children. This supplies the strict table bounds. At a binder, reducing
+the allowance advances both distinguished indices. The atomic branches
+receive the two bodies and the exact three-entry context. The equations
+leave the validity of the returned deductions open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
