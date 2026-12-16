@@ -88,5 +88,6 @@ import TimeTravelZF.TreeCourse
 import TimeTravelZF.TreeCases
 import TimeTravelZF.TreeArithmetic
 import TimeTravelZF.SourceCut
+import TimeTravelZF.CutConstructor
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

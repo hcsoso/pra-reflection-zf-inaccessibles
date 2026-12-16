@@ -844,6 +844,13 @@ both child results with the asserted and negated contexts respectively.
 The proof for source branch 10 uses the actual stack compiler. It assumes
 the two translated child judgments. Width bounds are separate.
 
+For the structural test, source rules 0 and 10 now discharge the full
+constructor interface. A quantifier-free induction proves that applying
+any unary program to a context preserves membership. The actual ZF
+renderer commutes with negation. The cut proof obtains the two scoped
+premises from the input stack, including the guarded negative premise.
+The structural test alone does not certify widths or replay.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
