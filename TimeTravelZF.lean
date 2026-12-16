@@ -128,6 +128,7 @@ import TimeTravelZF.GraphPosition
 import TimeTravelZF.RoofSequence
 import TimeTravelZF.RoofContinue
 import TimeTravelZF.RoofChain
+import TimeTravelZF.AnchorStructural
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

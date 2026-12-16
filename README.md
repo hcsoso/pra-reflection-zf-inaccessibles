@@ -1190,6 +1190,19 @@ including the case of a reset to one. The theorem verifies both draws
 and the call emitted for the first pair of roofs. Producing such
 evidence throughout the compiler execution remains open.
 
+The ordinary logical draws use the compiler's `retainedBase` program.
+`Travel.Anchor.track` relates its value to the board width, the sum
+of draw lengths counted twice, and a surviving edge to the adjacent
+roof. The PRA proofs establish this formula at `seedCode` and preserve
+it through both move types. A trip shifts both endpoints by the
+restored width. The formula `valid` adds successful execution of the
+entire tape from the seed. Given this formula, at least two budget
+units and the opcode equation, `cutStep` and `structuralStep` prove
+the actual packed update for `Numeric.advance logicalCode` and
+preserve `valid`. The other selector branch reduces to `terminalCode`.
+The control typing, budget supply and terminal execution still require
+the compiler invariant.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
