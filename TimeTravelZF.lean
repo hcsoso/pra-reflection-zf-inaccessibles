@@ -58,5 +58,7 @@ import TimeTravelZF.DeferredProgram
 import TimeTravelZF.ReturnProgram
 import TimeTravelZF.ReplayRecurrences
 import TimeTravelZF.TriggerRecordProgram
+import TimeTravelZF.SourceFresh
+import TimeTravelZF.ScriptStrategy
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

@@ -496,7 +496,7 @@ conditions at the computed budget for accepted proofs.
 [ScheduleEquations](TimeTravelZF/ScheduleEquations.lean) gives open PRA
 proofs for the zero and successor equations of both recursions and for
 reading the move and appending it to the history. It remains to supply
-the proof-code compiler, the remaining block operations, a numerical invariant
+the proof-code compiler, a numerical invariant
 and PRA proofs of initial validity and preservation.
 
 How does a saved denial resume execution? [EvidenceProgram](TimeTravelZF/EvidenceProgram.lean)
@@ -548,10 +548,7 @@ Both parts of the reply use that same suffix.
 [DirectProgram](TimeTravelZF/DirectProgram.lean) combines the four direct
 routes. The theorem `direct_block` verifies their output for every successful
 direct block satisfying the state invariant, independently of the deferred
-handler. The remaining implementation hypotheses of `direct_prefix` are
-production of the original contextualized tree address from an accepted
-proof number and numerical execution of deferred blocks. Internal PRA
-preservation remains open.
+handler. The deferred blocks are verified below.
 
 When a return follows a batch of draws, [AfterProgram](TimeTravelZF/AfterProgram.lean)
 executes those draws before reading the marker and appends the resulting
@@ -583,6 +580,45 @@ proves the encoder and input composition equations in PRA.
 [TriggerRecordProgram](TimeTravelZF/TriggerRecordProgram.lean) constructs the
 denials saved by insertion and collection and proves that the retained
 base remains fixed throughout the preparatory draws.
+
+How does the program recover the denial of the right formula?
+[TriggerKeys](TimeTravelZF/TriggerKeys.lean) preserves the first free
+index for insertion. For collection it interchanges the first two and
+leaves room for the collecting set. [TriggerPlan](TimeTravelZF/TriggerPlan.lean)
+uses that formula to select evidence and uses the original archive length
+to identify the birth record. [FullDispatch](TimeTravelZF/FullDispatch.lean)
+proves `executes` for the concrete numerical program on every successful
+block satisfying the replay invariant. All 33 instructions and all
+special returns are covered.
+
+What follows already from this program? In
+[AddressStrategy](TimeTravelZF/AddressStrategy.lean), `addressMoves` is
+a fixed primitive recursive program. Its parameter is the original
+contextualized auxiliary tree address. For every tree checked at the empty
+sequent, `address_prefix` proves legality of each prefix at the computed
+budget. Consequently `consistency_of_address_stop` derives the truth of
+ZF consistency in the standard model from the truth of a single stopping
+instance. This argument uses the Lean translation to supply the address.
+The requested internal PRA deduction still needs the numerical compiler
+from the script code and a proof of preservation inside PRA.
+
+[SourceFormula](TimeTravelZF/SourceFormula.lean) computes the translation
+of each ZF formula and context, substituting both atomic arguments in
+one pass. [SourceLogical](TimeTravelZF/SourceLogical.lean) constructs
+the addresses of seven logical rules given their premise addresses.
+[SourceFresh](TimeTravelZF/SourceFresh.lean) handles fresh variables
+by reading the lifted context from the premise.
+[SourceTrace](TimeTravelZF/SourceTrace.lean) records each frame visited
+by the numerical ZF script checker. On a successful run the newest
+frames are ready to be read first, with children before their parent.
+[SourceAssembly](TimeTravelZF/SourceAssembly.lean) proves by induction
+on the fuel that processing this list leaves the premise addresses in
+the required order. [AssemblyProgram](TimeTravelZF/AssemblyProgram.lean)
+implements the second pass by primitive recursion.
+[ScriptStrategy](TimeTravelZF/ScriptStrategy.lean) reduces the numerical
+script-to-move theorem to the local address construction condition
+`Assembles`. It remains to implement the combined rule program, including
+equality transport and axiom derivations, and prove that condition.
 
 ## Reuse and limits
 
