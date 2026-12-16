@@ -1660,6 +1660,19 @@ the histories. They require the parent comparison on the returned board.
 Transport of that parent comparison across board changes and syntactic
 renaming still needs a separate proof.
 
+ObjectWalk.Joint proves the board changes for a draw, a frozen page,
+and a copy of both environments. A total lookup alone does not justify
+shifting. An empty list and a singleton containing zero agree at index
+zero before a copy. Only the singleton entry shifts. Joint.inScope runs
+the same comparison on lists of ones and a test graph containing just
+the edge (1,1). Every successful free lookup must then be present on both
+sides. This graph is an input to an arithmetic test and makes no claim
+about reachable game boards. Joint.prove combines two comparisons by
+induction over their common table address. Joint.copyAndOpen and
+Joint.frozenOpen apply the resulting rules to object witnesses.
+A frozen environment compared with a separately shifted caller still
+requires a link between their bindings.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for

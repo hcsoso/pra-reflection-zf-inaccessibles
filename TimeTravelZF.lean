@@ -160,6 +160,7 @@ import TimeTravelZF.TripAgreementReindex
 import TimeTravelZF.TripAgreementInstance
 import TimeTravelZF.TripAgreementWalkRegression
 import TimeTravelZF.TripAgreementPassReplay
+import TimeTravelZF.TripAgreementJointReplay
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
