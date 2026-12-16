@@ -984,6 +984,17 @@ each child under its own denial. Both steps derive the allowance bounds
 for the child requests. The binder has its new bounds and indices, with
 the deduction itself still to check.
 
+The existential step now follows from its child deduction. Why does
+opening the lifted denial at zero give the required body, even beneath
+more binders? At depth h the first traversal lifts at h+1 and the second
+instantiates at h. Slots below h stay fixed, slot h returns to h, and
+each higher slot advances and then retreats. Reopen.uniform checks this
+by descending on the original formula. Both depths advance together
+under a binder. Compare.reopen transports this identity to the rendered
+body. Compare.binderStep uses it with the exact lifted context in the
+witness and instantiation instructions. The atomic deductions and
+uniform matrix descent remain open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
