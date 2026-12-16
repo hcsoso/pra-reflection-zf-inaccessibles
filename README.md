@@ -1094,7 +1094,14 @@ Replacement steps given a checked continuation in the third context.
 Collection swaps the two distinguished variables and skips the source
 set. The filter reuses the Separation deduction at one more parameter.
 Its defining predicate fits even when the original relation has no extra
-parameters. The comparison and uniqueness steps remain to be checked.
+parameters.
+
+[Comparison](TimeTravelZF/ReplaceCompare.lean) now checks the two possible
+directions of disagreement with the filtered set. The surviving branch
+keeps an output together with its denied membership in the collecting set.
+[Input transfer](TimeTravelZF/ReplaceInput.lean) changes the input to a raw
+representative while keeping the output at slot two and the parameters
+starting at slot six. The lookup and uniqueness deductions remain open.
 
 ## Reuse and limits
 
