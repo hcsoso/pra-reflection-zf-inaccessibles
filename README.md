@@ -804,6 +804,14 @@ receive the source frame and ordered child certificates. Its stack arities
 are verified. `Internal.Script.Scan.rootCertificate` requires the specific
 certificate constructors, the address test and their local proofs.
 
+`ArithmeticLeaves` extracts the three kinds of arithmetic leaves whose
+derivations are erased by the instruction encoding. Lowering preserves
+membership in this list, including the context of each leaf. The fixed
+library covers the seven fixed ZF axioms and the diagonal proof.
+`StockDeductions` gives PRA introduction and elimination for lookup by
+instruction and context. Coverage of all generated proofs, including
+variable schemas, and integration into the runtime check remain open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

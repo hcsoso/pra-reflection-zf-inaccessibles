@@ -955,6 +955,16 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Scan.witnessEq
 #print axioms Aux.Replay.Numeric.Internal.Script.Scan.allConstructors
 #print axioms Aux.Replay.Numeric.Internal.Script.Scan.rootCertificate
+#print axioms Aux.Replay.Numeric.Internal.Stock.collectValid
+#print axioms Aux.Replay.Numeric.Internal.Stock.lowerMem
+#print axioms Aux.Replay.Numeric.Internal.Stock.libraryCovered
+#print axioms Aux.Replay.Numeric.Internal.Stock.fixedValid
+#print axioms Aux.Replay.Numeric.Internal.Stock.lookup_iff
+#print axioms Aux.Replay.Numeric.Internal.Stock.lookupSound
+#print axioms Aux.Replay.Numeric.Internal.Stock.introduce
+#print axioms Aux.Replay.Numeric.Internal.Stock.eliminate
+#print axioms Aux.Replay.Numeric.Internal.Stock.keyParts
+#print axioms Aux.Replay.Numeric.Internal.Stock.restoreAt
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
