@@ -345,8 +345,14 @@ uses the credit of the paying dot independently of the saved pair.
 [The left branch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPaidLeft.lean)
 supplies this credit and bounds the rank of the denied matrix. Given
 the incoming entry, it produces the transported entry at the machine's
-shift. Supplying that entry during execution, invoking it on the saved
-argument and proving global replay remain open.
+shift. [The caller](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanCaller.lean)
+comes from the denial in the actual returned proof tree.
+[The compiler](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanRoute.lean)
+selects the left plan on tag 3. [Its execution](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanRun.lean)
+makes both trips and supplies the stored argument to the denial, yielding
+the next synchronized machine state. This step assumes the membership
+check and archive invariants. The proof that the resulting control
+satisfies the recursive invariant and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
