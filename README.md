@@ -162,8 +162,16 @@ Minimum.startRows and Minimum.growOnDraw give the base and successor
 for the whole list of checked proof leaves. The successor uses the real
 log append and changes every owner by a primitive recursive map.
 Minimum.answerFromStack and Minimum.offerFromStack obtain the selected
-denial by index. The simultaneous recursion for log, annotations, references
-and proof trees, its PRA induction and the archive checks remain open.
+denial by index.
+
+Minimum.Build.finish verifies the primitive recursion for log, annotations,
+references, current proof trees and packets and the two parallel archives.
+It proves Context.checks, Context.linked and Store.valid by quantifier-free
+PRA induction. Each saved list uses its own page with the final archive.
+Minimum.Build.lastDenial retrieves the last checked denial from that run.
+The hypotheses include the budget and object bounds, live rows, the old
+archive check and a usable goal denial. Pages.state and the deeper archive
+invariants still need preservation, as does the transported return.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
