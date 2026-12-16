@@ -1219,6 +1219,20 @@ left control, and proves validity of the extended tape. The general
 case still requires typed evidence across arbitrary intervening
 instructions, including special dispatch.
 
+The next proofs connect logical updates to the actual source scheduler.
+`Travel.Reindex.checkedStart` pairs the accepted root with the initial
+packed stage. For a formula occurring in a requested context, the
+first-match search returns an occurrence, and the selection map copies
+the original chosen evidence there. The four structural controls have
+explicit frame and input equations. For a stage that appends one move,
+`Synced.forward` derives nonempty successful emission and carries
+the replay history and its PRA legality proof to the next stage.
+`Synced.three` applies this to a cut, a context selection and a clash.
+It needs a synchronized starting stage, three budget units, both
+requested formulas, the original positive slot and the left table row.
+The result includes the restored continuation. This does not yet
+construct a uniform invariant for arbitrary runs.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
