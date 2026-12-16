@@ -79,6 +79,11 @@ birth time. The trip guards then force the pivot and key to share a
 birth time. [Trips](TimeTravelZF/TripAgreementProofTreeDepthColorStep.lean)
 and [draws](TimeTravelZF/TripAgreementProofTreeDepthColorRun.lean)
 preserve the check on all boards, including saved pages.
+The [seed proof](TimeTravelZF/TripAgreementProofTreeDepthColorStart.lean)
+checks the explicit two points and both saved pages. A separate
+[finite scan](TimeTravelZF/TripAgreementProofTreeDepthColorChecked.lean)
+records graph reflexivity. The conditional one-step legality proof
+now obtains reflexivity from this state check.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object

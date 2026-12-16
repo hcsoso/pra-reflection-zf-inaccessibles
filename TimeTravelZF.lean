@@ -220,6 +220,7 @@ import TimeTravelZF.TripAgreementProofTreeDepthLedgerBind
 import TimeTravelZF.TripAgreementProofTreeDepthColorClosure
 import TimeTravelZF.TripAgreementProofTreeDepthColorTrip
 import TimeTravelZF.TripAgreementProofTreeDepthColorRun
+import TimeTravelZF.TripAgreementProofTreeDepthColorLegal
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
