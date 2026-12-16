@@ -71,6 +71,12 @@ def applyValid (receiver : Proof Δ (valid N p s log y (tagTerm 8 g) q b))
     Proof Δ (valid N p (Mixed.boardFor s t) log (Annotation.frame t) (sourceF (refAt z))
       (sent (origin t) x) (.binary applyCode b c)) :=
   changeCert (applyEq b argument) (receive argument (denial receiver))
+
+def applyInspected (receiver : Proof Δ (valid N p s log y (tagTerm 8 g) q b))
+    (argument : Proof Δ (valid N p s log y g x c)) (ok : Proof Δ (Depth.Inspect.ok s c)) :
+    Proof Δ (Depth.Inspect.ok (Mixed.boardFor s (noteAt (pointer b))) (.binary applyCode b c)) :=
+  .impElim (.conjRight (changeOutput (applyEq b argument)
+    (receiveCertified argument (denial receiver)))) ok
 end Copy
 end Path
 end ProofTree

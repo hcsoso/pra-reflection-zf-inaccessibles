@@ -48,16 +48,16 @@ def Frame.child {v₁ f₁ x₁ c₁ h₁ m₁ y₁ g₁ : Term n}
     (lt : Proof Δ (Internal.lower c (.unary .succ c₁))) (bit : Proof Δ (Internal.lower .one j))
     (e : Proof Δ (.eq (request branch (push j i) r) (pack t v₁ f₁ x₁ c₁ h₁ m₁ y₁ g₁)))
     (old : Proof Δ (invariantAt N p s log key t h₁ v₁ m₁ y₁ f₁ g₁ x₁ c₁)) :
-    Proof Δ (conclusion N p s log t v₁ f₁ x₁ (readAt H d i r j)) := by
+    Proof Δ (certified N p s log t v₁ f₁ x₁ c₁ (readAt H d i r j)) := by
   have q := childQuery F.ih F.fits lt bit
   have law := extract q e
-  exact changeCert (readChild branch assemble r F.fits lt bit)
+  exact changeOutput (readChild branch assemble r F.fits lt bit)
     (.impElim (.impElim (.impElim law (down F.fits lt bit)) F.auth) old)
 
 def Frame.finish (kids : Proof Δ (children f (readAt H d i r .zero) (readAt H d i r .one) a b))
-    (ok : Proof Δ (conclusion N p s log t v f x (outputNode t v f x c a b))) :
-    Proof Δ (conclusion N p s log t v f x (output H d i r)) :=
-  changeCert (runEq branch assemble i d H r) (deliver F.eq kids ok)
+    (ok : Proof Δ (certified N p s log t v f x c (outputNode t v f x c a b))) :
+    Proof Δ (certified N p s log t v f x c (output H d i r)) :=
+  changeOutput ((runEq branch assemble i d H r).eqTrans (deliverEq F.eq kids)) ok
 
 omit F in
 def smallerChildren (old : Proof Δ (invariantAt N p s log key t h v m y f g x c)) :

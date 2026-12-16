@@ -1,4 +1,5 @@
 import TimeTravelZF.TripAgreementProofTreeInvariant
+import TimeTravelZF.TripAgreementProofTreeDepthInspectRules
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -39,9 +40,22 @@ def ticket (ok : Proof Δ (authorized N p s key t)) :
 def conclusion (N p s log t v f x out : Term n) :=
   valid N p (Mixed.boardFor s t) log v f (sent (origin t) x) out
 
+/-- Ordinary validity is unconditional. The second conjunct states
+that the same physical copy also transports the optional inspection. -/
+def certified (N p s log t v f x c out : Term n) :=
+  Formula.conj (conclusion N p s log t v f x out)
+    (.imp (Depth.Inspect.ok s c) (Depth.Inspect.ok (Mixed.boardFor s t) out))
+
+def changeOutput (e : Proof Δ (.eq a out))
+    (h : Proof Δ (certified N p s log t v f x c out)) :
+    Proof Δ (certified N p s log t v f x c a) :=
+  .conjIntro (changeCert e (.conjLeft h)) (.impIntro
+    ((mapTwo (paramCourse Depth.Inspect.step) (PRA.under _ e) (.refl _)).eqTrans
+      (.impElim (PRA.under _ (.conjRight h)) assumeEq)))
+
 def rule (H d i N p s log key t v f x c h m y g out : Term n) :=
   Formula.imp (allowed H d i c) (.imp (authorized N p s key t)
-    (.imp (invariantAt N p s log key t h v m y f g x c) (conclusion N p s log t v f x out)))
+    (.imp (invariantAt N p s log key t h v m y f g x c) (certified N p s log t v f x c out)))
 
 def vals (H d i N p s log key t v f x c h m y g out : Term n) : Fin 18 → Term n :=
   Fin.cases H (Fin.cases d (Fin.cases i (Fin.cases N (Fin.cases p (Fin.cases s (Fin.cases log (Fin.cases key (Fin.cases t (Fin.cases v (Fin.cases f (Fin.cases x (Fin.cases c (Fin.cases h (Fin.cases m (Fin.cases y (Fin.cases g (Fin.cases out Fin.elim0)))))))))))))))))
@@ -49,7 +63,7 @@ def schema : Formula 18 := rule (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.v
 
 theorem free : QuantifierFree schema := by
   refine .imp (.conj (.eq _ _) (.conj (.eq _ _) (.eq _ _))) (.imp ?_
-    (.imp (freeInvariant _ _ _ _ _ _ _ _ _ _ _ _ _ _) (.conj (.eq _ _) (.eq _ _))))
+    (.imp (freeInvariant _ _ _ _ _ _ _ _ _ _ _ _ _ _) (.conj (.conj (.eq _ _) (.eq _ _)) (.imp (.eq _ _) (.eq _ _)))))
   repeat' first | apply QuantifierFree.conj | apply QuantifierFree.imp | exact .falsum | exact .eq _ _
 
 set_option maxHeartbeats 2400000 in
@@ -65,7 +79,7 @@ theorem inst (H d i N p s log key t v f x c h m y g out : Term n) :
     ObjectWalk.Joint.inScope,ObjectWalk.Joint.mask,ObjectWalk.Joint.probe,ObjectWalk.Joint.dots2,
     ObjectWalk.Joint.edges,mapped,ObjectWalk.compare,ObjectWalk.check,ObjectWalk.addr,ObjectWalk.world,
     Denials.rank,compatible,Links.shape,Cert.Vault.Correspondence.agreement,Library.Partial.Walk.code,
-    Env.nums,conclusion,Mixed.boardFor,Travel.result,Travel.fields,sent,lhs,rhs,hd,tl,pair,fst,snd,
+    Env.nums,certified,Depth.Inspect.ok,Depth.Inspect.value,conclusion,Mixed.boardFor,Travel.result,Travel.fields,sent,lhs,rhs,hd,tl,pair,fst,snd,
     Formula.subst,Term.subst_binary,Term.subst_unary,Term.subst_ternary,Term.subst_zero,Term.subst_one,
     Term.numeral,Term.subst]
   rfl

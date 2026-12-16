@@ -72,8 +72,14 @@ reflexivity. Preserving the check throughout replay and distinguishing
 membership targets at instructions 22 and 24 remain open.
 [Induction on the proof code](TimeTravelZF/TripAgreementProofTreeDepthTransportStep.lean)
 preserves inspection of unchanged trees through draws, saving a
-page, changing its surrounding archive and restoring it. Copying a
-tree changes its code and requires a separate argument.
+page, changing its surrounding archive and restoring it.
+[Copy induction](TimeTravelZF/TripAgreementProofTreePathCopyInduction.lean)
+proves ordinary validity together with an implication from inspection
+of the argument to inspection of the reconstructed tree. At a
+[return](TimeTravelZF/TripAgreementProofTreeGuardReturn.lean)
+the check of the saved tail comes from the same archive index as
+the ordinary proof certificates. The combined invariant still needs
+to cover the other instructions and the initial source translation.
 
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the

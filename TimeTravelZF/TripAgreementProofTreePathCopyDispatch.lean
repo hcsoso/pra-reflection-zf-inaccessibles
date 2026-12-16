@@ -39,16 +39,16 @@ include F old
 def specialize (ef : Proof Δ (.eq f a)) (eg : Proof Δ (.eq g b))
     (step : ∀ {Γ : List (Formula n)}, Frame Γ H r d i N p s log key t v a x c h m y b →
       Proof Γ (invariantAt N p s log key t h v m y a b x c) →
-      Proof Γ (conclusion N p s log t v a x (output H d i r))) :
-    Proof Δ (conclusion N p s log t v f x (output H d i r)) := by
+      Proof Γ (certified N p s log t v a x c (output H d i r))) :
+    Proof Δ (certified N p s log t v f x c (output H d i r)) := by
   let A := invariantAt N p s log key t h v m y a b x c
-  have ih : Proof Δ (.imp A (conclusion N p s log t v a x (output H d i r))) :=
+  have ih : Proof Δ (.imp A (certified N p s log t v a x c (output H d i r))) :=
     .impIntro (step ((F.recode ef eg).under A) (.logical (.premise .zero)))
   have law : Proof Δ (rule H d i N p s log key t v a x c h m y b (output H d i r)) :=
     .impIntro (.impIntro (PRA.under _ (PRA.under _ ih)))
   exact .impElim (.impElim (.impElim (relabel ef eg law) F.fits) F.auth) old
 
-def dispatch : Proof Δ (conclusion N p s log t v f x (output H d i r)) := by
+def dispatch : Proof Δ (certified N p s log t v f x c (output H d i r)) := by
   have tag := Proof.conjLeft (Links.weak (Proof.conjLeft (comparison old)))
   let A := Formula.eq (hd f) (.numeral 9)
   let B := Formula.eq (hd f) (.numeral 10)

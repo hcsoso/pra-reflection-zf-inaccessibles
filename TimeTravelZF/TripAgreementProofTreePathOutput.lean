@@ -51,10 +51,9 @@ def outputEq (t v f x c a b : Term n) :
     copy,cap,credit,width,size,plus,hd,fst,snd,pair,Term.subst_binary,Term.subst_unary,Term.subst]
   exact .refl _
 
-def deliver (e : Proof Δ (.eq q (pack t v f x c h m y g)))
-    (kids : Proof Δ (children f a b u w))
-    (ok : Proof Δ (valid N p s log v f (sent (origin t) x) (outputNode t v f x c u w))) :
-    Proof Δ (valid N p s log v f (sent (origin t) x) (.ternary assemble q a b)) := by
+def deliverEq (e : Proof Δ (.eq q (pack t v f x c h m y g)))
+    (kids : Proof Δ (children f a b u w)) :
+    Proof Δ (.eq (.ternary assemble q a b) (outputNode t v f x c u w)) := by
   have L := Annotation.head e
   have R := Annotation.tail e
   have F := Annotation.head (Annotation.head R)
@@ -65,7 +64,7 @@ def deliver (e : Proof Δ (.eq q (pack t v f x c h m y g)))
     (mapThree .ifZero (gapEq 10) (.refl a) (mapThree .ifZero (gapEq 11) (.refl a) (.refl .zero)))
   have B := mapThree .ifZero (gapEq 9) (.refl b) (.refl .zero)
   have start := assembleEq q a b (.conjIntro (A.eqTrans (.conjLeft kids)) (B.eqTrans (.conjRight kids)))
-  refine changeCert (start.eqTrans ?_) ok
+  refine start.eqTrans ?_
   refine Proof.eqTrans ?_ (outputEq t v f x c u w)
   refine Proof.replaceArgs (f := Test.term template) (xs := args (note q) (target q) (label q)
     (payload q) (cert q) u w) (outputEq _ _ _ _ _ _ _).symmEq ?_
@@ -76,6 +75,12 @@ def deliver (e : Proof Δ (.eq q (pack t v f x c h m y g)))
   refine Fin.cases (Annotation.tail (Annotation.head R)) (fun r => ?_) l
   refine Fin.cases (Annotation.head (Annotation.tail R)) (fun z => ?_) r
   exact Fin.cases (.refl u) (fun i => Fin.cases (.refl w) (fun j => Fin.elim0 j) i) z
+
+def deliver (e : Proof Δ (.eq q (pack t v f x c h m y g)))
+    (kids : Proof Δ (children f a b u w))
+    (ok : Proof Δ (valid N p s log v f (sent (origin t) x) (outputNode t v f x c u w))) :
+    Proof Δ (valid N p s log v f (sent (origin t) x) (.ternary assemble q a b)) :=
+  changeCert (deliverEq e kids) ok
 end Path
 end ProofTree
 
