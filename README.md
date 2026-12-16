@@ -1160,6 +1160,16 @@ each diagonal pair and each subsequent closure round retains it.
 bound from the old key lookup, so the saved return after a trip requires
 only the reserve and credit bounds. The initial reserve remains to be built.
 
+The next step constructs that reserve. Given a legal base and ceiling
+witness with the required permission, a draw of length k+2 creates
+a key and marker in its last two roof births. The second birth saves
+the first roof at full credit. For positive starting credit,
+`Travel.Birth.runSequence` proves in PRA that the draw followed by
+the emitted call succeeds and restores the supplied frame with the
+argument and key. It assumes the draw conditions at the input board.
+Preservation across intervening moves and the general compiler
+execution invariant remain open.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
