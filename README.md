@@ -907,6 +907,17 @@ weakening and bank-existence tests. [FreshRow](TimeTravelZF/FreshRow.lean)
 combines these with the witness and cut rules. Seven source constructors
 now share a scan. `TreeScan.AfterFresh` requires rows 1, 2, 3 and 8.
 
+[InstScope](TimeTravelZF/InstScope.lean) proves in PRA that substituting
+an index below the current width removes one free slot. At binder depth
+h the guard checks that h plus the supplied index is below the local
+target width. Both sides increase by one at the next binder.
+[InstFrames](TimeTravelZF/InstFrames.lean) extracts the initial bound from
+the source checker and checks the translated premise.
+[InstanceRow](TimeTravelZF/InstanceRow.lean) verifies rule 8 by cutting
+on the instance read from the premise and closing the other branch by a
+clash after instantiation. Eight source constructors now share the scan.
+`TreeScan.AfterInstance` requires reflexivity, substitution and the axiom row.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

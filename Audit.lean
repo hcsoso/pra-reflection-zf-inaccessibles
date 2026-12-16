@@ -1074,6 +1074,15 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Fresh.derive
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.normalizedFresh
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.freshRows
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Inst.lowerInstance
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Inst.derive
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Inst.indexBound
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Inst.atomScope
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Inst.step
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Inst.scope
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Inst.inputs
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.normalizedInstance
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.instanceRows
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
