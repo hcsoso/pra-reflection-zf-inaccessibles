@@ -1324,6 +1324,14 @@ These PRA derivations assume the corresponding scanner rule is enabled.
 General dispatch, evidence for other connectives and semantic agreement
 under the two frames remain open.
 
+[Scanner dispatch](TimeTravelZF/LinkCases.lean) now starts from the
+current subtree check. It uses the scanner's exhaustive alternatives to
+supply the enabled tests internally. For cut, clash, bounded keep,
+singleton keep and fresh keep, it passes the full successor invariant to
+a common continuation. The fresh case deletes the two bank hypotheses
+using list inclusion. The proof of legality at the next index still
+requires the arithmetic cases and the remaining scanner alternatives.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
