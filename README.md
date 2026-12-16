@@ -527,10 +527,22 @@ by formula code. [FrameProgram](TimeTravelZF/FrameProgram.lean) evaluates
 arithmetic terms under the saved numerical bindings.
 [TerminalProgram](TimeTravelZF/TerminalProgram.lean) verifies the emitted
 trip, output control and board for successful logical clashes, splits and
-both kinds of instantiation. The remaining hypotheses of `source_prefix`
-are production of the original contextualized tree address from an accepted
-proof number and correct execution of the blocks. Internal PRA preservation
-remains open.
+both kinds of instantiation.
+
+How can the next draw locate the retained seed? A draw of size k
+adds 2k slots and keeps the seed fixed. A trip increases the width and
+the seed index by the same amount. [RetainedProgram](TimeTravelZF/RetainedProgram.lean)
+therefore subtracts two initial slots and all draw contributions from
+the current width. [LogicalProgram](TimeTravelZF/LogicalProgram.lean)
+uses that index for structural moves and cuts. Its `logical_block`
+theorem verifies the batch and next control for the whole logical route.
+[GraphProgram](TimeTravelZF/GraphProgram.lean) verifies the same output
+for all seven graph rules. A relay passes the original evidence unchanged.
+
+The remaining hypotheses of `source_prefix` are production of the original
+contextualized tree address from an accepted proof number and a single
+program implementing all blocks. Arithmetic, row and deferred operations
+still need numerical implementations. Internal PRA preservation remains open.
 
 ## Reuse and limits
 
