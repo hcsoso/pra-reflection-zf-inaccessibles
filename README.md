@@ -773,6 +773,11 @@ same frames. For either ZF checker, a PRA induction reduces certification of
 the assembled stacks to an empty case and a single active rule deduction.
 These obligations (`Script.Certification.Rules`) are explicit hypotheses.
 
+`PairRange.allPairs` proves inside PRA that re-encoding the two projections
+recovers every number. As a result every nonzero cell has a head and tail.
+`Script.Certification.nodeRules` reduces the local reverse proof to a rule
+with explicit frame and tail terms. Scope and typing still require checks.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

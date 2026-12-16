@@ -76,5 +76,6 @@ import TimeTravelZF.SourceTest
 import TimeTravelZF.ScriptVisit
 import TimeTravelZF.ReverseAlignment
 import TimeTravelZF.ReverseInduction
+import TimeTravelZF.PairRange
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
