@@ -53,8 +53,12 @@ lift preserves the link to each existing packet.
 [Object instructions](TimeTravelZF/TripAgreementProofTreeObjectSteps.lean)
 use the same context traversal. At each free slot the renaming must
 preserve the handle and the bit indicating whether the slot exists.
-The instance step still needs the index bound and reflexivity of the
-live bindings from the enclosing state. Global replay remains open.
+[Four return instructions](TimeTravelZF/TripAgreementProofTreeStoreReplay.lean)
+now produce a synchronized tape with a legal prefix, checked certificates,
+a destination test and reflexive object bindings on the restored board.
+These derivations require the log's site checks. The object instance
+also uses the current binding count and reflexivity, with preservation
+lemmas for draws and extensions. The global replay induction remains open.
 
 The [PRA-Prover pilot](pilot/README.md)
 checks a separate translation on child selection.
