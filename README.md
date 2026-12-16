@@ -150,6 +150,10 @@ the entire archived context at that denial. For each stack index,
 derives the required credit from the goal's credit bound and identifies
 the two live roof points, saved page and newly appended log row.
 The global source of the goal's credit bound remains open.
+For each index through the final draw, Minimum.checkedAt now constructs
+a denial leaf with the exact saved frame, object rows and log reference.
+It proves all four checks for that leaf given the goal budget, live rows
+and scope bound. Combining these leaves into one saved context remains open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
