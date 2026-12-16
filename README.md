@@ -1809,8 +1809,18 @@ case two copied edges meet at a common vertex, so closure in the new
 graph gives the comparison. Nested.object verifies the shift in the
 actual sent payload from the ticket's width equation. It requires
 self-agreement of the live witness. Nested.denial supplies the resulting
-object comparison at the end of a path. A single check on all nested
-proofs and its preservation during replay remain open.
+object comparison at the end of a path.
+
+ProofTree.valid checks a coded tree by primitive recursion. At a pair
+it checks both children against the corresponding payloads. At each
+witness it checks the extended frame. An object witness must agree
+with itself on the board. At a denial the active row check supplies
+the caller. ProofTree.objectWalk recovers the witness evidence and
+transports it to the physical copy. The reconstruction lemmas for
+pairs and witnesses require valid copied children. The leaf lemma
+uses the rank bound and numerical and formula comparisons.
+A uniform copying program and a PRA induction supplying these
+premises for every descendant remain open.
 
 Batch.sourceCut adds the ordinary receiver for a cut whose formula
 is the rendering of a source formula scoped at the current object depth.
