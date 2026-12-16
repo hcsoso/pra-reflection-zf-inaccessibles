@@ -1369,6 +1369,21 @@ each child separately, including a denial carried inside the pair.
 Nested conjunctions need a recursive transfer of the incoming certificate.
 These checks do not yet establish equality of interpreted formulas.
 
+[Recursive transport](TimeTravelZF/LinkMapInduction.lean) removes the
+nesting restriction for conjunction certificates. It indexes the copy by
+the pair of the old certificate and the target formula. At a conjunction
+both coordinates decrease. The square pairing bound in `Compare.smaller`
+therefore justifies both table lookups. Each call uses the original
+caller's grade bound. Quantifier-free induction verifies every smaller
+request and the new root. The guard stops recursion at a denial.
+
+[Split](TimeTravelZF/LinkVaultJoin.lean) combines two selected certificates
+and returns the pair. [Dispatch](TimeTravelZF/LinkVaultCases.lean) carries
+the strengthened state through cut, clash, unpack, split and four context
+restrictions. The other scanner branches and arithmetic cases are still
+premises. Recursive checks for binders and agreement of interpretations
+under changed frames remain open.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
