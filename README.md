@@ -52,6 +52,11 @@ records consecutive coordinates in descending order. Its top coordinate
 minus its level recovers the start of the block. Selecting a smaller
 level returns a shorter checked chain, and copying commutes with this
 selection. The proof uses a bounded scan over the labels.
+The [membership proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerMember.lean)
+also carries the chain of the subject when the target permits row
+reads. [Reading it back](TimeTravelZF/TripAgreementProofTreeDepthLedgerCycle.lean)
+recovers the exact suffix and level, including after transport of the
+subject and target. This is a local rule for certified inputs.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
