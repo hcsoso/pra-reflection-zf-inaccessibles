@@ -61,5 +61,6 @@ import TimeTravelZF.TriggerRecordProgram
 import TimeTravelZF.SourceFresh
 import TimeTravelZF.ScriptStrategy
 import TimeTravelZF.CheckedAssembly
+import TimeTravelZF.EqualitySubstitution
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

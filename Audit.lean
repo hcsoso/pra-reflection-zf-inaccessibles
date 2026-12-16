@@ -764,6 +764,17 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Source.checked_assembly
 #print axioms Aux.Replay.Numeric.Source.compile_checked
 #print axioms Aux.Replay.Numeric.Source.compiler_prefix
+#print axioms Aux.Replay.Numeric.Source.Clause.open_symmetry
+#print axioms Aux.Replay.Numeric.Source.Clause.open_congruence
+#print axioms Aux.Replay.Numeric.Source.Clause.specialize_ok
+#print axioms Aux.Replay.Numeric.Source.Clause.orient_ok
+#print axioms Aux.Replay.Numeric.Source.Clause.eval_atomProgram
+#print axioms Aux.Replay.Numeric.Source.Matrix.renamed
+#print axioms Aux.Replay.Numeric.Source.Matrix.entry_node
+#print axioms Aux.Replay.Numeric.Source.Matrix.entry_ok
+#print axioms Aux.Replay.Numeric.Source.Matrix.eval_matrixP
+#print axioms Aux.Replay.Numeric.Source.replace_ok
+#print axioms Aux.Replay.Numeric.Source.schema_prefix
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

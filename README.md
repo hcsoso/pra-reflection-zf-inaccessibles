@@ -641,6 +641,16 @@ actually produced. Its theorem `compiler_prefix` now requires programs
 for equality substitution and the two variable axiom schemas. It is a
 Lean evaluation theorem. The internal PRA deduction remains open.
 
+[EqualitySubstitution](TimeTravelZF/EqualitySubstitution.lean) discharges
+the first of these three requirements. The proof compares two instances
+of a formula, swapping them under negation and raising both distinguished
+indices under a binder. [MatrixTable](TimeTravelZF/MatrixTable.lean)
+proves that even the swapped lookup precedes its parent. At an atom the
+program instantiates closed symmetry and congruence proofs, allowing
+repeated indices. [MatrixEvaluation](TimeTravelZF/MatrixEvaluation.lean)
+checks the resulting tree. The specialized theorem `schema_prefix`
+requires only the Separation and Replacement builders.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
