@@ -1819,8 +1819,15 @@ the caller. ProofTree.objectWalk recovers the witness evidence and
 transports it to the physical copy. The reconstruction lemmas for
 pairs and witnesses require valid copied children. The leaf lemma
 uses the rank bound and numerical and formula comparisons.
-A uniform copying program and a PRA induction supplying these
-premises for every descendant remain open.
+ProofTree.Path reconstructs each request from its reversed path.
+At height H, the path code at depth i is bounded by M(i), where
+M(0) = 1 and M(i+1) = (M(i)+1)^2. Pair the path with M(H) plus
+the remaining fuel. The upper bound for either child falls below
+the parent's address even as bindings grow. Path.both verifies both
+recursive lookups. Path.initial and Path.childQuery give the PRA
+induction rule for a primitive recursive test at such addresses.
+Instantiating the rule with the full copying invariant, including
+numerical agreement under witnesses, remains open.
 
 Batch.sourceCut adds the ordinary receiver for a cut whose formula
 is the rendering of a source formula scoped at the current object depth.
