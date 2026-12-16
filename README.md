@@ -44,7 +44,13 @@ and collection triggers reserve empty slots to preserve the indexing.
 lets the compiler combine proofs saved at different instructions when
 their object and number bindings agree. The recursive program preserves
 the packet pointer and commutes with both binder extensions.
-Supplying the certificates throughout replay remains open.
+[Pair instructions](TimeTravelZF/TripAgreementProofTreeStorePairs.lean)
+can send a newly assembled argument to a saved receiver or expose
+both children of an existing pair. For a fixed library formula, the
+[numerical instructions](TimeTravelZF/TripAgreementProofTreeNumericSteps.lean)
+rebuild the certificates for lifting and instantiation. The context
+lift preserves the link to each existing packet. The object binder
+cases and the global replay proof remain open.
 
 The [PRA-Prover pilot](pilot/README.md)
 checks a separate translation on child selection.
