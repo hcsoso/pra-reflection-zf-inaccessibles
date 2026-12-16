@@ -993,6 +993,11 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.arithmeticIntro
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.arithmeticCases
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.sourceLeafProofs
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.cutTest
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.cutElim
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.alternative
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.cut
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.compiledCut
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

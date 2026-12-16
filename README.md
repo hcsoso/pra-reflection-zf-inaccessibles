@@ -839,6 +839,11 @@ every other rule program the lowered source compiler supplies arithmetic
 leaves with closed PRA proofs of acceptance in that combined scan.
 The other rules still require their own introduction and replay proofs.
 
+The structural cut test reconstructs the entire cut cell and checks
+both child results with the asserted and negated contexts respectively.
+The proof for source branch 10 uses the actual stack compiler. It assumes
+the two translated child judgments. Width bounds are separate.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
