@@ -277,6 +277,14 @@ checks at the extended owner frame. The insertion membership rule still
 needs evidence for reopening the saved proof. Constructing the responses
 and preserving the combined invariant throughout the compiler remain open.
 
+[Mark histories](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealImages.lean)
+record the images of the member and pivot at the second roof. Both
+images survive copying and physical substitution. [Opening the member](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealOpen.lean)
+uses its lower edge on the frozen page. The pivot need not have a
+lower edge to itself. These lemmas still require an authenticated
+history, the appropriate parameter rows and the comparison of the
+projected formulas.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
