@@ -670,6 +670,15 @@ of the resulting tree. [SelectionWitness](TimeTravelZF/SelectionWitness.lean)
 opens the denied interpreted existential at the raw witness. Its remaining
 assumption `CompareOK` concerns the two membership laws at that witness.
 
+[FamilyRules](TimeTravelZF/FamilyRules.lean) builds a numerical program
+together with its evaluation proof for each logical rule.
+[SelectionDirections](TimeTravelZF/SelectionDirections.lean) transfers
+the predicate between representatives in both directions while preserving
+the parameter slots. [SeparationProgram](TimeTravelZF/SeparationProgram.lean)
+combines the implications at one fresh object. Its `separation_ok` verifies
+the entire schema. The compiler theorem `replacement_prefix` now requires
+only the inner Replacement proof program.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

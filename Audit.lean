@@ -794,6 +794,13 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Source.Skeleton.selectRaw_ok
 #print axioms Aux.Replay.Numeric.Source.Schema.bridge_ok
 #print axioms Aux.Replay.Numeric.Source.Schema.selection_ok
+#print axioms Aux.Replay.Numeric.Source.Family.transfer
+#print axioms Aux.Replay.Numeric.Source.Family.forward
+#print axioms Aux.Replay.Numeric.Source.Family.backward
+#print axioms Aux.Replay.Numeric.Source.Family.compare_ok
+#print axioms Aux.Replay.Numeric.Source.Family.separation_base_ok
+#print axioms Aux.Replay.Numeric.Source.Family.separation_ok
+#print axioms Aux.Replay.Numeric.Source.Family.replacement_prefix
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
