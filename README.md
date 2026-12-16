@@ -553,6 +553,15 @@ production of the original contextualized tree address from an accepted
 proof number and numerical execution of deferred blocks. Internal PRA
 preservation remains open.
 
+When a return follows a batch of draws, [AfterProgram](TimeTravelZF/AfterProgram.lean)
+executes those draws before reading the marker and appends the resulting
+trip to the batch. [BankProgram](TimeTravelZF/BankProgram.lean) checks
+the common roof, bank creation and supply instructions, including the
+reverse birth order of the supporting chain.
+[DeferredProgram](TimeTravelZF/DeferredProgram.lean) integrates these
+instructions. The remaining execution cases are insertion, collection,
+regularity, minimum and special returns.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
