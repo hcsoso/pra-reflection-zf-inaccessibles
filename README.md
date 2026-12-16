@@ -785,6 +785,11 @@ context. `StackRoot` eliminates the guard at the empty contradiction context.
 The root result assumes a proof of the local translation of each active
 rule. The specified-formula version additionally needs scope of the denial.
 
+`NegationScope` discharges that additional premise. The PRA lookup proof
+for the arity program gives the same bound before and after negation.
+`checkedFormulaRow` obtains the singleton denial's scope directly from
+`checkZF` acceptance, leaving the same local translation obligation.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

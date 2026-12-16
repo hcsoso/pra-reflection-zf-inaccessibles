@@ -928,6 +928,12 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Scan.localRules
 #print axioms Aux.Replay.Numeric.Internal.Script.Scan.rootRow
 #print axioms Aux.Replay.Numeric.Internal.Script.Scan.formulaRow
+#print axioms Aux.Replay.Numeric.Internal.Unary.tableLift
+#print axioms Aux.Replay.Numeric.Internal.Unary.readBody
+#print axioms Aux.Replay.Numeric.Internal.Script.Scan.negArity
+#print axioms Aux.Replay.Numeric.Internal.Script.Scan.negScope
+#print axioms Aux.Replay.Numeric.Internal.Script.Scan.denialScope
+#print axioms Aux.Replay.Numeric.Internal.Script.Scan.checkedFormulaRow
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
