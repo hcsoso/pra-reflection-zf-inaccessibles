@@ -20,6 +20,12 @@ and the restored context together satisfy the recursive check.
 [Opening a binder](TimeTravelZF/TripAgreementProofTreeDepthDeepMapped.lean)
 also rebuilds the surrounding proofs. The check follows each one
 using equality of its closed numerical code.
+The [arithmetic returns](TimeTravelZF/TripAgreementProofTreeDepthDeepGap.lean)
+include proofs of the equality below the witness binder. The
+[conditional legality lemma](TimeTravelZF/TripAgreementProofTreeDepthDeepLegal.lean)
+uses the recursive check to rule out a false nonzero instruction.
+It still assumes the earlier scanner case, the diagonal property
+and the deferred cases.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
