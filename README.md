@@ -353,6 +353,14 @@ context and recovers a deduction from every accepted tree. Repeated
 assumptions can share an evidence slot. These trees are Lean data. A
 numerical implementation with a proof of correctness in PRA remains open.
 
+[ReplayBody](TimeTravelZF/ReplayBody.lean) stores bound indices separately
+from assigned points and numbers. Opening a stored body evaluates any newly
+closed arithmetic expressions and agrees with extending the assignment.
+[ReplayMatch](TimeTravelZF/ReplayMatch.lean) proves that equal instances
+have equal transport grades and remain equal on opening with matching
+witnesses. Its comparison uses the first member of each graph equivalence
+class. The caller must supply in-range dots on a saturated graph.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

@@ -40,3 +40,4 @@ import TimeTravelZF.TraceConstruction
 import TimeTravelZF.TraceExtraction
 import TimeTravelZF.GroundInstance
 import TimeTravelZF.CompilerInput
+import TimeTravelZF.ReplayMatch
