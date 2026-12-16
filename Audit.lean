@@ -830,6 +830,16 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Driver.consistency
 #print axioms Aux.Replay.Numeric.Internal.source_moves
 #print axioms Aux.Replay.Numeric.Internal.source_budget
+#print axioms Aux.Replay.Numeric.Internal.zeroSub
+#print axioms Aux.Replay.Numeric.Internal.Fields.tailTable
+#print axioms Aux.Replay.Numeric.Internal.Fields.backTable
+#print axioms Aux.Replay.Numeric.Internal.cancelAdd
+#print axioms Aux.Replay.Numeric.Internal.nodeGap
+#print axioms Aux.Replay.Numeric.Internal.recoverIndex
+#print axioms Aux.Replay.Numeric.Internal.Fields.readParent
+#print axioms Aux.Replay.Numeric.Internal.Fields.replayNode
+#print axioms Aux.Replay.Numeric.Internal.Driver.savedStep
+#print axioms Aux.Replay.Numeric.Internal.Driver.prefixesFromMove
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

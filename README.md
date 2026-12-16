@@ -709,6 +709,14 @@ a concrete certificate test, an initial certificate deduction, a
 preservation deduction and a deduction that replay on the extended
 history returns the successor of a specified state term.
 
+[TableWalk](TimeTravelZF/TableWalk.lean) proves by PRA induction that
+discarding k table entries implements truncated subtraction on the
+table length. [TableIndex](TimeTravelZF/TableIndex.lean) recovers the
+parent index by an explicit difference calculation. [ReplayNode](TimeTravelZF/ReplayNode.lean)
+reduces replay of an extended history to one move from the previous
+saved state. The two square decoder equations are explicit hypotheses
+of this deduction via `Fields`.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

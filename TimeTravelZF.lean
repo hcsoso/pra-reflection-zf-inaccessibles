@@ -68,5 +68,6 @@ import TimeTravelZF.SeparationProgram
 import TimeTravelZF.ImageComparison
 import TimeTravelZF.SourceStrategy
 import TimeTravelZF.FrameProof
+import TimeTravelZF.ReplayNode
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
