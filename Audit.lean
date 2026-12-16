@@ -983,6 +983,11 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.empty
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.unfoldNode
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.cell
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.rebuildCell
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.openAccepted
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.firstChoice
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.secondChoice
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.branchCases
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
