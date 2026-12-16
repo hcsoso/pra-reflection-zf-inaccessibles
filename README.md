@@ -6,6 +6,15 @@ primitive recursive stopping. Full arithmetic reflection requires
 arithmetic induction on histories and a uniform proof generator.
 Both reductions remain open.
 
+When a conjunction is split, its children can become active. The
+[recursive arithmetic check](TimeTravelZF/TripAgreementProofTreeDepthDeep.lean)
+therefore checks each child at its own frame. A
+[paired induction](TimeTravelZF/TripAgreementProofTreeDepthDeepInduction.lean)
+transfers this check between valid trees with compatible formulas,
+equal closed numerical codes and matching evidence. This covers
+[copying and changes of frame](TimeTravelZF/TripAgreementProofTreeDepthDeepContext.lean).
+It requires the source check and validity of both trees.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
