@@ -1237,6 +1237,13 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Witness.forward
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Witness.backward
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Witness.separationComparison
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Rename.Target.atPrec
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Rename.Target.atRoof
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Separate.base
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Separate.sharp
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Separate.inserted
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Separate.liftList
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Separate.instanceEq
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

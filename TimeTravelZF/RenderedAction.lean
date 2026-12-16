@@ -10,13 +10,13 @@ variable {n : Nat} {Δ : List (Formula n)}
 namespace TreeScan.Rename.Target
 open Script.Scan
 
-/-- Renaming for the image of the quotient translation and tag 4 bank
-atoms. Other auxiliary constructors are outside this contract. -/
+/-- Object renaming on the translated formulas and on prec, roof and
+bank atoms. In the auxiliary language tag 2 carries two object slots. -/
 def step (s : Program 2) : Program 3 :=
   let l := leftCode.apply₁ body
   let r := rightCode.apply₁ body
   nodeCode.apply₂ tag
-    (ifLt tag (constNat 3 2) (pairCode.apply₂ (actP s l) (actP s r))
+    (ifLt tag (constNat 3 3) (pairCode.apply₂ (actP s l) (actP s r))
       (ifLt tag (constNat 3 8) (actP s body)
         (ifLt tag (constNat 3 9) (readAt body remaining)
           (ifLt tag (constNat 3 10)
@@ -66,7 +66,22 @@ def actEq {s : Program 2} {a r k i : Term n} {p : Program 3}
     (binaryComp .sub _ _ xs (unaryComp .leftCode _ xs b) (allowance s _ _ _))
     (unaryComp .rightCode _ xs b)
 
-def atAtom (s : Program 2) (j : Nat) (lt : j < 2) (x y r k : Term n) :
+def choosePair (j : Nat) (lt : j < 3) {q : Nat} {xs : Fin q → Term n} {u a : Program q}
+    (b : Program q) {v : Term n} (t : Proof Δ (.eq (.app u xs) (.numeral j)))
+    (out : Proof Δ (.eq (.app a xs) v)) :
+    Proof Δ (.eq (.app (ifLt u (constNat q 3) a b) xs) v) := by
+  match j with
+  | 0 =>
+    have pos := (binaryComp .sub _ _ xs (numeralEquation xs 3) t).eqTrans (subZero _)
+    exact takeSucc _ _ _ xs (i := .numeral 2) pos out
+  | 1 =>
+    have pos := (binaryComp .sub _ _ xs (numeralEquation xs 3) t).eqTrans
+      ((mapTwo .sub (numeralSum 1 2).symmEq (.refl _)).eqTrans (cancelFirst _ _))
+    exact takeSucc _ _ _ xs (i := .one) pos out
+  | 2 => exact takeLt 2 _ t out
+  | _+3 => exact False.elim (by omega)
+
+def atPair (s : Program 2) (j : Nat) (lt : j < 3) (x y r k : Term n) :
     Proof Δ (.eq (entry s (joinCode j x y) r k)
       (joinCode j (act s k r x) (act s k r y))) := by
   let xs := args s (joinCode j x y) r k
@@ -77,7 +92,17 @@ def atAtom (s : Program 2) (j : Nat) (lt : j < 2) (x y r k : Term n) :
   have out := binaryComp .pairCode _ _ xs l u
   refine (courseEquation (step s) (key (joinCode j x y) r) k).eqTrans ?_
   unfold step
-  exact binaryComp .nodeCode _ _ xs t (chooseAtom j lt _ t out)
+  exact binaryComp .nodeCode _ _ xs t (choosePair j lt _ t out)
+
+def atAtom (s : Program 2) (j : Nat) (lt : j < 2) (x y r k : Term n) :
+    Proof Δ (.eq (entry s (joinCode j x y) r k)
+      (joinCode j (act s k r x) (act s k r y))) :=
+  atPair s j (by omega) x y r k
+
+def atPrec (s : Program 2) (x y r k : Term n) :
+    Proof Δ (.eq (entry s (joinCode 2 x y) r k)
+      (joinCode 2 (act s k r x) (act s k r y))) :=
+  atPair s 2 (by decide) x y r k
 
 def atNeg (s : Program 2) (a r k : Term n) (fit : Proof Δ (Internal.lower r (tagTerm 8 a))) :
     Proof Δ (.eq (entry s (tagTerm 8 a) r k) (tagTerm 8 (entry s a r k))) := by
@@ -86,7 +111,7 @@ def atNeg (s : Program 2) (a r k : Term n) (fit : Proof Δ (Internal.lower r (ta
   have out := read (payload s 8 a r k) (allowance s _ r k) (sameLevel fit (bodySmaller _ _))
   refine (courseEquation (step s) (key (tagTerm 8 a) r) k).eqTrans ?_
   unfold step
-  exact binaryComp .nodeCode _ _ xs t (skipLt 2 6 _ t (skipLt 8 0 _ t (takeLt 8 _ t out)))
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 5 _ t (skipLt 8 0 _ t (takeLt 8 _ t out)))
 
 def atJoin (s : Program 2) (a b r k : Term n) (fit : Proof Δ (Internal.lower r (targetJoin a b))) :
     Proof Δ (.eq (entry s (targetJoin a b) r k)
@@ -100,7 +125,7 @@ def atJoin (s : Program 2) (a b r k : Term n) (fit : Proof Δ (Internal.lower r 
   have rb := read u (allowance s _ r k) (sameLevel fit (rightSmaller _ _ _))
   refine (courseEquation (step s) (key (targetJoin a b) r) k).eqTrans ?_
   unfold step
-  exact binaryComp .nodeCode _ _ xs t (skipLt 2 7 _ t (skipLt 8 1 _ t (skipLt 9 0 _ t
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 6 _ t (skipLt 8 1 _ t (skipLt 9 0 _ t
     (takeLt 9 _ t (binaryComp .pairCode _ _ xs ra rb)))))
 
 def atExists (s : Program 2) (a r k : Term n) (fit : Proof Δ (Internal.lower r (tagTerm 10 a))) :
@@ -112,7 +137,19 @@ def atExists (s : Program 2) (a r k : Term n) (fit : Proof Δ (Internal.lower r 
   have out := read (payload s 10 a r k) v (underBinder fit (bodySmaller _ _))
   refine (courseEquation (step s) (key (tagTerm 10 a) r) k).eqTrans ?_
   unfold step
-  exact binaryComp .nodeCode _ _ xs t (skipLt 2 8 _ t (skipLt 8 2 _ t (skipLt 9 1 _ t (skipLt 10 0 _ t out))))
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 7 _ t (skipLt 8 2 _ t (skipLt 9 1 _ t (skipLt 10 0 _ t out))))
+
+def atRoof (s : Program 2) (a r k : Term n) :
+    Proof Δ (.eq (entry s (tagTerm 3 a) r k) (tagTerm 3 (act s k r a))) := by
+  let xs := args s (tagTerm 3 a) r k
+  have t := top (Δ := Δ) s 3 a r k
+  have out := actEq (payload (Δ := Δ) s 3 a r k)
+  have pos := (binaryComp .sub _ _ xs (numeralEquation xs 8) t).eqTrans
+    ((mapTwo .sub (numeralSum 3 5).symmEq (.refl _)).eqTrans (cancelFirst _ _))
+  refine (courseEquation (step s) (key (tagTerm 3 a) r) k).eqTrans ?_
+  unfold step
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 0 _ t
+    (takeSucc _ _ _ xs (i := .numeral 4) pos out))
 
 def atBank (s : Program 2) (a r k : Term n) :
     Proof Δ (.eq (entry s (tagTerm 4 a) r k) (tagTerm 4 (act s k r a))) := by
@@ -123,7 +160,7 @@ def atBank (s : Program 2) (a r k : Term n) :
     ((mapTwo .sub (numeralSum 4 4).symmEq (.refl _)).eqTrans (cancelFirst _ _))
   refine (courseEquation (step s) (key (tagTerm 4 a) r) k).eqTrans ?_
   unfold step
-  exact binaryComp .nodeCode _ _ xs t (skipLt 2 2 _ t
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 1 _ t
     (takeSucc _ _ _ xs (i := .numeral 3) pos out))
 
 def action (s : Program 2) : Action s 6 where

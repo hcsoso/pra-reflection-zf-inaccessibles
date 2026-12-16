@@ -1071,6 +1071,16 @@ The two fixed membership trees are checked by instantiation, split,
 weakening and clash. The outer witness bridge and raw Separation axiom
 still have to supply the context for this comparison.
 
+[SeparateBase](TimeTravelZF/SeparateBase.lean) checks the outer witness
+bridge given the raw proof. Its proof extracts the raw law, lifts both
+existentials and reopens the interpreted denial at the new slot.
+[SeparateInsert](TimeTravelZF/SeparateInsert.lean) identifies the insertion
+trigger with the filled formula in the raw proof. The auxiliary renamer
+handles both coordinates of precedence and the single coordinate of a
+roof. [SeparateFragment](TimeTravelZF/SeparateFragment.lean) verifies
+lifting and instantiation for the formulas used in this skeleton.
+The full raw tree and the replay of its leaves still require checking.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
