@@ -131,6 +131,12 @@ An equality records two live points with the same flag and birth time.
 This prevents [substitution](TimeTravelZF/TripAgreementProofTreeDepthLedgerGraph.lean)
 from carrying a roof membership into a bank. The graph rules now
 preserve this condition, including after copying.
+A [single induction on the source formula](TimeTravelZF/TripAgreementProofTreeDepthLedgerSubstitution.lean)
+handles object renaming and numerical substitution. The resulting
+[dispatch theorem](TimeTravelZF/TripAgreementProofTreeDepthLedgerLogical.lean)
+covers the logical instructions together with graph, drawing and
+arithmetic cases. Its hypotheses still include the source scanner,
+four deferred families, and the continuation proofs.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
