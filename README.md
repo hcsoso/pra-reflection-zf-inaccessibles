@@ -962,6 +962,12 @@ witness, competitor and output. [RaiseBases](TimeTravelZF/RaiseBases.lean)
 leaves only the two singleton deductions for the schema part of the scan.
 Equality substitution remains a separate input.
 
+The source checker now supplies the slot bounds, body scope and three
+hypotheses for substitution. The weakening check reads the child's actual
+context and checks each of its three entries in the parent. Compare.assemble
+reduces structural checking to the two schema bases and a deduction for the
+two instances of one formula. That last matrix deduction is still required.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
