@@ -98,5 +98,6 @@ import TimeTravelZF.RenderSync
 import TimeTravelZF.WitnessRow
 import TimeTravelZF.FreshRow
 import TimeTravelZF.InstanceRow
+import TimeTravelZF.ReflexivityRow
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

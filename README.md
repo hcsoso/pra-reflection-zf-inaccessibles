@@ -918,6 +918,18 @@ on the instance read from the premise and closing the other branch by a
 clash after instantiation. Eight source constructors now share the scan.
 `TreeScan.AfterInstance` requires reflexivity, substitution and the axiom row.
 
+[ClosedUse](TimeTravelZF/ClosedUse.lean) checks the exact weakening cell
+for a fixed proof checked at depth zero. It requires the proof's singleton
+assumption in the current context and compares the entire lowered child
+address. [QuoteDiagonal](TimeTravelZF/QuoteDiagonal.lean) verifies that
+instantiating the quoted diagonal at i gives the rendered negative equality
+at i. [ReflexivityRow](TimeTravelZF/ReflexivityRow.lean) assembles the
+cut with that fixed proof and the instance and clash branches of rule 1.
+Nine structural rows now share the scan. Equality substitution and the
+axiom row remain. The game driver can enter a fixed proof at descendants.
+Replay must justify these steps even when the structural scan recognizes
+the entire address at its root.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
