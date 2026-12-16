@@ -338,7 +338,15 @@ match the widths of the pages named by the dots' stamps, including dots
 on frozen pages. [Drawing and copying](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealWidthStep.lean)
 preserve this check. [The seed and left reply](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealWidthEnd.lean)
 establish it initially and use it to identify the machine's actual shift
-with the saved page width. The denial call and global replay remain open.
+with the saved page width.
+
+[Transport of a denial](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPaid.lean)
+uses the credit of the paying dot independently of the saved pair.
+[The left branch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPaidLeft.lean)
+supplies this credit and bounds the rank of the denied matrix. Given
+the incoming entry, it produces the transported entry at the machine's
+shift. Supplying that entry during execution, invoking it on the saved
+argument and proving global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
