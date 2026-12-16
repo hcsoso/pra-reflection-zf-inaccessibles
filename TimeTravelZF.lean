@@ -217,6 +217,7 @@ import TimeTravelZF.TripAgreementProofTreeDepthLedgerAll
 import TimeTravelZF.TripAgreementProofTreeDepthLedgerChain
 import TimeTravelZF.TripAgreementProofTreeDepthLedgerCycle
 import TimeTravelZF.TripAgreementProofTreeDepthLedgerBind
+import TimeTravelZF.TripAgreementProofTreeDepthColorClosure
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

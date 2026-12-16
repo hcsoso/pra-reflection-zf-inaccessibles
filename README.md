@@ -63,6 +63,13 @@ The [binder calculations](TimeTravelZF/TripAgreementProofTreeDepthLedgerBind.lea
 identify the new subject at position zero and the old target at its
 shifted position.
 
+A point's birth time and roof flag must agree across equality edges.
+[Inverting the grid filter](TimeTravelZF/TripAgreementProofTreeDepthColorGrid.lean)
+recovers both bounds and the test on a selected pair.
+[Induction on the closure stages](TimeTravelZF/TripAgreementProofTreeDepthColorClosure.lean)
+then preserves agreement. The input edges still require a separate
+argument for each board operation.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
