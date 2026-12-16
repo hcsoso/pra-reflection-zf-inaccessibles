@@ -42,6 +42,11 @@ given the membership test and a matching labelled point.
 [Transport](TimeTravelZF/TripAgreementProofTreeDepthLedgerMove.lean)
 covers old points, copied points and restored points. The global
 proof must still supply the labels and membership test at every use.
+The [birth calculation](TimeTravelZF/TripAgreementProofTreeDepthLedgerNew.lean)
+locates the new bank and [every supplied row](TimeTravelZF/TripAgreementProofTreeDepthLedgerAll.lean).
+For an initial board with width m and clock t, row i appears at
+position m + i with label i at time t + i. Later births preserve
+the position and its label.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
