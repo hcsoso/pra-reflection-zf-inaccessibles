@@ -1763,8 +1763,17 @@ their evidence directly from this check. Object lifting acts on the
 whole denial before recovering the comparison on its body. Numerical
 lifting on quoted contexts preserves object comparisons by structural
 recursion on the quoted formula. Both steps preserve all old rows.
-Adding the new head requires the corresponding row condition. Paid
-copying and restoration of nested contexts remain open for allRows.
+Adding the new head requires the corresponding row condition.
+
+The archived tail retains its indices. Batch.saveRows, drawSaved,
+tripSaved and returnTail preserve its check through the page operations.
+Only the incoming argument is sent. Its rank pays for the copy in
+the clash, split and compatible instance cases. Batch.splice joins a
+saved coordinate to the copied argument through three edges in the
+new graph, including coincident intermediate vertices. Applying this
+to all formula occurrences and tracking ordinary receivers remain open.
+Batch.returnPage still requires the incoming row in the receiver's
+bindings and the saved check for the particular page.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves

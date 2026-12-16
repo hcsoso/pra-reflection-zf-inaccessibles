@@ -23,17 +23,17 @@ open Exit Reindex Lowering Placement Funding Annotation
 namespace Batch
 variable {ctx xs ann refs ms tag : Term n}
 
-def advance {s' log' : Term n}
+def advance {s' log' y' q' : Term n}
     (step : ∀ {Γ : List (Formula n)} {F X T R W M G : Term n},
       Proof Γ (caller N p s log F X T R W M G y q) →
-      Proof Γ (caller N p s' log' F X T R W M G y q))
+      Proof Γ (caller N p s' log' F X T R W M G y' q'))
     (old : Proof Δ (allRows N p s log y q ctx xs ann refs ms)) :
-    Proof Δ (allRows N p s' log' y q ctx xs ann refs ms) := by
+    Proof Δ (allRows N p s' log' y' q' ctx xs ann refs ms) := by
   have A := Proof.conjLeft old
   refine .conjIntro (Inputs.build (.conjLeft A) (.conjLeft (.conjRight A)) (.impIntro ?_))
     (.conjRight old)
   let i := Inputs.witness (Inputs.inspect testAt) (size ctx)
-    (bundle (baseAt N p s' log' y q) ctx xs ms)
+    (bundle (baseAt N p s' log' y' q') ctx xs ms)
   have h := take (atRow (PRA.under (inRange ctx i) A) assumeEq)
   refine give (.impIntro ?_)
   have h1 := Proof.impElim (PRA.under (Formula.eq (hd (Env.get ctx i)) (.numeral 8)) h) assumeEq
