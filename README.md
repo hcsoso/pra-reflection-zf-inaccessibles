@@ -1035,6 +1035,15 @@ specializes it to substitution, including repeated indices. Match.assemble
 now requires only the two schema base deductions for the structural scan.
 This still leaves replay and arithmetic reflection open.
 
+The family programs rename the translated formula before embedding it.
+The comparison program renames the original formula first. Pure.renameFormula
+proves that the two orders agree, using the pure formula tags on both
+sides and checking the atomic templates under their own binders.
+Transfer.transfer and Transfer.changeInput now verify the comparison
+calls with the hypotheses written by the Separation and Replacement
+families. Their surrounding contexts and the rest of the schema
+deductions remain to be checked.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
