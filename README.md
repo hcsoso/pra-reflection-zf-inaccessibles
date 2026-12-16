@@ -851,6 +851,14 @@ renderer commutes with negation. The cut proof obtains the two scoped
 premises from the input stack, including the guarded negative premise.
 The structural test alone does not certify widths or replay.
 
+The normalized row test checks the result of the actual lowering program
+while leaving source addresses on the stack. Rules 0, 9 and 10 have
+structural proofs for this test. Double negation lowers to cut and clash.
+Given proofs for all eleven rows, the two root deductions yield the
+normalized compiler address at the empty context for a refutation, or
+the singleton denial of the rendered conclusion for a general proof.
+Eight row proofs and separate width and replay arguments remain open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
