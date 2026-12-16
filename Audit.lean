@@ -1286,6 +1286,10 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Env.initialReads
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Env.sendFrozen
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Env.shiftedReturn
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.execute
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.block
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Return.execute
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Return.shifted
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.rawAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.joinAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.wrapper

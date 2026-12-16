@@ -1133,6 +1133,15 @@ dependencies frozen, reads the marker width at the shifted endpoint and
 shifts the incoming evidence by that width. These PRA equations still
 need a proof of the legality of the return.
 
+[Trip execution](TimeTravelZF/TripGuards.lean) gives a PRA deduction of
+the precise pasted state from successful lookups, companion tests, credit
+bounds and a graph equality. [Saved returns](TimeTravelZF/TripReturn.lean)
+specialize the deduction to the single move emitted by the actual call
+program. The return shares the repeated pair of lookups. The restored
+frame and dependencies stay fixed while the incoming evidence shifts by
+the marker width. Establishing these guards on every reachable call remains
+open.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
