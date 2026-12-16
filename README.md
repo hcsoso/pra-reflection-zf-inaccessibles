@@ -1483,8 +1483,19 @@ evaluates free slots in the current frame. Substitution commutes with
 extending the frame, including under further numerical quantifiers.
 For an existential equation, [labelledReturn](TimeTravelZF/LinkVaultLabel.lean)
 recovers the receiving frame check from agreement of these labels, even
-across different equations and frames. Establishing this agreement throughout
-the execution remains open.
+across different equations and frames.
+
+[Walk.run](TimeTravelZF/BookWalk.lean) computes the label from a formula
+code or opens a protected label at a supplied number. Its recursion decreases
+the remaining allowance exactly at numerical quantifiers. For each pair
+of quoted bodies, [returnBody](TimeTravelZF/BookWalkReturn.lean) transfers
+agreement from quantified formulas to the instantiated and reopened bodies.
+[onReturn](TimeTravelZF/LinkVaultCorrespondenceLift.lean) uses the actual
+history lookup and proves the receiving context passes its equation check.
+It also gives label agreement at the new head and at every lifted position
+of the saved context. This requires an agreeing link to the frozen frame,
+both input equation checks, the sending premise and the quoted contexts.
+Establishing these hypotheses throughout execution remains open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
