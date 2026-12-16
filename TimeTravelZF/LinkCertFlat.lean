@@ -14,14 +14,13 @@ variable {s N g h x y t a b c d i j r u v z k m p l w pc xs arg ctx f batch out 
 namespace Cert
 def flat (f : Term n) :=
   Formula.conj (.eq (hd f) (.numeral 9))
-    (.conj (Formula.eq (hd (fst (tl f))) (.numeral 9)).neg
-      (Formula.eq (hd (snd (tl f))) (.numeral 9)).neg)
+    (.conj (terminalTag (fst (tl f)))
+      (terminalTag (snd (tl f))))
 
 def nonPair (same : Proof Δ (compatible f h))
-    (ne : Proof Δ (Formula.eq (hd f) (.numeral 9)).neg) :
-    Proof Δ (Formula.eq (hd h) (.numeral 9)).neg :=
-  .impIntro (.impElim (PRA.under _ ne)
-    ((PRA.under _ (Proof.conjLeft (weak same))).eqTrans assumeEq))
+    (ne : Proof Δ (terminalTag f)) :
+    Proof Δ (terminalTag h) :=
+  terminalOf (Proof.conjLeft (weak same)) ne
 
 def transferred (a u j h x c : Term n) :=
   leafPair a u j (fst (tl h)) (snd (tl h)) x c

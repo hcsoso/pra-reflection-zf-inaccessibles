@@ -14,15 +14,6 @@ variable {s N g h x y t a b c d i j r u v z k m p l w pc xs arg ctx f batch out 
 namespace Cert
 namespace Vault
 variable {vault ident : Term n}
-def receiverShape (hit : Proof Δ (pointsTo log (size log) (tagTerm 10 f) t r)) :
-    Proof Δ (.eq (sourceF r) (tagTerm 10 (tl (sourceF r)))) := by
-  have e := (Proof.conjLeft (weak (Proof.conjRight (Proof.conjRight hit)))).symmEq.eqTrans (headEq _ _)
-  have live : Proof Δ (nonzeroTerm (sourceF r)) := by
-    refine .impIntro (.impElim (.succNotZero (.numeral 9)) ?_)
-    exact (PRA.under _ e.symmEq).eqTrans ((mapOne .leftCode
-      ((mapOne .pred assumeEq).eqTrans predZero)).eqTrans leftZero)
-  exact (PairRange.nonempty live).symmEq.eqTrans (mapTwo .nodeCode e (.refl _))
-
 /-- The receiving body can differ from the sending body. Shadowing
 ensures that older equal formulas cannot intercept this lookup. -/
 def reopenInstance (w b ctx xs l j h u v i m : Term n)

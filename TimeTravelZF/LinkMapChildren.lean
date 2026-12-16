@@ -39,7 +39,7 @@ def descend (ih : Proof Δ (below N p s y z j a d u v key other l log k (address
     (tag : Proof Δ (.eq (hd h) (.numeral 9))) :
     let table := prior a u j c h
     Proof Δ (pairFacts (world N p (result s a d u v j z)) (pair log k) h (sent j x)
-      (child c h table (lhs c) (lhs h)) (child c h table (rhs c) (rhs h))) := by
+      (child c h table (lhs c) (firstTarget h)) (child c h table (rhs c) (rhs h))) := by
   have limits := descent (Proof.conjLeft old) tag
   have F := exposePair ((Proof.conjLeft (weak same)).eqTrans tag)
   have H := exposePair tag
@@ -53,7 +53,9 @@ def descend (ih : Proof Δ (below N p s y z j a d u v key other l log k (address
     (extendBound parent (.conjLeft grades))
   have R := earlier ih (Proof.conjRight limits) call (Proof.conjRight data) (Proof.conjRight parts)
     (extendBound parent (.conjRight grades))
-  have A := replaceTree (readChild a u j (Proof.conjLeft limits))
+  have redirect := mapThree .readTable (.refl (address c h)) (.refl (prior a u j c h))
+    (mapTwo .pairCode (.refl (lhs c)) (targetPair tag))
+  have A := replaceTree (redirect.eqTrans (readChild a u j (Proof.conjLeft limits)))
     (relabel (.refl _) (Proof.conjLeft (Proof.conjRight sentEq)) L)
   have B := replaceTree (readChild a u j (Proof.conjRight limits))
     (relabel (.refl _) (Proof.conjRight (Proof.conjRight sentEq)) R)

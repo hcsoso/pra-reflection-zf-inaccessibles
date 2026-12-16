@@ -1381,8 +1381,7 @@ request and the new root. The guard stops recursion at a denial.
 and returns the pair. [Dispatch](TimeTravelZF/LinkVaultCases.lean) carries
 the strengthened state through cut, clash, unpack, split and four context
 restrictions. The other scanner branches and arithmetic cases are still
-premises. Recursive checks for binders and agreement of interpretations
-under changed frames remain open.
+premises. Agreement of interpretations under changed frames remains open.
 
 Why check the instance at its parent? Opcode 7 reads the positive
 formula there. Its child may close on an unrelated contradiction.
@@ -1394,12 +1393,22 @@ formula occurs further down the list. Slot zero reads the shifted
 object, successor slots read the previous objects, and the numerical
 environment is unchanged.
 
-Opcode 6 can now take a legal step from the current invariant.
-To recover that invariant, `Vault.State.finishWitness` still requires
-the lifted old context and a certificate for the body. The current
-tag-10 check inspects only the outer interface. The saved child in
-`envelope` belongs to the sending world. Transporting it through a
-return and proving its new type remain open.
+Which body should the receiver find inside the witness? The sender
+holds an instance at a specific object index. The receiver needs the
+body under a new binding. [Renaming](TimeTravelZF/LinkRenameInduction.lean)
+preserves the formula structure and grade by quantifier-free induction
+on the pair of the formula and the remaining allowance. This works for
+both lifting and instantiation. The comparison follows the body under
+every binder, so the saved link supplies the receiving body structure.
+
+[Witness transport](TimeTravelZF/LinkMapWitness.lean) copies the proof
+at the left child of the certificate and the whole body of the target
+formula. Both indices decrease. The tag-10 check requires that child to
+certify the evidence at the right of the physical object pair.
+`Vault.State.issue` stores the transported child, and
+`Vault.State.recoverWitness` recovers it after a draw. The remaining
+premise for opcode 6 is lifting all earlier assumptions and their
+certificates while keeping the physical input list unchanged.
 
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any

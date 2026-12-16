@@ -1,4 +1,5 @@
 import TimeTravelZF.LinkVaultClash
+import TimeTravelZF.LinkRenameShape
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -17,9 +18,22 @@ variable {key other : Term n}
 def address (c h : Term n) := pair c h
 def request (a u j : Term n) := pair a (pair u j)
 def child (c h table b d : Term n) := Term.ternary .readTable (address c h) table (address b d)
+def firstTarget (h : Term n) :=
+  Term.ternary .ifZero (.binary .sub (.numeral 10) (hd h)) (tl h) (lhs h)
+
+def targetPair (tag : Proof Δ (.eq (hd h) (.numeral 9))) :
+    Proof Δ (.eq (firstTarget h) (lhs h)) := by
+  have e := (mapTwo .sub (numeralSum 9 1).symmEq tag).eqTrans (cancelFirst _ _)
+  exact (mapThree .ifZero e (.refl _) (.refl _)).eqTrans (succBranch _ _ _)
+
+def targetBody (tag : Proof Δ (.eq (hd h) (.numeral 10))) :
+    Proof Δ (.eq (firstTarget h) (tl h)) :=
+  (mapThree .ifZero ((mapTwo .sub (.refl _) tag).eqTrans (diffSelf _)) (.refl _) (.refl _)).eqTrans
+    (zeroBranch _ _)
+
 def build (a u j c h table : Term n) :=
   node (header h (sent j (physical c)) (moved a u (note c)) (pointer c))
-    (child c h table (lhs c) (lhs h)) (child c h table (rhs c) (rhs h))
+    (child c h table (lhs c) (firstTarget h)) (child c h table (rhs c) (rhs h))
 
 def body : Term 6 := build (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5)
 def args (a u j c h table : Term n) : Fin 6 → Term n :=
@@ -28,7 +42,7 @@ def args (a u j c h table : Term n) : Fin 6 → Term n :=
 set_option maxHeartbeats 800000 in
 theorem substBody (a u j c h table : Term n) :
     body.subst (args a u j c h table) = build a u j c h table := by
-  simp only [body,args,build,node,header,sent,physical,moved,Annotation.encode,keyDot,markDot,
+  simp only [body,args,build,firstTarget,Term.numeral,Term.subst_zero,node,header,sent,physical,moved,Annotation.encode,keyDot,markDot,
     origin,keyData,markData,Annotation.page,Annotation.pivot,counter,Annotation.left,Annotation.frame,
     Annotation.deps,plus,copy,width,size,cap,credit,note,pointer,details,child,address,lhs,rhs,
     fst,snd,hd,tl,pair,Term.subst_ternary,Term.subst_binary,Term.subst_unary,Term.subst,Fin.cases_zero]

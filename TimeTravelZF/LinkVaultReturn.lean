@@ -37,7 +37,7 @@ def Returned.finish (old : Returned Δ driver p i g s x f ctx pc w y xs t a book
   ⟨⟨old.state,addHead old.tail head⟩,old.saved⟩
 
 def Returned.finishLeaf (old : Returned Δ driver p i g s x f ctx pc w y xs t a book log r refs kids vault)
-    (ne : Proof Δ (Formula.eq (hd f) (.numeral 9)).neg) :
+    (ne : Proof Δ (terminalTag f)) :
     State Δ driver p i g s x (push f ctx) pc w (push y xs) (push t a)
       book log (push r refs) (push (node (header f y t r) .zero .zero) kids) vault :=
   old.finish (Cert.leaf (firstRow old.state.run.state.checked.inputs) (firstRow old.state.run.active) ne)
@@ -60,11 +60,11 @@ def State.resume (old : State Δ driver p i g s (clashAddr f ctx) ctx pc w xs a 
 
 def sourceNotPair (old : State Δ driver p i g s (clashAddr f ctx) ctx pc w xs a book log refs kids vault)
     (en : Proof Δ (enabled clashRule Replace.scanner (clashAddr f ctx) ctx))
-    (ne : Proof Δ (Formula.eq (hd f) (.numeral 9)).neg) :
-    Proof Δ (Formula.eq (hd (sourceF (pick ctx refs (neg f)))) (.numeral 9)).neg := by
+    (ne : Proof Δ (terminalTag f)) :
+    Proof Δ (terminalTag (sourceF (pick ctx refs (neg f)))) := by
   have hit := Links.choose old.live.state.run.active (Proof.conjLeft (both en))
   have eq := Proof.conjLeft (weak (Proof.conjRight (Proof.conjRight hit)))
-  exact .impIntro (.impElim (PRA.under _ ne) ((PRA.under _ eq).eqTrans assumeEq))
+  exact terminalOf eq ne
 end Vault
 end Cert
 

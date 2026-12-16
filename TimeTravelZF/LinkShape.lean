@@ -11,15 +11,15 @@ namespace TreeScan.Travel.Inputs.Archive.Links
 open Script.Scan Anchor Lowering Exit Reindex Placement Funding Annotation
 variable {s N g h x y t a b c d i j r u v z k m p l w pc xs arg ctx f batch out past book log refs ann orig kids : Term n}
 
-/-- Preserve negations and both ordered conjunction components with their grades.
-Even the input zero produces a node so its tag can be read uniformly. -/
-def tagTest : Program 2 := equalP hdP (constNat 2 8)
+/-- Retain every logical child that renaming traverses. A negation or
+binder has one child whose grade is determined by the parent. -/
 def component (q : Program 1) : Program 2 :=
   pairCode.apply₂ (readChild q) (gradeCode.apply₁ (q.apply₁ (bodyP (.proj 0))))
-def pairBranch : Program 2 :=
-  ifOne (equalP hdP (constNat 2 9))
-    (pairCode.apply₂ (component .leftCode) (component .rightCode)) (constNat 2 0)
-def branchP : Program 2 := ifOne tagTest Denials.readArg pairBranch
+def branchP : Program 2 :=
+  ifLt hdP (constNat 2 8) (constNat 2 0)
+    (ifLt hdP (constNat 2 9) Denials.readArg
+      (ifLt hdP (constNat 2 10)
+        (pairCode.apply₂ (component .leftCode) (component .rightCode)) Denials.readArg))
 def shapeStep : Program 2 := nodeCode.apply₂ hdP branchP
 def shape (f : Term n) := Term.unary (course shapeStep) f
 def params (f : Term n) : Fin 2 → Term n :=
@@ -37,12 +37,12 @@ def headShape (f : Term n) : Proof Δ (.eq (hd (shape f)) (hd f)) :=
 def negShape (f : Term n) : Proof Δ (.eq (tl (shape (neg f))) (shape f)) := by
   let ys := params (neg f)
   have id : Proof Δ (.eq (.app (.proj 0) ys) (neg f)) := .equation (.proj 0 ys)
-  have yes := Orient.equalYes ((firstEq id).eqTrans (headEq _ _)) (numeralEquation ys 8)
+  have tag := (firstEq id).eqTrans (headEq _ _)
   have body := (moreEq id).eqTrans (tailEq _ _)
   have child := (ternaryComp .readTable _ (.proj 1) _ ys id (.equation (.proj 1 ys)) body).eqTrans
     (Unary.readBody shapeStep _ _)
   exact (mapOne .rightCode (mapOne .pred (openShape _))).eqTrans
-    ((tailEq _ _).eqTrans (Orient.selectYes yes child))
+    ((tailEq _ _).eqTrans (skipLt 8 0 _ tag (takeLt 8 _ tag child)))
 
 def compatible (f h : Term n) :=
   Formula.conj (.eq (shape f) (shape h)) (.eq (Denials.rank f) (Denials.rank h))

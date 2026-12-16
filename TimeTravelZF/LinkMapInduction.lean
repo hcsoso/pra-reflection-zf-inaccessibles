@@ -1,4 +1,4 @@
-import TimeTravelZF.LinkMapChildren
+import TimeTravelZF.LinkMapWitness
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -27,8 +27,10 @@ def establish (ih : Proof Δ (below N p s y z j a d u v key other l log k (addre
   have ann := Archive.retarget (weak same) (carryAnnotation call (Proof.conjLeft info) bound)
   have ptr := Links.carry a u same (Proof.conjLeft (Proof.conjRight info))
   refine .impIntro (replaceTree (equation a u j c h) (make
-    (.conjIntro ann (.conjIntro ptr (.impIntro ?_)))))
+    (.conjIntro ann (.conjIntro ptr (.conjIntro (.impIntro ?_) (.impIntro ?_))))))
   exact descend (PRA.under _ (PRA.under P ih)) (PRA.under _ call) (PRA.under _ old)
+    (PRA.under _ same) (PRA.under _ bound) assumeEq
+  exact descendBody (PRA.under _ (PRA.under P ih)) (PRA.under _ call) (PRA.under _ old)
     (PRA.under _ same) (PRA.under _ bound) assumeEq
 
 def next (ih : Proof Δ (below N p s y z j a d u v key other l log k i)) :

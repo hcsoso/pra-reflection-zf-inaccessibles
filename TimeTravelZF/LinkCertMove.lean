@@ -21,9 +21,16 @@ def atNode (ih : Proof Δ (below s t w z c)) (old : Proof Δ (valid s w f x c))
   have ltA := replaceBound eq.symmEq (.refl _) (leftSmaller _ _ _)
   have ltB := replaceBound eq.symmEq (.refl _) (rightSmaller _ _ _)
   have newFacts : Proof Δ (facts t z f x (note c) (pointer c) (lhs c) (rhs c)) := by
-    refine .conjIntro data (.conjIntro link (.impIntro ?_))
+    refine .conjIntro data (.conjIntro link (.conjIntro ?_ ?right))
+    case right =>
+      refine .impIntro ?_
+      let Q := Formula.eq (hd f) (.numeral 10)
+      have row := Proof.impElim (PRA.under Q (Proof.conjRight (Proof.conjRight (Proof.conjRight loc)))) assumeEq
+      have child := earlier (PRA.under Q ih) (PRA.under Q ltA) (Proof.conjRight row)
+      exact .conjIntro (.conjLeft row) child
+    refine .impIntro ?_
     let P := Formula.eq (hd f) (.numeral 9)
-    have all := Proof.impElim (PRA.under P (Proof.conjRight (Proof.conjRight loc))) assumeEq
+    have all := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight (Proof.conjRight loc)))) assumeEq
     have parts := Proof.conjRight all
     have rest := Proof.conjRight parts
     have values := Proof.conjRight rest

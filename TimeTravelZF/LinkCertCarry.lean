@@ -46,7 +46,7 @@ def sentLeaf (a u j h x c : Term n) :=
 def carryLeaf (call : Proof Δ (Denials.usable N p s y z j a d u v key other l))
     (old : Proof Δ (valid (world N p s) (pair log k) f x c))
     (bound : Proof Δ (Internal.lower (Denials.rank other) (Denials.rank f)))
-    (same : Proof Δ (compatible f h)) (ne : Proof Δ (Formula.eq (hd h) (.numeral 9)).neg) :
+    (same : Proof Δ (compatible f h)) (ne : Proof Δ (terminalTag h)) :
     Proof Δ (valid (world N p (result s a d u v j z)) (pair log k) h (sent j x)
       (sentLeaf a u j h x c)) := by
   have rows := read old

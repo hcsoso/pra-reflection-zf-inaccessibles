@@ -1,4 +1,4 @@
-import TimeTravelZF.LinkVaultBranches
+import TimeTravelZF.LinkVaultBody
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal

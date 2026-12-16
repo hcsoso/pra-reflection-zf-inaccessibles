@@ -21,11 +21,14 @@ def matchesAt (f x c : Term n) :=
 
 def localCheck (s w f x t r a b u v : Term n) :=
   Formula.conj (row Annotation.test s f x t) (.conj (row Links.test w f t r)
-    (.imp (.eq (hd f) (.numeral 9))
+    (.conj (.imp (.eq (hd f) (.numeral 9))
       (.conj (.eq x (evidencePair (fst (tl x)) (snd (tl x))))
         (.conj (matchesAt (fst (tl f)) (fst (tl x)) a)
           (.conj (matchesAt (snd (tl f)) (snd (tl x)) b)
-            (.conj (.eq u .one) (.eq v .one)))))))
+            (.conj (.eq u .one) (.eq v .one))))))
+      (.imp (.eq (hd f) (.numeral 10))
+        (.conj (.eq x (tagTerm 3 (pair (lhs x) (rhs x))))
+          (.conj (matchesAt (tl f) (rhs x) a) (.eq u .one))))))
 
 def schema : Formula 10 :=
   localCheck (.var 0) (.var 1) (.var 2) (.var 3) (.var 4)

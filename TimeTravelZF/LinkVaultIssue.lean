@@ -16,8 +16,7 @@ namespace Vault
 variable {vault ident : Term n}
 variable {driver : Program 4} {R : Formula n}
 
-/-- The instance is checked in the sending world. The tag-10 receiver
-currently checks only the outer interface. -/
+/-- The parent must supply the actual instance before the trip. -/
 def instanceInput (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
     (pos : Proof Δ (mem ctx (Exit.premise l)))
     (eq : Proof Δ (.eq (Exit.premise l) (Inst.result f b))) :
@@ -33,7 +32,9 @@ def instanceOutput (w b ctx xs l j : Term n) :
 
 def envelope (f x c : Term n) := node (Cert.header f x .zero .zero) c .zero
 
-def sealInstance (s log c x : Term n) (tag : Proof Δ (.eq (hd f) (.numeral 10))) :
+def sealInstance (tag : Proof Δ (.eq (hd f) (.numeral 10)))
+    (form : Proof Δ (.eq x (tagTerm 3 (pair a b))))
+    (child : Proof Δ (Cert.valid s (scope log) (tl f) b c)) :
     Proof Δ (Cert.valid s (scope log) f x (envelope f x c)) := by
   have miss : Proof Δ (Formula.eq (hd f) (.numeral 8)).neg :=
     .impIntro (.impElim (Anchor.distinct 10 8 (by decide))
@@ -43,9 +44,14 @@ def sealInstance (s log c x : Term n) (tag : Proof Δ (.eq (hd f) (.numeral 10))
     exact (mapOne .leftCode (mapOne .pred assumeEq)).eqTrans (headEq _ _)
   have link : Proof Δ (row Links.test (scope log) f .zero .zero) :=
     Links.encode (.impIntro (.absurd (.impElim (PRA.under _ miss) assumeEq)))
+  have data := (mapOne .rightCode (mapOne .pred form)).eqTrans (tailEq _ _)
+  have actual := ((mapOne .rightCode data).eqTrans (pairFields.right _ _)).symmEq
+  have rebuilt := form.eqTrans (mapTwo .nodeCode (.refl _)
+    ((PairRange.allPairs (tl x)).eqTrans data).symmEq)
   exact make (.conjIntro (Archive.other s x .zero no) (.conjIntro link
-    (.impIntro (.absurd (.impElim (Anchor.distinct 10 9 (by decide))
-      ((PRA.under _ tag.symmEq).eqTrans assumeEq))))))
+    (.conjIntro (.impIntro (.absurd (.impElim (Anchor.distinct 10 9 (by decide))
+      ((PRA.under _ tag.symmEq).eqTrans assumeEq))))
+      (.impIntro (PRA.under _ (.conjIntro rebuilt (relabel (.refl _) actual child)))))))
 
 def State.issue (old : State Δ driver p i g s (unaryCell 7 (pair f b) ctx l) ctx pc w xs a book log refs kids vault)
     (negative : Proof Δ (mem ctx (neg (tagTerm 10 f))))
@@ -54,9 +60,9 @@ def State.issue (old : State Δ driver p i g s (unaryCell 7 (pair f b) ctx l) ct
     let t := pick ctx a (neg (tagTerm 10 f))
     let r := pick ctx refs (neg (tagTerm 10 f))
     let y := sent (origin t) (instArg w b ctx xs l)
-    let c := envelope (sourceF r) y (pick ctx kids (Exit.premise l))
-    Proof Δ (Cert.valid (world ((source driver).budget p) p s) (scope log)
-      (Inst.result f b) (Exit.get ctx xs (Exit.premise l)) (pick ctx kids (Exit.premise l))) ×
+    let c := envelope (sourceF r) y (bodyTree t r (pick ctx kids (Exit.premise l)))
+    Proof Δ (Cert.valid (world ((source driver).budget p) p (returnsTo s t)) (scope log)
+      (tl (sourceF r)) (rhs y) (lhs c)) ×
     Proof Δ (.eq y (tagTerm 3 (pair (plus (.unary .succ (origin t)) (.binary objectAt w b))
       (sent (origin t) (Exit.get ctx xs (Exit.premise l)))))) ×
     State Δ driver p (.unary .succ i) (tripMoves g t) (returnsTo s t)
@@ -68,8 +74,13 @@ def State.issue (old : State Δ driver p i g s (unaryCell 7 (pair f b) ctx l) ct
   have key := Annotation.choose run.state.checked.inputs negative
   have link := Links.choose run.active negative
   have tag := (Proof.conjLeft (weak (Proof.conjRight (Proof.conjRight link)))).symmEq.eqTrans (headEq _ _)
-  exact ⟨instanceInput old pos eq, instanceOutput _ _ _ _ _ _, old.receive link
-    (readyInstance run.state.checked.state key) (sealInstance _ _ _ _ tag)⟩
+  have carried := sendBody (Proof.conjRight (Proof.conjRight key)) link (instanceInput old pos eq)
+  have out := instanceOutput (Δ := Δ) w b ctx xs l (origin (pick ctx a (neg (tagTerm 10 f))))
+  have body := (mapOne .rightCode ((mapOne .rightCode (mapOne .pred out)).eqTrans (tailEq _ _))).eqTrans
+    (pairFields.right _ _)
+  exact ⟨Transport.replaceTree ((mapOne .leftCode (tailEq _ _)).eqTrans (pairFields.left _ _))
+      (relabel (.refl _) body.symmEq carried), out, old.receive link
+    (readyInstance run.state.checked.state key) (sealInstance tag out carried)⟩
 
 def applyInstance (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
     (step : Next Δ driver p i R) :

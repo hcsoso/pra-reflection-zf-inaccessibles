@@ -42,8 +42,8 @@ def carryPair (call : Proof Δ (Denials.usable N p s y z j a d u v key other l))
     (old : Proof Δ (valid (world N p s) (pair log k) (joinF f h) x c))
     (bound : Proof Δ (Internal.lower (Denials.rank other) (Denials.rank (joinF f h))))
     (left : Proof Δ (compatible f f')) (right : Proof Δ (compatible h h'))
-    (noL : Proof Δ (Formula.eq (hd f') (.numeral 9)).neg)
-    (noR : Proof Δ (Formula.eq (hd h') (.numeral 9)).neg) :
+    (noL : Proof Δ (terminalTag f'))
+    (noR : Proof Δ (terminalTag h')) :
     Proof Δ (valid (world N p (result s a d u v j z)) (pair log k) (joinF f' h')
       (sent j x) (leafPair a u j f' h' x c)) := by
   have rows := childrenAt old

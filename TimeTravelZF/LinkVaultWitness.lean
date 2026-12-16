@@ -94,6 +94,19 @@ def State.finishWitness (old : State Δ driver p i g s x ctx pc w xs a book log 
   have links := Inputs.extend tail.links (Proof.conjLeft (Proof.conjRight info))
   exact ⟨⟨opened.1.finish rows links,addHead tail.certs head⟩,opened.2.1⟩
 
+def State.recoverWitness (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
+    (en : Proof Δ (enabled witnessRule Replace.scanner x ctx))
+    (tail : Lifted Δ ((source driver).budget p) p (board ((source driver).budget p) g s)
+      log ctx xs t u v) :
+    let d := argument x
+    let y := witnessValue ctx xs d
+    let c := lhs (pick ctx kids (tagTerm 10 d))
+    State Δ driver p (.unary .succ i) (moveList g s) (board ((source driver).budget p) g s)
+      (lhs x) (push d (imageOf Commute.targetLift ctx)) pc (Env.extended false w (lhs y))
+      (push (rhs y) xs) (push (note c) t) book log (push (pointer c) u) (push c v) vault := by
+  have data := Transport.openBody (old.witness en).2.2 (headEq _ _)
+  exact old.finishWitness en tail (relabel (tailEq _ _) (.refl _) (Proof.conjRight data))
+
 def State.witnessLegal (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault) :
     Proof Δ (.imp (enabled witnessRule Replace.scanner x ctx)
       ((source driver).data.legalAt p (.unary .succ i))) :=

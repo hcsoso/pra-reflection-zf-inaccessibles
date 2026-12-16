@@ -18,7 +18,7 @@ variable {driver : Program 4}
 
 def State.clashLeaf (old : State Δ driver p i g s (clashAddr f ctx) ctx pc w xs a book log refs kids vault)
     (en : Proof Δ (enabled clashRule Replace.scanner (clashAddr f ctx) ctx))
-    (form : Proof Δ (Formula.eq (hd f) (.numeral 9)).neg) :
+    (form : Proof Δ (terminalTag f)) :
     let t := pick ctx a (neg f)
     let r := pick ctx refs (neg f)
     let y := keyDot t

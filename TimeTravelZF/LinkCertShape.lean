@@ -19,8 +19,6 @@ def pairShape (f h : Term n) :
   let ys := Links.params (joinF f h)
   have e : Proof Δ (.eq (.app (.proj 0) ys) (joinF f h)) := .equation (.proj 0 ys)
   have tag := (firstEq e).eqTrans (headEq _ _)
-  have no := Orient.equalNo tag (numeralEquation ys 8) (Anchor.distinct 9 8 (by decide))
-  have yes := Orient.equalYes tag (numeralEquation ys 9)
   have data := (moreEq e).eqTrans (tailEq _ _)
   have A := (unaryComp .leftCode _ ys data).eqTrans (pairFields.left _ _)
   have B := (unaryComp .rightCode _ ys data).eqTrans (pairFields.right _ _)
@@ -31,7 +29,7 @@ def pairShape (f h : Term n) :
   have L := binaryComp .pairCode _ _ ys l (unaryComp gradeCode _ ys A)
   have R := binaryComp .pairCode _ _ ys r (unaryComp gradeCode _ ys B)
   exact (mapOne .rightCode (mapOne .pred (openShape _))).eqTrans ((tailEq _ _).eqTrans
-    (Orient.selectNo no (Orient.selectYes yes (binaryComp .pairCode _ _ ys L R))))
+    (skipLt 8 1 _ tag (skipLt 9 0 _ tag (takeLt 9 _ tag (binaryComp .pairCode _ _ ys L R)))))
 
 def unpackSignature (e : Proof Δ (.eq (signatureOf f) (signatureOf h))) :
     Proof Δ (compatible f h) :=
