@@ -650,6 +650,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.call_board
 #print axioms Aux.Replay.Numeric.eval_dispatchCode
 #print axioms Aux.Replay.Numeric.eval_invoke
+#print axioms Aux.Replay.Numeric.eval_gradeCode
+#print axioms Aux.Replay.Numeric.eval_scan
+#print axioms Aux.Replay.Numeric.eval_tableCode
+#print axioms Aux.Replay.Numeric.eval_treeBudget
+#print axioms Aux.Replay.Numeric.eval_skipLeft
+#print axioms Aux.Replay.Numeric.eval_bootTree
+#print axioms Aux.Replay.Numeric.local_tree
+#print axioms Aux.Replay.Numeric.tree_prefix
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

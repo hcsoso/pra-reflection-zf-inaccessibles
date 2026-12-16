@@ -496,8 +496,8 @@ conditions at the computed budget for accepted proofs.
 [ScheduleEquations](TimeTravelZF/ScheduleEquations.lean) gives open PRA
 proofs for the zero and successor equations of both recursions and for
 reading the move and appending it to the history. It remains to supply
-the two programs, a numerical budget and invariant, and PRA proofs of
-initial validity and preservation.
+the proof-code compiler, the remaining block operations, a numerical invariant
+and PRA proofs of initial validity and preservation.
 
 How does a saved denial resume execution? [EvidenceProgram](TimeTravelZF/EvidenceProgram.lean)
 shifts the live evidence by the marker's history length. A seal or a saved
@@ -507,8 +507,17 @@ prepends the shifted argument to the unchanged saved inputs and emits a trip.
 entry or reads the positive continuation from the site table. For each successful
 call followed by dispatch, `eval_invoke` verifies the numerical batch, control
 and resulting board. The theorem assumes the table is supplied in a common
-encoding of trees with contexts. It does not construct that table or verify
-the invariant in PRA.
+encoding of trees with contexts.
+
+Where does the table come from? [InstructionCode](TimeTravelZF/InstructionCode.lean)
+stores each instruction with its context and premise addresses.
+[SiteProgram](TimeTravelZF/SiteProgram.lean) scans a lowered tree address.
+It recovers the exact preorder table, the budget and the counter for the
+right premise of a cut. [TreeSchedule](TimeTravelZF/TreeSchedule.lean)
+initializes the control and supplies this table to the block program.
+Its finite-prefix theorem still assumes a compiler that produces the lowered
+address from a proof number and a correct implementation of each block.
+These are semantic Lean results. Internal PRA preservation remains open.
 
 ## Reuse and limits
 
