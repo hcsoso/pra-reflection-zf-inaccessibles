@@ -3,6 +3,12 @@
 This is a Lean 4 formalization in progress of Theorem 1.1 of *From draw and
 time-travel to arithmetic reflection for ZF*. The full theorem remains open here.
 
+[ReplayComplete](TimeTravelZF/ReplayComplete.lean) proves in Lean that
+every finite prefix of the strategy generated from an accepted ZF
+contradiction script is legal. All instruction cases are discharged.
+The numerical strategy code and the derivation of this result in PRA
+are still required.
+
 The first reduction uses a single primitive recursive schedule with a proof-code
 parameter. Its stopping instance should yield consistency and Π⁰₁ reflection over
 PRA. The second reduction uses arithmetic maximality on legal histories. For this
@@ -241,7 +247,7 @@ would have a representative in the same envelope.
 [Collection](TimeTravelZF/AuxCollection.lean) derives rules for choosing
 one collecting set and obtaining a witness for a later input from it.
 The auxiliary calculus includes equations (3) and (4) of the paper as
-raw axiom rules. Their implementation by game moves remains open.
+raw axiom rules. Their replay handlers are verified below.
 
 [Replacement](TimeTravelZF/InterpretedReplacement.lean) uses interpreted
 Separation on the collecting set. The test asks whether the candidate
@@ -453,13 +459,24 @@ The regularity entry instead checks that the saved pointer names the
 candidate. An overlap challenge supplies a strictly lower member, so
 the next refill is legal even if no padding draw is needed.
 
+[MinimumStack](TimeTravelZF/MinimumStack.lean) makes the earlier choices
+explicit. The single draw for k creates k + 2 roofs. On the page through
+roof j, the saved inputs consist of the original denial and the denials
+for every index below j. The next roof makes the pair for j available.
+[MinimumChoice](TimeTravelZF/MinimumChoice.lean) proves that a challenge
+supplies a strictly smaller i and a proof of P(i). Entry i + 1 in the
+saved list gives the required denial. This also excludes challenges at
+zero. The construction may duplicate saved evidence.
+
 [ReplayStages](TimeTravelZF/ReplayStages.lean) extracts the move at index
-i from the history after i + 1 blocks. With `Reg.remaining_minimum`,
-its prefix theorem still requires progress for numerical minimum
-and its special entry. Its rejection
-theorem also assumes an arithmetic implementation of the move stream.
-Both results concern Lean evaluation. Numerical implementation, proofs
-in PRA and the two reflection arguments remain open.
+i from the history after i + 1 blocks. [ReplayComplete](TimeTravelZF/ReplayComplete.lean)
+discharges the progress hypothesis for all 33 rules and special entries.
+`script_prefixes` starts from a checked script, while `finite_prefixes`
+uses its numerical contradiction predicate. `consistency_of_schedule`
+assumes stopping for this particular Lean strategy at its computed budget.
+`consistency_of_implementation` requires an arithmetic program implementing
+the stream before it can use the corresponding arithmetic stopping instance.
+These results concern Lean evaluation. Neither is an object-level PRA proof.
 
 ## Reuse and limits
 
