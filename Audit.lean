@@ -903,6 +903,12 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.builtEnd
 #print axioms Aux.Replay.Numeric.Internal.Script.compiledTop
 #print axioms Aux.Replay.Numeric.Internal.Script.compiledNode
+#print axioms Aux.Replay.Numeric.Internal.Script.Certification.earlier
+#print axioms Aux.Replay.Numeric.Internal.Script.Certification.inductionProof
+#print axioms Aux.Replay.Numeric.Internal.Script.Certification.certifiedAt
+#print axioms Aux.Replay.Numeric.Internal.Script.Certification.certifiedAssembly
+#print axioms Aux.Replay.Numeric.Internal.Script.sourceAssembly
+#print axioms Aux.Replay.Numeric.Internal.Script.proofAssembly
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

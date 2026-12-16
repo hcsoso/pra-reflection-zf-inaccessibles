@@ -767,6 +767,12 @@ and applies the compiler's combining program on active steps. At index zero
 its top is the compiler output. This accounts for the order of operations.
 Certification of the addresses produced by each rule remains open.
 
+`ReverseInduction` allows a second combining program to retain information
+erased by the executable compiler. The two stacks advance on exactly the
+same frames. For either ZF checker, a PRA induction reduces certification of
+the assembled stacks to an empty case and a single active rule deduction.
+These obligations (`Script.Certification.Rules`) are explicit hypotheses.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
