@@ -1577,6 +1577,15 @@ archive, a matching reference and live denial evidence. These are conditional
 PRA constructions. The test still needs its graph and history proof, and
 ordinary saved contexts still require the earlier proof-address certificates.
 
+[Trigger page evidence](TimeTravelZF/LinkVaultSpecialSupportReturn.lean)
+separates the page archived at tick k + 2 from the later marked page.
+Both insertion records and the collection record recover the first page
+and all three live dots after a return. The collection page contains the
+[edge to the preceding roof](TimeTravelZF/LinkVaultSpecialSupportEdge.lean)
+from each earlier parameter. A starting budget of at least three suffices
+for two units on that page. Integrating this evidence into the row checks,
+including the ledger label, scoped formula and parameter bounds, remains open.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
