@@ -295,6 +295,13 @@ has the insertion label and flag zero. This check authenticates the
 reference. The validity of the proof stored in each record and preservation
 of the new check throughout replay remain separate obligations.
 
+[Preservation on a growing board](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealStay.lean)
+is a PRA induction over all smaller proof codes. It uses preservation of
+point slots and physical equalities, extension of the label and record lists,
+and a nondecreasing cutoff. [Return and comparison](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealReceive.lean)
+handle the individual membership test on the pasted board. Recursive
+transport through the return path remains open.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
