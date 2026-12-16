@@ -84,5 +84,6 @@ import TimeTravelZF.ConstructorRows
 import TimeTravelZF.StockDeductions
 import TimeTravelZF.SourceCoverage
 import TimeTravelZF.SourceDeductions
+import TimeTravelZF.TreeCourse
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

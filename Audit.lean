@@ -978,6 +978,11 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Stock.checkedElim
 #print axioms Aux.Replay.Numeric.Internal.Stock.allLeaf
 #print axioms Aux.Replay.Numeric.Internal.Stock.sourceDeductions
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.leftRead
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.rightRead
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.empty
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.unfoldNode
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.cell
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

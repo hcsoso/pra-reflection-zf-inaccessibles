@@ -825,6 +825,10 @@ library leaf. The Lean theorem `sourceDeductions` supplies a closed PRA
 deduction of recognition for each arithmetic leaf in the lowered output.
 Uniform construction of the entire replay proof remains open.
 
+The bottom-up address scan reads both child results from a single
+course-of-values table. PRA proves its equations on zero and every
+nonempty cell, including repeated and missing children.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
