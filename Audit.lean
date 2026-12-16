@@ -507,6 +507,16 @@ open TimeTravelZF
 #print axioms Aux.Replay.stages
 #print axioms Aux.Replay.allPrefixes
 #print axioms Aux.Replay.reject_if
+#print axioms Game.coherent_run
+#print axioms Aux.Replay.Tagged.agrees
+#print axioms Aux.Replay.Tagged.notRoof
+#print axioms Aux.Replay.Chain.earlier
+#print axioms Aux.Replay.Payload.liveTag
+#print axioms Aux.Replay.Valid.memberRow
+#print axioms Aux.Replay.smaller_correct
+#print axioms Aux.Replay.bankRead
+#print axioms Aux.Replay.lowerRead
+#print axioms Aux.Replay.row_correct
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

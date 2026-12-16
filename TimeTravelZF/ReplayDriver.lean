@@ -1,4 +1,4 @@
-import TimeTravelZF.GraphCall
+import TimeTravelZF.RowCall
 import TimeTravelZF.Prefixes
 
 /-! One-step driver for all logical, graph and numerical instructions.
@@ -8,7 +8,7 @@ namespace TimeTravelZF.Aux.Replay
 open Game Arithmetic Arithmetic.Stopping Coding
 
 inductive Route where
-  | logic | graph | numeric | other
+  | logic | graph | numeric | row | other
 
 def route : Tree → Route
   | .clash .. | .keep .. | .cut .. | .unpack .. | .split .. | .doubleNeg ..
@@ -17,6 +17,7 @@ def route : Tree → Route
   | .eqCoord .. => .graph
   | .calculate .. | .nonzero .. | .rowEq .. | .predCases .. | .makeGap .. | .readGap .. =>
     .numeric
+  | .bankMember .. | .rowDown .. | .rowUp .. => .row
   | _ => .other
 
 def direct (P : List Site) (N : Nat) (s : State) (moves : List Move)
@@ -25,6 +26,7 @@ def direct (P : List Site) (N : Nat) (s : State) (moves : List Move)
   | .logic => logical P N s moves t Γ w xs pc
   | .graph => (graphCall N s Γ xs t).bind (dispatch P)
   | .numeric => (numericCall N s Γ xs w t).bind (dispatch P)
+  | .row => (rowCall N s Γ xs w t).bind (dispatch P)
   | .other => none
 
 variable {P : List Site} {test : EntryTest} {N pc : Nat} {L : Ledger} {moves : List Move}
@@ -46,6 +48,11 @@ theorem direct_progress (p : ProgramOK P N) (ok : run N (seed N) moves = some s)
   | numeric =>
     have leaf : ArithmeticLeaf t := by cases t <;> simp [route] at e <;> trivial
     obtain ⟨c,exec,d⟩ := numeric_correct ok h leaf
+    simp only [exec,Option.bind]
+    exact dispatch_progress p d
+  | row =>
+    have leaf : RowLeaf t := by cases t <;> simp [route] at e <;> trivial
+    obtain ⟨c,exec,d⟩ := row_correct ok h leaf
     simp only [exec,Option.bind]
     exact dispatch_progress p d
   | other => exact (handled e).elim

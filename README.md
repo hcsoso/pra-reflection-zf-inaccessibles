@@ -403,11 +403,15 @@ with a padding draw. [LowerLogic](TimeTravelZF/LowerLogic.lean) converts
 negative logical rules into cuts and terminal calls. The compiler
 recomputes addresses, heights and cut grades on the transformed tree.
 [ReplayDriver](TimeTravelZF/ReplayDriver.lean) proves one-move progress
-for the logical rules, seven graph rules and six arithmetic rules.
+for the logical rules, seven graph rules, six arithmetic rules and
+three [row and bank rules](TimeTravelZF/RowCall.lean). An immutable bit
+per birth distinguishes roofs from inserts across all archived pages.
+This excludes roof certificates at bank and row points. Inspecting
+the history of the marker excludes sealed inserts at those points.
 
 [ReplayStages](TimeTravelZF/ReplayStages.lean) extracts the move at index
 i from the history after i + 1 blocks. Its prefix theorem assumes progress
-for the ten remaining tree rules and special entries. Its rejection
+for the seven remaining tree rules and special entries. Its rejection
 theorem also assumes an arithmetic implementation of the move stream.
 Both results concern Lean evaluation. Numerical implementation, proofs
 in PRA and the two reflection arguments remain open.
