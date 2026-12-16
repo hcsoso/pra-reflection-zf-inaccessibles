@@ -22,7 +22,11 @@ credit to resume execution. This result requires a successful landing
 and a nonzero destination. The [clash and pair](TimeTravelZF/TripAgreementProofTreeDepthArrive.lean)
 and [two instantiation rules](TimeTravelZF/TripAgreementProofTreeDepthInstances.lean)
 now supply such landings from validated library paths. The object
-case also uses the depth bound. Zero destinations have separate instructions.
+case also uses the depth bound. [Unpacking and witness introduction](TimeTravelZF/TripAgreementProofTreeDepthUnary.lean)
+preserve the same invariant. The [logical dispatch theorem](TimeTravelZF/TripAgreementProofTreeDepthLogical.lean)
+combines these rules. Its one-step legality corollary still requires
+the source scanner and nonlogical leaves. Continuing after a zero
+destination also requires the special instruction proof.
 
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the

@@ -1,4 +1,4 @@
-import TimeTravelZF.TripAgreementProofTreeDepthResume
+import TimeTravelZF.TripAgreementProofTreeDepthWeaken
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -34,12 +34,13 @@ structure Arrival (Δ : List (Formula n)) (driver : Program 4) (gate : Program 1
   back : Store.landingAt Δ driver gate p i g s log stack trees ctx ann refs cs f arg c
   sites : Proof Δ (Depth.sites gate log)
   past : Proof Δ (origins log)
-  ordinary : Proof Δ (nonzeroTerm (Annotation.left (pick ctx ann (neg f)))) →
+  ordinary :
+    let nz := nonzeroTerm (Annotation.left (pick ctx ann (neg f)))
     let out := Term.binary Path.Copy.applyCode (pick ctx cs (neg f)) c
     let t := pick ctx ann (neg f)
     let r := pick ctx refs (neg f)
     let z := pointer out
-    Running Δ driver gate p (.unary .succ i) (Mixed.traceFor g t) (Mixed.boardFor s t)
+    Running (nz :: Δ) driver gate p (.unary .succ i) (Mixed.traceFor g t) (Mixed.boardFor s t)
       (Annotation.left t) (push (sourceF r) (Links.context r)) (.unary .succ (counter t))
       (Mixed.frameFor t) (shifted arg (origin t) (Annotation.deps t)) log stack trees
       (push (noteAt z) (notes r)) (push (refAt z) (children r))
@@ -50,7 +51,8 @@ def Running.arrive {arg : Term n}
     (denied : Proof Δ (mem ctx (neg f)))
     (back : Store.landingAt Δ driver gate p i g s log stack trees ctx ann refs cs f arg c) :
     Arrival Δ driver gate p i g s log stack trees ctx ann refs cs f arg c :=
-  ⟨back,old.sites,old.past,fun nz => old.resume denied back nz⟩
+  ⟨back,old.sites,old.past,
+    (old.weaken _).resume (PRA.under _ denied) (liftLanding _ back) (branchAssumption _)⟩
 
 def Running.quotedClash (A : F) (h : Reach (startAt idx) path ⟨.clash A,o,m,Γ⟩)
     (ok : (Tree.clash A).check o m Γ = true)
