@@ -1300,6 +1300,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Located.carry
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Reserve.carry
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Reserve.afterTrip
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Grid.gridMem
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Grid.selected
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Grid.indexMem
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Grid.through
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Grid.reflexive
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Grid.resultRefl
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Grid.copiedRefl
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Grid.shiftedCall
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.rawAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.joinAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.wrapper

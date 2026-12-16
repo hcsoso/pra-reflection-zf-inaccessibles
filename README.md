@@ -1153,6 +1153,13 @@ trip has enough credit. It derives the shifted return given a positive
 reserve and reflexivity at the new key. The proof still needs that graph
 fact and the initial construction of the reserve.
 
+[Graph reflexivity](TimeTravelZF/GraphReflexive.lean) now supplies the
+graph fact. The numerical grid lists every in-range pair. Filtering keeps
+each diagonal pair and each subsequent closure round retains it.
+[Shifted calls](TimeTravelZF/GraphPosition.lean) derive the position
+bound from the old key lookup, so the saved return after a trip requires
+only the reserve and credit bounds. The initial reserve remains to be built.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a

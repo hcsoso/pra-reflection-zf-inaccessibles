@@ -124,6 +124,7 @@ import TimeTravelZF.ReplaceComplete
 import TimeTravelZF.TotalCall
 import TimeTravelZF.TripReturn
 import TimeTravelZF.TripReserve
+import TimeTravelZF.GraphPosition
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
