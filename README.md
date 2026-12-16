@@ -1505,7 +1505,24 @@ recover the link from the archive and preserve the check across the return.
 [returned](TimeTravelZF/LinkVaultGuardReturn.lean) proves the equation check,
 the lifted tail links and the head label equality for a quoted numerical opening.
 An exposed certificate child supplies its own annotation and reference.
-Establishing the child's link and preserving every transition remain open.
+The [parallel tree](TimeTravelZF/LinkVaultShadow.lean) stores one numerical
+label per certificate node. A recursive test checks a negative node against
+its own annotation and pointer. It checks each conjunct separately and opens
+a numerical body using the witness in the physical certificate. The
+[exposure proof](TimeTravelZF/LinkVaultShadowExpose.lean) recovers the
+child's equation and reference checks for a quoted formula.
+
+[One PRA induction](TimeTravelZF/LinkVaultShadowRouteProof.lean) preserves
+the label tree through both retyping and transport, assuming structural
+validity, a compatible target and the original numerical check.
+[Tracked](TimeTravelZF/LinkVaultShadowTracked.lean) keeps the trees aligned
+with the current and archived certificate lists. The checked steps include
+quoted cuts, restriction, conjunction elimination, both witness openings,
+[quoted clashes](TimeTravelZF/LinkVaultShadowClash.lean) and
+[both instance calls](TimeTravelZF/LinkVaultShadowCall.lean). The calls
+require the sender's quotation and premise, and recover the target label
+from the archive. Clash still requires both quotations. This leaves the
+dynamic scanner, remaining transitions and uniform progress proof open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
