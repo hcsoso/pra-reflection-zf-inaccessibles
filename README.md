@@ -1416,8 +1416,17 @@ and saved reference. Each old certificate supplies its own formula.
 [The list proof](TimeTravelZF/LinkLiftRows.lean) checks the result at
 each in-range position, so duplicate formulas keep their own inputs.
 `Vault.State.openWitness` now supplies the whole successor state to
-the dispatcher. The remaining cases include the fresh leaf, arithmetic
-and the set-theoretic rows.
+the dispatcher.
+
+What if the machine draws before returning? `Vault.State.receiveAfter`
+uses the ledger and saved certificate lists on the board reached by
+those draws. [The fresh leaf](TimeTravelZF/LinkVaultBank.lean) performs
+two draws and supplies a witness with a bank certificate. [The common
+roof](TimeTravelZF/LinkVaultCommon.lean) performs one draw and supplies
+a witness with a roof certificate and two ordered path certificates.
+The proof checks the nested structure of this evidence. Its interpretation
+in the graph is a separate obligation. Arithmetic, equality and other
+set-theoretic branches still remain.
 
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any

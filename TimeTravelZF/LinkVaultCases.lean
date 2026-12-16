@@ -1,4 +1,4 @@
-import TimeTravelZF.LinkVaultLift
+import TimeTravelZF.LinkVaultCommon
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -17,7 +17,7 @@ variable {vault ident : Term n}
 variable {driver : Program 4} {R : Formula n}
 
 def pending {q : Program 3} : Replace.Branch q → Prop
-  | .cut | .clash | .keep .. | .single | .freshKeep | .inserted | .unpack | .split | .inst | .witness => False
+  | .cut | .clash | .keep .. | .single | .freshKeep | .inserted | .unpack | .split | .inst | .witness | .freshLeaf | .roof => False
   | _ => True
 
 def Residual (Δ : List (Formula n)) (driver : Program 4)
@@ -48,7 +48,7 @@ def route (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vaul
   | .inserted => exact applyInserted old step
   | .witness => exact applyWitness old step
   | .freshKeep => exact applyFreshKeep old step
-  | .freshLeaf => exact remaining old rest .freshLeaf trivial
+  | .freshLeaf => exact applyBank old step
   | .inst => exact applyInstance old step
   | .diagonal => exact remaining old rest .diagonal trivial
   | .axiomLeaf j lt => exact remaining old rest (.axiomLeaf j lt) trivial
@@ -57,7 +57,7 @@ def route (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vaul
   | .congrMem => exact remaining old rest .congrMem trivial
   | .trans => exact remaining old rest .trans trivial
   | .edge => exact remaining old rest .edge trivial
-  | .roof => exact remaining old rest .roof trivial
+  | .roof => exact applyCommon old step
   | .insert => exact remaining old rest .insert trivial
   | .collection => exact remaining old rest .collection trivial
   | .raw => exact remaining old rest .raw trivial
