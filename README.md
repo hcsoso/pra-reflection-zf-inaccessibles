@@ -857,7 +857,10 @@ structural proofs for this test. Double negation lowers to cut and clash.
 Given proofs for all eleven rows, the two root deductions yield the
 normalized compiler address at the empty context for a refutation, or
 the singleton denial of the rendered conclusion for a general proof.
-Eight row proofs and separate width and replay arguments remain open.
+Rule 5 also has a normalized structural proof. The source arity
+calculation supplies the scope of both conjuncts. Rendering commutes
+with conjunction, and the child receives both formulas in order.
+Seven row proofs and separate width and replay arguments remain open.
 
 ## Reuse and limits
 
