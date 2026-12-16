@@ -1044,6 +1044,13 @@ calls with the hypotheses written by the Separation and Replacement
 families. Their surrounding contexts and the rest of the schema
 deductions remain to be checked.
 
+[FusionDescent](TimeTravelZF/FusionDescent.lean) constructs PRA deductions
+composing two source renamings on a scoped formula from a proof of their
+action on individual slots. The second traversal may start under extra
+binders. [FusionSelection](TimeTravelZF/FusionSelection.lean) applies this
+to lifting, opening and composing the selections used by Separation.
+These identities still need to be connected to the schema programs.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
