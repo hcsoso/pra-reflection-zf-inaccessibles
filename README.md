@@ -1284,6 +1284,19 @@ the resulting board. It assumes the earlier selected occurrence and
 a positive input. The uniform proof still needs a numerical invariant
 covering all paired context and evidence entries.
 
+[Input checks](TimeTravelZF/CheckRun.lean) scan the context, physical
+inputs and annotations together. The lengths must agree. A nonzero
+[scan result](TimeTravelZF/CheckWitness.lean) identifies a failing
+index plus one. Each [row test](TimeTravelZF/CheckFormula.lean) can
+compile a quantifier-free formula into a primitive recursive program
+with PRA proofs of both directions. The current instance checks
+top-level negations against saved denials. Context restriction uses
+the same first match for physical inputs and annotations. A cut adds
+an annotation and preserves the older checks. Clash derives the call
+from the two membership premises. Its output has a funded, positioned
+continuation. Reconstructing the input check for that continuation
+requires further evidence about frozen dependencies and the argument.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
