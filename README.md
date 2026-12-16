@@ -34,6 +34,15 @@ evidence must be below the value of the supplied number term.
 The check of the first conjunct forces this inequality even before
 the return. Proving it for every reachable row read remains open.
 
+The [membership test](TimeTravelZF/TripAgreementProofTreeDepthLedgerEdge.lean)
+uses the target point's roof flag and the label at its birth time.
+A [row or bank read](TimeTravelZF/TripAgreementProofTreeDepthLedgerRead.lean)
+recovers the list tag, and a row read also recovers the strict bound,
+given the membership test and a matching labelled point.
+[Transport](TimeTravelZF/TripAgreementProofTreeDepthLedgerMove.lean)
+covers old points, copied points and restored points. The global
+proof must still supply the labels and membership test at every use.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
