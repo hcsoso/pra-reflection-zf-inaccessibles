@@ -49,11 +49,22 @@ def paired (ih : Proof Δ (below op k (pair f r))) (fit : Proof Δ (Internal.low
 def quantified (ih : Proof Δ (below op k (pair f r))) (fit : Proof Δ (Internal.lower r f))
     (hi : Proof Δ (Internal.lower (hd f) (.numeral 10))) :
     Proof Δ (compatible f (Rename.Target.entry op f r k)) := by
-  have eq := expose hi
-  have room := replaceBound (.refl _) eq fit
-  have lt := bodySmaller (Δ := Δ) (hd f) (tl f)
-  have child := earlier (recode eq ih) (underBinder room lt) (prevAllowance (extendBound room lt))
-  exact redirect eq (Links.join (bind hi child) (formulaEq (renamedBinder op _ _ k hi room).symmEq))
+  refine casesOf (P := Internal.lower (.numeral 10) (hd f)) (Q := upper (.numeral 10) (hd f))
+    (Internal.compare _ _) ?_ ?_
+  · have tag := PairRange.antisymm (PRA.under (Internal.lower (.numeral 10) (hd f)) hi) assumeEq
+    have eq := (expose (PRA.under _ hi)).eqTrans (mapTwo .nodeCode tag (.refl _))
+    have room := replaceBound (.refl _) eq (PRA.under _ fit)
+    have lt := bodySmaller (Δ := Internal.lower (.numeral 10) (hd f) :: Δ) (.numeral 10) (tl f)
+    have child := earlier (recode eq (PRA.under _ ih)) (underBinder room lt) (prevAllowance (extendBound room lt))
+    exact redirect eq (Links.join (bind (withinSelf (.numeral 10)) child)
+      (formulaEq (Rename.Target.atExists op _ _ k room).symmEq))
+  · have eq := expose (PRA.under (upper (.numeral 10) (hd f)) hi)
+    have room := replaceBound (.refl _) eq (PRA.under _ fit)
+    have lt := bodySmaller (Δ := upper (.numeral 10) (hd f) :: Δ) (hd f) (tl f)
+    have child := earlier (recode eq (PRA.under _ ih)) (sameLevel room lt)
+      (extendBound room (extendBound lt (withinNext (withinSelf _))))
+    exact redirect eq (Links.join (bind (PRA.under _ hi) child)
+      (formulaEq (renamedBinder op _ _ k (PairRange.strictBound assumeEq) room).symmEq))
 end Signature
 
 end TreeScan.Travel.Inputs.Archive.Links

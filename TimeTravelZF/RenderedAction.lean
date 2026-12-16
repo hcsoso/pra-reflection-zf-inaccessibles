@@ -11,17 +11,21 @@ namespace TreeScan.Rename.Target
 open Script.Scan
 
 /-- Object renaming on the translated formulas and on prec, roof and
-bank atoms. In the auxiliary language tag 2 carries two object slots. -/
+bank atoms. Tag 2 carries two object slots. In mixed formulas, only the
+right field of a row is an object. Only tag 10 binds an object. -/
 def step (s : Program 2) : Program 3 :=
   let l := leftCode.apply₁ body
   let r := rightCode.apply₁ body
   nodeCode.apply₂ tag
     (ifLt tag (constNat 3 3) (pairCode.apply₂ (actP s l) (actP s r))
-      (ifLt tag (constNat 3 8) (actP s body)
+      (ifLt tag (constNat 3 8)
+        (ifLt tag (constNat 3 5) (actP s body)
+          (ifLt tag (constNat 3 6) (pairCode.apply₂ l (actP s r)) body))
         (ifLt tag (constNat 3 9) (readAt body remaining)
           (ifLt tag (constNat 3 10)
             (pairCode.apply₂ (readAt l remaining) (readAt r remaining))
-            (readAt body (pred.apply₁ remaining))))))
+            (ifLt tag (constNat 3 11) (readAt body (pred.apply₁ remaining))
+              (readAt body remaining))))))
 
 def entry (s : Program 2) (a r k : Term n) :=
   Term.binary (paramCourse (step s)) (key a r) k
@@ -137,7 +141,7 @@ def atExists (s : Program 2) (a r k : Term n) (fit : Proof Δ (Internal.lower r 
   have out := read (payload s 10 a r k) v (underBinder fit (bodySmaller _ _))
   refine (courseEquation (step s) (key (tagTerm 10 a) r) k).eqTrans ?_
   unfold step
-  exact binaryComp .nodeCode _ _ xs t (skipLt 3 7 _ t (skipLt 8 2 _ t (skipLt 9 1 _ t (skipLt 10 0 _ t out))))
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 7 _ t (skipLt 8 2 _ t (skipLt 9 1 _ t (skipLt 10 0 _ t (takeLt 10 _ t out)))))
 
 def atRoof (s : Program 2) (a r k : Term n) :
     Proof Δ (.eq (entry s (tagTerm 3 a) r k) (tagTerm 3 (act s k r a))) := by
@@ -146,10 +150,12 @@ def atRoof (s : Program 2) (a r k : Term n) :
   have out := actEq (payload (Δ := Δ) s 3 a r k)
   have pos := (binaryComp .sub _ _ xs (numeralEquation xs 8) t).eqTrans
     ((mapTwo .sub (numeralSum 3 5).symmEq (.refl _)).eqTrans (cancelFirst _ _))
+  have low := (binaryComp .sub _ _ xs (numeralEquation xs 5) t).eqTrans
+    ((mapTwo .sub (numeralSum 3 2).symmEq (.refl _)).eqTrans (cancelFirst _ _))
   refine (courseEquation (step s) (key (tagTerm 3 a) r) k).eqTrans ?_
   unfold step
   exact binaryComp .nodeCode _ _ xs t (skipLt 3 0 _ t
-    (takeSucc _ _ _ xs (i := .numeral 4) pos out))
+    (takeSucc _ _ _ xs (i := .numeral 4) pos (takeSucc _ _ _ xs (i := .one) low out)))
 
 def atBank (s : Program 2) (a r k : Term n) :
     Proof Δ (.eq (entry s (tagTerm 4 a) r k) (tagTerm 4 (act s k r a))) := by
@@ -161,7 +167,44 @@ def atBank (s : Program 2) (a r k : Term n) :
   refine (courseEquation (step s) (key (tagTerm 4 a) r) k).eqTrans ?_
   unfold step
   exact binaryComp .nodeCode _ _ xs t (skipLt 3 1 _ t
-    (takeSucc _ _ _ xs (i := .numeral 3) pos out))
+    (takeSucc _ _ _ xs (i := .numeral 3) pos (takeLt 4 _ t out)))
+
+def atRow (s : Program 2) (x y r k : Term n) :
+    Proof Δ (.eq (entry s (joinCode 5 x y) r k) (joinCode 5 x (act s k r y))) := by
+  let xs := args s (joinCode 5 x y) r k
+  have t := top (Δ := Δ) s 5 (.binary .pairCode x y) r k
+  have p := payload (Δ := Δ) s 5 (.binary .pairCode x y) r k
+  have l := (unaryComp .leftCode _ xs p).eqTrans (pairFields.left x y)
+  have u := actEq ((unaryComp .rightCode _ xs p).eqTrans (pairFields.right x y))
+  have out := binaryComp .pairCode _ _ xs l u
+  have pos := (binaryComp .sub _ _ xs (numeralEquation xs 8) t).eqTrans
+    ((mapTwo .sub (numeralSum 5 3).symmEq (.refl _)).eqTrans (cancelFirst _ _))
+  refine (courseEquation (step s) (key (joinCode 5 x y) r) k).eqTrans ?_
+  unfold step
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 2 _ t
+    (takeSucc _ _ _ xs (i := .numeral 2) pos (skipLt 5 0 _ t (takeLt 5 _ t out))))
+
+def atNumEq (s : Program 2) (a r k : Term n) :
+    Proof Δ (.eq (entry s (tagTerm 6 a) r k) (tagTerm 6 a)) := by
+  let xs := args s (tagTerm 6 a) r k
+  have t := top (Δ := Δ) s 6 a r k
+  have out := payload (Δ := Δ) s 6 a r k
+  have pos := (binaryComp .sub _ _ xs (numeralEquation xs 8) t).eqTrans
+    ((mapTwo .sub (numeralSum 6 2).symmEq (.refl _)).eqTrans (cancelFirst _ _))
+  refine (courseEquation (step s) (key (tagTerm 6 a) r) k).eqTrans ?_
+  unfold step
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 3 _ t
+    (takeSucc _ _ _ xs (i := .one) pos (skipLt 5 1 _ t (skipLt 6 0 _ t out))))
+
+def atLt (s : Program 2) (a r k : Term n) :
+    Proof Δ (.eq (entry s (tagTerm 7 a) r k) (tagTerm 7 a)) := by
+  let xs := args s (tagTerm 7 a) r k
+  have t := top (Δ := Δ) s 7 a r k
+  have out := payload (Δ := Δ) s 7 a r k
+  refine (courseEquation (step s) (key (tagTerm 7 a) r) k).eqTrans ?_
+  unfold step
+  exact binaryComp .nodeCode _ _ xs t (skipLt 3 4 _ t
+    (takeLt 7 _ t (skipLt 5 2 _ t (skipLt 6 1 _ t out))))
 
 def action (s : Program 2) : Action s 6 where
   run := paramCourse (step s)

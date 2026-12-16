@@ -1531,8 +1531,26 @@ identifies a closed numerical term with the tagged result of the machine
 evaluator. Both inductions include arbitrary codes and zero. The resulting
 [dynamic clash and cut proofs](TimeTravelZF/LinkVaultDynamicClash.lean)
 require no quotations. [Conjunction introduction and elimination](TimeTravelZF/LinkVaultDynamicJoin.lean)
-also work on runtime codes. Remaining cases include scanner renaming,
-positive evidence producers and uniform progress.
+also work on runtime codes.
+
+Why does opening an object witness leave numerical assertions unchanged?
+The [scanner](TimeTravelZF/RenderedAction.lean) renames the object field of a
+row, preserves numerical comparisons, and changes object depth only at an
+object binder. The [PRA induction](TimeTravelZF/LinkVaultDynamicProjectInduction.lean)
+uses three table addresses, one for renaming and one for each numerical
+traversal. Each child has a smaller address in all three tables even if
+renaming increases the code. This proves numerical agreement for arbitrary
+runtime codes. [Object instantiation](TimeTravelZF/LinkVaultDynamicApply.lean)
+and [witness opening](TimeTravelZF/LinkVaultDynamicWitness.lean) use that
+agreement to preserve the saved and current certificates.
+[Scanner cases](TimeTravelZF/LinkVaultDynamicBranch.lean) and
+[context restrictions](TimeTravelZF/LinkVaultDynamicKeep.lean) pass the
+updated state to a continuation. The same interface covers the
+[bank](TimeTravelZF/LinkVaultDynamicBank.lean),
+[common roof](TimeTravelZF/LinkVaultDynamicRoof.lean) and
+[two graph rules](TimeTravelZF/LinkVaultDynamicGraph.lean).
+The remaining evidence producers, branch assembly and uniform progress
+are open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
