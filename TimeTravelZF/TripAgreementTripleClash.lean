@@ -37,11 +37,10 @@ def resumeClash (old : Proof Δ (allRows N p s log y q ctx xs ann refs l))
       (push (packet note (pick ctx refs f) img) ms)) := by
   have head := returnedHead (entryOf old hit) ticket (.conjRight (.conjRight site)) num rows receiver
   have e := branchObjects (Δ := Δ) (counter t) (Annotation.frame t)
-  refine returnPage _ saved (.impIntro (.impIntro ?_))
-  have C := Proof.impElim (PRA.under _ (Proof.impElim (PRA.under _ head) assumeEq)) assumeEq
+  refine returnPage _ saved (.impIntro ?_)
+  have C := Proof.impElim (PRA.under _ head) assumeEq
   have O := Proof.conjRight (Proof.conjRight (Proof.conjRight C))
-  have eq := PRA.under (Formula.eq (Annotation.left (moved (keyData t) (Annotation.page t)
-    (pick ctx ann f))) .zero) (PRA.under (Formula.eq (hd (sourceF r)) (.numeral 8)) e)
+  have eq := PRA.under (Formula.eq (hd (sourceF r)) (.numeral 8)) e
   exact .conjIntro (.conjLeft C) (.conjIntro (.conjLeft (.conjRight C))
     (.conjIntro (.conjLeft (.conjRight (.conjRight C)))
       (.conjIntro (ObjectWalk.Pass.bindings (.refl _) eq (.conjLeft O))

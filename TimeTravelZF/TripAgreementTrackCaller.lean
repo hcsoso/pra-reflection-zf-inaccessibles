@@ -26,6 +26,7 @@ def caller (N p s log f x t r w m g y q : Term n) :=
     (.conj (compatible f g) (.conj (agreement w y f g) (ObjectWalk.Joint.valid f g s m q)))
 
 def liveAtBirth (state : State Δ N p s book log vault shelf labels)
+    (zero : Proof Δ (.eq (Annotation.left t) .zero))
     (ok : Proof Δ (holds N p s log f x t r w (Env.obj w))) :
     Proof Δ (ObjectWalk.Joint.valid f f s (Env.obj w) (Env.obj w)) := by
   have D := read ok
@@ -35,17 +36,18 @@ def liveAtBirth (state : State Δ N p s book log vault shelf labels)
     exact Rows.encode (Occurrence.transport
       (mapTwo getDefault (PRA.under _ e.symmEq) (.refl _)) (.refl _)
       (ObjectWalk.Mixed.reflexive (PRA.under _ D.rows) assumeEq))
-  have src := ObjectWalk.Scoped.dispatch (Support.Check.Scope.shapeAt state.archive D.acc.index D.addr)
-    (Proof.conjRight (Support.Check.Origin.fetch state.trace.rows D.acc.index D.addr)) rows
+  have src := ObjectWalk.Scoped.dispatch (Support.Check.Scope.shapeAt state.archive D.acc.index zero)
+    (Proof.conjRight (Support.Check.Origin.fetch state.trace.rows D.acc.index zero)) rows
   have body := ObjectWalk.Scoped.equality D.source.symmEq src
   exact .conjIntro (ObjectWalk.Pass.bindings e.symmEq (.refl _) (.conjLeft body))
     (ObjectWalk.Pass.bindings (mapTwo (Lists.transform (.proj 1)) e.symmEq (.refl .one))
       (.refl _) (.conjRight body))
 
 def start (state : State Δ N p s book log vault shelf labels)
+    (zero : Proof Δ (.eq (Annotation.left t) .zero))
     (ok : Proof Δ (holds N p s log f x t r w (Env.obj w))) :
     Proof Δ (caller N p s log f x t r w (Env.obj w) f w (Env.obj w)) :=
-  .conjIntro ok (.conjIntro (formulaEq (.refl _)) (.conjIntro (.refl _) (liveAtBirth state ok)))
+  .conjIntro ok (.conjIntro (formulaEq (.refl _)) (.conjIntro (.refl _) (liveAtBirth state zero ok)))
 
 def liftFormula (a : Term n) (live : Proof Δ (ObjectWalk.Joint.valid f g s m q)) :
     Proof Δ (ObjectWalk.Joint.valid f (.unary Commute.targetLift g) s m (push a q)) := by

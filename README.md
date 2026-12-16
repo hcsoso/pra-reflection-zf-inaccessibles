@@ -1753,7 +1753,8 @@ the clash, split and two instance instructions advance the physical
 scanner even when the requesting formula differs from the source.
 The resulting synchronization alone does not supply the next invariant.
 
-Track.Batch.allRows checks every special denial in a finite context.
+Track.Batch.allRows checks every top-level denial in a finite context,
+including those with nonzero proof addresses.
 Each row stores its annotation, reference and current image list.
 Two additional list checks tie the first two fields to the scanner's
 parallel lists. The comparison uses the source and frame read from
@@ -1777,9 +1778,17 @@ arbitrary formula codes by quantifier-free induction. The receiver
 and the argument compare with the same live formula. Their depths
 are synchronized under object binders, with separate scope checks.
 Batch.resumeClash derives the incoming row in the receiver's bindings
-and joins it to the saved context. It still requires the receiver's
-object comparison, history and archived page check. Establishing these
-premises for ordinary receivers throughout execution remains open.
+and joins it to the saved context. Batch.selectedReturn reads the
+receiver and its history from the same selected occurrence. It still
+requires the row check for that occurrence's archived page.
+
+Batch.sourceCut adds the ordinary receiver for a cut whose formula
+is the rendering of a source formula scoped at the current object depth.
+ImageScope.preserve proves scope preservation in PRA by induction on
+coded formulas. The atomic case substitutes two in-range slots into a
+scoped template. The binder case increases the depth by one.
+An arbitrary scanner cut need not be scoped. Carrying scope through
+compiled occurrences, including generated cuts, remains open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves

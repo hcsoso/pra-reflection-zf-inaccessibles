@@ -58,14 +58,11 @@ def transform (same : Proof Δ (compatible d h)) (link : Proof Δ (agreement y v
     (old : Proof Δ (row testAt (baseAt N p s log y q) d x z)) :
     Proof Δ (row testAt (baseAt N p s log v u) h x z) := by
   let P := Formula.eq (hd h) (.numeral 8)
-  let Q := Formula.eq (Annotation.left (noteAt z)) .zero
   have tagH : Proof (P :: Δ) P := assumeEq
   have tagD := (PRA.under P (Proof.conjLeft (Links.weak same))).eqTrans tagH
   have prior := Proof.impElim (PRA.under P (take old)) tagD
-  have C := Proof.impElim (PRA.under Q prior) assumeEq
-  refine give (.impIntro (.impIntro ?_))
-  exact changeBody (PRA.under Q (PRA.under P same)) (PRA.under Q (PRA.under P link))
-    (PRA.under Q tagH) C (body (PRA.under Q tagH) (.conjRight (.conjRight (.conjRight C))))
+  exact give (.impIntro (changeBody (PRA.under P same) (PRA.under P link) tagH prior
+    (body tagH (.conjRight (.conjRight (.conjRight prior))))))
 
 def liftRow (a : Term n) (old : Proof Δ (row testAt (baseAt N p s log y q) d x z)) :
     Proof Δ (row testAt (baseAt N p s log (Env.extended false y a) (push a q))

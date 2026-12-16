@@ -2211,6 +2211,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Triple.atReturn
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.returnedHead
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.resumeClash
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.selectedReturn
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.cutRows
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.cutBindings
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.cutCaller
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.cut
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ImageScope.preserve
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.renderedPresentation
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Track.Batch.sourceCut
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans

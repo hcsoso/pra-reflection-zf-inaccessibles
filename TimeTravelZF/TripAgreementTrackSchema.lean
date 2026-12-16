@@ -24,8 +24,7 @@ namespace Batch
 variable {ctx xs ann refs ms tag : Term n}
 
 def condition (N p s log y q tag x t r m f w g : Term n) :=
-  Formula.imp (.eq tag (.numeral 8)) (.imp (.eq (Annotation.left t) .zero)
-    (caller N p s log f x t r w m g y q))
+  Formula.imp (.eq tag (.numeral 8)) (caller N p s log f x t r w m g y q)
 
 def pattern : Formula 14 := condition (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7) (.var 8) (.var 9) (.var 10) (.var 11) (.var 12) (.var 13)
 

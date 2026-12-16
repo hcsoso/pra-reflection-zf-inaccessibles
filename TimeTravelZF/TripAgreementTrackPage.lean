@@ -33,7 +33,7 @@ def keepCaller (live : Archive.Link N s b) (D : Directed s b) (E : Directed (ris
       (.conjIntro (.conjLeft (.conjRight A)) (live (.conjRight (.conjRight A)))))
   have rest := Proof.conjRight old
   have obj := Proof.conjRight (Proof.conjRight rest)
-  exact .conjIntro (Track.pack ⟨⟨ticket,C.acc.index⟩,C.source,C.addr,C.frame,D.ready C.rows⟩)
+  exact .conjIntro (Track.pack ⟨⟨ticket,C.acc.index⟩,C.source,C.frame,D.ready C.rows⟩)
     (.conjIntro (.conjLeft rest) (.conjIntro (.conjLeft (.conjRight rest))
       (.conjIntro (ObjectWalk.Joint.preserve E.symmetric (.conjLeft obj)) (.conjRight obj))))
 

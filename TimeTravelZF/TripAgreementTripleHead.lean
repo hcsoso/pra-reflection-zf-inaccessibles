@@ -32,20 +32,15 @@ def returnedHead (old : Proof Δ (entryAt N p s log y q f x b c w))
     Proof Δ (entryAt N p (Mixed.boardFor s t) log v u h (sent (origin t) x)
       (moved (keyData t) (Annotation.page t) b) c (shift w (width (Annotation.page t)))) := by
   let P := Formula.eq (hd h) (.numeral 8)
-  let Q := Formula.eq (Annotation.left (moved (keyData t) (Annotation.page t) b)) .zero
   have tagH : Proof (P :: Δ) P := assumeEq
   have tagF := (PRA.under P (Proof.conjLeft (Links.weak same))).eqTrans tagH
-  have addr : Proof (Q :: P :: Δ) Q := assumeEq
-  have original := (PRA.under Q (PRA.under P
-    (Proof.conjLeft (movedHeader (Δ := Δ) (keyData t) (Annotation.page t) b)).symmEq)).eqTrans addr
-  have C := Proof.impElim (PRA.under Q (Proof.impElim (PRA.under P old) tagF)) original
+  have C := Proof.impElim (PRA.under P old) tagF
   have recv := peelReceiver (PRA.under P same) tagH (PRA.under P receiver)
-  have obj := ObjectWalk.Triple.atReturn (PRA.under Q (PRA.under P rows)) (PRA.under Q recv)
+  have obj := ObjectWalk.Triple.atReturn (PRA.under P rows) recv
     (Proof.conjRight (Proof.conjRight (Proof.conjRight C)))
   have paid := payEntry old (Proof.conjRight ticket) (withinSelf _)
-  have movedCall := Proof.impElim (PRA.under Q (Proof.impElim (PRA.under P paid) tagF)) addr
-  exact .impIntro (.impIntro (changeBody (PRA.under Q (PRA.under P same))
-    (PRA.under Q (PRA.under P num)) (PRA.under Q tagH) movedCall obj))
+  have movedCall := Proof.impElim (PRA.under P paid) tagF
+  exact .impIntro (changeBody (PRA.under P same) (PRA.under P num) tagH movedCall obj)
 end Track.Batch
 
 end TreeScan.Travel.Agreement

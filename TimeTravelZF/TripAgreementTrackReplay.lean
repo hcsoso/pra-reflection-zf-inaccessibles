@@ -42,6 +42,7 @@ def copyCaller (ok : Proof Δ (caller N p s log h x t r w m g k q))
     (.conjIntro (.conjLeft B) (ObjectWalk.Joint.copy _ _ _ _ _ _ (.conjRight B))))
 
 def liftedReturn (state : State Δ N p s book log vault shelf labels)
+    (zero : Proof Δ (.eq (Annotation.left t) .zero))
     (ok : Proof Δ (holds N p s log h x t r w (Env.obj w))) (b : Term n)
     (call : Proof Δ (Mixed.useAt N p s y z j a d u v key f l))
     (sub : Proof Δ (Internal.lower (Denials.rank f) (required h))) :
@@ -49,7 +50,7 @@ def liftedReturn (state : State Δ N p s book log vault shelf labels)
     let note := moved a u t
     Proof Δ (ObjectWalk.Joint.valid h (.unary Commute.targetLift h) (Mixed.boardFor out note) (Env.obj w)
       (shift (shift (push b (Env.obj w)) (width u)) (width (Annotation.page note)))) :=
-  callerReturn (copyCaller (lift b (start state ok)) call sub)
+  callerReturn (copyCaller (lift b (start state zero ok)) call sub)
 end Track
 
 end TreeScan.Travel.Agreement

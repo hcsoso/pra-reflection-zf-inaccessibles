@@ -63,15 +63,11 @@ def payEntry (old : Proof Δ (entryAt N p s log k q g x t r m))
       (sent j x) (moved a u t) r (shift m (width u))) := by
   have e := movedHeader (Δ := Δ) a u t
   let P := Formula.eq (hd g) (.numeral 8)
-  let Q := Formula.eq (Annotation.left (moved a u t)) .zero
   have tagG : Proof (P :: Δ) P := assumeEq
-  have addr : Proof (Q :: P :: Δ) Q := assumeEq
-  have zero := (PRA.under Q (PRA.under P (Proof.conjLeft e).symmEq)).eqTrans addr
-  have C := Proof.impElim (PRA.under Q (Proof.impElim (PRA.under P old) tagG)) zero
-  have paid := payment (PRA.under Q (PRA.under P bound)) (PRA.under Q tagG)
-    (Proof.conjLeft (Proof.conjRight C))
-  refine transfer (.refl _) (Proof.conjRight e).symmEq (.refl _) (.impIntro (.impIntro ?_))
-  exact copyCaller C (PRA.under Q (PRA.under P call)) paid
+  have C := Proof.impElim (PRA.under P old) tagG
+  have paid := payment (PRA.under P bound) tagG (Proof.conjLeft (Proof.conjRight C))
+  refine transfer (.refl _) (Proof.conjRight e).symmEq (.refl _) (.impIntro ?_)
+  exact copyCaller C (PRA.under P call) paid
 end Batch
 end Track
 

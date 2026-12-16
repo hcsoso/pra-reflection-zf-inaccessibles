@@ -47,7 +47,7 @@ def special (old : Proof Δ (allRows N p s log y q ctx xs ann refs ms))
       (push (packet t r m) ms)) := by
   have D := read (Proof.conjLeft ok)
   refine add old (transfer D.source.symmEq D.frame.symmEq (tailEq (.numeral 8) g).symmEq ?_)
-  exact .impIntro (.impIntro (PRA.under _ (PRA.under _ ok)))
+  exact .impIntro (PRA.under _ ok)
 
 def ordinary (old : Proof Δ (allRows N p s log y q ctx xs ann refs ms))
     (x t r : Term n) (ok : Proof Δ (Formula.eq (hd d) (.numeral 8)).neg) :
@@ -56,10 +56,10 @@ def ordinary (old : Proof Δ (allRows N p s log y q ctx xs ann refs ms))
   add old (.impIntro (.absurd (.impElim (PRA.under _ ok) assumeEq)))
 
 def proofAddress (old : Proof Δ (allRows N p s log y q ctx xs ann refs ms))
-    (d x r : Term n) (ok : Proof Δ (nonzeroTerm (Annotation.left t))) :
-    Proof Δ (allRows N p s log y q (push d ctx) (push x xs) (push t ann) (push r refs)
-      (push (packet t r .zero) ms)) :=
-  add old (.impIntro (.impIntro (.absurd (.impElim (PRA.under _ (PRA.under _ ok)) assumeEq))))
+    (ok : Proof Δ (caller N p s log f x t r w m g y q)) :
+    Proof Δ (allRows N p s log y q (push (neg g) ctx) (push x xs) (push t ann) (push r refs)
+      (push (packet t r m) ms)) :=
+  special old ok
 end Batch
 end Track
 

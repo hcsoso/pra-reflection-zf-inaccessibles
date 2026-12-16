@@ -40,7 +40,7 @@ def insertCallers (state : State Δ N p s book log vault shelf labels) (x y : Te
         (Mixed.pointer logL (rightHole c)) R (Env.obj R) (rightHole c) R (Env.obj R))) := by
   have next := state.insert x y room live sc paid
   have both := insertion x y w p log live paid
-  exact .conjIntro (start next (.conjLeft both)) (start next (.conjRight both))
+  exact .conjIntro (start next (noteZero _ _ _ _) (.conjLeft both)) (start next (noteZero _ _ _ _) (.conjRight both))
 
 def collectCaller (state : State Δ N p s book log vault shelf labels) (x : Term n)
     (room : Proof Δ (Internal.lower (Birth.amount s) (.numeral 3)))
@@ -55,7 +55,7 @@ def collectCaller (state : State Δ N p s book log vault shelf labels) (x : Term
     let val := Term.ternary TriggerRecord.collection w (pair (count s) h) (pair a c)
     Proof Δ (caller N p (post N u x .zero) log' (colHole a c) val (Mixed.note N u x fr)
       (Mixed.pointer log (colHole a c)) fr (Env.obj fr) (colHole a c) fr (Env.obj fr)) :=
-  start (state.collect x room live idx sc paid) (collection x w p log live paid)
+  start (state.collect x room live idx sc paid) (noteZero _ _ _ _) (collection x w p log live paid)
 
 def useCaller (ok : Proof Δ (caller N p s log f x t r w m g y q)) :
     Proof Δ (Formula.conj (pointsTo log (size log) g t r)

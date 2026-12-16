@@ -33,17 +33,19 @@ def recoveredRows (ok : Proof Δ (holds N p s log f x t r w m)) :
       (.conjRight (.conjRight h))
 
 def restore (state : State Δ N p s book log vault shelf labels)
+    (zero : Proof Δ (.eq (Annotation.left t) .zero))
     (ok : Proof Δ (holds N p s log f x t r w m)) :
     Proof Δ (ObjectWalk.Joint.valid f f (Mixed.boardFor s t) (Env.obj w) (shift m (width (Annotation.page t)))) := by
   have D := read ok
   have e := mapOne .leftCode (mapOne bindings D.frame)
-  have src := ObjectWalk.Scoped.archived state D.acc.index D.addr (recoveredRows ok)
+  have src := ObjectWalk.Scoped.archived state D.acc.index zero (recoveredRows ok)
   have body := ObjectWalk.Scoped.equality D.source.symmEq src
   exact .conjIntro (ObjectWalk.Pass.bindings e.symmEq (.refl _) (.conjLeft body))
     (ObjectWalk.Pass.bindings (mapTwo (Lists.transform (.proj 1)) e.symmEq (.refl .one))
       (.refl _) (.conjRight body))
 
 def copiedReturn (state : State Δ N p s book log vault shelf labels)
+    (zero : Proof Δ (.eq (Annotation.left t) .zero))
     (ok : Proof Δ (holds N p s log h x t r w m))
     (call : Proof Δ (Mixed.useAt N p s y z j a d u v key f l))
     (sub : Proof Δ (Internal.lower (Denials.rank f) (required h))) :
@@ -51,7 +53,12 @@ def copiedReturn (state : State Δ N p s book log vault shelf labels)
     let note := moved a u t
     Proof Δ (ObjectWalk.Joint.valid h h (Mixed.boardFor out note) (Env.obj w)
       (shift (shift m (width u)) (width (Annotation.page note)))) :=
-  restore (state.trip a d u v j z) (move ok call sub)
+  restore (state.trip a d u v j z) ((Proof.conjLeft (header
+    (plus (width u) (Annotation.keyDot t)) (plus (width u) (Annotation.markDot t))
+    (Annotation.origin t) (copy (Annotation.keyData t) (width u) (cap a))
+    (copy (Annotation.markData t) (width u) (cap a)) (Annotation.page t) (Annotation.pivot t)
+    (Annotation.counter t) (Annotation.left t) (Annotation.frame t) (Annotation.deps t))).eqTrans zero)
+    (move ok call sub)
 end Track
 
 end TreeScan.Travel.Agreement

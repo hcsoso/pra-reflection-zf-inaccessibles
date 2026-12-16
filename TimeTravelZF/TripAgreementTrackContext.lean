@@ -37,7 +37,7 @@ def advance {s' log' y' q' : Term n}
   have h := take (atRow (PRA.under (inRange ctx i) A) assumeEq)
   refine give (.impIntro ?_)
   have h1 := Proof.impElim (PRA.under (Formula.eq (hd (Env.get ctx i)) (.numeral 8)) h) assumeEq
-  exact .impIntro (step (.impElim (PRA.under _ h1) assumeEq))
+  exact step h1
 
 def drawAll (a b : Term n) (old : Proof Δ (allRows N p s log y q ctx xs ann refs ms)) :
     Proof Δ (allRows N p (output N s a (.unary .succ b)) log y q ctx xs ann refs ms) :=
@@ -52,38 +52,34 @@ def stepClash (archive : Mixed.Saved Δ gate ((source driver).budget p) p s book
     (old : Synced Δ driver p i h s (Reindex.child (clashAddr g ctx) pc y xs))
     (rows : Proof Δ (allRows ((source driver).budget p) p s log y q ctx xs ann refs ms))
     (memD : Proof Δ (mem ctx (neg (g))))
-    (zero : Proof Δ (.eq (Annotation.left (pick ctx ann (neg (g)))) .zero))
     (hit : Proof Δ (selected ctx xs g arg)) :
     let t := pick ctx ann (neg (g))
     Synced Δ driver p (.unary .succ i) (Mixed.traceFor h t) (Mixed.boardFor s t) (Mixed.nextFor t (arg)) :=
-  runClash archive old (selectedCall rows memD zero) hit
+  runClash archive old (selectedCall rows memD) hit
 
 def stepSplit (archive : Mixed.Saved Δ gate ((source driver).budget p) p s book log vault shelf)
     (old : Synced Δ driver p i h s (Reindex.child (TreeScan.terminal g a ctx) pc y xs))
     (rows : Proof Δ (allRows ((source driver).budget p) p s log y q ctx xs ann refs ms))
-    (memD : Proof Δ (mem ctx (neg (joinF g a))))
-    (zero : Proof Δ (.eq (Annotation.left (pick ctx ann (neg (joinF g a)))) .zero)) :
+    (memD : Proof Δ (mem ctx (neg (joinF g a)))) :
     let t := pick ctx ann (neg (joinF g a))
     Synced Δ driver p (.unary .succ i) (Mixed.traceFor h t) (Mixed.boardFor s t) (Mixed.nextFor t (Vault.pairArg ctx xs g a)) :=
-  runSplit archive old (selectedCall rows memD zero)
+  runSplit archive old (selectedCall rows memD)
 
 def stepInstanceAt (archive : Mixed.Saved Δ gate ((source driver).budget p) p s book log vault shelf)
     (old : Synced Δ driver p i h s (Reindex.child (unaryCell 7 (pair g b) ctx k) pc y xs))
     (rows : Proof Δ (allRows ((source driver).budget p) p s log y q ctx xs ann refs ms))
-    (memD : Proof Δ (mem ctx (neg (tagTerm 10 g))))
-    (zero : Proof Δ (.eq (Annotation.left (pick ctx ann (neg (tagTerm 10 g)))) .zero)) :
+    (memD : Proof Δ (mem ctx (neg (tagTerm 10 g)))) :
     let t := pick ctx ann (neg (tagTerm 10 g))
     Synced Δ driver p (.unary .succ i) (Mixed.traceFor h t) (Mixed.boardFor s t) (Mixed.nextFor t (Vault.instArg y b ctx xs k)) :=
-  runInstanceAt archive old (selectedCall rows memD zero)
+  runInstanceAt archive old (selectedCall rows memD)
 
 def stepInstanceN (archive : Mixed.Saved Δ gate ((source driver).budget p) p s book log vault shelf)
     (old : Synced Δ driver p i h s (Reindex.child (unaryCell 9 (pair g b) ctx k) pc y xs))
     (rows : Proof Δ (allRows ((source driver).budget p) p s log y q ctx xs ann refs ms))
-    (memD : Proof Δ (mem ctx (neg (tagTerm 11 g))))
-    (zero : Proof Δ (.eq (Annotation.left (pick ctx ann (neg (tagTerm 11 g)))) .zero)) :
+    (memD : Proof Δ (mem ctx (neg (tagTerm 11 g)))) :
     let t := pick ctx ann (neg (tagTerm 11 g))
     Synced Δ driver p (.unary .succ i) (Mixed.traceFor h t) (Mixed.boardFor s t) (Mixed.nextFor t (Vault.numArg y b ctx xs k)) :=
-  runInstanceN archive old (selectedCall rows memD zero)
+  runInstanceN archive old (selectedCall rows memD)
 end Batch
 end Track
 

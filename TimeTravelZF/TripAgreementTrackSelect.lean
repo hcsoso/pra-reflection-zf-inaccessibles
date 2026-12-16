@@ -24,16 +24,14 @@ namespace Batch
 variable {ctx xs ann refs ms tag : Term n}
 
 def decode (ok : Proof Δ (row testAt (baseAt N p s log y q) (neg g) x z))
-    (et : Proof Δ (.eq t (noteAt z))) (er : Proof Δ (.eq r (refAt z)))
-    (zero : Proof Δ (.eq (Annotation.left t) .zero)) :
+    (et : Proof Δ (.eq t (noteAt z))) (er : Proof Δ (.eq r (refAt z))) :
     Proof Δ (caller N p s log (sourceF r) x t r (Annotation.frame t) (images z) g y q) := by
   have h := transfer (mapOne .leftCode (mapOne .rightCode er.symmEq)) (frameEq et.symmEq)
     (tailEq (.numeral 8) g) (repack et.symmEq er.symmEq (.refl _) (take ok))
-  exact .impElim (.impElim h (headEq _ _)) zero
+  exact .impElim h (headEq _ _)
 
 def selectedCall (old : Proof Δ (allRows N p s log y q ctx xs ann refs ms))
-    (hit : Proof Δ (mem ctx (neg g)))
-    (zero : Proof Δ (.eq (Annotation.left (pick ctx ann (neg g))) .zero)) :
+    (hit : Proof Δ (mem ctx (neg g))) :
     let r := pick ctx refs (neg g)
     let t := pick ctx ann (neg g)
     Proof Δ (pending N p s log ctx xs ann refs (pos ctx (neg g))
@@ -45,7 +43,7 @@ def selectedCall (old : Proof Δ (allRows N p s log y q ctx xs ann refs ms))
   have et := mirrorOut (Proof.conjRight (Proof.conjRight A))
   have er := mirrorOut (Proof.conjRight (Proof.conjRight R))
   exact .conjIntro (Reindex.search hit) (.conjIntro (.conjLeft X) (.conjIntro (.conjLeft A)
-    (.conjIntro (.conjLeft R) (decode (.conjRight (.conjRight X)) et er zero))))
+    (.conjIntro (.conjLeft R) (decode (.conjRight (.conjRight X)) et er))))
 end Batch
 end Track
 

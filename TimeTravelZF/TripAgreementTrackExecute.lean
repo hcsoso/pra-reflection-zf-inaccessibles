@@ -56,8 +56,13 @@ def currentTicket (ok : Proof Δ (caller N p s log f x t r w m g y q)) :
   have res := Denials.unpack (Proof.conjLeft L)
   have e : Proof Δ (.eq (required f) (required g)) :=
     mapOne .succ (.conjRight (.conjLeft (.conjRight ok)))
+  let P := nonzeroTerm (Annotation.left t)
+  have recd := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight A))) (branchAssumption _)
+  have saved := Denials.rowOf recd
   exact .conjIntro (.conjLeft D.acc.value) (.conjIntro (.conjLeft A)
-    (.conjIntro (.impIntro (.absurd (.impElim (branchAssumption _) (PRA.under _ D.addr))))
+    (.conjIntro (.impIntro (Denials.makeRecord
+      ⟨saved.lookup,saved.here,replaceBound (.refl _) (PRA.under P e) saved.grade,
+        saved.localBound,saved.globalBound⟩ (.conjLeft recd)))
       (.conjIntro (Denials.pack ⟨res.live,res.page,res.origin,res.full,
         replaceBound (.refl _) e res.creditBound⟩) (.conjRight L))))
 
