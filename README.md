@@ -69,6 +69,11 @@ recovers both bounds and the test on a selected pair.
 [Induction on the closure stages](TimeTravelZF/TripAgreementProofTreeDepthColorClosure.lean)
 then preserves agreement. The input edges still require a separate
 argument for each board operation.
+[Draws and trips](TimeTravelZF/TripAgreementProofTreeDepthColorTrip.lean)
+now preserve graph coherence provided the restored graph is coherent,
+the two histories agree on their common slots and each mark history
+entry matches the corresponding restored point. Deriving those
+conditions from a reachable state remains separate.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
