@@ -142,6 +142,10 @@ follows from the checked ZF refutation. Both the ordinary state and
 the special return have [quantifier-free formulas](TimeTravelZF/TripAgreementProofTreeDepthLedgerFree.lean).
 The induction still needs a primitive recursive choice of successive
 certificates and proofs of all remaining transitions.
+For least numbers, [the reply proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerMinimumResponse.lean)
+extracts a strictly smaller witness and identifies the precise saved
+denial read by the machine. The proof still needs a certificate for
+that denial, including its archived frame and credit.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
