@@ -14,7 +14,7 @@ variable {s N g h x y t a b c d i j r u v z k m p l w pc xs arg ctx f batch out 
 variable {driver : Program 4} {R : Formula n}
 
 def pending {q : Program 3} : Replace.Branch q → Prop
-  | .cut | .clash | .keep .. | .single | .freshKeep => False
+  | .cut | .clash | .keep .. | .single | .freshKeep | .inserted => False
   | _ => True
 
 def Residual (Δ : List (Formula n)) (driver : Program 4)
@@ -42,7 +42,7 @@ def route (old : Verified Δ driver p i g s x ctx pc w xs a book log refs)
   | .keep d _ _ => exact applyKeep old step d
   | .unpack => exact remaining old rest .unpack trivial
   | .split => exact remaining old rest .split trivial
-  | .inserted => exact remaining old rest .inserted trivial
+  | .inserted => exact applyInserted old step
   | .witness => exact remaining old rest .witness trivial
   | .freshKeep => exact applyFreshKeep old step
   | .freshLeaf => exact remaining old rest .freshLeaf trivial

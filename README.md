@@ -1332,6 +1332,14 @@ a common continuation. The fresh case deletes the two bank hypotheses
 using list inclusion. The proof of legality at the next index still
 requires the arithmetic cases and the remaining scanner alternatives.
 
+The inserted keep case also follows by deleting the second hypothesis.
+[Conjunction projection](TimeTravelZF/LinkProject.lean) proves the
+physical draw, child scan and ledger preservation for unpack. Copying
+a pair sends each child at the same offset. When the returned pair is
+first, unpack selects it even if another occurrence has the same formula.
+The physical step alone gives legality at the next index. Repeated use
+requires evidence and live references for the enlarged list of inputs.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a

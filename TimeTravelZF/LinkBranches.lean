@@ -76,6 +76,18 @@ def applyFreshKeep : Proof Δ (.imp (enabled Fresh.keepRule Replace.scanner x ct
   have state := (old.extend F).rewrite cellEq
   exact .impIntro (step ⟨state.run.keep inclusion,state.sites,.conjRight (.conjRight details)⟩)
 
+def applyInserted : Proof Δ (.imp (enabled insertedRule Replace.scanner x ctx) R) := by
+  let F := enabled insertedRule Replace.scanner x ctx
+  have details := insertedElim (branchAssumption (Δ := Δ) F)
+  have state := (old.extend F).rewrite (Proof.conjLeft (Proof.conjRight details))
+  let t := tl (tl ctx)
+  have diag : Proof (F :: Δ) (Travel.sub t t) :=
+    .conjLeft (diagonalLaw.prove diagonalRules t .zero .zero)
+  have inclusion : Proof (F :: Δ) (Travel.sub (withoutSecond ctx) ctx) :=
+    (mapTwo Lists.included (.refl _) (Proof.conjLeft details)).eqTrans
+      (subCons (memHead _ _) (Travel.weaken (hd ctx) (Travel.weaken (hd (tl ctx)) diag)))
+  exact .impIntro (step ⟨state.run.keep inclusion,state.sites,.conjRight (.conjRight details)⟩)
+
 end TreeScan.Travel.Inputs.Archive.Links
 
 end TimeTravelZF.Aux.Replay.Numeric.Internal

@@ -1494,6 +1494,17 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.route
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Verified.cases
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Verified.legalStep
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.applyInserted
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.sendPair
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.firstPair
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.openPairAt
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.openReturned
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.projectedPair
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.projectEq
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.physical
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Verified.unpack
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Opened.finish
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Verified.unpackLegal
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.rawAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.joinAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.wrapper
