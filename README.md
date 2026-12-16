@@ -24,7 +24,14 @@ derivation preserves agreement for arbitrary coded bodies when both
 frames receive the same numerical witness.
 [Child invariants](TimeTravelZF/TripAgreementProofTreeInvariant.lean)
 combine this with the rank, compatibility and walk checks.
-The guarded induction for the full recursive output remains open.
+[Recursive certificate reconstruction](TimeTravelZF/TripAgreementProofTreePathCopyInduction.lean)
+proves the guarded induction for the full output. The binary program
+[applyCode](TimeTravelZF/TripAgreementProofTreePathCopyApply.lean)
+takes the denial certificate and the argument certificate. Its PRA
+derivation applyValid proves that the sent argument checks at the
+receiver's saved formula and frame on the restored board, with the
+same archive log. Supplying such certificates throughout the global
+replay remains open.
 
 The [PRA-Prover pilot](pilot/README.md)
 checks a separate translation on child selection.

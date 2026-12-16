@@ -184,6 +184,7 @@ import TimeTravelZF.TripAgreementProofTreePathOutput
 import TimeTravelZF.TripAgreementProofTreePathRequests
 import TimeTravelZF.TripAgreementFusionTerm
 import TimeTravelZF.TripAgreementProofTreeInvariant
+import TimeTravelZF.TripAgreementProofTreePathCopyApply
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
