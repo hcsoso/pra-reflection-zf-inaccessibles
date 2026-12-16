@@ -137,6 +137,11 @@ handles object renaming and numerical substitution. The resulting
 covers the logical instructions together with graph, drawing and
 arithmetic cases. Its hypotheses still include the source scanner,
 four deferred families, and the continuation proofs.
+The [initial configuration](TimeTravelZF/TripAgreementProofTreeDepthLedgerInvariant.lean)
+follows from the checked ZF refutation. Both the ordinary state and
+the special return have [quantifier-free formulas](TimeTravelZF/TripAgreementProofTreeDepthLedgerFree.lean).
+The induction still needs a primitive recursive choice of successive
+certificates and proofs of all remaining transitions.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
