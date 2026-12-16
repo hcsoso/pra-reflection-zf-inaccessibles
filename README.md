@@ -679,6 +679,13 @@ combines the implications at one fresh object. Its `separation_ok` verifies
 the entire schema. The compiler theorem `replacement_prefix` now requires
 only the inner Replacement proof program.
 
+[ImageCollection](TimeTravelZF/ImageCollection.lean) selects the
+collection set before any input is supplied. [ImageFilter](TimeTravelZF/ImageFilter.lean)
+uses the verified Separation program with one additional parameter.
+[ImageComparison](TimeTravelZF/ImageComparison.lean) reduces equality
+of the two specifications to showing that every output belongs to
+the collection set under the translated functionality hypothesis.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

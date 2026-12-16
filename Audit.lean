@@ -801,6 +801,13 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Source.Family.separation_base_ok
 #print axioms Aux.Replay.Numeric.Source.Family.separation_ok
 #print axioms Aux.Replay.Numeric.Source.Family.replacement_prefix
+#print axioms Aux.Replay.Numeric.Source.Family.filter_ok
+#print axioms Aux.Replay.Numeric.Source.Family.collectLeaf_ok
+#print axioms Aux.Replay.Numeric.Source.Family.replaceBase_ok
+#print axioms Aux.Replay.Numeric.Source.Family.filterStep
+#print axioms Aux.Replay.Numeric.Source.Family.filter_prefix
+#print axioms Aux.Replay.Numeric.Source.Family.trim
+#print axioms Aux.Replay.Numeric.Source.Family.compareStep
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
