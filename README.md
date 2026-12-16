@@ -361,6 +361,15 @@ have equal transport grades and remain equal on opening with matching
 witnesses. Its comparison uses the first member of each graph equivalence
 class. The caller must supply in-range dots on a saturated graph.
 
+[Graded](TimeTravelZF/Graded.lean) proves the credit bounds for draws
+and both inclusions of a trip. [SavedPair](TimeTravelZF/SavedPair.lean)
+tracks consecutive roofs from one legal draw. Returning restores the
+intermediate page and controls. A seal can be carried at grade zero and
+opened with a separately funded key. [ReplayAlignment](TimeTravelZF/ReplayAlignment.lean)
+proves that the member and all the birth coordinates give the same
+formula instance on the output board. The frozen evidence itself still
+needs a recursive validity check and a proof of transport for all values.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

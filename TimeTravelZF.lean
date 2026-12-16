@@ -41,3 +41,4 @@ import TimeTravelZF.TraceExtraction
 import TimeTravelZF.GroundInstance
 import TimeTravelZF.CompilerInput
 import TimeTravelZF.ReplayMatch
+import TimeTravelZF.ReplayAlignment
