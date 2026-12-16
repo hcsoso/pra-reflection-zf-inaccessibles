@@ -72,8 +72,13 @@ argument for each board operation.
 [Draws and trips](TimeTravelZF/TripAgreementProofTreeDepthColorTrip.lean)
 now preserve graph coherence provided the restored graph is coherent,
 the two histories agree on their common slots and each mark history
-entry matches the corresponding restored point. Deriving those
-conditions from a reachable state remains separate.
+entry matches the corresponding restored point. The
+[board invariant](TimeTravelZF/TripAgreementProofTreeDepthColorBoards.lean)
+checks each actual history position against the board at its point's
+birth time. The trip guards then force the pivot and key to share a
+birth time. [Trips](TimeTravelZF/TripAgreementProofTreeDepthColorStep.lean)
+and [draws](TimeTravelZF/TripAgreementProofTreeDepthColorRun.lean)
+preserve the check on all boards, including saved pages.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
