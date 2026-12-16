@@ -11,10 +11,15 @@ namespace TreeScan.Travel.Inputs.Archive.Links
 open Script.Scan Anchor Lowering Exit Reindex Placement Funding Annotation
 variable {s N g h x y t a b c d i j r u v z k m p l w pc xs arg ctx f batch out past book log refs ann orig kids : Term n}
 
-/-- Remember each leading negation and the first tag underneath it.
+/-- Preserve negations and both ordered conjunction components with their grades.
 Even the input zero produces a node so its tag can be read uniformly. -/
 def tagTest : Program 2 := equalP hdP (constNat 2 8)
-def branchP : Program 2 := ifOne tagTest Denials.readArg (constNat 2 0)
+def component (q : Program 1) : Program 2 :=
+  pairCode.apply₂ (readChild q) (gradeCode.apply₁ (q.apply₁ (bodyP (.proj 0))))
+def pairBranch : Program 2 :=
+  ifOne (equalP hdP (constNat 2 9))
+    (pairCode.apply₂ (component .leftCode) (component .rightCode)) (constNat 2 0)
+def branchP : Program 2 := ifOne tagTest Denials.readArg pairBranch
 def shapeStep : Program 2 := nodeCode.apply₂ hdP branchP
 def shape (f : Term n) := Term.unary (course shapeStep) f
 def params (f : Term n) : Fin 2 → Term n :=

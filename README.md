@@ -1355,6 +1355,20 @@ invariant too. Other positive constructors still need recursive checks.
 The clash proof for the earlier invariant does not yet transport these
 trees across a return or restore certificates for the frozen context.
 
+[Saved certificates](TimeTravelZF/LinkVaultStore.lean) associate each
+cut with its original certificate list at the same ledger index. The
+proof checks the list against the saved board and the current archive.
+It preserves this check through draws, later cuts and trips. On return
+the selected reference recovers the entire frozen list.
+
+[Clash](TimeTravelZF/LinkVaultClash.lean) also restores the new head
+when the supplied formula is a non-conjunction or a conjunction with two
+non-conjunction children. The shape comparison now records both ordered
+child shapes and grades at each conjunction. The caller's grade bounds
+each child separately, including a denial carried inside the pair.
+Nested conjunctions need a recursive transfer of the incoming certificate.
+These checks do not yet establish equality of interpreted formulas.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
