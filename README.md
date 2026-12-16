@@ -515,9 +515,22 @@ stores each instruction with its context and premise addresses.
 It recovers the exact preorder table, the budget and the counter for the
 right premise of a cut. [TreeSchedule](TimeTravelZF/TreeSchedule.lean)
 initializes the control and supplies this table to the block program.
-Its finite-prefix theorem still assumes a compiler that produces the lowered
-address from a proof number and a correct implementation of each block.
-These are semantic Lean results. Internal PRA preservation remains open.
+
+How is the lowered address produced? [LowerProgram](TimeTravelZF/LowerProgram.lean)
+traverses the original tree address. At an instantiation it extracts the
+instance from the first formula in the premise context. At a split it constructs
+two cuts and their terminal branch. The theorem `eval_lowerCode` verifies
+the entire output address, including every new context.
+
+[SlotProgram](TimeTravelZF/SlotProgram.lean) implements first-match selection
+by formula code. [FrameProgram](TimeTravelZF/FrameProgram.lean) evaluates
+arithmetic terms under the saved numerical bindings.
+[TerminalProgram](TimeTravelZF/TerminalProgram.lean) verifies the emitted
+trip, output control and board for successful logical clashes, splits and
+both kinds of instantiation. The remaining hypotheses of `source_prefix`
+are production of the original contextualized tree address from an accepted
+proof number and correct execution of the blocks. Internal PRA preservation
+remains open.
 
 ## Reuse and limits
 

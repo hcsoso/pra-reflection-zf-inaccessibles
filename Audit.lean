@@ -658,6 +658,13 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.eval_bootTree
 #print axioms Aux.Replay.Numeric.local_tree
 #print axioms Aux.Replay.Numeric.tree_prefix
+#print axioms Aux.Replay.Numeric.eval_lowerCode
+#print axioms Aux.Replay.Numeric.source_prefix
+#print axioms Aux.Replay.Numeric.formulaCode_eq
+#print axioms Aux.Replay.Numeric.eval_findSlot
+#print axioms Aux.Replay.Numeric.eval_selectSlots
+#print axioms Aux.Replay.Numeric.eval_numberAt
+#print axioms Aux.Replay.Numeric.eval_terminalCode
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
