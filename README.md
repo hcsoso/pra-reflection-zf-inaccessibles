@@ -379,7 +379,17 @@ now hands the combined invariant to either the ordinary or special
 continuation. It requires a checked return selected by the set handler
 with tag 3. [The active invariant](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanActive.lean)
 holds initially and is preserved by restriction, positive draws and the
-keep instruction. Other instructions and global replay remain open.
+keep instruction.
+
+[Cut](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanCut.lean)
+extends the saved tables and records the newly introduced denial.
+[Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanApply.lean)
+passes the active checks to both continuation cases, including a clash.
+[Unpacking](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanUnpack.lean)
+selects both subtrees. [Building a pair](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanSplit.lean)
+uses a shared PRA induction to show that changing the frame preserves
+the physical and seal checks on each input. The remaining instructions
+and global replay are open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
