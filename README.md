@@ -1495,7 +1495,17 @@ history lookup and proves the receiving context passes its equation check.
 It also gives label agreement at the new head and at every lifted position
 of the saved context. This requires an agreeing link to the frozen frame,
 both input equation checks, the sending premise and the quoted contexts.
-Establishing these hypotheses throughout execution remains open.
+[Frozen.live](TimeTravelZF/LinkVaultGuard.lean) checks the current equations
+and compares each denied body with its referenced formula in the saved frame.
+[The archive test](TimeTravelZF/LinkVaultGuardArchive.lean) recovers this
+check from the actual history slot. [Guarded](TimeTravelZF/LinkVaultGuardState.lean)
+pairs these checks with the machine state at initialization, cuts, restriction
+and the numerical call. [Quoted clashes](TimeTravelZF/LinkVaultGuardClash.lean)
+recover the link from the archive and preserve the check across the return.
+[returned](TimeTravelZF/LinkVaultGuardReturn.lean) proves the equation check,
+the lifted tail links and the head label equality for a quoted numerical opening.
+An exposed certificate child supplies its own annotation and reference.
+Establishing the child's link and preserving every transition remain open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves

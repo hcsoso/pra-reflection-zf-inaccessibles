@@ -147,6 +147,7 @@ import TimeTravelZF.LinkVaultNumerical
 import TimeTravelZF.LinkVaultNumberTruth
 import TimeTravelZF.LinkVaultLabel
 import TimeTravelZF.LinkVaultCorrespondenceLift
+import TimeTravelZF.LinkVaultGuardClash
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
