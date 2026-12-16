@@ -96,6 +96,15 @@ check the newly constructed proof before returning to the saved page.
 For [row reads](TimeTravelZF/TripAgreementProofTreeGuardRead.lean)
 the slot tag on the selected membership evidence remains a hypothesis.
 
+The [arithmetic dispatch](TimeTravelZF/TripAgreementProofTreeDepthCalcCases.lean)
+handles instructions 27 and 29–32, including both predecessor cases.
+[Instruction 28](TimeTravelZF/TripAgreementProofTreeDepthCalcFinish.lean)
+is impossible given truth of the numerical equations in the current
+context. Establishing that truth throughout replay remains open.
+Under the stated invariant hypotheses, the quoted cases left for
+one-step legality are insertion, collection, regularity and least
+number. The legacy scanner and special returns remain separate.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
