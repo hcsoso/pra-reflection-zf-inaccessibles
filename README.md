@@ -1259,6 +1259,18 @@ Travel.Placement.fresh carries the position through all four stages
 and leaves it at the continuation. General delayed returns still need
 a proof that their saved evidence retains this position.
 
+[Funding](TimeTravelZF/FundReady.lean) keeps two bounds. The current
+board covers five plus four times the current subtree height. The
+initial budget covers the subtree's maximum cut requirement. The
+executable scheduler establishes both at the root. A cut retains
+the left position and its bounds on the saved page while execution
+continues on the right. [Fresh replay](TimeTravelZF/FundFresh.lean)
+now carries both bounds and placement without extra room or lookup
+premises. [Returns](TimeTravelZF/FundReturn.lean) restore them for
+clash, common and bank instructions given the matching selection and
+return or reserve evidence. Proving that the evidence exists for all
+reachable calls remains open.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
