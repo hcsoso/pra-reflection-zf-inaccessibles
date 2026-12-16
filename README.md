@@ -862,8 +862,8 @@ calculation supplies the scope of both conjuncts. Rendering commutes
 with conjunction, and the child receives both formulas in order.
 Rule 6 lowers the negative conjunction to two cuts, a terminal pair of
 clashes and an explicit weakening that removes the second hypothesis.
-The five verified rows share one scan. The six further row obligations
-are listed in `TreeScan.Remaining`. Width and replay remain open.
+These five rows share one scan, extended below with rule 7.
+Width and replay remain open.
 
 PRA proves the scope bound for existential bodies and the renderer
 equation for existential formulas. The renaming table uses an index
@@ -873,7 +873,6 @@ binders. A quantifier-free descent proof supports changing request
 parameters. It now gives the formula-lifting scope theorem in PRA.
 Context lifting preserves scope as well. The two guarded child rows for
 rules 4 and 7 are available under the actual source checker assumptions.
-Commuting translation with lifting remains open.
 
 [TemplateRender](TimeTravelZF/TemplateRender.lean) checks the two quotient
 templates with arbitrary input terms, including coincident indices. Under a
@@ -883,8 +882,20 @@ on the image of the translation and on tag 4 bank atoms.
 [RenderSync](TimeTravelZF/RenderSync.lean) proves the local PRA equations
 for all five source constructors. Source and target tables have independent
 allowances. Subtracting the remaining allowance from its initial value
-gives the same binder depth on both sides. A uniform descent on numerical
-formula codes and the corresponding context equation remain to be checked.
+gives the same binder depth on both sides.
+
+[CommuteDescent](TimeTravelZF/CommuteDescent.lean) proves in PRA that
+translation commutes with renaming for arbitrary scoped numerical formulas.
+If the comparison fails, a conjunction passes the failure to its left child
+when that comparison fails and otherwise to its right child. The source
+formula code strictly decreases. The same argument at the other constructors
+and the two checked atom equations exclude any failed request.
+[CommuteContext](TimeTravelZF/CommuteContext.lean) extends lifting to
+scoped contexts by descent through their tails.
+[WitnessRow](TimeTravelZF/WitnessRow.lean) uses this equation to check
+rule 7. The witness body becomes the first hypothesis and the other
+hypotheses shift together. The remaining rows in `TreeScan.AfterWitness`
+are 1, 2, 3, 4 and 8.
 
 ## Reuse and limits
 

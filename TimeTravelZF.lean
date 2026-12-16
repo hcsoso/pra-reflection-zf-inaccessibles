@@ -95,5 +95,6 @@ import TimeTravelZF.LogicalRows
 import TimeTravelZF.RenameAtoms
 import TimeTravelZF.BinderFrames
 import TimeTravelZF.RenderSync
+import TimeTravelZF.WitnessRow
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
