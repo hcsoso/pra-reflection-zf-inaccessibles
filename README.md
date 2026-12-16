@@ -1179,6 +1179,17 @@ prefix by a permitted positive draw and the saved call, provided the
 reserve has positive credit. The argument shift uses the original
 marker history. The scheduler still has to supply these premises.
 
+For consecutive draws, `Travel.Birth.chain` derives the second draw
+check from the initial position. The first draw creates two final roofs.
+The next base must already be in bounds before the first draw.
+Saturation preserves each bounded edge by taking that same edge as
+the witness in the arrow search. This preserves a required pin edge
+through both loops. The last roof gives every old point a ceiling.
+`Clearance` records the budget and pin evidence for the second draw,
+including the case of a reset to one. The theorem verifies both draws
+and the call emitted for the first pair of roofs. Producing such
+evidence throughout the compiler execution remains open.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
