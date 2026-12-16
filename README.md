@@ -28,6 +28,12 @@ combines these rules. Its one-step legality corollary still requires
 the source scanner and nonlogical leaves. Continuing after a zero
 destination also requires the special instruction proof.
 
+The [graph cases](TimeTravelZF/TripAgreementProofTreeDepthGraphCases.lean)
+now discharge operations 10 through 16. Each builds the atomic
+argument from the physical command and invokes the selected denial.
+The returned proof goes through the same copy check as a logical
+return. Other axiom instructions remain separate.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
