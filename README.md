@@ -89,6 +89,13 @@ source with that formula suffices in both directions of substitution.
 This gives the inspection rules for pairs, opening either kind of
 witness, and supplying either kind of instance.
 
+[Graph rules](TimeTravelZF/TripAgreementProofTreeGuardGraph.lean)
+reuse the selected membership evidence under equality, even when
+it is sealed. [Draw and supply rules](TimeTravelZF/TripAgreementProofTreeGuardDraw.lean)
+check the newly constructed proof before returning to the saved page.
+For [row reads](TimeTravelZF/TripAgreementProofTreeGuardRead.lean)
+the slot tag on the selected membership evidence remains a hypothesis.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
