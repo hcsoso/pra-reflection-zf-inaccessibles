@@ -10,11 +10,13 @@ variable {n : Nat} {Δ : List (Formula n)}
 namespace TreeScan.Lift
 open Script.Scan
 
+variable {s : Shift}
+
 def moveFall {q t : Term n} (eq : Proof Δ (.eq q t))
-    (h : Proof Δ (descent.Falls t)) : Proof Δ (descent.Falls q) := by
-  have e := mapOne next eq
+    (h : Proof Δ ((descent s).Falls t)) : Proof Δ ((descent s).Falls q) := by
+  have e := mapOne (next s) eq
   refine .conjIntro (.impIntro (.impElim (PRA.under _ (Proof.conjLeft h)) ?_)) ?_
-  · exact (mapOne test (PRA.under _ e.symmEq)).eqTrans assumeEq
+  · exact (mapOne (test s) (PRA.under _ e.symmEq)).eqTrans assumeEq
   · exact replaceBound (mapOne .leftCode eq.symmEq) (mapOne .succ (mapOne .leftCode e.symmEq))
       (.conjRight h)
 
@@ -23,11 +25,11 @@ def moveRequest {a b : Term n} (r k d : Term n) (e : Proof Δ (.eq a b)) :
   mapTwo .pairCode e (.refl _)
 
 def atomicImpossible (j : Nat) (lt : j < 2) {x y r k d : Term n}
-    (h : Failure Δ (joinCode j x y) r k d) : Proof Δ .falsum :=
-  .impElim (liftAtomScope j lt x y r k d h.valid) h.lost
+    (h : Failure s Δ (joinCode j x y) r k d) : Proof Δ .falsum :=
+  .impElim (s.atom j lt x y r k d h.valid) h.lost
 
-def stepAt (a r k d : Term n) (h : Failure Δ a r k d) :
-    Proof Δ (descent.Falls (request a r k d)) := by
+def stepAt (a r k d : Term n) (h : Failure s Δ a r k d) :
+    Proof Δ ((descent s).Falls (request a r k d)) := by
   refine byFormula h.valid ?_
   intro j lt
   refine .impIntro ?_
@@ -44,7 +46,7 @@ def stepAt (a r k d : Term n) (h : Failure Δ a r k d) :
   | 4 => exact existsFall bad
   | j+5 => exact False.elim (by omega)
 
-def step : descent.Step := by
+def step (s : Shift) : (descent s).Step := by
   intro m Γ q h
   let a := Term.unary .leftCode q
   let u := Term.unary .rightCode q
@@ -56,17 +58,17 @@ def step : descent.Step := by
     (mapTwo .pairCode (.refl a) ((mapTwo .pairCode (.refl r) (PairRange.allPairs v)).eqTrans
       (PairRange.allPairs u))).eqTrans (PairRange.allPairs q)
   refine moveFall e.symmEq (stepAt a r k d (failure ?_))
-  exact .impIntro (.impElim (PRA.under _ h) ((mapOne test (PRA.under _ e.symmEq)).eqTrans assumeEq))
+  exact .impIntro (.impElim (PRA.under _ h) ((mapOne (test s) (PRA.under _ e.symmEq)).eqTrans assumeEq))
 
-def preserve {a d r : Term n} (k : Term n) (fit : Proof Δ (Internal.lower r a))
+def preserve (s : Shift) {a d r : Term n} (k : Term n) (fit : Proof Δ (Internal.lower r a))
     (ok : Proof Δ (fitsAt d a)) :
-    Proof Δ (fitsAt (.unary .succ d) (Rename.entry liftIndex a r k)) :=
-  success fit ok (descent.certify step (request a r k d))
+    Proof Δ (fitsAt (.unary s.width d) (Rename.entry s.indexMap a r k)) :=
+  success fit ok ((descent s).certify (step s) (request a r k d))
 
 def formulaScope {a d : Term n} (ok : Proof Δ (fitsAt d a)) :
     Proof Δ (fitsAt (.unary .succ d) (.unary formulaLift a)) :=
   liveEq (mapTwo scopedZF (.refl _) (Rename.liftLaunch a).symmEq)
-    (preserve (Rename.key a .zero) (withinSelf a) ok)
+    (preserve ordinary (Rename.key a .zero) (withinSelf a) ok)
 
 end TreeScan.Lift
 end TimeTravelZF.Aux.Replay.Numeric.Internal

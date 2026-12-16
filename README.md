@@ -952,6 +952,16 @@ the base set and the final weakening for both actual schema programs.
 The remaining schema obligations are the two inner formulas' scope and
 their singleton proof addresses at width k plus one.
 
+[RaiseScope](TimeTravelZF/RaiseScope.lean) generalizes the scope argument
+for lifting. If a renaming increases each free index by at most m, the
+renamed formula fits at the original width plus m. Under any binder depth,
+bound slots stay fixed and free slots satisfy the same increase bound.
+[RaiseTemplates](TimeTravelZF/RaiseTemplates.lean) checks the inner
+Separation and Replacement formulas, including the distinct maps for the
+witness, competitor and output. [RaiseBases](TimeTravelZF/RaiseBases.lean)
+leaves only the two singleton deductions for the schema part of the scan.
+Equality substitution remains a separate input.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
