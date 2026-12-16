@@ -327,6 +327,23 @@ do we need functionality to identify the resulting value with the
 specified output. [Trace extraction](TimeTravelZF/TraceExtraction.lean)
 implements this argument for both operations in the mixed calculus.
 
+## From a checked ZF proof to an arithmetic deduction
+
+[Term transfer](TimeTravelZF/TermTransfer.lean) tracks the offset of
+each arithmetic input under fresh witnesses. At an existential quantifier,
+[quantifier transfer](TimeTravelZF/QuantifierTransfer.lean) gives a number
+for each object witness in the least inductive set and an object for each
+number. This yields [both directions](TimeTravelZF/FormulaTransfer.lean)
+for every formula with sufficiently many input slots.
+
+[Tuple transfer](TimeTravelZF/TupleTransfer.lean) opens the last parameter
+first, so slot zero receives the first parameter. Given acceptance of a
+ZF proof of the translated sentence, [checkedSigned](TimeTravelZF/GroundInstance.lean)
+constructs an auxiliary refutation of the negated arithmetic instance.
+The instance is closed and its signed semantics agrees with the original
+formula evaluated on the tuple. Deriving arithmetic truth from such a
+refutation still requires the game argument.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
@@ -338,9 +355,8 @@ bounds. [Budget](TimeTravelZF/Budget.lean) checks the numerical part of a
 possible comparison with initial control 3N+2. The direct replay uses no
 transfer of termination from that game.
 
-The outstanding work includes verifying the numerical interpretation
-in PRA, translating arithmetic on finite ordinals back to number formulas,
-the compiled strategy and its PRA progress
+The outstanding work includes verifying the numerical implementation
+of the translation in PRA, the compiled strategy and its PRA progress
 derivations, and the bounded counterexample deductions. Full reflection also
 requires the local history-family deductions for all formulas and parameters,
 a numerical U-proof checker and a uniform proof in PRA
