@@ -321,8 +321,18 @@ is the new record's index. [The write](TimeTravelZF/TripAgreementProofTreeDepthL
 checks both the earlier entries and the new entry, storing the page,
 frame, formula and proof tree. [Lookup and reopening](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRecordOpen.lean)
 recover the checked proof for the stored formula with a strictly smaller
-cutoff. The connection between that formula and the receiver's expected
-insertion matrix, including its parameter bindings, remains open.
+cutoff.
+
+[The binding check](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealMatchIssue.lean)
+requires the full pivot, its lower edge, the insertion label and the
+argument's exact frame at issuance. [Projection](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealProject.lean)
+uses the insertion renaming twice. The skipped pivot slots can differ.
+[The reply](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealMatchReply.lean)
+matches the saved formula and ordered parameters to the receiver via
+the stamp of the copied pivot. [Trip legality](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealMatchTrip.lean)
+uses the current paying pair and the separate saved pair. These results
+assume the checked records and selected membership. The machine's exact
+shift and the subsequent denial call still need verification.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
