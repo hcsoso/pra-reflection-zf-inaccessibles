@@ -1101,7 +1101,14 @@ directions of disagreement with the filtered set. The surviving branch
 keeps an output together with its denied membership in the collecting set.
 [Input transfer](TimeTravelZF/ReplaceInput.lean) changes the input to a raw
 representative while keeping the output at slot two and the parameters
-starting at slot six. The lookup and uniqueness deductions remain open.
+starting at slot six.
+
+[Lookup](TimeTravelZF/ReplaceLookup.lean) opens the collection bound at
+the raw input. The proposed output contradicts the empty fibre case.
+[Membership](TimeTravelZF/ReplaceHit.lean) checks the compiler's quoted
+witness deduction. If the collected output represents the proposed one,
+its membership contradicts the denial. The remaining branch retains both
+relation instances and their denied equality for the uniqueness deduction.
 
 ## Reuse and limits
 
