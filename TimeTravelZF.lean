@@ -164,6 +164,8 @@ import TimeTravelZF.TripAgreementJointReplay
 import TimeTravelZF.TripAgreementMixedPermutation
 import TimeTravelZF.TripAgreementRenameReturn
 import TimeTravelZF.TripAgreementRenameRequestTrigger
+import TimeTravelZF.TripAgreementRenameSlotSource
+import TimeTravelZF.TripAgreementRenameSlotInner
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

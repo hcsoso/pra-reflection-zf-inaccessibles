@@ -1701,6 +1701,15 @@ frame give the membership comparison from their initialized histories
 and a bound for the second slot. The scanner still owes the comparison
 of the quantified formulas and the second slot bound.
 
+For the actual outer atoms of the three special instructions,
+Relabel.readLeft, readRight and readCollection obtain the second
+slot directly from the archive. The opened insertion frame uses
+position one. Collection uses the original argument index plus two.
+These proofs require the history relation and witness agreement.
+Relabel.readInner also recovers the fixed membership test at slot
+two under the second collection binder given both witness agreements.
+The comparisons for the arbitrary matrices remain open.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for

@@ -2109,6 +2109,15 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.answerFrame
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.insertion
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.collection
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.insertSlot
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.collectSlot
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.rowAfterReturn
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.openedPair
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.readLeft
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.readRight
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.readCollection
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.prependWitness
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.readInner
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans
