@@ -331,8 +331,14 @@ uses the insertion renaming twice. The skipped pivot slots can differ.
 matches the saved formula and ordered parameters to the receiver via
 the stamp of the copied pivot. [Trip legality](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealMatchTrip.lean)
 uses the current paying pair and the separate saved pair. These results
-assume the checked records and selected membership. The machine's exact
-shift and the subsequent denial call still need verification.
+assume the checked records and selected membership.
+
+[History lengths](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealWidth.lean)
+match the widths of the pages named by the dots' stamps, including dots
+on frozen pages. [Drawing and copying](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealWidthStep.lean)
+preserve this check. [The seed and left reply](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealWidthEnd.lean)
+establish it initially and use it to identify the machine's actual shift
+with the saved page width. The denial call and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
