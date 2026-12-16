@@ -108,5 +108,6 @@ import TimeTravelZF.MatrixLogicalSteps
 import TimeTravelZF.MatrixBinderStep
 import TimeTravelZF.MatrixAtoms
 import TimeTravelZF.ClauseApplications
+import TimeTravelZF.AlignGuard
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

@@ -1014,6 +1014,14 @@ The three closed proofs use the same address check as the diagonal book.
 All five matrix cases now have structural proofs. Uniform descent on
 a variable formula and replay inside the books remain separate tasks.
 
+The three uses of comparison share a slot property. Their two maps
+agree at every positive index. At zero they either coincide or select
+the designated equality in one of its two directions. Align.coord
+proves that bound variables stay fixed and the same alternatives hold
+on free variables after shifting both designated indices. Align.testEq,
+Align.intro and Align.elim implement the finite test for that property.
+The two program heads are kept distinct for the schema comparisons.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
