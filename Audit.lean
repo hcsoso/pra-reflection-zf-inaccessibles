@@ -644,6 +644,12 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.historyRead
 #print axioms Aux.Replay.Numeric.scheduled_prefix
 #print axioms Aux.Replay.Numeric.consistency_of_local
+#print axioms Aux.Replay.Numeric.eval_sendCode
+#print axioms Aux.Replay.Numeric.eval_sendSlots
+#print axioms Aux.Replay.Numeric.eval_callCode
+#print axioms Aux.Replay.Numeric.call_board
+#print axioms Aux.Replay.Numeric.eval_dispatchCode
+#print axioms Aux.Replay.Numeric.eval_invoke
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

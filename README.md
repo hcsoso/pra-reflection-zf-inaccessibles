@@ -499,6 +499,17 @@ reading the move and appending it to the history. It remains to supply
 the two programs, a numerical budget and invariant, and PRA proofs of
 initial validity and preservation.
 
+How does a saved denial resume execution? [EvidenceProgram](TimeTravelZF/EvidenceProgram.lean)
+shifts the live evidence by the marker's history length. A seal or a saved
+entry moves only its two external coordinates. [CallProgram](TimeTravelZF/CallProgram.lean)
+prepends the shifted argument to the unchanged saved inputs and emits a trip.
+[DispatchProgram](TimeTravelZF/DispatchProgram.lean) selects the saved special
+entry or reads the positive continuation from the site table. For each successful
+call followed by dispatch, `eval_invoke` verifies the numerical batch, control
+and resulting board. The theorem assumes the table is supplied in a common
+encoding of trees with contexts. It does not construct that table or verify
+the invariant in PRA.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
