@@ -1,4 +1,4 @@
-import TimeTravelZF.LinkVaultReopen
+import TimeTravelZF.LinkVaultLift
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -35,7 +35,6 @@ def remaining (old : State Δ driver p i g s x ctx pc w xs a book log refs kids 
 
 def route (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
     (step : Next Δ driver p i R)
-    (witness : Proof Δ (.imp (enabled witnessRule Replace.scanner x ctx) R))
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs kids vault R) :
     Replace.BranchProofs Replace.scanner Δ x ctx R := by
   intro q br
@@ -47,7 +46,7 @@ def route (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vaul
   | .unpack => exact applyUnpack old step
   | .split => exact applySplit old step
   | .inserted => exact applyInserted old step
-  | .witness => exact witness
+  | .witness => exact applyWitness old step
   | .freshKeep => exact applyFreshKeep old step
   | .freshLeaf => exact remaining old rest .freshLeaf trivial
   | .inst => exact applyInstance old step
@@ -66,17 +65,16 @@ def route (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vaul
 
 def State.cases (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
     (step : Next Δ driver p i R)
-    (witness : Proof Δ (.imp (enabled witnessRule Replace.scanner x ctx) R))
     (arith : ArithmeticCases Δ x ctx R)
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs kids vault R) : Proof Δ R :=
-  Replace.casesAt old.live.state.tree arith (route old step witness rest)
+  Replace.casesAt old.live.state.tree arith (route old step rest)
 
 def State.legalStep (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
     (arith : ArithmeticCases Δ x ctx ((source driver).data.legalAt p (.unary .succ i)))
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs kids vault
       ((source driver).data.legalAt p (.unary .succ i))) :
     Proof Δ ((source driver).data.legalAt p (.unary .succ i)) :=
-  old.cases (nextLegal driver p i) old.witnessLegal arith rest
+  old.cases (nextLegal driver p i) arith rest
 end Vault
 end Cert
 

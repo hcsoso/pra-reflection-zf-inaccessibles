@@ -1406,9 +1406,18 @@ at the left child of the certificate and the whole body of the target
 formula. Both indices decrease. The tag-10 check requires that child to
 certify the evidence at the right of the physical object pair.
 `Vault.State.issue` stores the transported child, and
-`Vault.State.recoverWitness` recovers it after a draw. The remaining
-premise for opcode 6 is lifting all earlier assumptions and their
-certificates while keeping the physical input list unchanged.
+`Vault.State.recoverWitness` recovers it after a draw.
+
+What happens to earlier assumptions when the witness occupies slot
+zero? Their free object indices shift, but their evidence stays in
+place. [Retyping](TimeTravelZF/LinkLiftTree.lean) changes the formulas
+in a certificate recursively while preserving its evidence, annotation
+and saved reference. Each old certificate supplies its own formula.
+[The list proof](TimeTravelZF/LinkLiftRows.lean) checks the result at
+each in-range position, so duplicate formulas keep their own inputs.
+`Vault.State.openWitness` now supplies the whole successor state to
+the dispatcher. The remaining cases include the fresh leaf, arithmetic
+and the set-theoretic rows.
 
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
