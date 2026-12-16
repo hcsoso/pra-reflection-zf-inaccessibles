@@ -106,5 +106,6 @@ import TimeTravelZF.MatrixRow
 import TimeTravelZF.MatrixContext
 import TimeTravelZF.MatrixLogicalSteps
 import TimeTravelZF.MatrixBinderStep
+import TimeTravelZF.MatrixAtoms
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

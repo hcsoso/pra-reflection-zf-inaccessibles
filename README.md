@@ -995,6 +995,15 @@ body. Compare.binderStep uses it with the exact lifted context in the
 witness and instantiation instructions. The atomic deductions and
 uniform matrix descent remain open.
 
+The atomic program must justify its first coordinate in reverse and
+its second coordinate forward. Orient.searchEq proves that the search
+in the compiler agrees with context membership on arbitrary coded lists.
+The orientation proof checks the equal and direct-hit cases, and uses
+the symmetry deduction on a miss. Compare.atomStep reduces the two
+atomic branches to Orient.Rules, which still needs the symmetry and
+directed congruence deductions. The scope bounds for later replay are
+separate from these structural address checks.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
