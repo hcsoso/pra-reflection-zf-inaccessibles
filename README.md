@@ -977,6 +977,13 @@ the allowance advances both distinguished indices. The atomic branches
 receive the two bodies and the exact three-entry context. The equations
 leave the validity of the returned deductions open.
 
+For negation and conjunction the result now follows from validity at
+the requested children. Negation imports the reversed child under the
+positive second body. Conjunction unpacks the first formula and weakens
+each child under its own denial. Both steps derive the allowance bounds
+for the child requests. The binder has its new bounds and indices, with
+the deduction itself still to check.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

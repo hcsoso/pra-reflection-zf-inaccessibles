@@ -104,5 +104,6 @@ import TimeTravelZF.CloseFamily
 import TimeTravelZF.RaiseBases
 import TimeTravelZF.MatrixRow
 import TimeTravelZF.MatrixContext
+import TimeTravelZF.MatrixLogicalSteps
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
