@@ -651,6 +651,15 @@ repeated indices. [MatrixEvaluation](TimeTravelZF/MatrixEvaluation.lean)
 checks the resulting tree. The specialized theorem `schema_prefix`
 requires only the Separation and Replacement builders.
 
+[SchemaClosure](TimeTravelZF/SchemaClosure.lean) checks one uniform
+recursion for arbitrarily many parameters, including zero. Each step
+removes one slot from the depth and introduces a universal quantifier.
+[SchemaAssembly](TimeTravelZF/SchemaAssembly.lean) weakens the resulting
+closed tree into the actual context. [SchemaInstances](TimeTravelZF/SchemaInstances.lean)
+also handles the quantified base set. The theorem `base_prefix` assumes
+a numerical proof for each inner schema at depth k+1, with just the
+denial of that inner formula in the context.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

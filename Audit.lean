@@ -775,6 +775,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Source.Matrix.eval_matrixP
 #print axioms Aux.Replay.Numeric.Source.replace_ok
 #print axioms Aux.Replay.Numeric.Source.schema_prefix
+#print axioms Aux.Replay.Numeric.Source.Schema.wrap_ok
+#print axioms Aux.Replay.Numeric.Source.Schema.addBinder_ok
+#print axioms Aux.Replay.Numeric.Source.Schema.advance_ok
+#print axioms Aux.Replay.Numeric.Source.Schema.close_ok
+#print axioms Aux.Replay.Numeric.Source.Schema.assemble_ok
+#print axioms Aux.Replay.Numeric.Source.Schema.sep_ok
+#print axioms Aux.Replay.Numeric.Source.Schema.rep_ok
+#print axioms Aux.Replay.Numeric.Source.Schema.base_prefix
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
