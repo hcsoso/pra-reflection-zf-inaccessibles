@@ -145,7 +145,11 @@ certificates and proofs of all remaining transitions.
 For least numbers, [the reply proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerMinimumResponse.lean)
 extracts a strictly smaller witness and identifies the precise saved
 denial read by the machine. The proof still needs a certificate for
-that denial, including its archived frame and credit.
+the entire archived context at that denial. For each stack index,
+[the access proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerMinimumAccess.lean)
+derives the required credit from the goal's credit bound and identifies
+the two live roof points, saved page and newly appended log row.
+The global source of the goal's credit bound remains open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
