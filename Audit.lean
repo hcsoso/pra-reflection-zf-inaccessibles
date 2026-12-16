@@ -1268,6 +1268,15 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.lookupStep
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.rejectHitProof
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.hitStep
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.intro
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.elim
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.functionalStep
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.identifyCheck
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.coincide
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.replacementBase
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.everyRow
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.refutation
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.conclusion
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

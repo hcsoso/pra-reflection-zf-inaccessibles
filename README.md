@@ -1110,6 +1110,20 @@ witness deduction. If the collected output represents the proposed one,
 its membership contradicts the denial. The remaining branch retains both
 relation instances and their denied equality for the uniqueness deduction.
 
+[Uniqueness](TimeTravelZF/ReplaceIdentify.lean) applies the same law at
+slots four and one. Both outputs represent the distinguished output.
+The saved equality deduction then contradicts their denied equivalence.
+[Saved proofs](TimeTravelZF/ReplaceStock.lean) checks the exact lowered
+child and all the assumptions of each of the two fixed deductions.
+
+[ReplaceComplete](TimeTravelZF/ReplaceComplete.lean) supplies the last
+constructor. All eleven source rules now use a single structural checker
+with its extension slot set to zero. Given a PRA deduction that the
+numerical ZF checker accepts a proof, the construction produces a PRA
+deduction of structural acceptance at the compiled root. This works for
+refutations and for proofs with a specified conclusion. Replay still
+requires the width and execution invariants for the reachable instructions.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
