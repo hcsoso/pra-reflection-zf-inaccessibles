@@ -359,8 +359,17 @@ tree. The label of the paying dot forces the seal check at that leaf.
 derives the check and preserves the page records, widths and clocks through
 both trips. It assumes the seal checks for the returned context and the
 archive invariant. [Draw and issue](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanAdvance.lean)
-preserve the latter under the stated formation checks. Verifying the
-recursive context at the resulting control and global replay remain open.
+preserve the latter under the stated formation checks.
+
+[Comparison through a common environment](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanCompose.lean)
+uses transitivity of the graph on the destination of the first trip.
+It lets the denial accept the recorded argument in its own object
+environment. [Rebuilding the argument](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanReceive.lean)
+uses the recorded cutoff before extending the seal check to the current
+tape length. [The checked step](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanChecked.lean)
+returns the synchronized state, the page checks and the rebuilt head proof
+for the same destination. Restoring the remaining context and establishing
+global replay are open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
