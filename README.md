@@ -1233,6 +1233,22 @@ requested formulas, the original positive slot and the left table row.
 The result includes the restored continuation. This does not yet
 construct a uniform invariant for arbitrary runs.
 
+`Travel.Multi.sync` connects an arbitrary nonempty emitted block to a
+single scheduler stage. It requires the block execution, the extended
+tape equation and the retained point invariant on the output. The
+history proof uses only the prefix read by that stage. For the common
+roof and bank instructions the program emits one or two draws followed
+by a return. The bank's second draw uses a newly born point. The
+last roof of the first draw supplies its ceiling.
+
+`Travel.Multi.freshRun` checks the generated bank cut, its bank leaf,
+the restored object witness and the following context selection.
+Starting from a synchronized stage it requires four budget units
+and the left table entry. It derives the saved return and executes
+six moves over four stages. The three bank coordinates and the
+witness are shifted by the saved marker width. The proof still
+needs a general table placement and evidence typing argument.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
