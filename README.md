@@ -409,9 +409,15 @@ per birth distinguishes roofs from inserts across all archived pages.
 This excludes roof certificates at bank and row points. Inspecting
 the history of the marker excludes sealed inserts at those points.
 
+[BankSupply](TimeTravelZF/BankSupply.lean) adds the three ordinary draw
+rules via `build`. The bank uses three consecutive roofs so that the
+middle roof admits a draw. A request for n draws n + 1 inserts below
+that roof and returns the last one with its full row of predecessors.
+
 [ReplayStages](TimeTravelZF/ReplayStages.lean) extracts the move at index
-i from the history after i + 1 blocks. Its prefix theorem assumes progress
-for the seven remaining tree rules and special entries. Its rejection
+i from the history after i + 1 blocks. With `remaining_four`, its prefix
+theorem still requires progress for insertion failures, collection,
+regularity, least witnesses and special entries. Its rejection
 theorem also assumes an arithmetic implementation of the move stream.
 Both results concern Lean evaluation. Numerical implementation, proofs
 in PRA and the two reflection arguments remain open.
