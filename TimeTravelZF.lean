@@ -162,6 +162,7 @@ import TimeTravelZF.TripAgreementWalkRegression
 import TimeTravelZF.TripAgreementPassReplay
 import TimeTravelZF.TripAgreementJointReplay
 import TimeTravelZF.TripAgreementMixedPermutation
+import TimeTravelZF.TripAgreementRenameReturn
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

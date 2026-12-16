@@ -1684,6 +1684,15 @@ live comparison. Mixed.reversedReturn checks the two fields when the
 caller swaps the arguments of membership. The scanner still needs to
 establish the live comparison when it transforms a formula.
 
+Relabel.launch proves by PRA induction that a right-hand renaming
+preserves comparison whenever it preserves the paired occurrences.
+Relabel.liftValid and Relabel.instantiateValid discharge that premise
+for lifting and substitution. Relabel.returnAt opens a saved binder at
+slot i and substitutes a caller slot b. It requires both range checks
+and agreement of the live arguments. Relabel.copiedInstance handles a
+substitution made before another copy. The scanner must supply these
+premises from its instruction and history checks.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for

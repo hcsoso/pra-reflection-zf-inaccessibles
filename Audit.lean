@@ -2094,6 +2094,13 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Mixed.collection
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Mixed.reversed
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Mixed.reversedReturn
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.all
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.launch
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.liftValid
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.instantiateValid
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.openAt
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.returnAt
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.copiedInstance
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans
