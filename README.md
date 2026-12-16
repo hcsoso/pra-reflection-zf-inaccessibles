@@ -1170,6 +1170,15 @@ argument and key. It assumes the draw conditions at the input board.
 Preservation across intervening moves and the general compiler
 execution invariant remain open.
 
+An earlier reserve survives both phases of any draw. The PRA induction
+for `Travel.Birth.Growth` preserves each successful point and archive
+lookup and gives the exact new width (old width + k) + k. The last
+roof of a positive draw supplies the diagonal graph entry for the
+old key. Thus `Travel.Birth.continueWith` extends any successful
+prefix by a permitted positive draw and the saved call, provided the
+reserve has positive credit. The argument shift uses the original
+marker history. The scheduler still has to supply these premises.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a

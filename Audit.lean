@@ -1317,6 +1317,17 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.drawBlock
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.drawReserve
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.runSequence
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.accNext
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.growIns
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.growLoop
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.outputCount
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.outputSlot
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.outputPage
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.preserve
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.resumePrefix
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.delayed
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.positiveReturn
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Birth.continueWith
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.rawAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.joinAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.wrapper
