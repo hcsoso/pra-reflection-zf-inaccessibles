@@ -21,7 +21,7 @@ theorem startup (p : Nat) (ok : Program.refuteZF.eval (Fin.cases p Fin.elim0) = 
   refine ⟨t,eq,sites_ordered t checked,?_⟩
   intro special N le
   obtain ⟨heightOk,gradeOk⟩ := Nat.max_le.mp le
-  refine ⟨by omega,gradeOk,checked,⟨[],[],rfl,?_⟩,heightOk,?_,rfl,?_⟩
+  refine ⟨by omega,gradeOk,checked,⟨[],[],rfl,?_⟩,heightOk,rfl,?_,rfl,?_⟩
   · simp [emptyFrame,cutTable]
   · simp [FitsFrame,emptyFrame]
   · simp [Holds]

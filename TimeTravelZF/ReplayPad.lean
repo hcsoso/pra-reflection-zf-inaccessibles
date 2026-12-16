@@ -25,16 +25,16 @@ def padMove (N : Nat) (moves : List Move) : Move :=
   .draw (retained N (seed N) moves 0) 1
 
 theorem Pending.step (h : Pending P special N L s t Γ w xs pc)
-    (ok : run N (seed N) moves = some s) :
+    (clear : s.now.pointer = none) (ok : run N (seed N) moves = some s) :
     ∃ u, run N (seed N) (moves ++ [padMove N moves]) = some u ∧
       Active P special N L u t Γ w (moveSlots u id xs) pc := by
   have budget := h.room
-  obtain ⟨u,drawn,count,_⟩ :=
+  obtain ⟨u,drawn,count,pin⟩ :=
     Regularity.ordinary (Regularity.seed_base ok) (by omega) N 1 (by decide)
   have play : run N (seed N) (moves ++ [padMove N moves]) = some u := by
     simp [run_append,ok,padMove,run,Game.step,drawn]
   have maps := fun r => Passage.of_draw drawn r
-  refine ⟨u,play,h.checked,h.placed,by omega,h.fit.keep (maps 0),?_,
+  refine ⟨u,play,h.checked,h.placed,by omega,pin.trans clear,h.fit.keep (maps 0),?_,
     h.valid.allGrades maps (saturated_run ok) (saturated_run play) (Extends.refl L)⟩
   have aux : (moveSlots u id xs).map Prod.fst =
       (xs.map Prod.fst).map (Body.send (point u.now ∘ id)) := by
@@ -58,7 +58,7 @@ theorem keepStep (ok : run N (seed N) moves = some s)
   have pending : Pending P special N L s t Δ w ys pc :=
     ⟨checked.2,h.placed,by omega,⟨h.fit.1,fun C mem =>
       h.fit.2 C (selectable_iff.mp checked.1 C mem)⟩,typed,valid⟩
-  obtain ⟨u,play,next⟩ := pending.step ok
+  obtain ⟨u,play,next⟩ := pending.step h.clear ok
   exact ⟨ys,u,read,play,next⟩
 
 def unpack (Γ : Ctx) (A B : F) (xs : Slots) : Option Slots := do
@@ -97,7 +97,7 @@ theorem unpackStep (ok : run N (seed N) moves = some s)
         · exact left
         · exact right
         · exact h.valid _ old
-    obtain ⟨u,play,next⟩ := pending.step ok
+    obtain ⟨u,play,next⟩ := pending.step h.clear ok
     exact ⟨ys,u,by rw [unpack,read]; rfl,play,next⟩
 
 end TimeTravelZF.Aux.Replay

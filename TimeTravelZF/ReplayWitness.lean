@@ -55,7 +55,7 @@ theorem witnessStep (ok : run N (seed N) moves = some s)
         rcases List.mem_cons.mp hz with rfl | old
         · exact proof
         · exact h.valid _ old
-    obtain ⟨u,play,next⟩ := pending.step ok
+    obtain ⟨u,play,next⟩ := pending.step h.clear ok
     exact ⟨v,ys,u,by rw [takeObject,read]; rfl,play,next⟩
 
 def takeNumber (_s : State) (Γ : Ctx) (A : F) (xs : Slots) : Option (Nat × Slots) := do
@@ -100,7 +100,7 @@ theorem witnessNStep (ok : run N (seed N) moves = some s)
         rcases List.mem_cons.mp hz with rfl | old
         · exact proof
         · exact h.valid _ old
-    obtain ⟨u,play,next⟩ := pending.step ok
+    obtain ⟨u,play,next⟩ := pending.step h.clear ok
     exact ⟨v,ys,u,by rw [takeNumber,read]; rfl,play,next⟩
 
 end TimeTravelZF.Aux.Replay

@@ -36,7 +36,7 @@ def tableTest (table : List Signature) (special : EntryTest) : EntryTest :=
       | none => false
       | some row =>
         decide (w.hole = row.hole ∧ w.data = [] ∧ w.reps.length = row.objDepth ∧
-          w.nums.length = row.numDepth ∧ 5 + 4*row.height ≤ s.now.budget ∧
+          w.nums.length = row.numDepth ∧ 5 + 4*row.height ≤ s.now.budget ∧ s.now.pointer = none ∧
           ctx = types s w row.rest) && fitsTest s w (w.hole :: row.rest)
     else special s L w ctx
 
@@ -69,7 +69,7 @@ theorem FitsFrame.image (h : FitsFrame s w (w.hole :: Γ)) (m : Passage s u id r
 theorem table_positive (kind : w.kind = .positive) (atCode : table[w.code]? = some row) :
     tableTest table special s L w (xs.map Prod.fst) = true ↔
       (w.hole = row.hole ∧ w.data = [] ∧ w.reps.length = row.objDepth ∧
-          w.nums.length = row.numDepth ∧ 5 + 4*row.height ≤ s.now.budget ∧
+          w.nums.length = row.numDepth ∧ 5 + 4*row.height ≤ s.now.budget ∧ s.now.pointer = none ∧
         xs.map Prod.fst = types s w row.rest) ∧ FitsFrame s w (w.hole :: row.rest) := by
   simp only [tableTest,kind,ite_true,atCode,Bool.and_eq_true,decide_eq_true_eq,fitsTest_iff]
 
@@ -80,7 +80,7 @@ theorem choose_positive {x : Nat}
     (kind : w.kind = .positive) (atCode : table[w.code]? = some row)
     (hole : w.hole = row.hole) (plain : w.data = [])
     (obj : w.reps.length = row.objDepth) (num : w.nums.length = row.numDepth)
-    (budget : 6 + 4*row.height ≤ s.now.budget)
+    (clear : s.now.pointer = none) (budget : 6 + 4*row.height ≤ s.now.budget)
     (credits : sourceGrade w.hole + 1 ≤ N)
     (fit : FitsFrame s w (w.hole :: row.rest))
     (typed : xs.map Prod.fst = types s w row.rest)
@@ -102,7 +102,7 @@ theorem choose_positive {x : Nat}
   have gate : tableTest table special (page N s x) L w
       ((moveSlots (page N s x) id xs).map Prod.fst) = true :=
     (table_positive kind atCode).mpr ⟨⟨hole,plain,obj,num,by rw [(page_controls room N x).1]; omega,
-      fit.image pass (saturated_run ok) sat typed⟩,fit.keep pass⟩
+      (page_controls room N x).2.trans clear,fit.image pass (saturated_run ok) sat typed⟩,fit.keep pass⟩
   obtain ⟨u,out,play,ct,_,good⟩ := choose_correct ok base room credits prepared old gate
   have drawOk : draw N s x 2 = some u := by
     rw [run_append,ok] at play
@@ -120,16 +120,16 @@ theorem resume_positive {c : Resumption}
     (kind : c.frame.kind = .positive) :
     ∃ row, table[c.frame.code]? = some row ∧
       c.frame.reps.length = row.objDepth ∧ c.frame.nums.length = row.numDepth ∧
-      5 + 4*row.height ≤ c.out.now.budget ∧
+      5 + 4*row.height ≤ c.out.now.budget ∧ c.out.now.pointer = none ∧
       FitsFrame c.out c.frame (row.hole :: row.rest) ∧
       c.inputs.map Prod.fst = types c.out c.frame (row.hole :: row.rest) ∧
       Holds N (tableTest table special) L c.out c.inputs := by
-  obtain ⟨b,K,deps,v,_,gate,ct,_,maps,inputs⟩ := d.origin
+  obtain ⟨b,K,deps,v,_,gate,ct,pin,maps,inputs⟩ := d.origin
   cases atCode : table[c.frame.code]? with
   | none => simp [tableTest,kind,atCode] at gate
   | some row =>
-    obtain ⟨⟨hole,_,obj,num,budget,typed⟩,fit⟩ := (table_positive kind atCode).mp gate
-    refine ⟨row,rfl,obj,num,by rw [ct]; exact budget,?_,?_,d.inputs⟩
+    obtain ⟨⟨hole,_,obj,num,budget,clear,typed⟩,fit⟩ := (table_positive kind atCode).mp gate
+    refine ⟨row,rfl,obj,num,by rw [ct]; exact budget,pin.trans clear,?_,?_,d.inputs⟩
     · rw [← hole]
       exact fit.keep (maps 0)
     · rw [inputs,List.map_cons,fit.image (maps 0) (frozenSat b) (saturated_run d.legal) typed,

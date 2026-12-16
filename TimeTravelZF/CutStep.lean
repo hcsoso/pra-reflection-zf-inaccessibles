@@ -15,6 +15,7 @@ structure Active (P : List Site) (special : EntryTest) (N : Nat) (L : Ledger)
   placed : ∃ a b : List Site, a.length = pc ∧
     P = a ++ (sites t w.reps.length w.nums.length Γ ++ b)
   room : 5 + 4*height t ≤ s.now.budget
+  clear : s.now.pointer = none
   fit : FitsFrame s w Γ
   typed : xs.map Prod.fst = types s w Γ
   valid : Holds N (entry P special) L s xs
@@ -60,14 +61,14 @@ theorem cutStep (ok : run N (seed N) moves = some s)
     Nat.le_trans (budgetFor_mem (List.mem_of_getElem? atPC)) limit
   obtain ⟨u,ys,ch,play,_,typed,good⟩ :=
     choose_positive (w := branch w pc A) (special := special) ok (Regularity.seed_base ok)
-      rfl sig rfl rfl rfl rfl (by change 6 + 4*height l ≤ _; omega) credits fit h.typed h.valid
+      rfl sig rfl rfl rfl rfl h.clear (by change 6 + 4*height l ≤ _; omega) credits fit h.typed h.valid
   have drawn : draw N s x 2 = some u := by
     rw [run_append,ok] at play
     change ((draw N s x 2).bind fun t => some t) = some u at play
     cases e : draw N s x 2 <;> rw [e] at play <;> exact play
-  obtain ⟨_,other,count,_⟩ := Regularity.ordinary (Regularity.seed_base ok) (by omega) N 2 (by decide)
-  rw [Option.some.inj (other.symm.trans drawn)] at count
-  refine ⟨u,ys,ch,play,valid.2,?_,by omega,?_,typed,good⟩
+  obtain ⟨_,other,count,pin⟩ := Regularity.ordinary (Regularity.seed_base ok) (by omega) N 2 (by decide)
+  rw [Option.some.inj (other.symm.trans drawn)] at count pin
+  refine ⟨u,ys,ch,play,valid.2,?_,by omega,pin.trans h.clear,?_,typed,good⟩
   · refine ⟨a ++ (p :: p.sub),b,?_,?_⟩
     · simp only [List.length_append,List.length_cons,len,rightPC]
       change pc + ((sites l w.reps.length w.nums.length (A :: Γ)).length+1) = _
@@ -89,13 +90,13 @@ theorem resumeSite {c : Resumption} (order : Ordered P)
     ∃ p, P[c.frame.code]? = some p ∧
       Active P special N L c.out p.child (p.hole :: p.ctx) c.frame c.inputs
         (c.frame.code+1) := by
-  obtain ⟨row,code,obj,num,room,fit,typed,good⟩ := resume_positive h kind
+  obtain ⟨row,code,obj,num,room,clear,fit,typed,good⟩ := resume_positive h kind
   rw [List.getElem?_map] at code
   obtain ⟨p,atPC,rfl⟩ := Option.map_eq_some_iff.mp code
   obtain ⟨checked,a,b,len,place⟩ := order _ _ atPC
   change c.frame.reps.length = p.n at obj
   change c.frame.nums.length = p.m at num
-  refine ⟨p,atPC,?_,?_,room,fit,typed,good⟩
+  refine ⟨p,atPC,?_,?_,room,clear,fit,typed,good⟩
   · rw [obj,num]; exact checked
   · refine ⟨a ++ [p],b,by simp [len],?_⟩
     rw [obj,num,place,List.append_assoc]

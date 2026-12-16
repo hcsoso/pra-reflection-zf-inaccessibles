@@ -86,7 +86,7 @@ theorem compiled_start (p : Nat) (ok : Program.refuteZF.eval (Fin.cases p Fin.el
   obtain ⟨room,limit⟩ := Nat.max_le.mp budget
   refine ⟨by omega,⟨sites_ordered d checked,normal_sites shape 0 0,limit⟩,?_⟩
   intro test
-  refine ⟨rfl,Nat.le_refl 2,shape,checked,⟨[],[],rfl,?_⟩,room,?_,rfl,?_⟩
+  refine ⟨rfl,Nat.le_refl 2,shape,checked,⟨[],[],rfl,?_⟩,room,rfl,?_,rfl,?_⟩
   · simp [emptyFrame,cutTable]
   · simp [FitsFrame,emptyFrame]
   · simp [Holds]

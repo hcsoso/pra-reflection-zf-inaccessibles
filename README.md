@@ -447,10 +447,16 @@ p. After a draw, the second trip places the restored witness below the
 future Q. It matches the argument by strict order and the parameters
 by history. The resulting membership and matrix proofs answer the denial.
 
+[RegularCall](TimeTravelZF/RegularCall.lean) starts regularity with an
+unset pointer. The ordinary cut test checks this on its saved page.
+The regularity entry instead checks that the saved pointer names the
+candidate. An overlap challenge supplies a strictly lower member, so
+the next refill is legal even if no padding draw is needed.
+
 [ReplayStages](TimeTravelZF/ReplayStages.lean) extracts the move at index
-i from the history after i + 1 blocks. With `remaining_induction`,
-its prefix theorem still requires progress for regularity, numerical
-minimum and their special entries. Its rejection
+i from the history after i + 1 blocks. With `Reg.remaining_minimum`,
+its prefix theorem still requires progress for numerical minimum
+and its special entry. Its rejection
 theorem also assumes an arithmetic implementation of the move stream.
 Both results concern Lean evaluation. Numerical implementation, proofs
 in PRA and the two reflection arguments remain open.
