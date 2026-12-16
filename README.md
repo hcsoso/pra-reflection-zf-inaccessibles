@@ -194,6 +194,14 @@ strict inequality i < j from the received proof. The return uses no
 extra draw. Both dispatch results assume their successor continuations.
 The fallback gate, remaining cases and global iteration are open.
 
+TriggerDraw.insertReturn and collectReturn compute the physical draw
+blocks and return to the selected receiver for instructions 18 and 19.
+Insertion assumes a bounded precedence edge to a roof. TriggerDraw.insertion
+and collection extend the ledger checks on the original context, with
+the insertion label recorded at the first draw. Destination preservation
+also requires admission by the fallback gate. Deriving the physical edge
+and checking the new argument trees remain open.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
