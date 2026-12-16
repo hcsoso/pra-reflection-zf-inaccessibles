@@ -735,6 +735,15 @@ that a successful replay of a checked tape succeeds at every index up to its
 length. Applying these deductions to the source strategy still requires a
 proof that the emitted batches pass the check and execute successfully.
 
+`PackedSchedule` derives the packed initializer and update equations in PRA.
+`ScheduleFrame` uses those equations to track the actual history at index
+`i` inside a tape that can already contain more than `i` moves. Its
+`scheduledSuccess` deduction recovers a board witness for the scheduled
+move from success of the entire block. The conditional `batchPrefixes` and
+`batchConsistency` constructions require a source certificate whose test
+recovers this tape invariant and whose emitter produces a checked, nonempty,
+successful batch at every stage.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

@@ -861,6 +861,15 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.batchExtension
 #print axioms Aux.Replay.Numeric.Internal.failurePersists
 #print axioms Aux.Replay.Numeric.Internal.prefixSuccess
+#print axioms Aux.Replay.Numeric.Internal.initPacked
+#print axioms Aux.Replay.Numeric.Internal.updatePacked
+#print axioms Aux.Replay.Numeric.Internal.advancePacked
+#print axioms Aux.Replay.Numeric.Internal.Driver.startTape
+#print axioms Aux.Replay.Numeric.Internal.Driver.nextTape
+#print axioms Aux.Replay.Numeric.Internal.Driver.scheduledSuccess
+#print axioms Aux.Replay.Numeric.Internal.Driver.fromBatch
+#print axioms Aux.Replay.Numeric.Internal.batchPrefixes
+#print axioms Aux.Replay.Numeric.Internal.batchConsistency
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

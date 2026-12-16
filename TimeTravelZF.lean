@@ -71,5 +71,6 @@ import TimeTravelZF.FrameProof
 import TimeTravelZF.ReplayNode
 import TimeTravelZF.PairDeductions
 import TimeTravelZF.PrefixBoard
+import TimeTravelZF.ScheduleFrame
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
