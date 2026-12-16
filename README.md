@@ -182,8 +182,13 @@ The funded wrapper tests the pivot credit against the original formula's
 grade. Ledger.payment recovers the required bound for a selected denial
 even when the current formula differs from the stored one. The rule
 checks the draw and trip and supplies the ordinary or special continuation
-with the resulting store and ledger. The inner gate and its special
-continuation still need to recognize and handle later minimum replies.
+with the resulting store and ledger.
+
+Ledger.dispatchWithMinimum supplies the minimum gate by collecting the
+least formulas in the thirteen library trees. Each test reads the saved
+formula, frame and context. Ledger.splitMinimum recovers a matching
+minimum row or passes the return to the remaining gate. Computing the
+next machine step from a matching row remains open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
