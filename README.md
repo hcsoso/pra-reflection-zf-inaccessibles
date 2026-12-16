@@ -170,8 +170,12 @@ It proves Context.checks, Context.linked and Store.valid by quantifier-free
 PRA induction. Each saved list uses its own page with the final archive.
 Minimum.Build.lastDenial retrieves the last checked denial from that run.
 The hypotheses include the budget and object bounds, live rows, the old
-archive check and a usable goal denial. Pages.state and the deeper archive
-invariants still need preservation, as does the transported return.
+archive check and a usable goal denial. Minimum.Build.build now preserves
+the page archive and all ledger checks. Minimum.Build.original retains
+the old context in the extended archive. With the positive premise,
+Minimum.Build.emitMinimum computes instruction 26 through afterCode's
+input and checks the resulting invocation. The draw's legality and
+the transported return still need to be joined to this calculation.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
