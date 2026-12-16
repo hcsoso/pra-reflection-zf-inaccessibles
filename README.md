@@ -105,6 +105,18 @@ Under the stated invariant hypotheses, the quoted cases left for
 one-step legality are insertion, collection, regularity and least
 number. The legacy scanner and special returns remain separate.
 
+[Arithmetic facts](TimeTravelZF/TripAgreementProofTreeDepthTruth.lean)
+are read from the closed numerical label used by the caller comparison.
+The [gap proof](TimeTravelZF/TripAgreementProofTreeDepthTruthGap.lean)
+checks the actual witness obtained by subtraction and predecessor,
+and recovers strict inequality from any checked witness.
+The [archive check](TimeTravelZF/TripAgreementProofTreeDepthTruthReturn.lean)
+transports the current facts at cuts and returns. It checks numerical
+atoms at the root and immediately under a number binder. Deeper
+positive nodes still need recursive checking. The resulting
+[one-step rule](TimeTravelZF/TripAgreementProofTreeDepthTruthCases.lean)
+uses these checks to exclude instruction 28 at the selected site.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
