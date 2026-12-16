@@ -759,6 +759,14 @@ same frame that it expands, while idle steps leave both components alone.
 The source trace passes the reconstruction test. It remains to prove that
 the reverse traversal builds certified executable code for these frames.
 
+`ReverseAlignment` proves the numerical correspondence for that traversal
+in PRA. For a forward index `j ≤ p`, run the real compiler pass for the
+difference of the log lengths at `p` and `j`. Its unprocessed log is exactly
+the one at `j`. The accumulator starts empty, stays unchanged on idle steps
+and applies the compiler's combining program on active steps. At index zero
+its top is the compiler output. This accounts for the order of operations.
+Certification of the addresses produced by each rule remains open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

@@ -74,5 +74,6 @@ import TimeTravelZF.PrefixBoard
 import TimeTravelZF.ScheduleFrame
 import TimeTravelZF.SourceTest
 import TimeTravelZF.ScriptVisit
+import TimeTravelZF.ReverseAlignment
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
