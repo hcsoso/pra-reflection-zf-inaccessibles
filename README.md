@@ -1203,6 +1203,22 @@ preserve `valid`. The other selector branch reduces to `terminalCode`.
 The control typing, budget supply and terminal execution still require
 the compiler invariant.
 
+For terminal opcodes 0, 4, 7 and 9 the PRA proofs now evaluate the
+arguments and prove the packed scheduler update given a selected
+denial and its return evidence. The lookup is first-match, so an
+added occurrence shadows an older one. The saved cut page has the
+decremented budget and the original pin. A later trip to that page
+restores those controls.
+
+`Travel.Exit.cutClash` checks two consecutive logical updates. It
+starts with a valid tape, at least two budget units, positive initial
+credit, an old positive input at the selected slot and a table row
+for the left child. The right child is a clash on the cut formula.
+The proof derives the new denial, its return guards and the restored
+left control, and proves validity of the extended tape. The general
+case still requires typed evidence across arbitrary intervening
+instructions, including special dispatch.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
