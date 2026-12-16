@@ -116,5 +116,6 @@ import TimeTravelZF.FusionMatrices
 import TimeTravelZF.WitnessChallenge
 import TimeTravelZF.WitnessReverse
 import TimeTravelZF.SeparateFragment
+import TimeTravelZF.SeparateComplete
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

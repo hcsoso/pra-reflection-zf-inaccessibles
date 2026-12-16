@@ -1079,7 +1079,15 @@ trigger with the filled formula in the raw proof. The auxiliary renamer
 handles both coordinates of precedence and the single coordinate of a
 roof. [SeparateFragment](TimeTravelZF/SeparateFragment.lean) verifies
 lifting and instantiation for the formulas used in this skeleton.
-The full raw tree and the replay of its leaves still require checking.
+
+[SeparateComplete](TimeTravelZF/SeparateComplete.lean) discharges the
+Separation field of `Raise.Proofs` for the structural scan. It checks the
+actual raw skeleton with formula holes, including transitivity, edge,
+common roof and insertion leaves. All context restrictions on this fixed
+tree pass the explicit length and fragment test. The scan checks the
+leaf instruction and the required formulas in the context. Depth bounds
+for replay remain a separate obligation. The two root deductions now
+take the Replacement base deduction as their only missing constructor.
 
 ## Reuse and limits
 
