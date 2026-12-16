@@ -47,6 +47,11 @@ locates the new bank and [every supplied row](TimeTravelZF/TripAgreementProofTre
 For an initial board with width m and clock t, row i appears at
 position m + i with label i at time t + i. Later births preserve
 the position and its label.
+A [row chain](TimeTravelZF/TripAgreementProofTreeDepthLedgerChain.lean)
+records consecutive coordinates in descending order. Its top coordinate
+minus its level recovers the start of the block. Selecting a smaller
+level returns a shorter checked chain, and copying commutes with this
+selection. The proof uses a bounded scan over the labels.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
