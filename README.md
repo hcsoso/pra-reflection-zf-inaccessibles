@@ -818,6 +818,13 @@ output, including the variable Separation and Replacement schemas.
 `sourceAvailable` concerns evaluation on natural numbers. The open PRA
 proof for generated code and integration into runtime checking remain open.
 
+The arithmetic leaf recognizer checks the whole address. PRA proves
+acceptance of a quoted library entry for every pair of inputs and
+eliminates an arbitrary accepted address by exact equality with a
+library leaf. The Lean theorem `sourceDeductions` supplies a closed PRA
+deduction of recognition for each arithmetic leaf in the lowered output.
+Uniform construction of the entire replay proof remains open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

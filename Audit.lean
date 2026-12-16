@@ -971,6 +971,13 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Stock.replacementAvailable
 #print axioms Aux.Replay.Numeric.Internal.Stock.scriptAvailable
 #print axioms Aux.Replay.Numeric.Internal.Stock.sourceAvailable
+#print axioms Aux.Replay.Numeric.Internal.Stock.opClosed
+#print axioms Aux.Replay.Numeric.Internal.Stock.quotedHit
+#print axioms Aux.Replay.Numeric.Internal.Stock.cellLookup
+#print axioms Aux.Replay.Numeric.Internal.Stock.checkedIntro
+#print axioms Aux.Replay.Numeric.Internal.Stock.checkedElim
+#print axioms Aux.Replay.Numeric.Internal.Stock.allLeaf
+#print axioms Aux.Replay.Numeric.Internal.Stock.sourceDeductions
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
