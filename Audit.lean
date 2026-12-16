@@ -674,6 +674,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.leaf_block
 #print axioms Aux.Replay.Numeric.graph_supplies
 #print axioms Aux.Replay.Numeric.graph_block
+#print axioms Aux.Replay.Numeric.eval_liftNumber
+#print axioms Aux.Replay.Numeric.arithmetic_block
+#print axioms Aux.Replay.Numeric.eval_rowValue
+#print axioms Aux.Replay.Numeric.eval_smallerValue
+#print axioms Aux.Replay.Numeric.row_block
+#print axioms Aux.Replay.Numeric.direct_block
+#print axioms Aux.Replay.Numeric.executes_of_deferred
+#print axioms Aux.Replay.Numeric.direct_prefix
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

@@ -53,5 +53,6 @@ import TimeTravelZF.DispatchProgram
 import TimeTravelZF.TreeSchedule
 import TimeTravelZF.TerminalProgram
 import TimeTravelZF.GraphProgram
+import TimeTravelZF.DirectProgram
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

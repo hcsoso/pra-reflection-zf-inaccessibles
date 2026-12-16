@@ -539,10 +539,19 @@ theorem verifies the batch and next control for the whole logical route.
 [GraphProgram](TimeTravelZF/GraphProgram.lean) verifies the same output
 for all seven graph rules. A relay passes the original evidence unchanged.
 
-The remaining hypotheses of `source_prefix` are production of the original
-contextualized tree address from an accepted proof number and a single
-program implementing all blocks. Arithmetic, row and deferred operations
-still need numerical implementations. Internal PRA preservation remains open.
+[ArithmeticLeafProgram](TimeTravelZF/ArithmeticLeafProgram.lean) constructs
+the target formula under a fresh number binder and evaluates the witness
+in the original environment. [RowProgram](TimeTravelZF/RowProgram.lean)
+selects the suffix of the saved chain that begins at a smaller row witness.
+Both parts of the reply use that same suffix.
+
+[DirectProgram](TimeTravelZF/DirectProgram.lean) combines the four direct
+routes. The theorem `direct_block` verifies their output for every successful
+direct block satisfying the state invariant, independently of the deferred
+handler. The remaining implementation hypotheses of `direct_prefix` are
+production of the original contextualized tree address from an accepted
+proof number and numerical execution of deferred blocks. Internal PRA
+preservation remains open.
 
 ## Reuse and limits
 
