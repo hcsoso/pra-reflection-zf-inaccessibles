@@ -125,6 +125,8 @@ pass all three checks to the ordinary and special return branches for
 clash, drawing, row and arithmetic instructions. Cut and restriction
 pass them directly to the next configuration. The remaining cases
 and the induction over the complete run are open.
+[Conjunction formation and unpacking](TimeTravelZF/TripAgreementProofTreeDepthLedgerPairs.lean)
+preserve the checks by induction over each proof whose frame changes.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
