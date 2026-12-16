@@ -206,8 +206,13 @@ Ledger.Floyd.all proves the intermediate-vertex invariant for
 Diagram.closeEdges by quantifier-free induction over the actual stages.
 Three bounded loops test the vertices. Floyd.drawClosed and tripClosed
 give transitivity of the two physical relations after any positive draw
-and any paste. Substitution of equal endpoints into a precedence edge
-still requires a separate argument.
+and any paste. Floyd.physical also checks equality symmetry and
+substitution of equal endpoints into precedence edges. Search.extract
+recovers the original edge witnessing a successful arrow test.
+Floyd.reattach changes its endpoints, and Action.close preserves this
+operation at every closure stage. The seed, births, positive draws and
+pastes satisfy the combined check. The active proof trees still need to
+carry the physical edges required by the insertion rule.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
