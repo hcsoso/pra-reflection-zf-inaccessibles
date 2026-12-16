@@ -233,9 +233,17 @@ transfers the recursive physical check to the rebuilt argument. The
 [archive proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalViews.lean)
 handles the page at the intermediate birth and its unchanged coordinates
 after a paste. [Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalReturn.lean)
-combines the rebuilt argument with the saved trees. It assumes the
-saved context passes the check. Keeping that evidence available at
-every reachable invocation remains open.
+combines the rebuilt argument with the saved trees.
+
+The [physical state](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalState.lean)
+checks the current board, the active trees and the trees at each saved
+log position. Invocation retrieves its saved check using the selected
+receiver's index. A cut appends the current trees checked at the
+intermediate page. The [insertion and collection draw sequences](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalTriggers.lean)
+append empty contexts for the new triggers and preserve earlier entries.
+These proofs still require the source state and the relevant validity
+checks. Constructing the set arguments and proving the invariant for
+the entire compiler remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
