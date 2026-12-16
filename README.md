@@ -1549,8 +1549,22 @@ updated state to a continuation. The same interface covers the
 [bank](TimeTravelZF/LinkVaultDynamicBank.lean),
 [common roof](TimeTravelZF/LinkVaultDynamicRoof.lean) and
 [two graph rules](TimeTravelZF/LinkVaultDynamicGraph.lean).
-The remaining evidence producers, branch assembly and uniform progress
-are open.
+The [combined case proof](TimeTravelZF/LinkVaultDynamicCases.lean)
+uses the tracked invariant for 21 of the 23 scanner alternatives.
+The [catalogue proof](TimeTravelZF/LinkVaultDynamicCatalogue.lean) handles
+structural and quantifier sites, all seven graph instructions, common
+roof and bank. Both proofs still take explicit premises for unresolved cases.
+
+Why are insertion and collection different? Their saved frames have
+nonzero kind. The [ordinary annotation](TimeTravelZF/LinkVaultSpecialFrame.lean)
+forces kind zero, even with an arbitrary proof table. The machine already
+dispatches a special return to zero. A [separate return proof](TimeTravelZF/LinkVaultSpecialReturn.lean)
+uses zero as a marker because checked proof addresses are nonzero.
+It preserves the frame on delivery. The [trigger calculations](TimeTravelZF/LinkVaultSpecialBatch.lean)
+identify the actual marked dots in both batches and prove that the first
+insertion denial stays live through the last draw, given the grade bounds.
+These calculations leave the semantic gates, integration with the archive,
+remaining producers and uniform progress open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
