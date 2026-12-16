@@ -1312,6 +1312,18 @@ between every denial and its source context. Agreement of head tag and
 grade suffices to change the formula for this check. Semantic agreement
 of closed formulas under the two frames requires a separate proof.
 
+[Linked replay](TimeTravelZF/LinkVerified.lean) discharges the incoming
+reference premise for the cut, finite keep and clash fragment. At a cut
+the log records the left subtree and its original context. Frozen lists
+refer only to older entries. On a clash the same first match selects the
+physical denial and its reference. The log supplies a scanner proof for
+the restored subtree. Comparing the tags through consecutive negations
+allows the new head to retain its own reference after restoration.
+
+These PRA derivations assume the corresponding scanner rule is enabled.
+General dispatch, evidence for other connectives and semantic agreement
+under the two frames remain open.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
