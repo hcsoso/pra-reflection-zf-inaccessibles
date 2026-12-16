@@ -744,6 +744,13 @@ move from success of the entire block. The conditional `batchPrefixes` and
 recovers this tape invariant and whose emitter produces a checked, nonempty,
 successful batch at every stage.
 
+`TapeTest` implements all four tape checks by primitive recursion. The open
+PRA deductions in `testRules` establish introduction and elimination of this
+test together with an extra check. `SourceTest` specializes the extra check to
+a program on the proof code, index and packed stage. Its `annotatedPrefixes`
+and `annotatedConsistency` still require the source annotation program and
+its initialization and block deductions (`Driver.AnnotationProof`).
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
