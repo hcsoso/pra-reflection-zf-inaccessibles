@@ -380,8 +380,19 @@ tracks consecutive roofs from one legal draw. Returning restores the
 intermediate page and controls. A seal can be carried at grade zero and
 opened with a separately funded key. [ReplayAlignment](TimeTravelZF/ReplayAlignment.lean)
 proves that the member and all the birth coordinates give the same
-formula instance on the output board. The frozen evidence itself still
-needs a recursive validity check and a proof of transport for all values.
+formula instance on the output board.
+
+[ReplayValue](TimeTravelZF/ReplayValue.lean) defines finite evidence and
+recursive validity relative to an instruction table. [ReplayTransport](TimeTravelZF/ReplayTransport.lean)
+proves the graded transport lemma for these records. The executable
+[call](TimeTravelZF/ReplayCall.lean) extracts the pivot from the marker
+history and restores all assumptions with the argument in slot zero.
+[ReplayPositive](TimeTravelZF/ReplayPositive.lean) checks ordinary choice
+and resumption against a finite list of branch signatures. [ReplaySeal](TimeTravelZF/ReplaySeal.lean)
+proves the two legal trips of the first insertion failure given its
+incoming certificates. The special entry checks for Regularity and minimum,
+compilation of the signature table and a numerical evidence checker
+remain open.
 
 ## Reuse and limits
 

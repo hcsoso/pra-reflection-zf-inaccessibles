@@ -43,4 +43,6 @@ import TimeTravelZF.CompilerInput
 import TimeTravelZF.ReplayMatch
 import TimeTravelZF.ReplayAlignment
 import TimeTravelZF.BirthLabels
+import TimeTravelZF.ReplayPositive
+import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

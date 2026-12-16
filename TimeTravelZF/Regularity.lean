@@ -221,7 +221,7 @@ theorem Base.preserve (h : Base b a) (keep : Preserves b c) : Base c a := by
     simp [Board.ceilings, Nat.lt_of_lt_of_le hi keep.width, old, keep.below h.1 hi arrow]
   exact ⟨Nat.lt_of_lt_of_le h.1 keep.width, fun eq ↦ List.not_mem_nil (eq ▸ member)⟩
 
-private theorem ordinary (base : Base s.now a) (room : 1 < s.now.budget)
+theorem ordinary (base : Base s.now a) (room : 1 < s.now.budget)
     (N k : Nat) (positive : 0 < k) :
     ∃ u, draw N s a k = some u ∧ u.now.budget = s.now.budget - 1 ∧
       u.now.pointer = s.now.pointer := by
