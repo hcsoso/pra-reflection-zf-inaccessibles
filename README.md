@@ -559,8 +559,17 @@ trip to the batch. [BankProgram](TimeTravelZF/BankProgram.lean) checks
 the common roof, bank creation and supply instructions, including the
 reverse birth order of the supporting chain.
 [DeferredProgram](TimeTravelZF/DeferredProgram.lean) integrates these
-instructions. The remaining execution cases are insertion, collection,
-regularity, minimum and special returns.
+instructions.
+
+Which evidence moves on a return? [SpecialProgram](TimeTravelZF/SpecialProgram.lean)
+opens a seal with the actual marker width. [BackProgram](TimeTravelZF/BackProgram.lean)
+computes the retained seed after the first trip. Collection then moves the
+denial a second time while preserving the witness on the restored page.
+[TriggerProgram](TimeTravelZF/TriggerProgram.lean) also checks the saved
+minimum response, including the two different dependency indices.
+[ReturnProgram](TimeTravelZF/ReturnProgram.lean) reduces execution to
+the four initial instructions for insertion, collection, regularity and
+minimum, plus the return to regularity.
 
 ## Reuse and limits
 

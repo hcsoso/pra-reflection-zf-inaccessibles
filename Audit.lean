@@ -690,6 +690,13 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.supply_block
 #print axioms Aux.Replay.Numeric.deferred_of_remaining
 #print axioms Aux.Replay.Numeric.executes_of_remaining
+#print axioms Aux.Replay.Numeric.resume_after
+#print axioms Aux.Replay.Numeric.ReturnPlan.left_block
+#print axioms Aux.Replay.Numeric.ReturnPlan.right_block
+#print axioms Aux.Replay.Numeric.ReturnPlan.collect_block
+#print axioms Aux.Replay.Numeric.ReturnPlan.minimum_block
+#print axioms Aux.Replay.Numeric.handles_returns
+#print axioms Aux.Replay.Numeric.executes_of_entries
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
