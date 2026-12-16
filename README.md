@@ -49,8 +49,12 @@ can send a newly assembled argument to a saved receiver or expose
 both children of an existing pair. For a fixed library formula, the
 [numerical instructions](TimeTravelZF/TripAgreementProofTreeNumericSteps.lean)
 rebuild the certificates for lifting and instantiation. The context
-lift preserves the link to each existing packet. The object binder
-cases and the global replay proof remain open.
+lift preserves the link to each existing packet.
+[Object instructions](TimeTravelZF/TripAgreementProofTreeObjectSteps.lean)
+use the same context traversal. At each free slot the renaming must
+preserve the handle and the bit indicating whether the slot exists.
+The instance step still needs the index bound and reflexivity of the
+live bindings from the enclosing state. Global replay remains open.
 
 The [PRA-Prover pilot](pilot/README.md)
 checks a separate translation on child selection.
