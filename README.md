@@ -85,6 +85,15 @@ checks the explicit two points and both saved pages. A separate
 records graph reflexivity. The conditional one-step legality proof
 now obtains reflexivity from this state check.
 
+On [return](TimeTravelZF/TripAgreementProofTreeDepthLedgerRoute.lean),
+each used receiver slot is related to the shifted argument slot.
+The mask check supplies the slot bound. Reflexivity at the argument
+then lets the saved history and the current comparison meet there.
+The [atomic calculation](TimeTravelZF/TripAgreementProofTreeDepthLedgerReceive.lean)
+transfers membership, roof, bank and row facts. The row level is
+read from the closed numerical code. These are the leaves of a
+[recursive test](TimeTravelZF/TripAgreementProofTreeDepthLedgerTree.lean).
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
