@@ -865,6 +865,13 @@ clashes and an explicit weakening that removes the second hypothesis.
 The five verified rows share one scan. The six further row obligations
 are listed in `TreeScan.Remaining`. Width and replay remain open.
 
+PRA proves the scope bound for existential bodies and the renderer
+equation for existential formulas. The renaming table uses an index
+pair of formula code and remaining allowance. The checked recurrences
+retain the allowance at conjunction and negation and decrease it at
+binders. A quantifier-free descent proof supports changing request
+parameters. Applying it to the full lifting and translation laws is open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
