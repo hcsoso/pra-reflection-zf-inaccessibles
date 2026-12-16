@@ -120,6 +120,11 @@ For downward row movement, the [checked membership and row](TimeTravelZF/TripAgr
 supply the strict inequality needed to validate the new tree. The
 [bank and common element rules](TimeTravelZF/TripAgreementProofTreeDepthLedgerGiftReturn.lean)
 also return checked evidence.
+The [combined transition proofs](TimeTravelZF/TripAgreementProofTreeDepthLedgerDispatch.lean)
+pass all three checks to the ordinary and special return branches for
+clash, drawing, row and arithmetic instructions. Cut and restriction
+pass them directly to the next configuration. The remaining cases
+and the induction over the complete run are open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
