@@ -860,7 +860,10 @@ the singleton denial of the rendered conclusion for a general proof.
 Rule 5 also has a normalized structural proof. The source arity
 calculation supplies the scope of both conjuncts. Rendering commutes
 with conjunction, and the child receives both formulas in order.
-Seven row proofs and separate width and replay arguments remain open.
+Rule 6 lowers the negative conjunction to two cuts, a terminal pair of
+clashes and an explicit weakening that removes the second hypothesis.
+The five verified rows share one scan. The six further row obligations
+are listed in `TreeScan.Remaining`. Width and replay remain open.
 
 ## Reuse and limits
 
