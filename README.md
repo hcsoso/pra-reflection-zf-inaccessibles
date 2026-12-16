@@ -70,6 +70,10 @@ retrieves the certificate for the selected occurrence.
 now includes instructions 23 and 25 given this check and graph
 reflexivity. Preserving the check throughout replay and distinguishing
 membership targets at instructions 22 and 24 remain open.
+[Induction on the proof code](TimeTravelZF/TripAgreementProofTreeDepthTransportStep.lean)
+preserves inspection of unchanged trees through draws, saving a
+page, changing its surrounding archive and restoring it. Copying a
+tree changes its code and requires a separate argument.
 
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
