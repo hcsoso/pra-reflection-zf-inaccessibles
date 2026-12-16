@@ -808,6 +808,16 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Source.Family.filter_prefix
 #print axioms Aux.Replay.Numeric.Source.Family.trim
 #print axioms Aux.Replay.Numeric.Source.Family.compareStep
+#print axioms Aux.Replay.Numeric.Source.Family.changeInput
+#print axioms Aux.Replay.Numeric.Source.Family.lookup
+#print axioms Aux.Replay.Numeric.Source.Family.functionalStep
+#print axioms Aux.Replay.Numeric.Source.Family.coincide
+#print axioms Aux.Replay.Numeric.Source.allOutputs
+#print axioms Aux.Replay.Numeric.Source.replacement_ok
+#print axioms Aux.Replay.Numeric.Source.source_checked
+#print axioms Aux.Replay.Numeric.Source.source_prefix
+#print axioms Aux.Replay.Numeric.Source.source_positive
+#print axioms Aux.Replay.Numeric.Source.consistency_of_source_stop
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

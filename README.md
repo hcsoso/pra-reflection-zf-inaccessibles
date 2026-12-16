@@ -686,6 +686,19 @@ uses the verified Separation program with one additional parameter.
 of the two specifications to showing that every output belongs to
 the collection set under the translated functionality hypothesis.
 
+[ImageInput](TimeTravelZF/ImageInput.lean) changes the input representative
+while fixing the output. [ImageLookup](TimeTravelZF/ImageLookup.lean)
+finds a representative in the collection. [ImageUniqueness](TimeTravelZF/ImageUniqueness.lean)
+identifies both outputs via the same distinguished output.
+[SourceStrategy](TimeTravelZF/SourceStrategy.lean) assembles the two
+schemas and the remaining source rules. For every accepted ZF refutation
+code p, `source_positive` gives a positive numerical budget and
+`source_prefix` checks the legality of every finite history produced by
+the fixed primitive recursive strategy with parameter p. The only
+hypothesis of `consistency_of_source_stop` is truth of its single stopping
+instance. These are standard-model results. Producing PRA deductions
+of the frame assertions remains a separate task.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
