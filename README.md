@@ -1142,6 +1142,17 @@ frame and dependencies stay fixed while the incoming evidence shifts by
 the marker width. Establishing these guards on every reachable call remains
 open.
 
+[Saved histories](TimeTravelZF/TripMarker.lean) use the ordered history of
+the live key. Appending the key to this history puts it at the last slot.
+The companion test compares sets, so the proof also checks equality with
+the list obtained by prepending the key. Both facts hold with repetitions.
+[Transport](TimeTravelZF/TripPaste.lean) locates each copied dot in the
+actual pasted board. [Return after a trip](TimeTravelZF/TripReserve.lean)
+preserves both live histories and the archived pivot when the intervening
+trip has enough credit. It derives the shifted return given a positive
+reserve and reflexivity at the new key. The proof still needs that graph
+fact and the initial construction of the reserve.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a

@@ -1290,6 +1290,16 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.block
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Return.execute
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Return.shifted
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Law.prove
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.rotate
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Marker.read
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Marker.ready
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Marker.carry
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.mappedSlot
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.resultDots
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Located.carry
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Reserve.carry
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Reserve.afterTrip
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.rawAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.joinAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.wrapper
