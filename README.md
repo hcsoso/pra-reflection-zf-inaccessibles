@@ -36,9 +36,11 @@ same archive log.
 links certificates and saved packets at each context position.
 [Return from a clash](TimeTravelZF/TripAgreementProofTreeContextResume.lean)
 uses these links to check that the proof and replay instruction select
-the same receiver. It requires a valid saved tail on the restored board.
-Deriving that premise from the archive and supplying the certificates
-throughout replay remain open.
+the same receiver. The [archive](TimeTravelZF/TripAgreementProofTreeStoreClash.lean)
+supplies the saved tail at the selected index and transports it to the
+restored board. Scoped cuts save the current certificates. Insertion
+and collection triggers reserve empty slots to preserve the indexing.
+Supplying the certificates throughout replay remains open.
 
 The [PRA-Prover pilot](pilot/README.md)
 checks a separate translation on child selection.
