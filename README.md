@@ -1004,6 +1004,16 @@ atomic branches to Orient.Rules, which still needs the symmetry and
 directed congruence deductions. The scope bounds for later replay are
 separate from these structural address checks.
 
+Clauses.rules now supplies both missing deductions. A fixed formula
+can receive arbitrary numerical slots. When a binder is opened, the
+new value takes slot zero and the previous slots return to their old
+indices. This gives the compiler's two arguments for symmetry and
+four arguments for congruence in outermost-first order. After all
+openings, each denial splits into clashes with the retained assumptions.
+The three closed proofs use the same address check as the diagonal book.
+All five matrix cases now have structural proofs. Uniform descent on
+a variable formula and replay inside the books remain separate tasks.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
