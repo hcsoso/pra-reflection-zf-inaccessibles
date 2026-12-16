@@ -1759,8 +1759,12 @@ Two additional list checks tie the first two fields to the scanner's
 parallel lists. The comparison uses the source and frame read from
 these fields. The check survives extension, restriction, drawing and
 log append. On a zero-address denial the four instructions now read
-their evidence directly from this check. Context lifting, paid copying
-and restoration of nested contexts remain to be proved for allRows.
+their evidence directly from this check. Object lifting acts on the
+whole denial before recovering the comparison on its body. Numerical
+lifting on quoted contexts preserves object comparisons by structural
+recursion on the quoted formula. Both steps preserve all old rows.
+Adding the new head requires the corresponding row condition. Paid
+copying and restoration of nested contexts remain open for allRows.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
