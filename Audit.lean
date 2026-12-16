@@ -1631,6 +1631,16 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.State.quotedUnpack
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.atUnpack
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.routeBooks
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.sendQuoted
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.State.quoteInstance
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.atObjectInstance
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Rows.tail
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Rows.Pack.restore
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Rows.shift
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.State.quotedWitness
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.atObjectWitness
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Signature.objects
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Signature.numbers
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Library.listed
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Library.locationEq
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Library.intro

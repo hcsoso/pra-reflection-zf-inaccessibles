@@ -1461,9 +1461,18 @@ handles cuts, clashes, context restrictions, conjunction unpacking and
 terminal splits. Normality rules out double negation. For a cut the two
 path extensions give separate checked addresses. The left certificate is
 saved with the return site and the right one becomes active. The remaining
-interior continuation covers witnesses, instances and other terminal
+interior continuation covers numerical binders and other terminal
 instructions. These structural deductions still require the separate
 semantic and global progress arguments.
+
+For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
+is taken directly from the quoted child. Structural induction proves
+[shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
+object renaming and numerical substitution. The [object witness](TimeTravelZF/LinkVaultBookWitness.lean)
+retypes the saved certificates by position in the lifted context. This
+preserves distinct occurrences even when the same formula occurs twice.
+These proofs avoid applying the restricted target renamer to mixed
+syntax. Compatibility alone gives no equality of interpreted formulas.
 
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any

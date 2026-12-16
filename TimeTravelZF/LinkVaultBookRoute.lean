@@ -1,4 +1,4 @@
-import TimeTravelZF.LinkVaultBookUnpack
+import TimeTravelZF.LinkVaultBookWitness
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -19,6 +19,7 @@ variable {driver : Program 4} {R : Formula n}
 
 def outstanding : Tree → Prop
   | .cut .. | .clash .. | .keep .. | .unpack .. | .split .. | .doubleNeg .. => False
+  | .witness .. | .instanceAt .. => False
   | _ => True
 
 def Interiors (Δ : List (Formula n)) (x ctx : Term n) (R : Formula n) :=
@@ -36,6 +37,8 @@ def routeBooks (old : State Δ driver p i g s x ctx pc w xs a book log refs kids
   case keep H u => exact atKeep old step H u lt h ok.2
   case unpack A B u => exact atUnpack old step A B u lt h ok.2
   case split A B u v => exact atSplit old step A B u v h ok
+  case witness A u => exact atObjectWitness old step A u lt h ok.2
+  case instanceAt A b u => exact atObjectInstance old step A b u h ok
   case doubleNeg => exact False.elim (by simp [Library.Site.Valid,Normal] at ok)
   all_goals exact more idx path lt _ h ok trivial
 end Vault
