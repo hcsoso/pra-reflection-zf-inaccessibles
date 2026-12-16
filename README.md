@@ -268,8 +268,14 @@ issue the checked entries and hand the updated state to either successor.
 The [special return](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetSplit.lean)
 retains the log position and recovers the selected source, credit, page
 and bindings for the applicable tag. The dispatch proofs assume the
-successor continuations. Responding to the three requests and preserving
-the combined invariant throughout the compiler remain open.
+successor continuations.
+
+[Reading the returned proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetRespond.lean)
+recovers the witness, the individual positive proofs and the negative
+continuation from the same occurrence. Each subtree retains the recursive
+checks at the extended owner frame. The insertion membership rule still
+needs evidence for reopening the saved proof. Constructing the responses
+and preserving the combined invariant throughout the compiler remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
