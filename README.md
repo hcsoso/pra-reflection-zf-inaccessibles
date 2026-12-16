@@ -1474,6 +1474,18 @@ preserves distinct occurrences even when the same formula occurs twice.
 These proofs avoid applying the restricted target renamer to mixed
 syntax. Compatibility alone gives no equality of interpreted formulas.
 
+A checked calculation can use hypotheses from its context. To rule out
+a derivation of successor equal to zero, the [numerical check](TimeTravelZF/BookGuard.lean)
+tests every top-level numerical equation against the current frame.
+[Calculation replay](TimeTravelZF/BookArithmetic.lean) builds PRA
+deductions from those hypotheses, with the [evaluation equations](TimeTravelZF/BookValue.lean)
+connecting the deductions to the actual machine reads.
+[The conditional dispatcher](TimeTravelZF/LinkVaultNumerical.lean)
+eliminates the nonzero case in both tables when the check holds.
+The check is preserved on restrictions, negative extensions, and the
+lifted tails of quoted witness contexts. It still needs justification
+for new positive entries, including those received after a return.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
