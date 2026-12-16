@@ -388,8 +388,14 @@ passes the active checks to both continuation cases, including a clash.
 [Unpacking](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanUnpack.lean)
 selects both subtrees. [Building a pair](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanSplit.lean)
 uses a shared PRA induction to show that changing the frame preserves
-the physical and seal checks on each input. The remaining instructions
-and global replay are open.
+the physical and seal checks on each input.
+
+[Logical dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanLogical.lean)
+now carries both checks through object and number witnesses and instances.
+The two structural substitutions preserve the actual endpoints of physical
+edges and the reference to each saved membership proof. This covers the
+logical cases subject to continuations for the legacy scanner and axiom
+instructions. Those cases and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
