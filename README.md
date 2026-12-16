@@ -315,7 +315,17 @@ these premises for any representatives of the two inputs and the
 correct arithmetic result. At a least failure, the predecessor trace
 exists even for fresh representatives chosen in the deduction. Extending
 it contradicts the failure. This gives addition first and then
-multiplication. Extracting values from arbitrary traces remains open.
+multiplication.
+
+Conversely, how do we read a trace supplied by the translation? The
+[bounded induction](TimeTravelZF/TraceBounds.lean) rules out a first
+index at or below the endpoint with no correct entry. Each entry can
+use its own representative of the index. For a successor, the preceding
+index is strictly below the endpoint, so the trace must supply a
+[transition](TimeTravelZF/ReadTransition.lean). Only at the endpoint
+do we need functionality to identify the resulting value with the
+specified output. [Trace extraction](TimeTravelZF/TraceExtraction.lean)
+implements this argument for both operations in the mixed calculus.
 
 ## Reuse and limits
 
