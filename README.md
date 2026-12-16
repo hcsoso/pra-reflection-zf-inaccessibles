@@ -1,4 +1,13 @@
-# Draw and Time-Travel for ZF
+# Drawing games for set theories
+
+The first milestone is the ZF reduction below. The broader project
+targets a consistency compiler and uniform arithmetic reflection for
+ZF or ZFC with one fixed membership sentence, the explicit infinite
+play for Reinhardt with Choice, exact ordinal calibration under
+order soundness, and the direct supercompact game. All five targets
+remain open. The ZF implementation uses the Draw and Time-Travel
+rules. Its correspondence with the later sentence tables must be
+proved wherever the rules differ.
 
 This is a Lean 4 formalization in progress of Theorem 1.1 of *From draw and
 time-travel to arithmetic reflection for ZF*. The full theorem remains open here.
@@ -1788,8 +1797,20 @@ retrieves the selected tail directly from this invariant. The proof
 also transports all archived comparisons to the new board. Pages.atSourceCut
 stores the outgoing rows, while insertion and collection preserve the
 old context and reserve two and one empty slots respectively. The
-trigger lemmas concern the old context only. Nested proofs still need
-a comparison when their components become visible.
+trigger lemmas concern the old context only. Pages.atObject and
+Pages.atNumber transport the active rows under binders. The numerical
+case uses a quoted context.
+
+A witness inside the incoming proof may have been chosen after the
+page was saved. ObjectWalk.Nested.route keeps a separate possibility
+for each coordinate. A saved coordinate carries two history lookups.
+A later witness is the shifted copy of its live value. In the latter
+case two copied edges meet at a common vertex, so closure in the new
+graph gives the comparison. Nested.object verifies the shift in the
+actual sent payload from the ticket's width equation. It requires
+self-agreement of the live witness. Nested.denial supplies the resulting
+object comparison at the end of a path. A single check on all nested
+proofs and its preservation during replay remain open.
 
 Batch.sourceCut adds the ordinary receiver for a cut whose formula
 is the rendering of a source formula scoped at the current object depth.
