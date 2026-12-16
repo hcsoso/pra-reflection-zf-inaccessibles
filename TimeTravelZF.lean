@@ -79,5 +79,6 @@ import TimeTravelZF.ReverseInduction
 import TimeTravelZF.PairRange
 import TimeTravelZF.StackRoot
 import TimeTravelZF.NegationScope
+import TimeTravelZF.BranchRows
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

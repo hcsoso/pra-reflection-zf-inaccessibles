@@ -790,6 +790,13 @@ for the arity program gives the same bound before and after negation.
 `checkedFormulaRow` obtains the singleton denial's scope directly from
 `checkZF` acceptance, leaving the same local translation obligation.
 
+`TagDispatch` and `DispatchRules` reduce every successful rule dispatch
+to a tag below eleven. `CheckerStacks` and `BranchStacks` verify the
+premise counts of all eleven branches and the binary operand order in
+the executable compiler. `BranchRows` therefore reduces the two root
+proofs to a witness program with the same premise counts and a proof of
+the individual scoped row for each tag. Those row proofs remain open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
