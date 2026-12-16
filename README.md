@@ -1583,8 +1583,17 @@ Both insertion records and the collection record recover the first page
 and all three live dots after a return. The collection page contains the
 [edge to the preceding roof](TimeTravelZF/LinkVaultSpecialSupportEdge.lean)
 from each earlier parameter. A starting budget of at least three suffices
-for two units on that page. Integrating this evidence into the row checks,
-including the ledger label, scoped formula and parameter bounds, remains open.
+for two units on that page.
+
+The [state-dependent log check](TimeTravelZF/LinkVaultSpecialSupportCheckLog.lean)
+recomputes the earlier page from the frame tick and checks those points,
+the budget and the collection edge. The [trigger frame test](TimeTravelZF/LinkVaultSpecialSupportCheckAdmit.lean)
+checks formula scope, parameter bounds and the collection index. The
+[lookup proofs](TimeTravelZF/LinkVaultSpecialSupportCheckCopy.lean) cover
+both insertion records in the final log and a copied collection record.
+This instance handles tags 3 through 5. The insertion ledger label, source
+formula and grade checks, other special kinds and the integration of mixed
+evidence into nested contexts remain open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
