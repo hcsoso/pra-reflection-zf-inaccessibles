@@ -1297,6 +1297,21 @@ from the two membership premises. Its output has a funded, positioned
 continuation. Reconstructing the input check for that continuation
 requires further evidence about frozen dependencies and the argument.
 
+[Archived environments](TimeTravelZF/ArchiveLists.lean) reuse the row
+check on a saved board paired with the current archive. Draws and trips
+preserve the frozen checks. On [return](TimeTravelZF/ArchiveReturn.lean)
+the incoming argument moves and the frozen list retains its coordinates.
+The [ledger](TimeTravelZF/ArchiveGrowth.lean) checks every archived list.
+A cut appends its original environment. A [nested callback](TimeTravelZF/ArchiveTwice.lean)
+uses an earlier reference after the argument moves and preserves the
+ledger and live list checks through both returns.
+
+The incoming reference remains a premise. The ledger currently checks
+top-level denials and does not establish recursive typing or the link
+between every denial and its source context. Agreement of head tag and
+grade suffices to change the formula for this check. Semantic agreement
+of closed formulas under the two frames requires a separate proof.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
