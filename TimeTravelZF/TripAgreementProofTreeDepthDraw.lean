@@ -1,4 +1,4 @@
-import TimeTravelZF.TripAgreementProofTreeDepthGraphCases
+import TimeTravelZF.TripAgreementNestedRoute
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal

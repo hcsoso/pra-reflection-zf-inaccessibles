@@ -35,9 +35,7 @@ namespace Row
 def var0 : Term n := tagTerm 0 .zero
 def atZero (b : Term n) := joinCode 5 var0 b
 def below (a : Term n) := joinCode 7 var0 (.unary liftNumber a)
-def tail (x : Term n) := tl (tl x)
 def level (x : Term n) := size (tl (tail x))
-def chain (x : Term n) := tagTerm 1 (tail x)
 
 def value (strict : Bool) (x : Term n) :
     Proof Δ (.eq (.unary (rowValue strict) x)

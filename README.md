@@ -57,6 +57,9 @@ second supplies a ceiling for the first. The proof checks creation,
 translation and restoration of this edge. [Supply](TimeTravelZF/TripAgreementProofTreeDepthSupplyReturn.lean)
 replays instruction 23 given the certificate, and [the trail proof](TimeTravelZF/TripAgreementProofTreeDepthTrail.lean)
 checks the output slots for any requested level, including zero.
+[Saved pages](TimeTravelZF/TripAgreementProofTreeDepthPage.lean)
+preserve both the bank ceiling and the slot bounds across a cut,
+a change of archive and restoration.
 
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the

@@ -1,4 +1,5 @@
-import TimeTravelZF.TripAgreementProofTreeDepthDraw
+import TimeTravelZF.TripAgreementProofTreeDepthBank
+import TimeTravelZF.TripAgreementProofTreeDepthGraphCases
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal

@@ -1,4 +1,4 @@
-import TimeTravelZF.TripAgreementProofTreeDepthRowCases
+import TimeTravelZF.TripAgreementProofTreeDepthDraw
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -31,6 +31,9 @@ variable {idx o m : Nat} {path : List Bool} {Γ : Ctx}
 
 open Cert.Vault (fieldsAt supplies graphRead)
 namespace Row
+
+def tail (x : Term n) := tl (tl x)
+def chain (x : Term n) := tagTerm 1 (tail x)
 
 def headSlot (t : Term n) : Proof Δ (.eq (Env.get t .zero) (hd t)) := by
   refine Env.onList t ?_ ?_

@@ -1,4 +1,4 @@
-import TimeTravelZF.TripAgreementProofTreeDepthSmaller
+import TimeTravelZF.TripAgreementProofTreeDepthRange
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
