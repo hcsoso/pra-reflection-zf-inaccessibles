@@ -51,6 +51,13 @@ holds at every in-range handle on initial, drawn and pasted boards.
 The outstanding step is to propagate the range test through every
 positive proof and saved occurrence.
 
+A [bank certificate](TimeTravelZF/TripAgreementProofTreeDepthBank.lean)
+records the two consecutive roofs that authorize later draws. The
+second supplies a ceiling for the first. The proof checks creation,
+translation and restoration of this edge. [Supply](TimeTravelZF/TripAgreementProofTreeDepthSupplyReturn.lean)
+replays instruction 23 given the certificate, and [the trail proof](TimeTravelZF/TripAgreementProofTreeDepthTrail.lean)
+checks the output slots for any requested level, including zero.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
