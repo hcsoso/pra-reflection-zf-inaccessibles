@@ -870,7 +870,10 @@ equation for existential formulas. The renaming table uses an index
 pair of formula code and remaining allowance. The checked recurrences
 retain the allowance at conjunction and negation and decrease it at
 binders. A quantifier-free descent proof supports changing request
-parameters. Applying it to the full lifting and translation laws is open.
+parameters. It now gives the formula-lifting scope theorem in PRA.
+Context lifting preserves scope as well. The two guarded child rows for
+rules 4 and 7 are available under the actual source checker assumptions.
+Commuting translation with lifting remains open.
 
 ## Reuse and limits
 

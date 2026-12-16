@@ -93,5 +93,6 @@ import TimeTravelZF.NormalizedRoot
 import TimeTravelZF.UnpackFrames
 import TimeTravelZF.LogicalRows
 import TimeTravelZF.RenameAtoms
+import TimeTravelZF.BinderFrames
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
