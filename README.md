@@ -27,6 +27,13 @@ uses the recursive check to rule out a false nonzero instruction.
 It still assumes the earlier scanner case, the diagonal property
 and the deferred cases.
 
+For the [downward row move](TimeTravelZF/TripAgreementProofTreeDepthDeepBound.lean),
+the recursive check on the newly constructed argument is equivalent
+in PRA to a strict inequality. The level read from the membership
+evidence must be below the value of the supplied number term.
+The check of the first conjunct forces this inequality even before
+the return. Proving it for every reachable row read remains open.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
