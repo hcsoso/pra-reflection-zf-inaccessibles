@@ -1724,6 +1724,18 @@ collection comparison in the same order and joins the slot-two
 membership test. These results require the original quantified
 comparison, live witness agreements and saved history evidence.
 
+[Scoped.archived](TimeTravelZF/TripAgreementScopedDispatch.lean)
+derives the comparison for the archived source formula itself.
+It uses the checked archive state, a hit at a special address and
+the history rows for the saved environment. All three cases are
+handled before a witness is supplied. Scoped.fromRows proves the
+underlying scope result by quantifier-free induction, keeping enough
+space for both the original formula and its embedding. The order
+atom of right insertion uses the same slots as membership, with
+separate checks for the changed parent code. The archived source
+and the actual caller may still differ. The scanner must maintain
+the history rows and connect this comparison to the caller.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for

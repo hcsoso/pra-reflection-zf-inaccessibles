@@ -168,6 +168,7 @@ import TimeTravelZF.TripAgreementRenameSlotSource
 import TimeTravelZF.TripAgreementRenameSlotInner
 import TimeTravelZF.TripAgreementRenameMatrixSource
 import TimeTravelZF.TripAgreementReverseAligned
+import TimeTravelZF.TripAgreementScopedDispatch
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
