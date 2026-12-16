@@ -149,6 +149,7 @@ import TimeTravelZF.LinkVaultLabel
 import TimeTravelZF.LinkVaultCorrespondenceLift
 import TimeTravelZF.LinkVaultGuardClash
 import TimeTravelZF.LinkVaultShadowCall
+import TimeTravelZF.LinkVaultDynamicJoin
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

@@ -1521,8 +1521,18 @@ quoted cuts, restriction, conjunction elimination, both witness openings,
 [quoted clashes](TimeTravelZF/LinkVaultShadowClash.lean) and
 [both instance calls](TimeTravelZF/LinkVaultShadowCall.lean). The calls
 require the sender's quotation and premise, and recover the target label
-from the archive. Clash still requires both quotations. This leaves the
-dynamic scanner, remaining transitions and uniform progress proof open.
+from the archive.
+
+[Allowance independence](TimeTravelZF/LinkVaultDynamicInduction.lean)
+compares two traversals at equal depth with equal bindings. Both remaining
+allowances must cover the current formula and stay below their initial
+bounds. The [depth-zero comparison](TimeTravelZF/LinkVaultDynamicLiteral.lean)
+identifies a closed numerical term with the tagged result of the machine
+evaluator. Both inductions include arbitrary codes and zero. The resulting
+[dynamic clash and cut proofs](TimeTravelZF/LinkVaultDynamicClash.lean)
+require no quotations. [Conjunction introduction and elimination](TimeTravelZF/LinkVaultDynamicJoin.lean)
+also work on runtime codes. Remaining cases include scanner renaming,
+positive evidence producers and uniform progress.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
