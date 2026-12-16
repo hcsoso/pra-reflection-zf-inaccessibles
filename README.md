@@ -1566,6 +1566,17 @@ insertion denial stays live through the last draw, given the grade bounds.
 These calculations leave the semantic gates, integration with the archive,
 remaining producers and uniform progress open.
 
+The [mixed archive](TimeTravelZF/LinkVaultSpecialMixedHistory.lean) checks
+ordinary proof addresses against the rule table. At address zero it requires a
+nonzero frame kind and a supplied primitive recursive test on the entire row.
+[Copying](TimeTravelZF/LinkVaultSpecialMixedBatch.lean) moves both dot positions
+and preserves the reference to the original row. The two insertion projections
+refer to separate rows in the final log. Collection uses one row.
+[All four returns](TimeTravelZF/LinkVaultSpecialMixedReturn.lean) take a checked
+archive, a matching reference and live denial evidence. These are conditional
+PRA constructions. The test still needs its graph and history proof, and
+ordinary saved contexts still require the earlier proof-address certificates.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
