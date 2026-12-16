@@ -211,8 +211,14 @@ substitution of equal endpoints into precedence edges. Search.extract
 recovers the original edge witnessing a successful arrow test.
 Floyd.reattach changes its endpoints, and Action.close preserves this
 operation at every closure stage. The seed, births, positive draws and
-pastes satisfy the combined check. The active proof trees still need to
-carry the physical edges required by the insertion rule.
+pastes satisfy the combined check.
+
+[Physical facts at an occurrence](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalTransfer.lean)
+require actual equality for tag zero and actual precedence for membership
+and order. These facts survive a draw, either side of a paste, a change of
+environment and a nested return. An order occurrence and a ceiling then
+supply the insertion premise. The recursive proof checker still needs to
+establish these facts for every active occurrence.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
