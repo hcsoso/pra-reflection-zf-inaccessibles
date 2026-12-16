@@ -101,6 +101,12 @@ with the recursive inspection, arithmetic and ledger checks. It uses
 valid receiver and argument trees in one frame, the three argument
 checks and the current board invariant. The ticket gives the next
 board invariant.
+[Moving a context](TimeTravelZF/TripAgreementProofTreeDepthLedgerStayStep.lean)
+allows its point list and label list to grow. The source board's
+history check bounds each used birth time by the old label count.
+On [return](TimeTravelZF/TripAgreementProofTreeDepthLedgerTreeReturn.lean)
+the ticket identifies the saved page, so this bound also applies
+to its context when the ledger check there is available.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
