@@ -86,5 +86,6 @@ import TimeTravelZF.SourceCoverage
 import TimeTravelZF.SourceDeductions
 import TimeTravelZF.TreeCourse
 import TimeTravelZF.TreeCases
+import TimeTravelZF.TreeArithmetic
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

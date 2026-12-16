@@ -833,6 +833,12 @@ Every accepted number reconstructs as a complete proof cell. An
 alternative rule accepts exactly when at least one of its two tests
 returns one. Each alternative sees the child results of the same scan.
 
+The scan checks the requested context at entry. Its arithmetic branch
+recovers both the exact leaf address and the requested context. For
+every other rule program the lowered source compiler supplies arithmetic
+leaves with closed PRA proofs of acceptance in that combined scan.
+The other rules still require their own introduction and replay proofs.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
