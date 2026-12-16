@@ -1340,6 +1340,21 @@ first, unpack selects it even if another occurrence has the same formula.
 The physical step alone gives legality at the next index. Repeated use
 requires evidence and live references for the enlarged list of inputs.
 
+[Conjunction certificates](TimeTravelZF/LinkCert.lean) record the
+formula, physical value, annotation and reference at each node. The
+checker recurses into both children of a conjunction and stops at a
+denial, where the ledger supplies the reference check. Both child codes
+are smaller than the parent. Quantifier-free induction over the checked
+codes proves preservation under draws and ledger extension.
+
+[Supported.unpack](TimeTravelZF/LinkCertReplay.lean) selects a certificate
+at the same index as the physical input, checks the two projections and
+extends all three lists of annotations, references and certificates.
+[Cut and restriction](TimeTravelZF/LinkCertCut.lean) preserve this
+invariant too. Other positive constructors still need recursive checks.
+The clash proof for the earlier invariant does not yet transport these
+trees across a return or restore certificates for the frozen context.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
