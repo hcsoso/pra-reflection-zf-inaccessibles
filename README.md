@@ -897,6 +897,16 @@ rule 7. The witness body becomes the first hypothesis and the other
 hypotheses shift together. The remaining rows in `TreeScan.AfterWitness`
 are 1, 2, 3, 4 and 8.
 
+[LowerContext](TimeTravelZF/LowerContext.lean) checks that every branch of
+lowering preserves the decoded context, even at input zero. This lets the
+compiler read the premise context before lowering in rule 4.
+[FreshCell](TimeTravelZF/FreshCell.lean) verifies the resulting cut and
+the invariance of the closed bank-existence formula under lifting.
+[FreshTests](TimeTravelZF/FreshTests.lean) checks both directions of the
+weakening and bank-existence tests. [FreshRow](TimeTravelZF/FreshRow.lean)
+combines these with the witness and cut rules. Seven source constructors
+now share a scan. `TreeScan.AfterFresh` requires rows 1, 2, 3 and 8.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

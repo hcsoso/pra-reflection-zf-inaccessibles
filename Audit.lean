@@ -1066,6 +1066,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Commute.liftContext
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.normalizedWitness
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.witnessRows
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.lowerContext
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Fresh.fixedBanks
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Fresh.lowerFresh
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Fresh.keepElim
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Fresh.leafElim
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Fresh.derive
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.normalizedFresh
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.freshRows
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
