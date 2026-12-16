@@ -390,9 +390,18 @@ history and restores all assumptions with the argument in slot zero.
 [ReplayPositive](TimeTravelZF/ReplayPositive.lean) checks ordinary choice
 and resumption against a finite list of branch signatures. [ReplaySeal](TimeTravelZF/ReplaySeal.lean)
 proves the two legal trips of the first insertion failure given its
-incoming certificates. The special entry checks for Regularity and minimum,
-compilation of the signature table and a numerical evidence checker
-remain open.
+incoming certificates.
+
+[CutSites](TimeTravelZF/CutSites.lean) lays out positive cut continuations
+in preorder. Each table row points to a checked child with its nested
+table immediately following. [CutStep](TimeTravelZF/CutStep.lean) verifies
+the negative step and the resumed positive child. [ReplayStart](TimeTravelZF/ReplayStart.lean)
+links a checked contradiction to the initial active state and verifies
+complementary closure. Structural rules, conjunction unpacking and
+[both witness rules](TimeTravelZF/ReplayWitness.lean) advance the history
+with a padding draw. The cut budget accounts for height and cut grades.
+The other branching instructions, nonlogical entries, a total strategy
+and its numerical verification remain open.
 
 ## Reuse and limits
 
