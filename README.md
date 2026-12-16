@@ -57,6 +57,11 @@ also carries the chain of the subject when the target permits row
 reads. [Reading it back](TimeTravelZF/TripAgreementProofTreeDepthLedgerCycle.lean)
 recovers the exact suffix and level, including after transport of the
 subject and target. This is a local rule for certified inputs.
+The [row rules](TimeTravelZF/TripAgreementProofTreeDepthLedgerRules.lean)
+read the strict premise of row selection from the arithmetic context.
+The [binder calculations](TimeTravelZF/TripAgreementProofTreeDepthLedgerBind.lean)
+identify the new subject at position zero and the old target at its
+shifted position.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
