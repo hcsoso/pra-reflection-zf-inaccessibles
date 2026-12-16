@@ -57,7 +57,7 @@ def applySingle : Proof Δ (.imp (enabled Single.rule Replace.scanner x ctx) R) 
   have state := (old.extend F).rewrite (Proof.conjLeft details)
   have sub := subCons (memberBridge (Proof.conjLeft (Proof.conjRight details))) (subNil ctx)
   have run := state.run.keep sub
-  exact .impIntro (step ⟨run,state.sites,.conjRight (.conjRight details)⟩)
+  exact .impIntro (step ⟨run,state.sites,Library.promote (.conjRight (.conjRight details))⟩)
 
 def applyFreshKeep : Proof Δ (.imp (enabled Fresh.keepRule Replace.scanner x ctx) R) := by
   let F := enabled Fresh.keepRule Replace.scanner x ctx
@@ -74,7 +74,7 @@ def applyFreshKeep : Proof Δ (.imp (enabled Fresh.keepRule Replace.scanner x ct
   have inclusion := (mapTwo Lists.included (.refl h) eq).eqTrans
     (Travel.weaken Fresh.bank (Travel.weaken Fresh.banks diag))
   have state := (old.extend F).rewrite cellEq
-  exact .impIntro (step ⟨state.run.keep inclusion,state.sites,.conjRight (.conjRight details)⟩)
+  exact .impIntro (step ⟨state.run.keep inclusion,state.sites,Library.promote (.conjRight (.conjRight details))⟩)
 
 def applyInserted : Proof Δ (.imp (enabled insertedRule Replace.scanner x ctx) R) := by
   let F := enabled insertedRule Replace.scanner x ctx
@@ -86,7 +86,7 @@ def applyInserted : Proof Δ (.imp (enabled insertedRule Replace.scanner x ctx) 
   have inclusion : Proof (F :: Δ) (Travel.sub (withoutSecond ctx) ctx) :=
     (mapTwo Lists.included (.refl _) (Proof.conjLeft details)).eqTrans
       (subCons (memHead _ _) (Travel.weaken (hd ctx) (Travel.weaken (hd (tl ctx)) diag)))
-  exact .impIntro (step ⟨state.run.keep inclusion,state.sites,.conjRight (.conjRight details)⟩)
+  exact .impIntro (step ⟨state.run.keep inclusion,state.sites,Library.promote (.conjRight (.conjRight details))⟩)
 
 end TreeScan.Travel.Inputs.Archive.Links
 

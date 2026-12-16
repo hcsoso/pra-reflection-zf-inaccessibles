@@ -67,16 +67,18 @@ def ArithmeticCases (Δ : List (Formula n)) (x ctx : Term n) (R : Formula n) :=
 
 def Verified.cases (old : Verified Δ driver p i g s x ctx pc w xs a book log refs)
     (step : Next Δ driver p i R)
+    (quotes : Library.Cases Δ x ctx R)
     (arith : ArithmeticCases Δ x ctx R)
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs R) : Proof Δ R :=
-  Replace.casesAt old.tree arith (route old step rest)
+  Library.casesAt old.tree arith (route old step rest) quotes
 
 def Verified.legalStep (old : Verified Δ driver p i g s x ctx pc w xs a book log refs)
+    (quotes : Library.Cases Δ x ctx ((source driver).data.legalAt p (.unary .succ i)))
     (arith : ArithmeticCases Δ x ctx ((source driver).data.legalAt p (.unary .succ i)))
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs
       ((source driver).data.legalAt p (.unary .succ i))) :
     Proof Δ ((source driver).data.legalAt p (.unary .succ i)) :=
-  old.cases (nextLegal driver p i) arith rest
+  old.cases (nextLegal driver p i) quotes arith rest
 
 end TreeScan.Travel.Inputs.Archive.Links
 

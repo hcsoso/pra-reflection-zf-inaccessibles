@@ -66,7 +66,7 @@ def State.witness (old : State Δ driver p i g s x ctx pc w xs a book log refs k
   have info := witnessFacts en
   have run := (old.rewrite (Proof.conjLeft info)).live.state.run
   have pos := memberBridge (Proof.conjLeft (Proof.conjRight info))
-  exact ⟨⟨witnessReady run.state.checked.state,.conjRight (.conjRight info),
+  exact ⟨⟨witnessReady run.state.checked.state,Library.promote (.conjRight (.conjRight info)),
     Ledger.draw (index s g) .one run.state.pages,run.history,old.live.state.sites⟩,
     draw (index s g) .one old.saved,lookup (drawList (index s g) .zero old.live.certs) pos⟩
 

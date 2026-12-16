@@ -1,4 +1,4 @@
-import TimeTravelZF.LinkDispatch
+import TimeTravelZF.BookRoots
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -23,8 +23,8 @@ def subsetBridge (d : Nat) (inc : Proof Δ (Keep.included ctx d h)) : Proof Δ (
 structure Verified (Δ : List (Formula n)) (driver : Program 4)
     (p i g s x ctx pc w xs a book log refs : Term n) where
   run : Tracked Δ driver p i g s x ctx pc w xs a book log refs
-  sites : Proof Δ (Sites.valid Replace.scanner log)
-  tree : Proof Δ (provesAt Replace.scanner x ctx)
+  sites : Proof Δ (Sites.valid Library.rule log)
+  tree : Proof Δ (provesAt Library.rule x ctx)
 
 variable {driver : Program 4}
 
@@ -32,7 +32,7 @@ def Verified.start (driver : Program 4) (p : Term n) (ok : Proof Δ (.eq (.unary
     let N := (source driver).budget p
     Verified Δ driver p .zero .zero (Anchor.initial N) (Reindex.root p) .zero
       .zero Reindex.emptyFrame .zero .zero .zero .zero .zero :=
-  ⟨Links.start driver p,Entries.nil _ _,Replace.refutation p ok⟩
+  ⟨Links.start driver p,Entries.nil _ _,Library.promote (Replace.refutation p ok)⟩
 
 def Verified.right (old : Verified Δ driver p i g s (cutCell f ctx l r) ctx pc w xs a book log refs)
     (en : Proof Δ (enabled cutRule Replace.scanner (cutCell f ctx l r) ctx)) :
@@ -43,7 +43,7 @@ def Verified.right (old : Verified Δ driver p i g s (cutCell f ctx l r) ctx pc 
       (add N s g f ctx pc w xs l a refs log) (push (ref (size log) f ctx a refs) refs) :=
 by
   have e := childrenChecked en
-  exact ⟨old.run.right,Sites.store _ _ _ _ _ _ _ _ old.sites (.conjLeft e),.conjRight e⟩
+  exact ⟨old.run.right,Sites.store _ _ _ _ _ _ _ _ old.sites (Library.promote (.conjLeft e)),Library.promote (.conjRight e)⟩
 
 def Verified.keep (old : Verified Δ driver p i g s (unaryCell 1 h ctx l) ctx pc w xs a book log refs)
     {d : Nat} (en : Proof Δ (enabled (Keep.rule d) Replace.scanner (unaryCell 1 h ctx l) ctx)) :
@@ -55,7 +55,7 @@ by
   have argEq := cellArgument (Δ := Δ) .one 1 h ctx l .zero
   have el := cellLeft (Δ := Δ) .one (tagTerm 1 h) ctx l .zero
   exact ⟨old.run.keep (subsetBridge d (Keep.move d argEq (.conjLeft e))),old.sites,
-    (mapTwo (checkAt Replace.scanner) el.symmEq argEq.symmEq).eqTrans (.conjRight e)⟩
+    Library.promote ((mapTwo (checkAt Replace.scanner) el.symmEq argEq.symmEq).eqTrans (.conjRight e))⟩
 
 def Verified.clash (old : Verified Δ driver p i g s (clashAddr f ctx) ctx pc w xs a book log refs)
     (en : Proof Δ (enabled clashRule Replace.scanner (clashAddr f ctx) ctx)) :

@@ -51,7 +51,7 @@ def applyKeep (d : Nat) : Proof Δ (.imp (enabled (Keep.rule d) Replace.scanner 
   have parts := Keep.elim en
   have state := (old.extend F).rewrite (Proof.conjLeft parts)
   have inc := subsetBridge d (Proof.conjLeft (Proof.conjRight parts))
-  exact .impIntro (step (state.restrict inc (.conjRight (.conjRight parts))))
+  exact .impIntro (step (state.restrict inc (Library.promote (.conjRight (.conjRight parts)))))
 
 def applySingle : Proof Δ (.imp (enabled Single.rule Replace.scanner x ctx) R) := by
   let F := enabled Single.rule Replace.scanner x ctx
@@ -59,7 +59,7 @@ def applySingle : Proof Δ (.imp (enabled Single.rule Replace.scanner x ctx) R) 
   have details := Single.elim en
   have state := (old.extend F).rewrite (Proof.conjLeft details)
   have sub := subCons (memberBridge (Proof.conjLeft (Proof.conjRight details))) (subNil ctx)
-  exact .impIntro (step (state.restrict sub (.conjRight (.conjRight details))))
+  exact .impIntro (step (state.restrict sub (Library.promote (.conjRight (.conjRight details)))))
 
 def applyFreshKeep : Proof Δ (.imp (enabled Fresh.keepRule Replace.scanner x ctx) R) := by
   let F := enabled Fresh.keepRule Replace.scanner x ctx
@@ -76,7 +76,7 @@ def applyFreshKeep : Proof Δ (.imp (enabled Fresh.keepRule Replace.scanner x ct
   have inclusion := (mapTwo Lists.included (.refl h) eq).eqTrans
     (Travel.weaken Fresh.bank (Travel.weaken Fresh.banks diag))
   have state := (old.extend F).rewrite cellEq
-  exact .impIntro (step (state.restrict inclusion (.conjRight (.conjRight details))))
+  exact .impIntro (step (state.restrict inclusion (Library.promote (.conjRight (.conjRight details)))))
 
 def applyInserted : Proof Δ (.imp (enabled insertedRule Replace.scanner x ctx) R) := by
   let F := enabled insertedRule Replace.scanner x ctx
@@ -88,7 +88,7 @@ def applyInserted : Proof Δ (.imp (enabled insertedRule Replace.scanner x ctx) 
   have inclusion : Proof (F :: Δ) (Travel.sub (withoutSecond ctx) ctx) :=
     (mapTwo Lists.included (.refl _) (Proof.conjLeft details)).eqTrans
       (subCons (memHead _ _) (Travel.weaken (hd ctx) (Travel.weaken (hd (tl ctx)) diag)))
-  exact .impIntro (step (state.restrict inclusion (.conjRight (.conjRight details))))
+  exact .impIntro (step (state.restrict inclusion (Library.promote (.conjRight (.conjRight details)))))
 
 def applyUnpack : Proof Δ (.imp (enabled unpackRule Replace.scanner x ctx) R) :=
   .impIntro (step ((old.extend _).unpack (branchAssumption _)))

@@ -38,7 +38,7 @@ def State.right (old : State Δ driver p i g s (cutCell f ctx l r) ctx pc w xs a
   ⟨old.live.right en,store g _ _ _ _ old.saved old.live.certs⟩
 
 def State.restrict (old : State Δ driver p i g s (unaryCell 1 h ctx l) ctx pc w xs a book log refs kids vault)
-    (sub : Proof Δ (Travel.sub h ctx)) (child : Proof Δ (provesAt Replace.scanner l h)) :
+    (sub : Proof Δ (Travel.sub h ctx)) (child : Proof Δ (provesAt Library.rule l h)) :
     let N := (source driver).budget p
     State Δ driver p (.unary .succ i) (moveList g s) (board N g s) l h pc w
       (Reindex.subset ctx h xs) (Reindex.subset ctx h a) book log (Reindex.subset ctx h refs)

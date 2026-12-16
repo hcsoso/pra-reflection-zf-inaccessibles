@@ -50,10 +50,10 @@ obligation for the two projected values. -/
 structure Opened (Δ : List (Formula n)) (driver : Program 4)
     (p i g s x ctx pc w xs book log : Term n) where
   ready : Funding.Ready Δ driver p i g s x pc w xs
-  tree : Proof Δ (provesAt Replace.scanner x ctx)
+  tree : Proof Δ (provesAt Library.rule x ctx)
   pages : Proof Δ (Ledger.valid ((source driver).budget p) p s book)
   history : Proof Δ (History.consistent book log)
-  sites : Proof Δ (Sites.valid Replace.scanner log)
+  sites : Proof Δ (Sites.valid Library.rule log)
 
 def Verified.unpack (old : Verified Δ driver p i g s x ctx pc w xs a book log refs)
     (en : Proof Δ (enabled unpackRule Replace.scanner x ctx)) :
@@ -63,7 +63,7 @@ def Verified.unpack (old : Verified Δ driver p i g s x ctx pc w xs a book log r
       pc w (projected ctx xs d) book log := by
   have facts := unpackElim en
   have state := old.rewrite (Proof.conjLeft facts)
-  exact ⟨physical state.run.state.checked.state,.conjRight (.conjRight facts),
+  exact ⟨physical state.run.state.checked.state,Library.promote (.conjRight (.conjRight facts)),
     Ledger.draw (index s g) .one old.run.state.pages,old.run.history,old.sites⟩
 
 def Opened.finish (st : Opened Δ driver p i g s x ctx pc w xs book log)

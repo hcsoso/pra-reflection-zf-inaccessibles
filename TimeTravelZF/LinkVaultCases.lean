@@ -1,4 +1,5 @@
-import TimeTravelZF.LinkVaultPaths
+import TimeTravelZF.LinkVaultBooks
+import TimeTravelZF.BookDispatch
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -16,9 +17,12 @@ namespace Vault
 variable {vault ident : Term n}
 variable {driver : Program 4} {R : Formula n}
 
+open Source.Clause (symmClosed congrClosed)
+
 def pending {q : Program 3} : Replace.Branch q → Prop
   | .cut | .clash | .keep .. | .single | .freshKeep | .inserted | .unpack | .split | .inst | .witness | .freshLeaf | .roof | .trans | .edge => False
-  | _ => True
+  | .diagonal | .axiomLeaf .. | .symmetry | .congrEq | .congrMem | .raw | .join => False
+  | .insert | .collection => True
 
 def Residual (Δ : List (Formula n)) (driver : Program 4)
     (p i g s x ctx pc w xs a book log refs kids vault : Term n) (R : Formula n) :=
@@ -50,31 +54,33 @@ def route (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vaul
   | .freshKeep => exact applyFreshKeep old step
   | .freshLeaf => exact applyBank old step
   | .inst => exact applyInstance old step
-  | .diagonal => exact remaining old rest .diagonal trivial
-  | .axiomLeaf j lt => exact remaining old rest (.axiomLeaf j lt) trivial
-  | .symmetry => exact remaining old rest .symmetry trivial
-  | .congrEq => exact remaining old rest .congrEq trivial
-  | .congrMem => exact remaining old rest .congrMem trivial
+  | .diagonal => exact applyClosed old step Source.diagonalLeaf 0 (by decide) rfl
+  | .axiomLeaf j lt => exact applyClosed old step (Ax.leaf j) (j+6) (by omega) rfl
+  | .symmetry => exact applyClosed old step symmClosed 1 (by decide) rfl
+  | .congrEq => exact applyClosed old step (congrClosed .eq) 2 (by decide) rfl
+  | .congrMem => exact applyClosed old step (congrClosed .mem) 3 (by decide) rfl
   | .trans => exact applyTrans old step
   | .edge => exact applyEdge old step
   | .roof => exact applyCommon old step
   | .insert => exact remaining old rest .insert trivial
   | .collection => exact remaining old rest .collection trivial
-  | .raw => exact remaining old rest .raw trivial
-  | .join => exact remaining old rest .join trivial
+  | .raw => exact applySaved old step Replace.rawBook 4 (by decide) rfl
+  | .join => exact applySaved old step Replace.joinBook 5 (by decide) rfl
 
 def State.cases (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
     (step : Next Δ driver p i R)
+    (quotes : Library.CheckedCases Δ x ctx R)
     (arith : ArithmeticCases Δ x ctx R)
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs kids vault R) : Proof Δ R :=
-  Replace.casesAt old.live.state.tree arith (route old step rest)
+  Library.casesAt old.live.state.tree arith (route old step rest) (Library.useChecked quotes)
 
 def State.legalStep (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
+    (quotes : Library.CheckedCases Δ x ctx ((source driver).data.legalAt p (.unary .succ i)))
     (arith : ArithmeticCases Δ x ctx ((source driver).data.legalAt p (.unary .succ i)))
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs kids vault
       ((source driver).data.legalAt p (.unary .succ i))) :
     Proof Δ ((source driver).data.legalAt p (.unary .succ i)) :=
-  old.cases (nextLegal driver p i) arith rest
+  old.cases (nextLegal driver p i) quotes arith rest
 end Vault
 end Cert
 

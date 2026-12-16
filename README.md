@@ -1435,6 +1435,23 @@ transitivity and the membership premise for edge. Proving that their
 interpretations entail the returned path requires agreement of the
 endpoints in the interpreted graph.
 
+[Fixed proof entry](TimeTravelZF/LinkVaultBooks.lean) handles the diagonal,
+symmetry, the two congruences, seven axiom proofs and two saved replacement
+proofs. A wrapper checks context inclusion and enters the actual lowered
+quotation. The [extended scanner](TimeTravelZF/BookScan.lean) accepts an
+ordinary checked tree or a live cell equal to an address from the finite
+[table of paths](TimeTravelZF/BookPaths.lean), with the requested context
+in either case. The same check applies to saved cut sites. This change
+affects the replay invariant only. The machine still executes the original
+instructions. The dispatcher requires separate deductions for the table
+entries, the arithmetic stock, insertion and collection.
+
+The [path reader](TimeTravelZF/BookDispatch.lean) supplies the subtree,
+context and both binder depths to the continuation. Lean checks
+[normality and proof checking](TimeTravelZF/BookValid.lean) at every listed
+occurrence. Relating the encoded address projections in PRA to the
+instructions of that subtree remains a separate step.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a

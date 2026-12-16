@@ -35,7 +35,7 @@ def Supported.right (old : Supported Δ driver p i g s (cutCell f ctx l r) ctx p
   exact ⟨old.state.right en,addHead (growList _ prev) cert⟩
 
 def Supported.restrict (old : Supported Δ driver p i g s (unaryCell 1 h ctx l) ctx pc w xs a book log refs kids)
-    (sub : Proof Δ (Travel.sub h ctx)) (child : Proof Δ (provesAt Replace.scanner l h)) :
+    (sub : Proof Δ (Travel.sub h ctx)) (child : Proof Δ (provesAt Library.rule l h)) :
     let N := (source driver).budget p
     Supported Δ driver p (.unary .succ i) (moveList g s) (board N g s) l h pc w
       (Reindex.subset ctx h xs) (Reindex.subset ctx h a) book log (Reindex.subset ctx h refs)
