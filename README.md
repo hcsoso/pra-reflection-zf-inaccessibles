@@ -717,6 +717,15 @@ reduces replay of an extended history to one move from the previous
 saved state. The two square decoder equations are explicit hypotheses
 of this deduction via `Fields`.
 
+[RootInterval](TimeTravelZF/RootInterval.lean) proves the bounded
+square-root search correct on an interval by quantifier-free induction.
+[CoordinateCases](TimeTravelZF/CoordinateCases.lean) proves a comparison
+with explicit differences. [PairDeductions](TimeTravelZF/PairDeductions.lean)
+discharges both projection hypotheses. Its `replayNext` is an open PRA
+deduction for arbitrary history, move and budget terms. The full source
+prefix and consistency deductions still require `OneMove` for a concrete
+certificate test.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

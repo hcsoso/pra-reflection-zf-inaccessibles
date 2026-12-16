@@ -840,6 +840,16 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Fields.replayNode
 #print axioms Aux.Replay.Numeric.Internal.Driver.savedStep
 #print axioms Aux.Replay.Numeric.Internal.Driver.prefixesFromMove
+#print axioms Aux.Replay.Numeric.Internal.squareNext
+#print axioms Aux.Replay.Numeric.Internal.squareSum
+#print axioms Aux.Replay.Numeric.Internal.searchInterval
+#print axioms Aux.Replay.Numeric.Internal.rootInterval
+#print axioms Aux.Replay.Numeric.Internal.compare
+#print axioms Aux.Replay.Numeric.Internal.pairDeductions
+#print axioms Aux.Replay.Numeric.Internal.pairFields
+#print axioms Aux.Replay.Numeric.Internal.replayNext
+#print axioms Aux.Replay.Numeric.Internal.sourcePrefixes
+#print axioms Aux.Replay.Numeric.Internal.sourceConsistency
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
