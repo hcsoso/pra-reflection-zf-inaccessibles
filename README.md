@@ -226,8 +226,16 @@ reads the checked occurrence in the active frame. All seven
 [graph rules](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalGraph.lean)
 produce checked argument trees given the relevant board and context
 invariants. In particular, cover uses its precedence premise for the
-physical edge. Preservation of the recursive check throughout replay
-remains open.
+physical edge.
+
+[Path induction](TimeTravelZF/TripAgreementProofTreePathPhysicalInduction.lean)
+transfers the recursive physical check to the rebuilt argument. The
+[archive proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalViews.lean)
+handles the page at the intermediate birth and its unchanged coordinates
+after a paste. [Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalReturn.lean)
+combines the rebuilt argument with the saved trees. It assumes the
+saved context passes the check. Keeping that evidence available at
+every reachable invocation remains open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
