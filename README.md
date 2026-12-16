@@ -699,6 +699,16 @@ hypothesis of `consistency_of_source_stop` is truth of its single stopping
 instance. These are standard-model results. Producing PRA deductions
 of the frame assertions remains a separate task.
 
+[EmptyReplay](TimeTravelZF/EmptyReplay.lean) proves legality of the
+empty history in PRA with arbitrary terms for the budget predecessor
+and proof parameter. [FrameEquations](TimeTravelZF/FrameEquations.lean)
+exposes the packed stage and the actual history in the invariant.
+[FrameProof](TimeTravelZF/FrameProof.lean) produces the induction and
+stopping deductions conditional on `Driver.Local`. This still requires
+a concrete certificate test, an initial certificate deduction, a
+preservation deduction and a deduction that replay on the extended
+history returns the successor of a specified state term.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
