@@ -116,6 +116,10 @@ reads both log tests at the same index and uses the old page bounds.
 [Cut](TimeTravelZF/TripAgreementProofTreeDepthLedgerCut.lean) supplies
 membership from the draw reservation. [Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerInvoke.lean)
 retrieves the saved context from the checked log.
+For downward row movement, the [checked membership and row](TimeTravelZF/TripAgreementProofTreeDepthLedgerDown.lean)
+supply the strict inequality needed to validate the new tree. The
+[bank and common element rules](TimeTravelZF/TripAgreementProofTreeDepthLedgerGiftReturn.lean)
+also return checked evidence.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
