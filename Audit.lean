@@ -2338,6 +2338,12 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Fusion.incRel
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Fusion.binRel
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Fusion.term
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Fusion.Form.descend
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Fusion.Form.formula
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Fusion.Form.openBoth
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.pairInvariant
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.objectInvariant
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.numberInvariant
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans

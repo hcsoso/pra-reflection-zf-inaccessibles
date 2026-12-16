@@ -18,7 +18,13 @@ still open.
 proves in PRA that closing under one extra number binder and filling
 the exposed slot gives the same term code as closing with the witness
 prepended. The induction covers arbitrary codes and variable depth.
-Extending this equality to formulas under nested binders remains open.
+[Formula opening](TimeTravelZF/TripAgreementFusionInduction.lean)
+extends the same identity through nested binders. Its openBoth
+derivation preserves agreement for arbitrary coded bodies when both
+frames receive the same numerical witness.
+[Child invariants](TimeTravelZF/TripAgreementProofTreeInvariant.lean)
+combine this with the rank, compatibility and walk checks.
+The guarded induction for the full recursive output remains open.
 
 The [PRA-Prover pilot](pilot/README.md)
 checks a separate translation on child selection.
