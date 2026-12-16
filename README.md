@@ -1449,8 +1449,21 @@ entries, the arithmetic stock, insertion and collection.
 The [path reader](TimeTravelZF/BookDispatch.lean) supplies the subtree,
 context and both binder depths to the continuation. Lean checks
 [normality and proof checking](TimeTravelZF/BookValid.lean) at every listed
-occurrence. Relating the encoded address projections in PRA to the
-instructions of that subtree remains a separate step.
+occurrence. The [PRA lowering proof](TimeTravelZF/BookCommute.lean)
+commutes with quotation for every tree, including both numerical binder
+instructions. [Address projection](TimeTravelZF/BookProject.lean) follows
+the path in PRA and recovers the exact quotation and context. This
+argument uses the constructor programs throughout, avoiding a numeral
+for the entire tree.
+
+The [interior dispatcher](TimeTravelZF/LinkVaultBookRoute.lean) now
+handles cuts, clashes, context restrictions, conjunction unpacking and
+terminal splits. Normality rules out double negation. For a cut the two
+path extensions give separate checked addresses. The left certificate is
+saved with the return site and the right one becomes active. The remaining
+interior continuation covers witnesses, instances and other terminal
+instructions. These structural deductions still require the separate
+semantic and global progress arguments.
 
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any

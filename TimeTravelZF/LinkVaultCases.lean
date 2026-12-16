@@ -1,5 +1,4 @@
-import TimeTravelZF.LinkVaultBooks
-import TimeTravelZF.BookDispatch
+import TimeTravelZF.LinkVaultBookRoute
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -69,13 +68,13 @@ def route (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vaul
 
 def State.cases (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
     (step : Next Δ driver p i R)
-    (quotes : Library.CheckedCases Δ x ctx R)
+    (quotes : Interiors Δ x ctx R)
     (arith : ArithmeticCases Δ x ctx R)
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs kids vault R) : Proof Δ R :=
-  Library.casesAt old.live.state.tree arith (route old step rest) (Library.useChecked quotes)
+  Library.casesAt old.live.state.tree arith (route old step rest) (Library.useChecked (routeBooks old step quotes))
 
 def State.legalStep (old : State Δ driver p i g s x ctx pc w xs a book log refs kids vault)
-    (quotes : Library.CheckedCases Δ x ctx ((source driver).data.legalAt p (.unary .succ i)))
+    (quotes : Interiors Δ x ctx ((source driver).data.legalAt p (.unary .succ i)))
     (arith : ArithmeticCases Δ x ctx ((source driver).data.legalAt p (.unary .succ i)))
     (rest : Residual Δ driver p i g s x ctx pc w xs a book log refs kids vault
       ((source driver).data.legalAt p (.unary .succ i))) :
