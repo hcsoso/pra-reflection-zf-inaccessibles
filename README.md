@@ -38,6 +38,13 @@ enlarged board and its graph contains the reflexive edge needed
 to certify the existential argument. The other axiom instructions
 remain separate.
 
+[Number witnesses in row rules](TimeTravelZF/TripAgreementProofTreeDepthRowCases.lean)
+cover instructions 22 and 24. The [shift proof](TimeTravelZF/TripAgreementProofTreeDepthShift.lean)
+checks the compiled lift under a number binder. The present positive
+leaf test alone does not bound the slots of a row. In particular,
+instruction 25 can extract an object from a suffix of such a row.
+This needs an additional invariant before uniform replay.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
