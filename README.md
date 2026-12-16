@@ -1055,6 +1055,14 @@ source matrices agree with the family programs at the initial slots for
 Separation and Replacement. The remaining context checks include the
 changes of slots inside the respective witness proofs.
 
+[WitnessContexts](TimeTravelZF/WitnessContexts.lean) verifies the three
+Separation context lifts and the opening of the raw law at zero. The
+matrix can sit below a binder with an allowance inherited from the entire
+formula. [WitnessChallenge](TimeTravelZF/WitnessChallenge.lean) checks
+the witness and split given both branch deductions, and checks the raw
+opening given its child deduction and the law in the current context.
+The branch deductions and the surrounding schema proof are still needed.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
