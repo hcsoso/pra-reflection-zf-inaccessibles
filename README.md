@@ -368,8 +368,18 @@ environment. [Rebuilding the argument](TimeTravelZF/TripAgreementProofTreeDepthL
 uses the recorded cutoff before extending the seal check to the current
 tape length. [The checked step](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanChecked.lean)
 returns the synchronized state, the page checks and the rebuilt head proof
-for the same destination. Restoring the remaining context and establishing
-global replay are open.
+for the same destination.
+
+[Restoring the tail](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanTail.lean)
+uses the denial's own archive reference after the first trip.
+[Rejoining the context](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanRejoin.lean)
+adds the rebuilt argument and restores the checks for every saved dependency.
+[Left insertion continuation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanContinue.lean)
+now hands the combined invariant to either the ordinary or special
+continuation. It requires a checked return selected by the set handler
+with tag 3. [The active invariant](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanActive.lean)
+holds initially and is preserved by restriction, positive draws and the
+keep instruction. Other instructions and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
