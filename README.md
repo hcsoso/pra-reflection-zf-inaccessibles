@@ -108,6 +108,15 @@ On [return](TimeTravelZF/TripAgreementProofTreeDepthLedgerTreeReturn.lean)
 the ticket identifies the saved page, so this bound also applies
 to its context when the ledger check there is available.
 
+A log row alone need not identify a page of the physical archive.
+The [saved ledger test](TimeTravelZF/TripAgreementProofTreeDepthLedgerSaved.lean)
+therefore requires membership of its page in that archive.
+When labels grow, the [preservation proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerSavedMove.lean)
+reads both log tests at the same index and uses the old page bounds.
+[Cut](TimeTravelZF/TripAgreementProofTreeDepthLedgerCut.lean) supplies
+membership from the draw reservation. [Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerInvoke.lean)
+retrieves the saved context from the checked log.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
