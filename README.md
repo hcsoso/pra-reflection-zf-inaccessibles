@@ -726,6 +726,15 @@ deduction for arbitrary history, move and budget terms. The full source
 prefix and consistency deductions still require `OneMove` for a concrete
 certificate test.
 
+For a tape to pass the reconstruction check, reading its moves in chronological
+order and rebuilding the tape must recover the original code. The empty tape
+passes, and adding a move preserves this property. In open PRA, `batchExtension`
+proves that appending a batch that passes the check adds its length, preserves
+earlier prefixes and agrees with direct board execution. `prefixSuccess` proves
+that a successful replay of a checked tape succeeds at every index up to its
+length. Applying these deductions to the source strategy still requires a
+proof that the emitted batches pass the check and execute successfully.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
