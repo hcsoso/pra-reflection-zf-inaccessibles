@@ -1611,6 +1611,16 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.certifyRoof
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.State.common
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.applyCommon
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.graphDispatch
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.directEmit
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.graphReady
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.State.graph
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.transArgs
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.edgeArgs
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.transFacts
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.edgeFacts
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.applyTrans
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.rawAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.joinAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.wrapper

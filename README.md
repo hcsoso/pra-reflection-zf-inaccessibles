@@ -1428,6 +1428,13 @@ The proof checks the nested structure of this evidence. Its interpretation
 in the graph is a separate obligation. Arithmetic, equality and other
 set-theoretic branches still remain.
 
+[Transitivity and edge](TimeTravelZF/LinkVaultPaths.lean) use the direct
+graph dispatcher. Both instructions send a fixed atomic value to the
+selected denial. The scanner lemmas retain both path premises for
+transitivity and the membership premise for edge. Proving that their
+interpretations entail the returned path requires agreement of the
+endpoints in the interpreted graph.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
