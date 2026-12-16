@@ -6,6 +6,13 @@ primitive recursive stopping. Full arithmetic reflection requires
 arithmetic induction on histories and a uniform proof generator.
 Both reductions remain open.
 
+The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
+compares each quoted address with the number of available object
+bindings. A repeated address can occur under different binders.
+The [return rule](TimeTravelZF/TripAgreementProofTreeDepthReturn.lean)
+retrieves the check for the selected occurrence. For saved roots the
+caller must still establish the binding count.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
