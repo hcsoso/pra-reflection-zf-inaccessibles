@@ -1736,6 +1736,15 @@ separate checks for the changed parent code. The archived source
 and the actual caller may still differ. The scanner must maintain
 the history rows and connect this comparison to the caller.
 
+[Track.insertCallers and Track.collectCaller](TimeTravelZF/TripAgreementTrackInstruction.lean)
+derive the initial comparison from the same premises used by the
+archive instructions. Track.caller records the physical ticket,
+reference, frame, live history image, shape, numerical comparison and
+object comparison. A draw, log extension, object lift or paid copy
+preserves this information. Track.useCaller recovers the reference
+and both comparisons for the caller on return. The general scanner
+must still carry this information through contexts and nested calls.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
