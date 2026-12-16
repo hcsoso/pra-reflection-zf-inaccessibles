@@ -249,8 +249,17 @@ The [argument trees](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetTrees.lean
 use that second point and the collection point at offset five.
 [Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetInvoke.lean)
 checks the resulting return at the actual log and packet positions,
-assuming the three saved callers. Deriving these caller checks and
-proving the invariant for the entire compiler remain open.
+given the three saved callers.
+
+Why does clearing the saved number environment leave these callers valid?
+[Induction on source formula codes](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetNumbers.lean)
+shows that numerical closure of a scoped embedded formula is independent
+of the number environment. The two insertion formulas and the collection
+formula inherit this property. Their [object bindings](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetScope.lean)
+match those of the extended frame. The [checked returns](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetAdmission.lean)
+therefore derive all three caller checks from the source scope, funding,
+context and state premises. The special handlers and the complete
+compiler invariant remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
