@@ -315,7 +315,14 @@ survives [cuts and invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSea
 and [insertion and collection draws](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTriggers.lean).
 [Issuing a seal](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealIssue.lean)
 extends the same record list for the new reference and all older contexts.
-The proof body in the new record still needs verification on its saved page.
+[Saving a proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBodyBirth.lean)
+places it on the actual page before the second roof. The proof's cutoff
+is the new record's index. [The write](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRecordIssue.lean)
+checks both the earlier entries and the new entry, storing the page,
+frame, formula and proof tree. [Lookup and reopening](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRecordOpen.lean)
+recover the checked proof for the stored formula with a strictly smaller
+cutoff. The connection between that formula and the receiver's expected
+insertion matrix, including its parameter bindings, remains open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
