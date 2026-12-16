@@ -1648,6 +1648,18 @@ inequivalent first arguments. The comparison still needs a uniform
 preservation proof across transformations of arbitrary formulas and
 integration with the scanner.
 
+ObjectWalk.Pass.transfer proves preservation under changes of both
+recursion bounds and under opening one object binder. It uses quantifier-free
+induction over pairs of table addresses. Both addresses decrease at every
+child. The old and new depths differ by one when opening, and descending
+under another object binder increases both depths by one. This preserves
+the distinction between the opened variable and any inner bound variables.
+Pass.underObject works for arbitrary compared bodies, including different
+codes. Pass.afterCopy and Pass.sealed recover the witness agreement from
+the histories. They require the parent comparison on the returned board.
+Transport of that parent comparison across board changes and syntactic
+renaming still needs a separate proof.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
