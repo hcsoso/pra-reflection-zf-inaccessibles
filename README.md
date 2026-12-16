@@ -1022,6 +1022,19 @@ on free variables after shifting both designated indices. Align.testEq,
 Align.intro and Align.elim implement the finite test for that property.
 The two program heads are kept distinct for the schema comparisons.
 
+Match.uniform supplies the PRA descent for a variable formula. A request
+records two renaming environments and the order in which the matrix
+needs their results. Negation changes that order. Conjunction selects a
+failing child by checking the left result first. Under a binder both
+allowances decrease and the two scope bounds increase. In each case
+the original formula code decreases. The guard checks only the ordered
+pair needed at the current request.
+
+Match.compare launches the proof on two renamings. Match.instances
+specializes it to substitution, including repeated indices. Match.assemble
+now requires only the two schema base deductions for the structural scan.
+This still leaves replay and arithmetic reflection open.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
