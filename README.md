@@ -1089,6 +1089,13 @@ leaf instruction and the required formulas in the context. Depth bounds
 for replay remain a separate obligation. The two root deductions now
 take the Replacement base deduction as their only missing constructor.
 
+[ReplaceStart](TimeTravelZF/ReplaceStart.lean) checks the initial
+Replacement steps given a checked continuation in the third context.
+Collection swaps the two distinguished variables and skips the source
+set. The filter reuses the Separation deduction at one more parameter.
+Its defining predicate fits even when the original relation has no extra
+parameters. The comparison and uniqueness steps remain to be checked.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

@@ -1252,6 +1252,12 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Separate.allRows
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Separate.refutation
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Separate.conclusion
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.statement
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.conditionScope
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.underCriterion
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.filterChecked
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.collectLeaf
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.start
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot
