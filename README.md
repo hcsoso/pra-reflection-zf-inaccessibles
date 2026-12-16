@@ -1461,9 +1461,21 @@ handles cuts, clashes, context restrictions, conjunction unpacking and
 terminal splits. Normality rules out double negation. For a cut the two
 path extensions give separate checked addresses. The left certificate is
 saved with the return site and the right one becomes active. The remaining
-interior continuation covers numerical binders and other terminal
-instructions. These structural deductions still require the separate
-semantic and global progress arguments.
+interior continuation covers the other terminal instructions. These
+structural deductions still require the separate semantic and global
+progress arguments.
+
+The [number transport proof](TimeTravelZF/LinkMapNumber.lean) checks
+the evidence child of a numerical witness. Sending preserves its number
+and recursively transports the child. The [instance step](TimeTravelZF/LinkVaultNumberIssue.lean)
+uses the actual numerical premise. The [opening step](TimeTravelZF/LinkVaultNumberOpen.lean)
+extends the number frame and retypes the context in order.
+[Reopening](TimeTravelZF/LinkVaultNumberRead.lean) reads the newest
+entry even if an older key is identical. For an equation with no free
+number slots beyond the witness, [closedReturn](TimeTravelZF/LinkVaultNumberTruth.lean)
+restores the frame check when the receiving body is that same equation
+and both input contexts pass their checks. General returns can change
+the syntax or the bindings and require a stronger semantic invariant.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves

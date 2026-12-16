@@ -63,9 +63,9 @@ def roofProof (a b m j : Term n) :=
 
 def certifyRoofBody (s log a b m j : Term n) :
     Proof Δ (Cert.valid s (scope log) (roofBody a b) (sent j (roofData m)) (roofProof a b m j)) :=
-  certifyPair j (atomicInput _ _ _ (q := 3) (headEq _ _) (by decide) (by decide) (by decide))
-    (certifyPair j (atomicInput _ _ _ (q := 2) (headEq _ _) (by decide) (by decide) (by decide))
-      (atomicInput _ _ _ (q := 2) (headEq _ _) (by decide) (by decide) (by decide)))
+  certifyPair j (atomicInput _ _ _ (q := 3) (headEq _ _) (by decide) (by decide) (by decide) (by decide))
+    (certifyPair j (atomicInput _ _ _ (q := 2) (headEq _ _) (by decide) (by decide) (by decide) (by decide))
+      (atomicInput _ _ _ (q := 2) (headEq _ _) (by decide) (by decide) (by decide) (by decide)))
 
 def roofTree (r a b m j : Term n) :=
   envelope (sourceF r) (sent j (Multi.commonArg m))

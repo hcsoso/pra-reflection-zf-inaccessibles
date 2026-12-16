@@ -23,11 +23,14 @@ def atNode (ih : Proof Δ (below s t w z c)) (old : Proof Δ (valid s w f x c))
   have newFacts : Proof Δ (facts t z f x (note c) (pointer c) (lhs c) (rhs c)) := by
     refine .conjIntro data (.conjIntro link (.conjIntro ?_ ?right))
     case right =>
-      refine .impIntro ?_
-      let Q := Formula.eq (hd f) (.numeral 10)
-      have row := Proof.impElim (PRA.under Q (Proof.conjRight (Proof.conjRight (Proof.conjRight loc)))) assumeEq
-      have child := earlier (PRA.under Q ih) (PRA.under Q ltA) (Proof.conjRight row)
-      exact .conjIntro (.conjLeft row) child
+      have both := Proof.conjRight (Proof.conjRight (Proof.conjRight loc))
+      refine .conjIntro (.impIntro ?_) (.impIntro ?_)
+      · let Q := Formula.eq (hd f) (.numeral 10)
+        have row := Proof.impElim (PRA.under Q (Proof.conjLeft both)) assumeEq
+        exact .conjIntro (.conjLeft row) (earlier (PRA.under Q ih) (PRA.under Q ltA) (.conjRight row))
+      · let Q := Formula.eq (hd f) (.numeral 11)
+        have row := Proof.impElim (PRA.under Q (Proof.conjRight both)) assumeEq
+        exact .conjIntro (.conjLeft row) (earlier (PRA.under Q ih) (PRA.under Q ltA) (.conjRight row))
     refine .impIntro ?_
     let P := Formula.eq (hd f) (.numeral 9)
     have all := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight (Proof.conjRight loc)))) assumeEq

@@ -51,7 +51,9 @@ def sealInstance (tag : Proof Δ (.eq (hd f) (.numeral 10)))
   exact make (.conjIntro (Archive.other s x .zero no) (.conjIntro link
     (.conjIntro (.impIntro (.absurd (.impElim (Anchor.distinct 10 9 (by decide))
       ((PRA.under _ tag.symmEq).eqTrans assumeEq))))
-      (.impIntro (PRA.under _ (.conjIntro rebuilt (relabel (.refl _) actual child)))))))
+      (.conjIntro (.impIntro (PRA.under _ (.conjIntro rebuilt (relabel (.refl _) actual child))))
+        (.impIntro (.absurd (.impElim (Anchor.distinct 10 11 (by decide))
+          ((PRA.under _ tag.symmEq).eqTrans assumeEq))))))))
 
 def State.issue (old : State Δ driver p i g s (unaryCell 7 (pair f b) ctx l) ctx pc w xs a book log refs kids vault)
     (negative : Proof Δ (mem ctx (neg (tagTerm 10 f))))

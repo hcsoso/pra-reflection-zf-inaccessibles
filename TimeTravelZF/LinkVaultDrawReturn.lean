@@ -47,7 +47,7 @@ def State.receiveAfter (old : State Δ driver p i g s x ctx pc w xs a book log r
 def atomTree (f x : Term n) := node (Cert.header f x .zero .zero) .zero .zero
 
 def atomicInput (s log x : Term n) {q : Nat} (tag : Proof Δ (.eq (hd f) (.numeral q)))
-    (a8 : q ≠ 8) (a9 : q ≠ 9) (a10 : q ≠ 10) :
+    (a8 : q ≠ 8) (a9 : q ≠ 9) (a10 : q ≠ 10) (a11 : q ≠ 11) :
     Proof Δ (Cert.valid s (scope log) f x (atomTree f x)) := by
   have miss : ∀ j : Nat, q ≠ j → Proof Δ (Formula.eq (hd f) (.numeral j)).neg := by
     intro j neq
@@ -58,7 +58,7 @@ def atomicInput (s log x : Term n) {q : Nat} (tag : Proof Δ (.eq (hd f) (.numer
     exact (mapOne .leftCode (mapOne .pred assumeEq)).eqTrans (headEq _ _)
   have link : Proof Δ (row Links.test (scope log) f .zero .zero) :=
     Links.encode (.impIntro (.absurd (.impElim (PRA.under _ (miss 8 a8)) assumeEq)))
-  exact Cert.leaf (Archive.other s x .zero no) link (.conjIntro (miss 9 a9) (miss 10 a10))
+  exact Cert.leaf (Archive.other s x .zero no) link (.conjIntro (miss 9 a9) (.conjIntro (miss 10 a10) (miss 11 a11)))
 
 def bankTree (r m j : Term n) :=
   envelope (sourceF r) (sent j (Multi.bankArg m))
@@ -71,7 +71,7 @@ def certifyBank (s m j : Term n) (hit : Proof Δ (pointsTo log (size log) Fresh.
   have child := Signature.unbind (Links.join same (formulaEq (receiverShape hit)))
   have inner := (Proof.conjLeft (weak child)).symmEq.eqTrans (headEq _ _)
   exact sealInstance tag (Multi.sendBank _ _) (atomicInput _ _ _ (q := 4) inner
-    (by decide) (by decide) (by decide))
+    (by decide) (by decide) (by decide) (by decide))
 end Vault
 end Cert
 

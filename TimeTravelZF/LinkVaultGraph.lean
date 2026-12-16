@@ -17,7 +17,7 @@ variable {vault ident : Term n}
 variable {driver : Program 4} {op q : Nat}
 
 def State.graph (old : State Δ driver p i g s (Funding.terminal op b ctx) ctx pc w xs a book log refs kids vault)
-    (lo : 10 ≤ op) (hi : op < 17) (a8 : q ≠ 8) (a9 : q ≠ 9) (a10 : q ≠ 10)
+    (lo : 10 ≤ op) (hi : op < 17) (a8 : q ≠ 8) (a9 : q ≠ 9) (a10 : q ≠ 10) (a11 : q ≠ 11)
     (req : Proof Δ (supplies graphArgs op b ctx w xs (tagTerm q f) arg))
     (negative : Proof Δ (mem ctx (neg (tagTerm q f)))) :
     let t := pick ctx a (neg (tagTerm q f))
@@ -34,7 +34,7 @@ def State.graph (old : State Δ driver p i g s (Funding.terminal op b ctx) ctx p
   have hit := Links.choose run.active negative
   have tag := (Proof.conjLeft (weak (Proof.conjRight (Proof.conjRight hit)))).symmEq.eqTrans (headEq _ _)
   exact old.receive hit (graphReady run.state.checked.state lo hi req key)
-    (atomicInput _ _ _ (q := q) tag a8 a9 a10)
+    (atomicInput _ _ _ (q := q) tag a8 a9 a10 a11)
 
 def transData (d : Term n) := pair (fst d) (snd (snd d))
 

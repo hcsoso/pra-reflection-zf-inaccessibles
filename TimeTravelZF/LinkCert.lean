@@ -26,9 +26,12 @@ def localCheck (s w f x t r a b u v : Term n) :=
         (.conj (matchesAt (fst (tl f)) (fst (tl x)) a)
           (.conj (matchesAt (snd (tl f)) (snd (tl x)) b)
             (.conj (.eq u .one) (.eq v .one))))))
-      (.imp (.eq (hd f) (.numeral 10))
+      (.conj (.imp (.eq (hd f) (.numeral 10))
         (.conj (.eq x (tagTerm 3 (pair (lhs x) (rhs x))))
-          (.conj (matchesAt (tl f) (rhs x) a) (.eq u .one))))))
+          (.conj (matchesAt (tl f) (rhs x) a) (.eq u .one))))
+        (.imp (.eq (hd f) (.numeral 11))
+          (.conj (.eq x (tagTerm 4 (pair (lhs x) (rhs x))))
+            (.conj (matchesAt (tl f) (rhs x) a) (.eq u .one)))))))
 
 def schema : Formula 10 :=
   localCheck (.var 0) (.var 1) (.var 2) (.var 3) (.var 4)

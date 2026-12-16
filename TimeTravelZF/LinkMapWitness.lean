@@ -35,7 +35,7 @@ def witnessFacts (s w h x c : Term n) :=
 
 def openBody (old : Proof Δ (valid s w f x c)) (tag : Proof Δ (.eq (hd f) (.numeral 10))) :
     Proof Δ (witnessFacts s w f x (lhs c)) :=
-  .impElim (.conjRight (.conjRight (.conjRight (Cert.read old)))) tag
+  .impElim (.conjLeft (.conjRight (.conjRight (.conjRight (Cert.read old))))) tag
 
 def descendBody (ih : Proof Δ (below N p s y z j a d u v key other l log k (address c h)))
     (call : Proof Δ (Denials.usable N p s y z j a d u v key other l))

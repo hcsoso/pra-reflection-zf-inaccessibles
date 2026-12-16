@@ -18,12 +18,15 @@ def relabel (ef : Proof Δ (.eq f h)) (ex : Proof Δ (.eq x y))
     (mapTwo .pairCode ef (mapTwo .pairCode ex (.refl _))) (.refl _))) (.conjRight ok)
 
 def terminalTag (f : Term n) :=
-  Formula.conj (Formula.eq (hd f) (.numeral 9)).neg (Formula.eq (hd f) (.numeral 10)).neg
+  Formula.conj (Formula.eq (hd f) (.numeral 9)).neg
+    (.conj (Formula.eq (hd f) (.numeral 10)).neg (Formula.eq (hd f) (.numeral 11)).neg)
 
 def terminalOf (eq : Proof Δ (.eq (hd f) (hd h))) (ok : Proof Δ (terminalTag f)) :
     Proof Δ (terminalTag h) :=
   .conjIntro (.impIntro (.impElim (PRA.under _ (Proof.conjLeft ok)) ((PRA.under _ eq).eqTrans assumeEq)))
-    (.impIntro (.impElim (PRA.under _ (Proof.conjRight ok)) ((PRA.under _ eq).eqTrans assumeEq)))
+    (.conjIntro
+      (.impIntro (.impElim (PRA.under _ (Proof.conjLeft (Proof.conjRight ok))) ((PRA.under _ eq).eqTrans assumeEq)))
+      (.impIntro (.impElim (PRA.under _ (Proof.conjRight (Proof.conjRight ok))) ((PRA.under _ eq).eqTrans assumeEq))))
 
 def leaf (data : Proof Δ (row Annotation.test s f x t))
     (link : Proof Δ (row Links.test w f t r))
@@ -31,14 +34,18 @@ def leaf (data : Proof Δ (row Annotation.test s f x t))
     Proof Δ (valid s w f x (node (header f x t r) .zero .zero)) :=
   make (.conjIntro data (.conjIntro link
     (.conjIntro (.impIntro (.absurd (.impElim (PRA.under _ (Proof.conjLeft other)) assumeEq)))
-      (.impIntro (.absurd (.impElim (PRA.under _ (Proof.conjRight other)) assumeEq))))))
+      (.conjIntro
+        (.impIntro (.absurd (.impElim (PRA.under _ (Proof.conjLeft (Proof.conjRight other))) assumeEq)))
+        (.impIntro (.absurd (.impElim (PRA.under _ (Proof.conjRight (Proof.conjRight other))) assumeEq)))))))
 
 def denialLeaf (data : Proof Δ (row Annotation.test s (neg f) x t))
     (link : Proof Δ (row Links.test w (neg f) t r)) :
     Proof Δ (valid s w (neg f) x (node (header (neg f) x t r) .zero .zero)) :=
   leaf data link (.conjIntro (.impIntro (.impElim (Anchor.distinct 8 9 (by decide))
     ((headEq _ _).symmEq.eqTrans assumeEq)))
-    (.impIntro (.impElim (Anchor.distinct 8 10 (by decide)) ((headEq _ _).symmEq.eqTrans assumeEq))))
+    (.conjIntro
+      (.impIntro (.impElim (Anchor.distinct 8 10 (by decide)) ((headEq _ _).symmEq.eqTrans assumeEq)))
+      (.impIntro (.impElim (Anchor.distinct 8 11 (by decide)) ((headEq _ _).symmEq.eqTrans assumeEq)))))
 
 def pairTree (f h x y a b : Term n) :=
   node (header (tagTerm 9 (pair f h)) (evidencePair x y) .zero .zero) a b
@@ -67,8 +74,11 @@ def combine (left : Proof Δ (valid s (pair log k) f x a))
   exact make (.conjIntro (Archive.other s X .zero no) (.conjIntro link
     (.conjIntro (.impIntro (PRA.under _ (.conjIntro rebuilt (.conjIntro (.conjLeft L)
       (.conjIntro (.conjLeft B) (.conjIntro (.conjRight L) (.conjRight B)))))))
-      (.impIntro (.absurd (.impElim (Anchor.distinct 9 10 (by decide))
-        ((headEq _ _).symmEq.eqTrans assumeEq)))))))
+      (.conjIntro
+        (.impIntro (.absurd (.impElim (Anchor.distinct 9 10 (by decide))
+          ((headEq _ _).symmEq.eqTrans assumeEq))))
+        (.impIntro (.absurd (.impElim (Anchor.distinct 9 11 (by decide))
+          ((headEq _ _).symmEq.eqTrans assumeEq))))))))
 
 def split (ok : Proof Δ (valid s w (tagTerm 9 d) x c)) :
     Proof Δ (.conj (.eq x (evidencePair (fst (tl x)) (snd (tl x))))

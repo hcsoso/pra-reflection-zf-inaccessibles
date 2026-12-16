@@ -52,6 +52,24 @@ def witnessBody (ih : Proof Δ (below N p s log k (Transport.address c h)))
   exact .conjIntro (.conjLeft data) (Transport.replaceTree (redirect.eqTrans (readChild lt))
     (earlier ih lt (Proof.conjRight data) part))
 
+def numericalBody (ih : Proof Δ (below N p s log k (Transport.address c h)))
+    (old : Proof Δ (valid (world N p s) (pair log k) f x c))
+    (same : Proof Δ (compatible f h)) (tag : Proof Δ (.eq (hd h) (.numeral 11))) :
+    Proof Δ (Transport.numberFacts (world N p s) (pair log k) h x
+      (Transport.child c h (prior c h) (lhs c) (Transport.firstTarget h))) := by
+  have src := (Proof.conjLeft (weak same)).eqTrans tag
+  have F := Transport.numberTag src
+  have H := Transport.numberTag tag
+  have part := Signature.unbindNumber (Links.join (formulaEq F.symmEq) (Links.join same (formulaEq H)))
+  have data := Transport.openNumber old src
+  have lt := Compare.smaller
+    (replaceBound (Proof.conjLeft old).symmEq (.refl _) (leftSmaller _ _ _))
+    (replaceBound H.symmEq (.refl _) (bodySmaller _ _))
+  have redirect := mapThree .readTable (.refl (Transport.address c h)) (.refl (prior c h))
+    (mapTwo .pairCode (.refl (lhs c)) (Transport.targetNumber tag))
+  exact .conjIntro (.conjLeft data) (Transport.replaceTree (redirect.eqTrans (readChild lt))
+    (earlier ih lt (Proof.conjRight data) part))
+
 def establish (ih : Proof Δ (below N p s log k (Transport.address c h))) :
     Proof Δ (claim N p s log k c h) := by
   let P := valid (world N p s) (pair log k) (formula c) (physical c) c
@@ -63,9 +81,10 @@ def establish (ih : Proof Δ (below N p s log k (Transport.address c h))) :
   have ptr := link same (Proof.conjLeft (Proof.conjRight info))
   have prev := PRA.under Q (PRA.under P ih)
   refine .impIntro (.impIntro (Transport.replaceTree (equation c h) (make
-    (.conjIntro ann (.conjIntro ptr (.conjIntro (.impIntro ?_) (.impIntro ?_)))))))
+    (.conjIntro ann (.conjIntro ptr (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.impIntro ?_))))))))
   exact conjunction (PRA.under _ prev) (PRA.under _ old) (PRA.under _ same) assumeEq
   exact witnessBody (PRA.under _ prev) (PRA.under _ old) (PRA.under _ same) assumeEq
+  exact numericalBody (PRA.under _ prev) (PRA.under _ old) (PRA.under _ same) assumeEq
 
 def next (ih : Proof Δ (below N p s log k i)) :
     Proof Δ (below N p s log k (.unary .succ i)) :=
