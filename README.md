@@ -1477,6 +1477,15 @@ restores the frame check when the receiving body is that same equation
 and both input contexts pass their checks. General returns can change
 the syntax or the bindings and require a stronger semantic invariant.
 
+The [numerical label](TimeTravelZF/BookLabel.lean) of a fixed formula retains
+its logical structure and numerical terms. It protects bound variables and
+evaluates free slots in the current frame. Substitution commutes with
+extending the frame, including under further numerical quantifiers.
+For an existential equation, [labelledReturn](TimeTravelZF/LinkVaultLabel.lean)
+recovers the receiving frame check from agreement of these labels, even
+across different equations and frames. Establishing this agreement throughout
+the execution remains open.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
