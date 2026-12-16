@@ -1693,6 +1693,14 @@ and agreement of the live arguments. Relabel.copiedInstance handles a
 substitution made before another copy. The scanner must supply these
 premises from its instruction and history checks.
 
+Relabel.checkedArgument extracts both bounds and the live edge from
+a membership comparison. Relabel.answerSelected allows a permutation
+or repeated slots. Relabel.answerFrame recovers the actual saved head
+after a draw and copy. The two insertion frames and the collection
+frame give the membership comparison from their initialized histories
+and a bound for the second slot. The scanner still owes the comparison
+of the quantified formulas and the second slot bound.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
