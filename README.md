@@ -1753,6 +1753,15 @@ the clash, split and two instance instructions advance the physical
 scanner even when the requesting formula differs from the source.
 The resulting synchronization alone does not supply the next invariant.
 
+Track.Batch.allRows checks every special denial in a finite context.
+Each row stores its annotation, reference and current image list.
+Two additional list checks tie the first two fields to the scanner's
+parallel lists. The comparison uses the source and frame read from
+these fields. The check survives extension, restriction, drawing and
+log append. On a zero-address denial the four instructions now read
+their evidence directly from this check. Context lifting, paid copying
+and restoration of nested contexts remain to be proved for allRows.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
