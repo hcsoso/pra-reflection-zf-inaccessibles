@@ -93,6 +93,14 @@ The [atomic calculation](TimeTravelZF/TripAgreementProofTreeDepthLedgerReceive.l
 transfers membership, roof, bank and row facts. The row level is
 read from the closed numerical code. These are the leaves of a
 [recursive test](TimeTravelZF/TripAgreementProofTreeDepthLedgerTree.lean).
+[Path induction](TimeTravelZF/TripAgreementProofTreePathLedgerInduction.lean)
+handles the entire tree, including both kinds of binders. The labels
+appear only in the induction test. The [application theorem](TimeTravelZF/TripAgreementProofTreePathLedgerApply.lean)
+proves that the existing application program returns a valid tree
+with the recursive inspection, arithmetic and ledger checks. It uses
+valid receiver and argument trees in one frame, the three argument
+checks and the current board invariant. The ticket gives the next
+board invariant.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
