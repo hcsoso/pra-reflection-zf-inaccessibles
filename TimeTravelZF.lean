@@ -63,5 +63,6 @@ import TimeTravelZF.ScriptStrategy
 import TimeTravelZF.CheckedAssembly
 import TimeTravelZF.EqualitySubstitution
 import TimeTravelZF.SchemaInstances
+import TimeTravelZF.SelectionWitness
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

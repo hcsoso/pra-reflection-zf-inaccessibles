@@ -660,6 +660,16 @@ also handles the quantified base set. The theorem `base_prefix` assumes
 a numerical proof for each inner schema at depth k+1, with just the
 denial of that inner formula in the context.
 
+[SeparationSkeleton](TimeTravelZF/SeparationSkeleton.lean) checks that
+a fixed raw Separation proof uses no equality rules. This permits each
+equality atom to stand for the varying predicate at its first argument.
+[SkeletonCheck](TimeTravelZF/SkeletonCheck.lean) proves that this
+substitution preserves the checker, including insertion under the roof.
+[SkeletonAddress](TimeTravelZF/SkeletonAddress.lean) computes the address
+of the resulting tree. [SelectionWitness](TimeTravelZF/SelectionWitness.lean)
+opens the denied interpreted existential at the raw witness. Its remaining
+assumption `CompareOK` concerns the two membership laws at that witness.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
