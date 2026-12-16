@@ -61,6 +61,16 @@ checks the output slots for any requested level, including zero.
 preserve both the bank ceiling and the slot bounds across a cut,
 a change of archive and restoration.
 
+The [recursive inspection](TimeTravelZF/TripAgreementProofTreeDepthInspect.lean)
+checks positive evidence at each active proof-tree node. Membership
+evidence has a slot bound when it carries the slot tag. A seal does
+not justify a row read. The [context check](TimeTravelZF/TripAgreementProofTreeDepthInspectContext.lean)
+retrieves the certificate for the selected occurrence.
+[Dispatch](TimeTravelZF/TripAgreementProofTreeDepthInspectCases.lean)
+now includes instructions 23 and 25 given this check and graph
+reflexivity. Preserving the check throughout replay and distinguishing
+membership targets at instructions 22 and 24 remain open.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
