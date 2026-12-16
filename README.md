@@ -1061,7 +1061,15 @@ matrix can sit below a binder with an allowance inherited from the entire
 formula. [WitnessChallenge](TimeTravelZF/WitnessChallenge.lean) checks
 the witness and split given both branch deductions, and checks the raw
 opening given its child deduction and the law in the current context.
-The branch deductions and the surrounding schema proof are still needed.
+
+[WitnessReverse](TimeTravelZF/WitnessReverse.lean) now combines both
+checked branches into a PRA deduction for the actual comparison program
+`Source.Family.comparisonOut.p`. Its inputs are the source scope proof and
+the equation identifying the first input with the matrix. Both directions
+use the same checker with finite context inclusion tests up to length ten.
+The two fixed membership trees are checked by instantiation, split,
+weakening and clash. The outer witness bridge and raw Separation axiom
+still have to supply the context for this comparison.
 
 ## Reuse and limits
 
