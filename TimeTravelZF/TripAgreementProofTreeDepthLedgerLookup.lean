@@ -54,7 +54,7 @@ def rowAt {a : Num} (eq : Proof Δ (.eq (val (num a)) d))
   have same := mapTwo (Library.Partial.Walk.run true)
     (mapTwo .nodeCode (Proof.refl (.numeral 5)) (mapTwo .pairCode eq (.refl b))) (.refl (Env.nums w))
   have shift := (closeRow w b a).symmEq.eqTrans (tailEqOf (tailEqOf same))
-  exact .conjIntro (inactive (by decide)) (.conjIntro (inactive (by decide))
+  exact .conjIntro (inactive (by decide)) <| .conjIntro (inactive (by decide)) (.conjIntro (inactive (by decide))
     (.conjIntro (inactive (by decide)) (.impIntro (PRA.under _
       (Subject.change (mapTwo getDefault (.refl _) (rightField 5 _ _).symmEq) (.refl _)
         shift h)))))
@@ -68,7 +68,7 @@ def lookupMember (hit : Proof Δ (mem ctx (joinCode 1 b a))) :
   have data := Store.lookup old hit
   have eq := (Proof.conjLeft (Proof.conjRight data)).symmEq
   have root := TreeCheck.read (Proof.conjLeft data) (TreeCheck.select ok hit)
-  have h := Proof.impElim (Proof.conjLeft (Proof.conjLeft root)) (headEq _ _)
+  have h := Proof.impElim (Proof.conjLeft (Proof.conjRight (Proof.conjLeft root))) (headEq _ _)
   exact changeMember (mapTwo getDefault eq (leftField 1 _ _)) (mapTwo getDefault eq (rightField 1 _ _))
     (.conjRight h)
 
@@ -77,7 +77,7 @@ def lookupBank (hit : Proof Δ (mem ctx (tagTerm 4 a))) :
   have data := Store.lookup old hit
   have eq := (Proof.conjLeft (Proof.conjRight data)).symmEq
   have root := Proof.conjLeft (TreeCheck.read (Proof.conjLeft data) (TreeCheck.select ok hit))
-  have h := Proof.impElim (Proof.conjLeft (Proof.conjRight (Proof.conjRight root))) (headEq _ _)
+  have h := Proof.impElim (Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight root)))) (headEq _ _)
   have addr := mapTwo getDefault eq (tailEq (.numeral 4) a)
   exact .conjIntro (replaceBound (.refl _) (mapOne .succ addr) (.conjLeft h))
     (moveTag (reflex s addr) (.conjRight h))
@@ -88,7 +88,7 @@ def lookupRow {c : Num} (hit : Proof Δ (mem ctx (joinCode 5 (val (num c)) a))) 
   have data := Store.lookup old hit
   have eq := Proof.conjRight data
   have root := Proof.conjLeft (TreeCheck.read (Proof.conjLeft data) (TreeCheck.select ok hit))
-  have h := Proof.impElim (Proof.conjRight (Proof.conjRight (Proof.conjRight root))) (headEq _ _)
+  have h := Proof.impElim (Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight root)))) (headEq _ _)
   have numEq := Cert.Vault.Frozen.codeEq (Proof.conjRight eq).symmEq
     (Proof.refl (joinCode 5 (val (num c)) a))
   exact Subject.change (mapTwo getDefault (Proof.conjLeft eq).symmEq (rightField 5 _ _)) (.refl _)

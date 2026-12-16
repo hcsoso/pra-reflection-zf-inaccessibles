@@ -55,7 +55,7 @@ def cut (g f pc l : Term n) :
     (Saved.append f (Exit.markIndex N s g) (Birth.fresh N (Exit.start N s g)) pc l w ann refs
       (saved after) (Saved.reserve _ _ _) archive)
     (TreeCheck.add (active after) (TreeCheck.leaf (by decide)
-      (TreeCheck.other (by decide) (by decide) (by decide) (by decide))))))
+      (TreeCheck.other (by decide) (by decide) (by decide) (by decide) (by decide))))))
 
 end State
 

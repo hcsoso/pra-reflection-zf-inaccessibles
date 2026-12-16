@@ -38,22 +38,28 @@ def sameEntry (e : Proof Δ (Context.equalEnv w y)) (h : Proof Δ (Facts.entry l
   have atL := mapTwo getDefault eq (Proof.refl (lhs f))
   have atT := mapTwo getDefault eq (Proof.refl (tl f))
   have num := Cert.Vault.Frozen.codeEq (Proof.conjRight e).symmEq (Proof.refl f)
-  refine .conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.impIntro ?_)))
+  have prior := Proof.conjRight h
+  refine .conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.impIntro ?_))))
+  · let P := Formula.eq (hd f) (.numeral 0)
+    have p := Proof.impElim (PRA.under P (Proof.conjLeft h)) assumeEq
+    exact Facts.transportEq (reflex s (PRA.under P atL)) (reflex s (PRA.under P atR))
+      (replaceBound (.refl _) (mapOne .succ (PRA.under P atL)) (.conjLeft p))
+      (replaceBound (.refl _) (mapOne .succ (PRA.under P atR)) (.conjLeft (.conjRight p))) p
   · let P := Formula.eq (hd f) (.numeral 1)
-    have top := Proof.impElim (PRA.under P (Proof.conjLeft h)) assumeEq
+    have top := Proof.impElim (PRA.under P (Proof.conjLeft prior)) assumeEq
     exact .conjIntro (replaceBound (.refl _) (mapOne .succ (PRA.under P atR)) (.conjLeft top))
       (Facts.changeMember (PRA.under P atL) (PRA.under P atR) (.conjRight top))
   · let P := Formula.eq (hd f) (.numeral 3)
-    have top := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight h))) assumeEq
+    have top := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight prior))) assumeEq
     exact .conjIntro (replaceBound (.refl _) (mapOne .succ (PRA.under P atT)) (.conjLeft top))
       ((Proof.conjLeft (reflex s (PRA.under P atT))).symmEq.eqTrans (.conjRight top))
   · let P := Formula.eq (hd f) (.numeral 4)
-    have top := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight (Proof.conjRight h)))) assumeEq
+    have top := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight (Proof.conjRight prior)))) assumeEq
     exact .conjIntro (replaceBound (.refl _) (mapOne .succ (PRA.under P atT)) (.conjLeft top))
       (moveTag (reflex s (PRA.under P atT)) (.conjRight top))
   · let P := Formula.eq (hd f) (.numeral 5)
     exact Subject.change (PRA.under P atR) (.refl _) (PRA.under P (tailEqOf (tailEqOf num)))
-      (.impElim (PRA.under P (.conjRight (.conjRight (.conjRight h)))) assumeEq)
+      (.impElim (PRA.under P (.conjRight (.conjRight (.conjRight prior)))) assumeEq)
 
 namespace Rebind
 open Context (owner checks)

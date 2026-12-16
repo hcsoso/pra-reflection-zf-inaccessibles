@@ -52,7 +52,7 @@ def bankTree (h : Proof Δ (Payload.valid labels s (Facts.pt w b) x)) :
 def downTree (a : Term n) (h : Proof Δ (Payload.valid labels s (Facts.pt w b) x)) :
     Proof Δ (TreeCheck.ok labels s (Row.downTree w b a x)) :=
   TreeCheck.number (TreeCheck.combine
-    (TreeCheck.leaf (by decide) (TreeCheck.other (by decide) (by decide) (by decide) (by decide)))
+    (TreeCheck.leaf (by decide) (TreeCheck.other (by decide) (by decide) (by decide) (by decide) (by decide)))
     (TreeCheck.leaf (by decide)
       (Facts.rowAt (a := .var 0) (Encode.tag 0 Encode.zero) (underNumber (w := w) (i := b) h))))
 

@@ -44,7 +44,7 @@ def memberEntry (pos : Proof Δ (validAt (count s) (Facts.pt w j)))
     Proof Δ (Facts.entry labels s w (joinCode 1 i j) x) := by
   have l := mapTwo getDefault (Proof.refl (Δ := Δ) (Env.obj w)) (leftField 1 i j).symmEq
   have r := mapTwo getDefault (Proof.refl (Δ := Δ) (Env.obj w)) (rightField 1 i j).symmEq
-  exact .conjIntro (.impIntro (PRA.under _ (.conjIntro
+  exact .conjIntro (inactive (by decide)) <| .conjIntro (.impIntro (PRA.under _ (.conjIntro
     (replaceBound (.refl _) (mapOne .succ r) pos) (Facts.changeMember l r h))))
     (.conjIntro (inactive (by decide)) (.conjIntro (inactive (by decide)) (inactive (by decide))))
 

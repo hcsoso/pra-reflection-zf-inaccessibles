@@ -50,12 +50,12 @@ def connect (old : Proof Δ (state s))
   have self := Color.Checked.read (Proof.conjRight old) (Proof.conjLeft (Proof.conjRight a))
   exact ObjectWalk.Nested.connect _ _ _ data a self
 
-def routePair (old : Proof Δ (state s)) (r : Proof Δ (ObjectWalk.Nested.route s t h x m y f g))
-    (tag : Proof Δ (.eq (hd f) (.numeral 1))) :
+def routePair {idx : Nat} (lo : idx ≤ 2) (old : Proof Δ (state s)) (r : Proof Δ (ObjectWalk.Nested.route s t h x m y f g))
+    (tag : Proof Δ (.eq (hd f) (.numeral idx))) :
     Proof Δ (.conj (linked s t (Env.get x (lhs f)) (Env.get y (lhs g)))
       (linked s t (Env.get x (rhs f)) (Env.get y (rhs g)))) := by
-  have a := pairPoints (Proof.conjLeft (Proof.conjRight r)) tag
-  have b := pairPoints (Proof.conjRight (Proof.conjRight r)) tag
+  have a := pairPoints lo (Proof.conjLeft (Proof.conjRight r)) tag
+  have b := pairPoints lo (Proof.conjRight (Proof.conjRight r)) tag
   exact .conjIntro (connect old (.conjLeft r) (.conjLeft a) (.conjLeft b))
     (connect old (.conjLeft r) (.conjRight a) (.conjRight b))
 

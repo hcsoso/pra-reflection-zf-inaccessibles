@@ -43,11 +43,21 @@ def receive (old : Proof Δ (state s)) (dst : Proof Δ (Color.coherent (Mixed.bo
     (ok : Proof Δ (entry labels s w g x)) :
     Proof Δ (entry labels (Mixed.boardFor s t) v f y) := by
   have head := Proof.conjLeft (ObjectWalk.expose (Proof.conjLeft (Proof.conjRight r)))
-  refine .conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.impIntro ?_)))
-  · let P := Formula.eq (hd f) (.numeral 1)
+  have prior := Proof.conjRight ok
+  refine .conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.impIntro ?_))))
+  · let P := Formula.eq (hd f) (.numeral 0)
     have tag : Proof (P :: Δ) P := assumeEq
     have prev := Proof.impElim (PRA.under P (Proof.conjLeft ok)) ((PRA.under P head.symmEq).eqTrans tag)
-    have pts := routePair (PRA.under P old) (PRA.under P r) tag
+    have pts := routePair (idx := 0) (by decide) (PRA.under P old) (PRA.under P r) tag
+    have l := Color.agree (PRA.under P dst) (Proof.conjLeft pts)
+    have d := Color.agree (PRA.under P dst) (Proof.conjRight pts)
+    exact transportEq (transitive (Ledger.trip _ _ _ _ _ _ (.conjLeft prev)) (reverse l))
+      (transitive (Ledger.trip _ _ _ _ _ _ (.conjLeft (.conjRight prev))) (reverse d))
+      (.conjLeft (.conjLeft pts)) (.conjLeft (.conjRight pts)) prev
+  · let P := Formula.eq (hd f) (.numeral 1)
+    have tag : Proof (P :: Δ) P := assumeEq
+    have prev := Proof.impElim (PRA.under P (Proof.conjLeft prior)) ((PRA.under P head.symmEq).eqTrans tag)
+    have pts := routePair (idx := 1) (by decide) (PRA.under P old) (PRA.under P r) tag
     have left := Proof.conjLeft pts
     have right := Proof.conjRight pts
     have move := Member.paste (Annotation.keyData t) (Annotation.markData t) (Annotation.page t)
@@ -57,7 +67,7 @@ def receive (old : Proof Δ (state s)) (dst : Proof Δ (Color.coherent (Mixed.bo
         (Member.target (reverse (Color.agree (PRA.under P dst) right)) move)))
   · let P := Formula.eq (hd f) (.numeral 3)
     have tag : Proof (P :: Δ) P := assumeEq
-    have prev := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight ok)))
+    have prev := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight prior)))
       ((PRA.under P head.symmEq).eqTrans tag)
     have pt := routeSingle (idx := 3) (by decide) (by decide) (PRA.under P old) (PRA.under P r) tag
     have back := transitive (Color.agree (PRA.under P dst) pt)
@@ -65,14 +75,14 @@ def receive (old : Proof Δ (state s)) (dst : Proof Δ (Color.coherent (Mixed.bo
     exact .conjIntro (.conjLeft pt) ((Proof.conjLeft back).eqTrans (.conjRight prev))
   · let P := Formula.eq (hd f) (.numeral 4)
     have tag : Proof (P :: Δ) P := assumeEq
-    have prev := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight (Proof.conjRight ok))))
+    have prev := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight (Proof.conjRight prior))))
       ((PRA.under P head.symmEq).eqTrans tag)
     have pt := routeSingle (idx := 4) (by decide) (by decide) (PRA.under P old) (PRA.under P r) tag
     exact .conjIntro (.conjLeft pt) (moveTag (transitive (Ledger.trip _ _ _ _ _ _ (.conjLeft prev))
       (reverse (Color.agree (PRA.under P dst) pt))) (.conjRight prev))
   · let P := Formula.eq (hd f) (.numeral 5)
     have tag : Proof (P :: Δ) P := assumeEq
-    have prev := Proof.impElim (PRA.under P (Proof.conjRight (Proof.conjRight (Proof.conjRight ok))))
+    have prev := Proof.impElim (PRA.under P (Proof.conjRight (Proof.conjRight (Proof.conjRight prior))))
       ((PRA.under P head.symmEq).eqTrans tag)
     have pt := routeRow (PRA.under P old) (PRA.under P r) tag
     exact Subject.change (.refl _) (PRA.under P e) (PRA.under P (tailEqOf (tailEqOf num)))

@@ -52,12 +52,12 @@ def roofTree (labels N s g w a b : Term n) :
   have pos := replaceBound (.refl _) (mapOne .succ e.symmEq) (Proof.conjLeft (roofSelf N s g))
   have flag := (Proof.conjLeft (reflex (Reindex.board N g s) e)).eqTrans (ceilingFlag _ _ _)
   exact TreeCheck.object (TreeCheck.combine
-    (TreeCheck.leaf (by decide) (.conjIntro (inactive (by decide))
+    (TreeCheck.leaf (by decide) (.conjIntro (inactive (by decide)) <| .conjIntro (inactive (by decide))
       (.conjIntro (.impIntro (PRA.under _ (.conjIntro pos flag)))
         (.conjIntro (inactive (by decide)) (inactive (by decide))))))
     (TreeCheck.combine
-      (TreeCheck.leaf (by decide) (TreeCheck.other (by decide) (by decide) (by decide) (by decide)))
-      (TreeCheck.leaf (by decide) (TreeCheck.other (by decide) (by decide) (by decide) (by decide)))))
+      (TreeCheck.leaf (by decide) (TreeCheck.other (by decide) (by decide) (by decide) (by decide) (by decide)))
+      (TreeCheck.leaf (by decide) (TreeCheck.other (by decide) (by decide) (by decide) (by decide) (by decide)))))
 
 def bankStart (N g w : Term n) (sync : Proof Δ (.eq (size labels) (Support.clock s))) :
     Proof Δ (TreeCheck.ok (bankLabels labels) (Multi.bankBoard N s g) (bankProof w (count s))) := by
@@ -66,7 +66,7 @@ def bankStart (N g w : Term n) (sync : Proof Δ (.eq (size labels) (Support.cloc
     (tailEq (.numeral 4) .zero)).eqTrans (Env.first _ _)
   have pos := replaceBound (.refl _) (mapOne .succ e.symmEq) (Proof.conjLeft (bankSelf N s g))
   have tag := moveTag (reflex _ e.symmEq) (bankTop N g sync)
-  exact TreeCheck.object (TreeCheck.leaf (by decide) (.conjIntro (inactive (by decide))
+  exact TreeCheck.object (TreeCheck.leaf (by decide) (.conjIntro (inactive (by decide)) <| .conjIntro (inactive (by decide))
     (.conjIntro (inactive (by decide)) (.conjIntro (.impIntro (PRA.under _ (.conjIntro pos tag)))
       (inactive (by decide))))))
 

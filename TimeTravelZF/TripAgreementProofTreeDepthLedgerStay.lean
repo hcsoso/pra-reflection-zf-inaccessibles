@@ -81,23 +81,29 @@ def synced (labels s : Term n) := Formula.conj (.eq (size labels) (Support.clock
 
 def entry (D : Prefix s dst) (E : Extends labels next) (sync : Proof Δ (synced labels s))
     (h : Proof Δ (Facts.entry labels s w f x)) : Proof Δ (Facts.entry next dst w f x) := by
-  refine .conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.impIntro ?_)))
-  · let P := Formula.eq (hd f) (.numeral 1)
+  have prior := Proof.conjRight h
+  refine .conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.conjIntro (.impIntro ?_) (.impIntro ?_))))
+  · let P := Formula.eq (hd f) (.numeral 0)
     have p := Proof.impElim (PRA.under P (Proof.conjLeft h)) assumeEq
+    have l := Proof.conjLeft p
+    have r := Proof.conjLeft (Proof.conjRight p)
+    exact Facts.transportEq (rel D l) (rel D r) (bound D l) (bound D r) p
+  · let P := Formula.eq (hd f) (.numeral 1)
+    have p := Proof.impElim (PRA.under P (Proof.conjLeft prior)) assumeEq
     have pos := Proof.conjLeft p
     have ready := PRA.under P sync
     have lt := nameBound (Proof.conjLeft ready) (Proof.conjRight ready) pos
     exact .conjIntro (bound D pos) (member D pos (Member.extend E lt (.conjRight p)))
   · let P := Formula.eq (hd f) (.numeral 3)
-    have p := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight h))) assumeEq
+    have p := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight prior))) assumeEq
     exact .conjIntro (bound D (.conjLeft p))
       ((Proof.conjLeft (rel D (.conjLeft p))).symmEq.eqTrans (.conjRight p))
   · let P := Formula.eq (hd f) (.numeral 4)
-    have p := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight (Proof.conjRight h)))) assumeEq
+    have p := Proof.impElim (PRA.under P (Proof.conjLeft (Proof.conjRight (Proof.conjRight prior)))) assumeEq
     exact .conjIntro (bound D (.conjLeft p))
       (moveTag (rel D (.conjLeft p)) (extendTag E (.conjRight p)))
   · exact subject D (Subject.extend E (.impElim
-      (PRA.under _ (.conjRight (.conjRight (.conjRight h)))) assumeEq))
+      (PRA.under _ (.conjRight (.conjRight (.conjRight prior)))) assumeEq))
 
 end Stay
 end Ledger

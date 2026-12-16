@@ -33,9 +33,9 @@ variable {labels next flag mark : Term n}
 
 namespace TreeCheck
 
-def other {q : Nat} (a : q ≠ 1) (b : q ≠ 3) (c : q ≠ 4) (d : q ≠ 5) :
+def other {q : Nat} (z : q ≠ 0) (a : q ≠ 1) (b : q ≠ 3) (c : q ≠ 4) (d : q ≠ 5) :
     Proof Δ (Facts.entry labels s y (tagTerm q f) x) :=
-  .conjIntro (inactive a) (.conjIntro (inactive b) (.conjIntro (inactive c) (inactive d)))
+  .conjIntro (inactive z) (.conjIntro (inactive a) (.conjIntro (inactive b) (.conjIntro (inactive c) (inactive d))))
 
 def terminal (stop : Proof Δ (Cert.terminalTag f)) (h : Proof Δ (Facts.entry labels s y f x)) :
     Proof Δ (ok labels s (node (header f x y z) .zero .zero)) :=
@@ -52,19 +52,19 @@ def leaf {q : Nat} (lt : q < 9) (h : Proof Δ (Facts.entry labels s y (tagTerm q
 
 def combine (l : Proof Δ (ok labels s a)) (r : Proof Δ (ok labels s b)) :
     Proof Δ (ok labels s (node (header (tagTerm 9 f) x y z) a b)) :=
-  make _ _ (.conjIntro (other (by decide) (by decide) (by decide) (by decide))
+  make _ _ (.conjIntro (other (by decide) (by decide) (by decide) (by decide) (by decide))
     (.conjIntro (.impIntro (PRA.under _ (.conjIntro l r)))
       (.conjIntro (inactive (by decide)) (inactive (by decide)))))
 
 def object (l : Proof Δ (ok labels s a)) :
     Proof Δ (ok labels s (node (header (tagTerm 10 f) x y z) a b)) :=
-  make _ _ (.conjIntro (other (by decide) (by decide) (by decide) (by decide))
+  make _ _ (.conjIntro (other (by decide) (by decide) (by decide) (by decide) (by decide))
     (.conjIntro (inactive (by decide))
       (.conjIntro (.impIntro (PRA.under _ l)) (inactive (by decide)))))
 
 def number (l : Proof Δ (ok labels s a)) :
     Proof Δ (ok labels s (node (header (tagTerm 11 f) x y z) a b)) :=
-  make _ _ (.conjIntro (other (by decide) (by decide) (by decide) (by decide))
+  make _ _ (.conjIntro (other (by decide) (by decide) (by decide) (by decide) (by decide))
     (.conjIntro (inactive (by decide))
       (.conjIntro (inactive (by decide)) (.impIntro (PRA.under _ l)))))
 

@@ -44,7 +44,7 @@ def numericAtom {j : Nat} (kind : j = 6 ∨ j = 7)
   .conjIntro (Guard.numericAtom old (Joint.guard joint) kind denied)
     (.conjIntro arith (State.invoke (Joint.book joint) old (.conjLeft (Joint.guard joint))
       denied (Calc.plain (by omega)) (TreeCheck.leaf (by omega)
-        (TreeCheck.other (by omega) (by omega) (by omega) (by omega)))))
+        (TreeCheck.other (by omega) (by omega) (by omega) (by omega) (by omega)))))
 
 def numericWitness (k : Term n) (denied : Proof Δ (mem ctx (neg (tagTerm 11 (tagTerm 6 f)))))
     (arith : Proof Δ (Deep.returned log trees ctx ann refs cs (tagTerm 11 (tagTerm 6 f))
@@ -54,7 +54,7 @@ def numericWitness (k : Term n) (denied : Proof Δ (mem ctx (neg (tagTerm 11 (ta
   .conjIntro (Guard.numericWitnessEq old (Joint.guard joint) k denied)
     (.conjIntro arith (State.invoke (Joint.book joint) old (.conjLeft (Joint.guard joint))
       denied (Calc.treeValid k) (TreeCheck.number (TreeCheck.leaf (by decide)
-        (TreeCheck.other (by decide) (by decide) (by decide) (by decide))))))
+        (TreeCheck.other (by decide) (by decide) (by decide) (by decide) (by decide))))))
 
 def rowEq {a b : Num} {e : Aux.Equation} (same : Builds Δ (Encode.env Γ) ctx)
     (yes : e.check Γ a b = true) (hit : Proof Δ (mem ctx (joinCode 5 (val (num a)) c)))

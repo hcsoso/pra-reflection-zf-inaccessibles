@@ -41,13 +41,26 @@ def live (s i : Term n) := validAt (count s) i
 def membership (labels s i j x : Term n) := Formula.conj (live s j) (Member.valid labels s i j x)
 def ceiling (s i : Term n) := Formula.conj (live s i) (.eq (flagAt s i) .one)
 def supply (labels s i : Term n) := Formula.conj (live s i) (tagged labels s i bank)
-def entry (labels s w f x : Term n) :=
+def ordinary (labels s w f x : Term n) :=
   Formula.conj (.imp (.eq (hd f) (.numeral 1))
     (membership labels s (pt w (lhs f)) (pt w (rhs f)) x))
     (.conj (.imp (.eq (hd f) (.numeral 3)) (ceiling s (pt w (tl f))))
       (.conj (.imp (.eq (hd f) (.numeral 4)) (supply labels s (pt w (tl f))))
         (.imp (.eq (hd f) (.numeral 5))
           (Subject.valid labels s (pt w (rhs f)) x (level w f)))))
+
+def equalPoints (s i j : Term n) :=
+  Formula.conj (live s i) (.conj (live s j) (related s i s j))
+
+def entry (labels s w f x : Term n) :=
+  Formula.conj (.imp (.eq (hd f) (.numeral 0)) (equalPoints s (pt w (lhs f)) (pt w (rhs f))))
+    (ordinary labels s w f x)
+
+def transportEq {dst : Term n} (left : Proof Δ (related s i dst a))
+    (right : Proof Δ (related s j dst b)) (l : Proof Δ (live dst a)) (r : Proof Δ (live dst b))
+    (old : Proof Δ (equalPoints s i j)) : Proof Δ (equalPoints dst a b) :=
+  .conjIntro l (.conjIntro r (transitive (reverse left)
+    (transitive (.conjRight (.conjRight old)) right)))
 
 def rowLevel (w : Term n) (a : Num) (i : Nat) :
     Proof Δ (.eq (level w (val (form (.row a i)))) (Truth.value w a)) := by
@@ -59,12 +72,12 @@ def compareAtoms (cmp : Proof Δ (ObjectWalk.compare f g s w v)) :
     Proof Δ (ObjectWalk.atoms f g f (ObjectWalk.world f s w v)) :=
   .conjLeft (.conjRight (.conjRight (ObjectWalk.expose cmp)))
 
-def pairPoints (cmp : Proof Δ (ObjectWalk.compare f g s w v))
-    (tag : Proof Δ (.eq (hd f) (.numeral 1))) :
+def pairPoints {idx : Nat} (lo : idx ≤ 2) (cmp : Proof Δ (ObjectWalk.compare f g s w v))
+    (tag : Proof Δ (.eq (hd f) (.numeral idx))) :
     Proof Δ (.conj (agrees s (Env.get w (lhs f)) (Env.get v (lhs g)))
       (agrees s (Env.get w (rhs f)) (Env.get v (rhs g)))) := by
   have h := Proof.impElim (Proof.conjLeft (compareAtoms cmp))
-    (replaceBound (.refl _) tag.symmEq (Raise.numeralLe _ _ (by decide)))
+    (replaceBound (.refl _) tag.symmEq (Raise.numeralLe _ _ lo))
   have C := ObjectWalk.start (Δ := Δ) s f w v
   exact .conjIntro (ObjectWalk.atZero (C.take (.conjLeft h))) (ObjectWalk.atZero (C.take (.conjRight h)))
 

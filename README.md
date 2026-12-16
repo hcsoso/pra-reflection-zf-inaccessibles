@@ -127,6 +127,10 @@ pass them directly to the next configuration. The remaining cases
 and the induction over the complete run are open.
 [Conjunction formation and unpacking](TimeTravelZF/TripAgreementProofTreeDepthLedgerPairs.lean)
 preserve the checks by induction over each proof whose frame changes.
+An equality records two live points with the same flag and birth time.
+This prevents [substitution](TimeTravelZF/TripAgreementProofTreeDepthLedgerGraph.lean)
+from carrying a roof membership into a bank. The graph rules now
+preserve this condition, including after copying.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object

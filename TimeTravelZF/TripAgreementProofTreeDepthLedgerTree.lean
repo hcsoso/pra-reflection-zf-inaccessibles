@@ -51,7 +51,7 @@ def vals (labels s y f x i j : Term n) : Fin 7 → Term n :=
 set_option maxHeartbeats 2400000 in
 theorem inst (labels s y f x i j : Term n) :
     schema.subst (vals labels s y f x i j) = check labels s y f x i j := by
-  simp only [schema,vals,check,Facts.entry,Facts.membership,Facts.ceiling,Facts.supply,Facts.pt,Facts.live,
+  simp only [schema,vals,check,Facts.entry,Facts.equalPoints,Facts.ordinary,Facts.membership,Facts.ceiling,Facts.supply,Facts.pt,Facts.live,
     Facts.level,Member.valid,Member.needed,Payload.valid,Subject.valid,Chain.valid,Chain.base,
     Block.valid,Block.config,Bank.trace,Row.chain,Row.level,Row.tail,listTag,member,edge,
     related,tagged,bank,flagAt,timeAt,nameAt,point,validAt,count,dots,Travel.stamp,Travel.slot,
