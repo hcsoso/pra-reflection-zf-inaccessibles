@@ -299,8 +299,16 @@ of the new check throughout replay remain separate obligations.
 is a PRA induction over all smaller proof codes. It uses preservation of
 point slots and physical equalities, extension of the label and record lists,
 and a nondecreasing cutoff. [Return and comparison](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealReceive.lean)
-handle the individual membership test on the pasted board. Recursive
-transport through the return path remains open.
+handle the individual membership test on the pasted board.
+
+[Recursive return](TimeTravelZF/TripAgreementProofTreePathSealInduction.lean)
+carries the original label test alongside the seal test on every input
+subtree. [Application](TimeTravelZF/TripAgreementProofTreePathSealApply.lean)
+uses the same binary copy program as the machine.
+[Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealInvoke.lean)
+then checks the new head and the resumed context together, given the
+saved row checks. Maintaining those rows and verifying the stored proof
+bodies are separate obligations.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
