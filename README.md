@@ -12,7 +12,15 @@ primitive recursive assembler, given the packed request and its
 child equations. The [request decoder](TimeTravelZF/TripAgreementProofTreePathRequests.lean)
 computes the two pair requests and the object and number binder
 requests. Preservation of the full invariant along these paths is
-still open. The [PRA-Prover pilot](pilot/README.md)
+still open.
+
+[Opening numerical terms](TimeTravelZF/TripAgreementFusionTerm.lean)
+proves in PRA that closing under one extra number binder and filling
+the exposed slot gives the same term code as closing with the witness
+prepended. The induction covers arbitrary codes and variable depth.
+Extending this equality to formulas under nested binders remains open.
+
+The [PRA-Prover pilot](pilot/README.md)
 checks a separate translation on child selection.
 
 This is a Lean 4 formalization in progress of Theorem 1.1 of *From draw and
