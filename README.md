@@ -1384,6 +1384,23 @@ restrictions. The other scanner branches and arithmetic cases are still
 premises. Recursive checks for binders and agreement of interpretations
 under changed frames remain open.
 
+Why check the instance at its parent? Opcode 7 reads the positive
+formula there. Its child may close on an unrelated contradiction.
+The scanner now tests the lookup, and both compiler paths prove that
+test. `Vault.State.issue` identifies the sending certificate and gives
+the returned state with the shifted object and recursively sent payload.
+`Vault.reopenInstance` checks the receiving lookup even if the same
+formula occurs further down the list. Slot zero reads the shifted
+object, successor slots read the previous objects, and the numerical
+environment is unchanged.
+
+Opcode 6 can now take a legal step from the current invariant.
+To recover that invariant, `Vault.State.finishWitness` still requires
+the lifted old context and a certificate for the body. The current
+tag-10 check inspects only the outer interface. The saved child in
+`envelope` belongs to the sending world. Transporting it through a
+return and proving its new type remain open.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a

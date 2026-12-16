@@ -18,7 +18,48 @@ def child : Program 2 :=
   let p : Program 2 := .proj 0
   let f := (Commute.targetRename instantiateIndex).apply₂ (leftCode.apply₁ p) (rightCode.apply₁ p)
   nodeCode.apply₂ (fixed 8 f) (.proj 1)
-def rule := unaryRule 7 principal child
+/-- Opcode 7 reads this formula from the parent input list. The
+child's proof alone does not guarantee that the lookup succeeds. -/
+def supplied (l : Term n) := tl (hd (ctx l))
+def supplyP : Program 3 :=
+  contextMember.apply₂ contextP (bodyP (tagP (contextOf.apply₁ leftP)))
+def rule := gate supplyP (constNat 3 1) (unaryRule 7 principal child)
+
+def supplyEq {x g l y z : Term n} (eg : Proof Δ (.eq (ctx x) g))
+    (el : Proof Δ (.eq (lhs x) l)) :
+    Proof Δ (.eq (.app supplyP (input x y z)) (.binary .contextMember g (supplied l))) :=
+  binaryComp .contextMember _ _ (input x y z) ((readCtx (currentEq _ _ _)).eqTrans eg)
+    (moreEq (firstEq (readCtx ((leftEq _ _ _).eqTrans el))))
+
+def suppliedEq {l b g : Term n} (e : Proof Δ (.eq (ctx l) (deniedCtx b g))) :
+    Proof Δ (.eq (supplied l) b) :=
+  (mapOne .rightCode (mapOne .pred ((mapOne .leftCode (mapOne .pred e)).eqTrans
+    (headEq _ _)))).eqTrans (tailEq _ _)
+
+def intro {q : Program 3} (path : Includes rule q) {p g l f b : Term n}
+    (ef : Proof Δ (.eq (.binary principal p g) f))
+    (ec : Proof Δ (.eq (.binary child p g) (deniedCtx b g)))
+    (mem : Proof Δ (present g f)) (pos : Proof Δ (present g b))
+    (ok : Proof Δ (provesAt q l (deniedCtx b g))) :
+    Proof Δ (provesAt q (unaryCell 7 p g l) g) := by
+  let x := unaryCell 7 p g l
+  let y := Term.unary (scan q) l
+  let z : Term n := .unary (scan q) .zero
+  have eg : Proof Δ (.eq (ctx x) g) := cellContext _ _ _ _ _
+  have el : Proof Δ (.eq (lhs x) l) := cellLeft _ _ _ _ _
+  have hit := memTransport (.refl g) (suppliedEq (Proof.conjLeft (recover ok))) pos
+  exact cellIntro path (gateIntro (supplyEq (y := y) (z := z) eg el) (oneEq _) hit
+    ((unaryTest 7 principal child x p g l y z f (deniedCtx b g)
+      (cellArgument _ _ _ _ _ _) eg el ef ec).intro (.conjIntro (.refl _)
+        (.conjIntro mem (recover ok)))))
+
+def openRule {q : Program 3} {x g : Term n} (h : Proof Δ (enabled rule q x g)) :
+    Proof Δ (.conj (present g (supplied (lhs x)))
+      (enabled (unaryRule 7 principal child) q x g)) := by
+  let ys := input x (.unary (scan q) (lhs x)) (.unary (scan q) (rhs x))
+  have e := gateElim (c := unaryRule 7 principal child) (xs := ys)
+    (supplyEq (x := x) (Proof.conjLeft h) (.refl _)) (oneEq ys) (Proof.conjRight h)
+  exact .conjIntro (.conjLeft e) (.conjIntro (.conjLeft h) (.conjRight e))
 
 def principalEq (a i g : Term n) :
     Proof Δ (.eq (.binary principal (keyTerm a i) g) (denied a)) := by
@@ -48,8 +89,8 @@ def derive {q : Program 3} (cuts : Includes cutRule q) (clashes : Includes clash
   let h := push b g
   have leaf := clash clashes (presentTail (tagTerm 8 b) (presentHead b g (Δ := Δ)))
     (presentHead (tagTerm 8 b) h)
-  exact cut cuts (unaryIntro instances (principalEq a i h) (childEq a i h)
-    (presentTail b mem) leaf) ok
+  exact cut cuts (Inst.intro instances (principalEq a i h) (childEq a i h)
+    (presentTail b mem) (presentHead b g) leaf) ok
 
 def lowerInstance {p g l b : Term n} (h : Proof Δ (.eq (ctx (lowered l)) (deniedCtx b g))) :
     Proof Δ (.eq (lowered (unaryCell 7 p g l)) (expanded p g (lowered l) b)) := by

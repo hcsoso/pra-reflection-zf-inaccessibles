@@ -29,8 +29,8 @@ def derive {q : Program 3} (paths : Paths q) {i g : Term n}
     (presentHead (tagTerm 8 t) h)
   have child := (Inst.childEq (Δ := Δ) body i h).eqTrans
     (mapTwo .nodeCode (mapTwo .nodeCode (.refl _) (instantiated i)) (.refl _))
-  have first := unaryIntro paths.instances (Inst.principalEq body i h) child
-    (presentTail t (presentHead (tagTerm 8 bad) g)) leaf
+  have first := Inst.intro paths.instances (Inst.principalEq body i h) child
+    (presentTail t (presentHead (tagTerm 8 bad) g)) (presentHead t v) leaf
   have second := clash paths.clashes
     (presentTail (tagTerm 8 t) (presentTail (tagTerm 8 bad) mem)) (presentHead (tagTerm 8 t) v)
   exact cut paths.cuts pos (cut paths.cuts first second)
