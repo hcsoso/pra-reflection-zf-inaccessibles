@@ -217,8 +217,17 @@ pastes satisfy the combined check.
 require actual equality for tag zero and actual precedence for membership
 and order. These facts survive a draw, either side of a paste, a change of
 environment and a nested return. An order occurrence and a ceiling then
-supply the insertion premise. The recursive proof checker still needs to
-establish these facts for every active occurrence.
+supply the insertion premise.
+
+The [recursive physical check](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalTree.lean)
+visits both children of a conjunction and the body of each existential.
+[Context lookup](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalLookup.lean)
+reads the checked occurrence in the active frame. All seven
+[graph rules](TimeTravelZF/TripAgreementProofTreeDepthLedgerPhysicalGraph.lean)
+produce checked argument trees given the relevant board and context
+invariants. In particular, cover uses its precedence premise for the
+physical edge. Preservation of the recursive check throughout replay
+remains open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
