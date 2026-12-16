@@ -174,8 +174,16 @@ archive check and a usable goal denial. Minimum.Build.build now preserves
 the page archive and all ledger checks. Minimum.Build.original retains
 the old context in the extended archive. With the positive premise,
 Minimum.Build.emitMinimum computes instruction 26 through afterCode's
-input and checks the resulting invocation. The draw's legality and
-the transported return still need to be joined to this calculation.
+input and checks the resulting invocation.
+
+Ledger.minimumCases reduces the deferred cases to insertion, collection
+and regularity for a gate accepting the minimum rows at reachable sites.
+The funded wrapper tests the pivot credit against the original formula's
+grade. Ledger.payment recovers the required bound for a selected denial
+even when the current formula differs from the stored one. The rule
+checks the draw and trip and supplies the ordinary or special continuation
+with the resulting store and ledger. The inner gate and its special
+continuation still need to recognize and handle later minimum replies.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
