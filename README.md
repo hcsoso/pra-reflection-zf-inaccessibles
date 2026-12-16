@@ -778,6 +778,13 @@ recovers every number. As a result every nonzero cell has a head and tail.
 `Script.Certification.nodeRules` reduces the local reverse proof to a rule
 with explicit frame and tail terms. Scope and typing still require checks.
 
+`StackScan` checks three stacks together. Its PRA deductions require a
+compiled address and a witness for each frame and reject leftover entries.
+`FrameScope` guards only the individual row test by the scope of the frame's
+context. `StackRoot` eliminates the guard at the empty contradiction context.
+The root result assumes a proof of the local translation of each active
+rule. The specified-formula version additionally needs scope of the denial.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
