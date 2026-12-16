@@ -350,9 +350,17 @@ comes from the denial in the actual returned proof tree.
 [The compiler](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanRoute.lean)
 selects the left plan on tag 3. [Its execution](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanRun.lean)
 makes both trips and supplies the stored argument to the denial, yielding
-the next synchronized machine state. This step assumes the membership
-check and archive invariants. The proof that the resulting control
-satisfies the recursive invariant and global replay remain open.
+the next synchronized machine state.
+
+[Membership recovery](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanMember.lean)
+reads the witness and representative at slots zero and one of the returned
+tree. The label of the paying dot forces the seal check at that leaf.
+[The combined step](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanStep.lean)
+derives the check and preserves the page records, widths and clocks through
+both trips. It assumes the seal checks for the returned context and the
+archive invariant. [Draw and issue](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanAdvance.lean)
+preserve the latter under the stated formation checks. Verifying the
+recursive context at the resulting control and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
