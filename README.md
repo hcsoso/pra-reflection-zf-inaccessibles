@@ -1271,6 +1271,19 @@ clash, common and bank instructions given the matching selection and
 return or reserve evidence. Proving that the evidence exists for all
 reachable calls remains open.
 
+[Saved denials](TimeTravelZF/DenyRecord.lean) use quantifier-free
+formulas for a specified occurrence. A cut saves the older dependencies
+on its archived page. Restoring the page preserves their slots and
+credits. The [incoming argument](TimeTravelZF/DenyTransfer.lean)
+moves by the page width and its credit is capped. The caller's grade
+pays for each denial inside it. [Selection](TimeTravelZF/DenySelect.lean)
+uses the first matching context index for both formula and evidence.
+[The nested cut](TimeTravelZF/DenyNested.lean) creates a new denial,
+passes the earlier denial through the first return and invokes it on
+the resulting board. It assumes the earlier selected occurrence and
+a positive input. The uniform proof still needs a numerical invariant
+covering all paired context and evidence entries.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a
