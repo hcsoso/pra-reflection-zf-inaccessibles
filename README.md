@@ -19,7 +19,10 @@ saved frames together. Each ordinary frame is checked against its
 original mark. [Resumption](TimeTravelZF/TripAgreementProofTreeDepthResume.lean)
 uses the restored page width to recover this bound and the saved
 credit to resume execution. This result requires a successful landing
-and a nonzero destination. Zero destinations have separate instructions.
+and a nonzero destination. The [clash and pair](TimeTravelZF/TripAgreementProofTreeDepthArrive.lean)
+and [two instantiation rules](TimeTravelZF/TripAgreementProofTreeDepthInstances.lean)
+now supply such landings from validated library paths. The object
+case also uses the depth bound. Zero destinations have separate instructions.
 
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the

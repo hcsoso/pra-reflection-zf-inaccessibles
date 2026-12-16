@@ -193,6 +193,7 @@ import TimeTravelZF.TripAgreementProofTreeObjectSteps
 import TimeTravelZF.TripAgreementProofTreeStoreGrowth
 import TimeTravelZF.TripAgreementProofTreeDepthWalk
 import TimeTravelZF.TripAgreementProofTreeDepthResume
+import TimeTravelZF.TripAgreementProofTreeDepthInstances
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
