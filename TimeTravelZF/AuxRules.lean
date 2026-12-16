@@ -18,6 +18,17 @@ def defineAt (i b : Nat) (C : ZF.Formula) : F :=
   ex (conj (prec (i+1) 0) (conj (prec 0 (b+1))
     (all (iff (mem 0 1) (conj (prec 0 1) ((embed C).rename (ZF.up Nat.succ)))))))
 
+/-- Section 5.1 saves independent return addresses for the two
+possible failures of the defining law. The order bound in the forward
+direction follows separately from the edge rule. -/
+def failures (D : F) : F :=
+  conj (ex (conj (mem 0 1) D.neg)).neg
+    (ex (conj (prec 0 1) (conj D (mem 0 1).neg))).neg
+
+def insertAt (i b : Nat) (C : ZF.Formula) : F :=
+  ex (conj (prec (i+1) 0) (conj (prec 0 (b+1))
+    (failures ((embed C).rename (ZF.up Nat.succ)))))
+
 namespace Relation
 open ZF
 def args (i j r : Nat) := push i (push j (fun k => k+r))
@@ -93,8 +104,8 @@ inductive Der : Nat → Nat → Ctx → Type where
   | eqCoord {n m Γ i j k} : F.eq i j ∈ Γ → F.eq i k ∈ Γ → F.neg (.eq j k) ∈ Γ →
       Der n m Γ
   | commonRoof {n m Γ i j} : (common i j).neg ∈ Γ → Der n m Γ
-  | insert {n m Γ i b C} : ZF.Formula.Scoped (n+1) C →
-      F.roof b ∈ Γ → F.prec i b ∈ Γ → (defineAt i b C).neg ∈ Γ → Der n m Γ
+  | insertFailures {n m Γ i b C} : ZF.Formula.Scoped (n+1) C →
+      F.roof b ∈ Γ → F.prec i b ∈ Γ → (insertAt i b C).neg ∈ Γ → Der n m Γ
   | collection {n m Γ a C} : a < n → ZF.Formula.Scoped (n+2) C →
       (collect a C).neg ∈ Γ → Der n m Γ
   | regular {n m Γ x a} : x < n → a < n → F.mem x a ∈ Γ → (minimal a).neg ∈ Γ → Der n m Γ
@@ -112,9 +123,12 @@ inductive Der : Nat → Nat → Ctx → Type where
   | nonzero {n m Γ a} : Calculation Γ (.succ a) .zero → Der n m Γ
   | rowEq {n m Γ a b x} : F.row a x ∈ Γ → Calculation Γ a b →
       F.neg (.row b x) ∈ Γ → Der n m Γ
-  | pred {n m Γ i} : width i ≤ m → (predecessor i).neg ∈ Γ → Der n m Γ
-  | order {n m Γ i j} : width i ≤ m → width j ≤ m → ((F.lt i j).iff (gap i j)).neg ∈ Γ →
-      Der n m Γ
+  | predCases {n m Γ i} : width i ≤ m → (numEq i .zero).neg ∈ Γ →
+      (exN (numEq (subTerm nextVar i) (.succ (.var 0)))).neg ∈ Γ → Der n m Γ
+  | makeGap {n m Γ i j} : width i ≤ m → width j ≤ m → F.lt i j ∈ Γ →
+      (gap i j).neg ∈ Γ → Der n m Γ
+  | readGap {n m Γ i j} : width i ≤ m → width j ≤ m → gap i j ∈ Γ →
+      (F.lt i j).neg ∈ Γ → Der n m Γ
 
 namespace Der
 variable {n m : Nat} {Γ : Ctx}
@@ -133,6 +147,20 @@ def denyImp {A B : F} (h : (A.imp B).neg ∈ Γ)
   intro X hx
   simp only [List.mem_cons] at hx ⊢
   exact hx.imp_right (fun q => q.imp_right Or.inr)
+
+def pred {i : Num} (hi : width i ≤ m) (bad : (predecessor i).neg ∈ Γ) : Der n m Γ := by
+  unfold predecessor at bad
+  apply doubleNeg bad
+  apply unpack (List.mem_cons_self ..)
+  exact predCases hi (List.mem_cons_self ..) (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+
+def order {i j : Num} (hi : width i ≤ m) (hj : width j ≤ m)
+    (bad : ((F.lt i j).iff (gap i j)).neg ∈ Γ) : Der n m Γ := by
+  apply split bad
+  · apply denyImp (List.mem_cons_self ..)
+    exact makeGap hi hj (List.mem_cons_self ..) (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+  · apply denyImp (List.mem_cons_self ..)
+    exact readGap hi hj (List.mem_cons_self ..) (List.mem_cons_of_mem _ (List.mem_cons_self ..))
 
 /-- Remove an extra condition D from a defining equivalence when C implies D.
 The callback sees just the original context, C and the denial of D. -/

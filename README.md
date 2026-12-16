@@ -149,8 +149,8 @@ the proof of correctness inside PRA remain open.
 [AuxInput](TimeTravelZF/AuxInput.lean) connects the primitive recursive
 refutation test to this interpreter and accepts the proof-checking premise
 for arithmetic reflection at any well-scoped tuple. It yields the proof
-tree for the translated set sentence. Turning this into a proof of the
-arithmetic sentence on the number sort is a further step.
+tree for the translated set sentence. The arithmetic transfer below
+then gives the corresponding deduction on the number sort.
 
 [Bisimulation](TimeTravelZF/Bisimulation.lean) supplies the two fixed
 formulas and checks the orientation of both matching clauses.
@@ -343,6 +343,15 @@ constructs an auxiliary refutation of the negated arithmetic instance.
 The instance is closed and its signed semantics agrees with the original
 formula evaluated on the tuple. Deriving arithmetic truth from such a
 refutation still requires the game argument.
+
+[CompilerInput](TimeTravelZF/CompilerInput.lean) produces explicit trees
+for both kinds of input. Insertion rules expose the two possible failures
+separately. Numerical rules expose the predecessor cases and the gap
+witness for strict order. The original rules follow as derived deductions.
+[AuxTree](TimeTravelZF/AuxTree.lean) checks each child against its required
+context and recovers a deduction from every accepted tree. Repeated
+assumptions can share an evidence slot. These trees are Lean data. A
+numerical implementation with a proof of correctness in PRA remains open.
 
 ## Reuse and limits
 

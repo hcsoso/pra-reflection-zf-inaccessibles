@@ -39,3 +39,4 @@ import TimeTravelZF.TraceGrowth
 import TimeTravelZF.TraceConstruction
 import TimeTravelZF.TraceExtraction
 import TimeTravelZF.GroundInstance
+import TimeTravelZF.CompilerInput
