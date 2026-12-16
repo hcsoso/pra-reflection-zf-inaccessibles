@@ -1605,6 +1605,18 @@ records shape and grade. Semantic matching of arguments, deriving the
 incoming credit from the live machine state, other special kinds and
 integration into nested contexts remain open.
 
+A saved denial can have the right formula code and still refer to the wrong
+point. The TripAgreement files check each saved object against its current
+representative. The two histories supply an edge at their shared index.
+On return the graph joins that edge to the shifted caller equality at a
+bounded intermediate point. The finite list check keeps the saved coordinates
+fixed through draws and copies and shifts the caller's coordinates on copying.
+Rows.insertion and Rows.collection establish this check for the trigger frames
+from live incoming object bindings. Rows.copiedNote and Rows.recovered give
+agreement at any valid index on the restored board. Comparing the actual
+formula occurrences across renamings and preserving this evidence throughout
+the nested scanner remain open.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
