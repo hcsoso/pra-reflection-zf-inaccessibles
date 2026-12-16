@@ -30,8 +30,15 @@ proves the guarded induction for the full output. The binary program
 takes the denial certificate and the argument certificate. Its PRA
 derivation applyValid proves that the sent argument checks at the
 receiver's saved formula and frame on the restored board, with the
-same archive log. Supplying such certificates throughout the global
-replay remains open.
+same archive log.
+
+[Context selection](TimeTravelZF/TripAgreementProofTreeContextMirror.lean)
+links certificates and saved packets at each context position.
+[Return from a clash](TimeTravelZF/TripAgreementProofTreeContextResume.lean)
+uses these links to check that the proof and replay instruction select
+the same receiver. It requires a valid saved tail on the restored board.
+Deriving that premise from the archive and supplying the certificates
+throughout replay remain open.
 
 The [PRA-Prover pilot](pilot/README.md)
 checks a separate translation on child selection.
