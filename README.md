@@ -1049,7 +1049,11 @@ composing two source renamings on a scoped formula from a proof of their
 action on individual slots. The second traversal may start under extra
 binders. [FusionSelection](TimeTravelZF/FusionSelection.lean) applies this
 to lifting, opening and composing the selections used by Separation.
-These identities still need to be connected to the schema programs.
+
+[FusionMatrices](TimeTravelZF/FusionMatrices.lean) checks that the rendered
+source matrices agree with the family programs at the initial slots for
+Separation and Replacement. The remaining context checks include the
+changes of slots inside the respective witness proofs.
 
 ## Reuse and limits
 
