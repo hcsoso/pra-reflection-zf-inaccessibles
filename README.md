@@ -1591,9 +1591,19 @@ the budget and the collection edge. The [trigger frame test](TimeTravelZF/LinkVa
 checks formula scope, parameter bounds and the collection index. The
 [lookup proofs](TimeTravelZF/LinkVaultSpecialSupportCheckCopy.lean) cover
 both insertion records in the final log and a copied collection record.
-This instance handles tags 3 through 5. The insertion ledger label, source
-formula and grade checks, other special kinds and the integration of mixed
-evidence into nested contexts remain open.
+This instance handles tags 3 through 5.
+
+The [source check](TimeTravelZF/LinkVaultSpecialSupportCheckSourceRule.lean)
+ties each trigger to its exact hole, empty dependency lists and grade bounds.
+The [PRA induction](TimeTravelZF/LinkVaultSpecialSupportCheckSourceWeightInduction.lean)
+proves grade preservation for embedded scoped formulas under index renaming.
+A separate list of labels has one entry per archive tick, with zero for
+unlabelled ticks. The two insertion rows share the label at the second birth.
+[Copied reads](TimeTravelZF/LinkVaultSpecialSupportCheckSourceCopy.lean)
+preserve the original source. The caller supplies compatibility, which
+records shape and grade. Semantic matching of arguments, deriving the
+incoming credit from the live machine state, other special kinds and
+integration into nested contexts remain open.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
