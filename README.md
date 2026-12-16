@@ -1779,8 +1779,17 @@ and the argument compare with the same live formula. Their depths
 are synchronized under object binders, with separate scope checks.
 Batch.resumeClash derives the incoming row in the receiver's bindings
 and joins it to the saved context. Batch.selectedReturn reads the
-receiver and its history from the same selected occurrence. It still
-requires the row check for that occurrence's archived page.
+receiver and its history from the same selected occurrence.
+
+Track.Batch.Pages.state pairs the live row check with a list of saved
+packet lists indexed by the log. Each entry checks the saved context
+against the page and frame recorded at its own index. Pages.atClash
+retrieves the selected tail directly from this invariant. The proof
+also transports all archived comparisons to the new board. Pages.atSourceCut
+stores the outgoing rows, while insertion and collection preserve the
+old context and reserve two and one empty slots respectively. The
+trigger lemmas concern the old context only. Nested proofs still need
+a comparison when their components become visible.
 
 Batch.sourceCut adds the ordinary receiver for a cut whose formula
 is the rendering of a source formula scoped at the current object depth.

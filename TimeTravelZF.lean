@@ -176,6 +176,7 @@ import TimeTravelZF.TripAgreementTrackNumericRows
 import TimeTravelZF.TripAgreementTrackSplice
 import TimeTravelZF.TripAgreementTripleClash
 import TimeTravelZF.TripAgreementTripleSourceCut
+import TimeTravelZF.TripAgreementTriplePagesTriggers
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
