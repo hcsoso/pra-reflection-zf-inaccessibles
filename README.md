@@ -1743,7 +1743,15 @@ reference, frame, live history image, shape, numerical comparison and
 object comparison. A draw, log extension, object lift or paid copy
 preserves this information. Track.useCaller recovers the reference
 and both comparisons for the caller on return. The general scanner
-must still carry this information through contexts and nested calls.
+still needs a simultaneous invariant for every pending call.
+
+Track.pending ties one denial to its payload, annotation and reference
+at the same list index. Restriction uses the actual first match.
+A new head shadows a matching entry and preserves selection for a
+different formula. Given a tracked selected entry and the saved archive,
+the clash, split and two instance instructions advance the physical
+scanner even when the requesting formula differs from the source.
+The resulting synchronization alone does not supply the next invariant.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
