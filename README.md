@@ -43,7 +43,13 @@ cover instructions 22 and 24. The [shift proof](TimeTravelZF/TripAgreementProofT
 checks the compiled lift under a number binder. The present positive
 leaf test alone does not bound the slots of a row. In particular,
 instruction 25 can extract an object from a suffix of such a row.
-This needs an additional invariant before uniform replay.
+[Operation 25](TimeTravelZF/TripAgreementProofTreeDepthSmaller.lean)
+now has a conditional replay proof. The [range lemmas](TimeTravelZF/TripAgreementProofTreeDepthChains.lean)
+preserve slot bounds under a draw, a paste, a restoration and both
+suffix operations. [Reflexivity](TimeTravelZF/TripAgreementProofTreeDepthDiagonal.lean)
+holds at every in-range handle on initial, drawn and pasted boards.
+The outstanding step is to propagate the range test through every
+positive proof and saved occurrence.
 
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
