@@ -1124,6 +1124,23 @@ deduction of structural acceptance at the compiled root. This works for
 refutations and for proofs with a specified conclusion. Replay still
 requires the width and execution invariants for the reachable instructions.
 
+[Total lookups](TimeTravelZF/TotalBound.lean) bound every object read by
+the maximum of the stored representatives and zero. This makes the default
+coordinate explicit even when the list is empty. [Frame updates](TimeTravelZF/TotalFrame.lean)
+preserve this bound when a new representative is in range. The numerical
+[return deduction](TimeTravelZF/TotalCall.lean) keeps the frame and
+dependencies frozen, reads the marker width at the shifted endpoint and
+shifts the incoming evidence by that width. These PRA equations still
+need a proof of the legality of the return.
+
+[Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
+width five and the raw membership proof at width seven. Inclusion in any
+scoped context now suffices to type their lowered weakenings. This is a
+Lean theorem about trees. [Case analysis](TimeTravelZF/ReplaceCases.lean)
+gives the PRA elimination rule for the concrete scanner. It separates
+arithmetic leaves and enumerates all other alternatives with the original
+child results. Each alternative still needs its execution argument.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)

@@ -55,8 +55,9 @@ def lookupShift : ContextP (fun A => (lookupCtx A).map F.lift) :=
     (pushP (atom (belongsAt 3 5)).neg (pushP (functionalP 6 7) nil))))).castTo
       (fun A => (lookupLift A).symm)
 
-def fixedProof {a d : Nat} {Γ : Seq} {Δ : Ctx} (t : Der d 0 Δ)
-    (cov : Internal.Stock.SupportedTree t.erase Δ) (sub : ∀ A, ∀ Z ∈ Δ, Z ∈ Γ A) : Plan a d Γ := fun g =>
+def fixedProof {a d w : Nat} {Γ : Seq} {Δ : Ctx} (t : Der w 0 Δ)
+    (cov : Internal.Stock.SupportedTree t.erase Δ) (sub : ∀ A, ∀ Z ∈ Δ, Z ∈ Γ A)
+    (room : w ≤ d := by decide) : Plan a d Γ := fun g =>
   ⟨weakenP (Quote.addr t.erase Δ) g.p,by
     intro k A _
     exact Matrix.import_ok (g.ok A k)

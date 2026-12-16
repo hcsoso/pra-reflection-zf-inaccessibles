@@ -77,7 +77,7 @@ def intro (w : Saved) (path : Includes w.gateP q)
 end Saved
 
 def rawBook : Saved := ⟨7, _, Source.Family.rawProof, Stock.rawSupport⟩
-def joinBook : Saved := ⟨8, _, Source.Family.joinProof, Stock.joinSupport⟩
+def joinBook : Saved := ⟨5, _, Source.Family.joinProof, Stock.joinSupport⟩
 def books (extra : Program 3) := eitherP rawBook.gateP (eitherP joinBook.gateP extra)
 def full (extra : Program 3) := scan (books extra)
 
