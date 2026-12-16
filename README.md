@@ -1249,6 +1249,16 @@ six moves over four stages. The three bank coordinates and the
 witness are shifted by the saved marker width. The proof still
 needs a general table placement and evidence typing argument.
 
+[Placement](TimeTravelZF/SiteFresh.lean) discharges the lookup premise
+of that replay. The current subtree's rows form a prefix of the table
+after dropping the program counter. The root starts at zero. A cut
+stores its left child at the counter and places the two subtrees
+consecutively after that entry. The right offset agrees with the
+executable skipLeft program even when the left subtree has no rows.
+Travel.Placement.fresh carries the position through all four stages
+and leaves it at the continuation. General delayed returns still need
+a proof that their saved evidence retains this position.
+
 [Depth](TimeTravelZF/ReplaceDepth.lean) checks the saved join proof at
 width five and the raw membership proof at width seven. Inclusion in any
 scoped context now suffices to type their lowered weakenings. This is a

@@ -1401,6 +1401,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Multi.freshRun
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Multi.bankSelected
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Multi.freshRead
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Placement.leafRows
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Placement.oneRows
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Placement.split
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Placement.cut
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Placement.root
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Placement.AtTree.keep
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Placement.right
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Placement.fresh
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.rawAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.joinAdequate
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Replace.Saved.wrapper
