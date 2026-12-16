@@ -209,6 +209,7 @@ import TimeTravelZF.TripAgreementProofTreeGuardRead
 import TimeTravelZF.TripAgreementProofTreeGuardCalc
 import TimeTravelZF.TripAgreementProofTreeDepthTruthCases
 import TimeTravelZF.TripAgreementProofTreeDepthDeepContext
+import TimeTravelZF.TripAgreementProofTreeDepthDeepObject
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

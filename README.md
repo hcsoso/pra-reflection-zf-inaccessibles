@@ -14,6 +14,12 @@ transfers this check between valid trees with compatible formulas,
 equal closed numerical codes and matching evidence. This covers
 [copying and changes of frame](TimeTravelZF/TripAgreementProofTreeDepthDeepContext.lean).
 It requires the source check and validity of both trees.
+The [archive](TimeTravelZF/TripAgreementProofTreeDepthDeepArchive.lean)
+pairs each log position with its saved trees. On return, the argument
+and the restored context together satisfy the recursive check.
+[Opening a binder](TimeTravelZF/TripAgreementProofTreeDepthDeepMapped.lean)
+also rebuilds the surrounding proofs. The check follows each one
+using equality of its closed numerical code.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
