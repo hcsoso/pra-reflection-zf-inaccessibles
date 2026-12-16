@@ -202,6 +202,13 @@ the insertion label recorded at the first draw. Destination preservation
 also requires admission by the fallback gate. Deriving the physical edge
 and checking the new argument trees remain open.
 
+Ledger.Floyd.all proves the intermediate-vertex invariant for
+Diagram.closeEdges by quantifier-free induction over the actual stages.
+Three bounded loops test the vertices. Floyd.drawClosed and tripClosed
+give transitivity of the two physical relations after any positive draw
+and any paste. Substitution of equal endpoints into a precedence edge
+still requires a separate argument.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
