@@ -285,6 +285,16 @@ lower edge to itself. These lemmas still require an authenticated
 history, the appropriate parameter rows and the comparison of the
 projected formulas.
 
+[The two-roof write](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealWrite.lean)
+pads the record list up to the second roof and writes the payload at its
+actual tick. [Copying](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTravel.lean)
+shifts the roof addresses and preserves the indexed payload.
+[The recursive check](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRules.lean)
+rejects every evidence tag except 5 for a membership leaf whose target
+has the insertion label and flag zero. This check authenticates the
+reference. The validity of the proof stored in each record and preservation
+of the new check throughout replay remain separate obligations.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
