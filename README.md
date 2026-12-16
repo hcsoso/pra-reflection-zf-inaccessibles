@@ -429,13 +429,20 @@ constructions pass the test. On a later challenge, the test guarantees
 a single argument and the support needed for the return.
 [TriggerReturn](TimeTravelZF/TriggerReturn.lean) verifies the first trip
 for a missing member or collection failure, including the identification
-of every earlier parameter. Completing the response to each challenge
-remains part of special entry progress.
+of every earlier parameter.
+
+Both delayed Separation challenges now have executable responses.
+[LeftCall](TimeTravelZF/LeftCall.lean) uses the birth label to rule out
+simple membership certificates. It opens the seal and calls the denial
+of the defining formula at the same point. [RightCall](TimeTravelZF/RightCall.lean)
+restores the insert, carries the supplied argument to the new board and
+stores the proof on a fresh page before calling the membership denial.
+The argument can be younger than the insert.
 
 [ReplayStages](TimeTravelZF/ReplayStages.lean) extracts the move at index
-i from the history after i + 1 blocks. With `remaining_two`, its prefix
-theorem still requires progress for regularity, least witnesses and
-special entries. Its rejection
+i from the history after i + 1 blocks. With `remaining_after_separation`,
+its prefix theorem still requires progress for regularity, least
+witnesses, their special entries and the collection challenge. Its rejection
 theorem also assumes an arithmetic implementation of the move stream.
 Both results concern Lean evaluation. Numerical implementation, proofs
 in PRA and the two reflection arguments remain open.

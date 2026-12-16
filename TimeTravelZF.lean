@@ -47,6 +47,6 @@ import TimeTravelZF.ReplayPositive
 import TimeTravelZF.ReplayWitness
 import TimeTravelZF.ReplayStages
 import TimeTravelZF.BankSupply
-import TimeTravelZF.InsertCall
+import TimeTravelZF.RightCall
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
