@@ -395,7 +395,14 @@ now carries both checks through object and number witnesses and instances.
 The two structural substitutions preserve the actual endpoints of physical
 edges and the reference to each saved membership proof. This covers the
 logical cases subject to continuations for the legacy scanner and axiom
-instructions. Those cases and global replay remain open.
+instructions.
+
+[Graph instructions](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanGraphCases.lean)
+now check both endpoints when equality changes a membership argument.
+The cover rule uses the physical order premise and the roof flag.
+[Arithmetic instructions](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanCalcCases.lean)
+preserve the same checks for calculation, row equality, predecessor and
+gap witnesses. The other axiom instructions and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
