@@ -48,5 +48,6 @@ import TimeTravelZF.ReplayWitness
 import TimeTravelZF.ReplayStages
 import TimeTravelZF.BankSupply
 import TimeTravelZF.ReplayComplete
+import TimeTravelZF.ScheduleReduction
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

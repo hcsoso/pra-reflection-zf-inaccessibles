@@ -478,6 +478,27 @@ assumes stopping for this particular Lean strategy at its computed budget.
 the stream before it can use the corresponding arithmetic stopping instance.
 These results concern Lean evaluation. Neither is an object-level PRA proof.
 
+## Numerical scheduling
+
+[BatchProgram](TimeTravelZF/BatchProgram.lean) uses a newest-first tape.
+Folding the tape executes the oldest move first, including every move
+in a multiple-move instruction. The conversion to the history code used
+by the stopping scheme and the chronological read operation are verified.
+
+[ScheduleProgram](TimeTravelZF/ScheduleProgram.lean) constructs a numerical
+schedule given two programs. The first initializes the annotation. The
+second emits a batch of moves and the next annotation. The driver itself
+updates the board, appends the batch and selects move i at stage i + 1.
+[ScheduleReduction](TimeTravelZF/ScheduleReduction.lean) proves the
+semantic consistency implication under these local implementation
+conditions at the computed budget for accepted proofs.
+
+[ScheduleEquations](TimeTravelZF/ScheduleEquations.lean) gives open PRA
+proofs for the zero and successor equations of both recursions and for
+reading the move and appending it to the history. It remains to supply
+the two programs, a numerical budget and invariant, and PRA proofs of
+initial validity and preservation.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
