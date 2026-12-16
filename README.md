@@ -81,6 +81,14 @@ the check of the saved tail comes from the same archive index as
 the ordinary proof certificates. The combined invariant still needs
 to cover the other instructions and the initial source translation.
 
+A [change of frame](TimeTravelZF/TripAgreementProofTreeDepthRebind.lean)
+preserves inspection by induction on the original code. For
+[rebuilding](TimeTravelZF/TripAgreementProofTreeDepthRebuild.lean),
+the target formula determines the recursion. Compatibility of the
+source with that formula suffices in both directions of substitution.
+This gives the inspection rules for pairs, opening either kind of
+witness, and supplying either kind of instance.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
