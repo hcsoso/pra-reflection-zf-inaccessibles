@@ -1708,7 +1708,14 @@ position one. Collection uses the original argument index plus two.
 These proofs require the history relation and witness agreement.
 Relabel.readInner also recovers the fixed membership test at slot
 two under the second collection binder given both witness agreements.
-The comparisons for the arbitrary matrices remain open.
+For arbitrary scoped formulas, Commute.Embed.renameFormula commutes
+renaming with the direct embedding used in trigger matrices.
+Relabel.leftMatrix, rightMatrix and collectionMatrix recover scope
+from the actual archive hit. They transport a comparison against
+the original embedding to one against the compiled matrix, with
+the saved representative inserted and the collection arguments
+interchanged. The scanner still needs to provide the original
+comparison and orient it for the frozen side of the return.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves

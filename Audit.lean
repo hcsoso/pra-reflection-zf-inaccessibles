@@ -2118,6 +2118,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.readCollection
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.prependWitness
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.readInner
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.keepReads
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.swapReads
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.matrixEq
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.insertMatrix
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.collectMatrix
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.leftMatrix
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.rightMatrix
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.Relabel.collectionMatrix
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans
