@@ -1,13 +1,17 @@
 # Drawing games for set theories
 
-The first milestone is the ZF reduction below. The broader project
-targets a consistency compiler and uniform arithmetic reflection for
-ZF or ZFC with one fixed membership sentence, the explicit infinite
-play for Reinhardt with Choice, exact ordinal calibration under
-order soundness, and the direct supercompact game. All five targets
-remain open. The ZF implementation uses the Draw and Time-Travel
-rules. Its correspondence with the later sentence tables must be
-proved wherever the rules differ.
+The current milestone covers ZF and then ZF with each fixed finite
+number of inaccessible cardinals. The consistency reduction uses
+primitive recursive stopping. Full arithmetic reflection requires
+arithmetic induction on histories and a uniform proof generator.
+Both reductions remain open.
+
+[Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
+transfers validity from a reconstructed node to the output of the
+primitive recursive assembler, given the packed request and its
+child equations. The recursive proof that supplies these inputs
+is still in progress. The [PRA-Prover pilot](pilot/README.md)
+checks a separate translation on child selection.
 
 This is a Lean 4 formalization in progress of Theorem 1.1 of *From draw and
 time-travel to arithmetic reflection for ZF*. The full theorem remains open here.
