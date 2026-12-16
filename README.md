@@ -941,6 +941,17 @@ scope from the declared parameter count and the axiom check.
 scan obligations to equality substitution and the two uniform schema
 proof builders. The assembly theorem is conditional on these three inputs.
 
+[CloseBinder](TimeTravelZF/CloseBinder.lean) verifies the two weakenings,
+witness step and double negation that close one parameter.
+[CloseInduction](TimeTravelZF/CloseInduction.lean) constructs a PRA
+induction for the compiler loop. After i steps, for i at most k, the
+formula has i universal quantifiers added and fits at width k minus i.
+The second component proves the singleton denial of that formula.
+[CloseFamily](TimeTravelZF/CloseFamily.lean) handles the extra binder for
+the base set and the final weakening for both actual schema programs.
+The remaining schema obligations are the two inner formulas' scope and
+their singleton proof addresses at width k plus one.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
