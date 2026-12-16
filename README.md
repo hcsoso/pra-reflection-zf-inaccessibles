@@ -307,8 +307,15 @@ subtree. [Application](TimeTravelZF/TripAgreementProofTreePathSealApply.lean)
 uses the same binary copy program as the machine.
 [Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealInvoke.lean)
 then checks the new head and the resumed context together, given the
-saved row checks. Maintaining those rows and verifying the stored proof
-bodies are separate obligations.
+saved row checks.
+
+[The archive check](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealSavedMove.lean)
+pairs each saved log occurrence with its own proof trees. The check
+survives [cuts and invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealCut.lean)
+and [insertion and collection draws](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTriggers.lean).
+[Issuing a seal](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealIssue.lean)
+extends the same record list for the new reference and all older contexts.
+The proof body in the new record still needs verification on its saved page.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
