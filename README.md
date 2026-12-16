@@ -399,9 +399,18 @@ the negative step and the resumed positive child. [ReplayStart](TimeTravelZF/Rep
 links a checked contradiction to the initial active state and verifies
 complementary closure. Structural rules, conjunction unpacking and
 [both witness rules](TimeTravelZF/ReplayWitness.lean) advance the history
-with a padding draw. The cut budget accounts for height and cut grades.
-The other branching instructions, nonlogical entries, a total strategy
-and its numerical verification remain open.
+with a padding draw. [LowerLogic](TimeTravelZF/LowerLogic.lean) converts
+negative logical rules into cuts and terminal calls. The compiler
+recomputes addresses, heights and cut grades on the transformed tree.
+[ReplayDriver](TimeTravelZF/ReplayDriver.lean) proves one-move progress
+for the logical rules, seven graph rules and six arithmetic rules.
+
+[ReplayStages](TimeTravelZF/ReplayStages.lean) extracts the move at index
+i from the history after i + 1 blocks. Its prefix theorem assumes progress
+for the ten remaining tree rules and special entries. Its rejection
+theorem also assumes an arithmetic implementation of the move stream.
+Both results concern Lean evaluation. Numerical implementation, proofs
+in PRA and the two reflection arguments remain open.
 
 ## Reuse and limits
 
