@@ -1715,7 +1715,14 @@ from the actual archive hit. They transport a comparison against
 the original embedding to one against the compiled matrix, with
 the saved representative inserted and the collection arguments
 interchanged. The scanner still needs to provide the original
-comparison and orient it for the frozen side of the return.
+comparison.
+
+Reverse.flipValid exchanges the two roles by PRA induction on
+the original walk address. Reverse.left and Reverse.right assemble
+the insertion bodies. Reverse.innerBody compiles both sides of the
+collection comparison in the same order and joins the slot-two
+membership test. These results require the original quantified
+comparison, live witness agreements and saved history evidence.
 
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
