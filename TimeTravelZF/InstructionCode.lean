@@ -88,7 +88,9 @@ def instruction : Tree → Nat
   | .bankSupply b i => node 23 (pair b i.code)
   | .rowDown x y i => node 24 (pair x (pair y i.code))
   | .rowUp x i j => node 25 (pair x (pair i.code j.code))
-  | .least P t => node 26 (pair (formulaCode P) t.code)
+  -- Retain both source operands and cache the two context keys.
+  | .least P t => node 26 (pair (pair (formulaCode P) t.code)
+      (pair (formulaCode (P.instN t)) (formulaCode (leastNumber P).neg)))
   | .calculate a b _ => node 27 (pair a.code b.code)
   | .nonzero a _ => node 28 a.code
   | .rowEq a b x _ => node 29 (pair a.code (pair b.code x))

@@ -575,6 +575,14 @@ regularity cases, including the variable padding and the resulting roof
 positions. [MinimumStackProgram](TimeTravelZF/MinimumStackProgram.lean)
 constructs the minimum stack. [ReplayRecurrences](TimeTravelZF/ReplayRecurrences.lean)
 gives open PRA deductions for stack, padding and trail recursion.
+[MinimumDispatch](TimeTravelZF/MinimumDispatch.lean) leaves the insertion
+and collection starts. Minimum instructions cache the two formula keys
+alongside the original operands. Computing those keys from the source is
+an outstanding compiler obligation. [MinimumEquations](TimeTravelZF/MinimumEquations.lean)
+proves the encoder and input composition equations in PRA.
+[TriggerRecordProgram](TimeTravelZF/TriggerRecordProgram.lean) constructs the
+denials saved by insertion and collection and proves that the retained
+base remains fixed throughout the preparatory draws.
 
 ## Reuse and limits
 
