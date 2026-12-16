@@ -32,7 +32,11 @@ The [graph cases](TimeTravelZF/TripAgreementProofTreeDepthGraphCases.lean)
 now discharge operations 10 through 16. Each builds the atomic
 argument from the physical command and invokes the selected denial.
 The returned proof goes through the same copy check as a logical
-return. Other axiom instructions remain separate.
+return. [Drawing witnesses](TimeTravelZF/TripAgreementProofTreeDepthDrawCases.lean)
+covers operations 17 and 21. The new object is in range on the
+enlarged board and its graph contains the reflexive edge needed
+to certify the existential argument. The other axiom instructions
+remain separate.
 
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
