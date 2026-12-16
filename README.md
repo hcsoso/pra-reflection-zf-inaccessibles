@@ -419,13 +419,23 @@ live and archived dots. Insertion and collection each start with a
 denial of grade s + 3 for an embedded formula of grade s. This supplies
 the credit needed by each choice. [TriggerValue](TimeTravelZF/TriggerValue.lean)
 checks the witness formulas, including transport of the first denial
-through the second choice. Saving a denial still requires the special
-entry test to accept its frozen page.
+through the second choice.
+
+[InsertCall](TimeTravelZF/InsertCall.lean) and
+[CollectionCall](TimeTravelZF/CollectionCall.lean) construct the witnesses
+and call the original denials. [TriggerGate](TimeTravelZF/TriggerGate.lean)
+checks the saved slots against the page before the final roof. Both
+constructions pass the test. On a later challenge, the test guarantees
+a single argument and the support needed for the return.
+[TriggerReturn](TimeTravelZF/TriggerReturn.lean) verifies the first trip
+for a missing member or collection failure, including the identification
+of every earlier parameter. Completing the response to each challenge
+remains part of special entry progress.
 
 [ReplayStages](TimeTravelZF/ReplayStages.lean) extracts the move at index
-i from the history after i + 1 blocks. With `remaining_four`, its prefix
-theorem still requires progress for insertion failures, collection,
-regularity, least witnesses and special entries. Its rejection
+i from the history after i + 1 blocks. With `remaining_two`, its prefix
+theorem still requires progress for regularity, least witnesses and
+special entries. Its rejection
 theorem also assumes an arithmetic implementation of the move stream.
 Both results concern Lean evaluation. Numerical implementation, proofs
 in PRA and the two reflection arguments remain open.

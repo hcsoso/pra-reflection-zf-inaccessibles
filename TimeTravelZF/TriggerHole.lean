@@ -6,9 +6,6 @@ set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay
 open Game
 
-inductive Trigger where
-  | left | right | collectAt (a : Nat)
-  deriving DecidableEq
 
 namespace Trigger
 open F

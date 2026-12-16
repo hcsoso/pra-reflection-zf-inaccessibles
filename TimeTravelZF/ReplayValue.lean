@@ -7,8 +7,13 @@ set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay
 open Game
 
+inductive Trigger where
+  | left | right | collectAt (a : Nat)
+  deriving DecidableEq
+
 inductive EntryKind where
   | positive | regularity | minimum
+  | trigger (t : Trigger) (C : ZF.Formula)
   deriving DecidableEq
 
 structure Frame where
