@@ -797,6 +797,13 @@ the executable compiler. `BranchRows` therefore reduces the two root
 proofs to a witness program with the same premise counts and a proof of
 the individual scoped row for each tag. Those row proofs remain open.
 
+`AddressFormula` derives the exact address operands for every tag and
+proves that changing the stack below the premises leaves the result
+unchanged. `WitnessStack` supplies a parallel compiler whose constructors
+receive the source frame and ordered child certificates. Its stack arities
+are verified. `Internal.Script.Scan.rootCertificate` requires the specific
+certificate constructors, the address test and their local proofs.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
