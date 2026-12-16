@@ -187,8 +187,12 @@ with the resulting store and ledger.
 Ledger.dispatchWithMinimum supplies the minimum gate by collecting the
 least formulas in the thirteen library trees. Each test reads the saved
 formula, frame and context. Ledger.splitMinimum recovers a matching
-minimum row or passes the return to the remaining gate. Computing the
-next machine step from a matching row remains open.
+minimum row or passes the return to the remaining gate.
+Ledger.dispatchSpecialMinimum checks the matching reply after transport.
+It reads the receiver at slot zero and the denial at i+1 using the
+strict inequality i < j from the received proof. The return uses no
+extra draw. Both dispatch results assume their successor continuations.
+The fallback gate, remaining cases and global iteration are open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
