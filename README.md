@@ -1625,6 +1625,19 @@ entry must have a successful lookup, including entries of value zero.
 The formula transformations still need to supply the corresponding
 occurrence indices.
 
+TripAgreementOccurrence compares a pair of object occurrences under a
+specified number of object binders. Bound references must coincide.
+Free references must denote live points related in both directions.
+Opening one binder separates the witness index from both deeper bound
+indices and older free indices. The proof applies to lifting and
+instantiation on either side, using symmetry. TripAgreementMixedAtom
+checks the mixed row's numerical field separately. Occurrence.copiedInstance
+uses an in-range argument and two in-range body indices to compare both
+object fields of the actual instantiated equality, membership or precedence
+atom on the restored board. These are coordinate conclusions. A recursive
+comparison for compound formulas and its use at scanner transitions
+remain to be established.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for
