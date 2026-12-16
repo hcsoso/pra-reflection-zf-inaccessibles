@@ -58,7 +58,7 @@ def reflex (u ctxP : Program 2) :=
 theorem reflex_ok (hx : x.eval ρ = i) (hg : g.eval ρ = listCode formulaCode Γ)
     (hi : i < n) (h : (sameAt i i).neg ∈ Γ) :
     Realizes ((reflex x g).eval ρ) n Γ :=
-  ⟨reflTree i, refl_checked hi h, eval_reflWith _ _ _ _ _ _ hx
+  ⟨reflTree i, refl_checked hi h, Internal.Stock.reflSupport _ _, eval_reflWith _ _ _ _ _ _ hx
     (Quote.eval_form _ _) (eval_equalAt hx hx) hg (Quote.eval_addr _ _ _)⟩
 
 def reverseEq (u v ctxP : Program 2) := useClause symmetry symmClosed 1 [u,v] ctxP
@@ -67,7 +67,7 @@ theorem reverse_ok (hx : x.eval ρ = i) (hy : y.eval ρ = j)
     (hg : g.eval ρ = listCode formulaCode Γ) (hi : i < n) (hj : j < n)
     (yes : sameAt j i ∈ Γ) (no : (sameAt i j).neg ∈ Γ) :
     Realizes ((reverseEq x y g).eval ρ) n Γ := by
-  refine use_ok symmClosed [x,y] symm_scope trivial ?_ ?_ hg
+  refine use_ok symmClosed (List.mem_cons_self ..) [x,y] symm_scope trivial ?_ ?_ hg
   · simp only [values, List.map_cons, List.map_nil, hx, hy, List.mem_cons, List.not_mem_nil, or_false]
     rintro z (rfl | rfl) <;> assumption
   · simp only [values, List.map_cons, List.map_nil, hx, hy, open_symmetry]

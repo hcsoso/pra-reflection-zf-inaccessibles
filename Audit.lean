@@ -965,6 +965,12 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Stock.eliminate
 #print axioms Aux.Replay.Numeric.Internal.Stock.keyParts
 #print axioms Aux.Replay.Numeric.Internal.Stock.restoreAt
+#print axioms Aux.Replay.Numeric.Internal.Stock.sourceValid
+#print axioms Aux.Replay.Numeric.Internal.Stock.skeletonPure
+#print axioms Aux.Replay.Numeric.Internal.Stock.separationAvailable
+#print axioms Aux.Replay.Numeric.Internal.Stock.replacementAvailable
+#print axioms Aux.Replay.Numeric.Internal.Stock.scriptAvailable
+#print axioms Aux.Replay.Numeric.Internal.Stock.sourceAvailable
 #print axioms Mahlo.right_inj
 #print axioms Mahlo.past_slot
 #print axioms Mahlo.future_slot

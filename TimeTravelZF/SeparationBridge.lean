@@ -13,7 +13,7 @@ def extract (proof : Program 2) :=
 theorem extract_eq {ρ : Fin 2 → Nat} {p : Program 2} {n : Nat} {X : F}
     (h : Realizes (p.eval ρ) n [X.ex.neg]) :
     (extract p).eval ρ = formulaCode X := by
-  obtain ⟨t,_,e⟩ := h
+  obtain ⟨t,_,_,e⟩ := h
   have c : (unpair (unpair (tag (address t [X.ex.neg]))).2).2 =
       listCode formulaCode [X.ex.neg] := context_address _ _
   simp only [extract, eval_bodyP, eval_tagP, app₁, eval_rightCode, e, c, listCode_cons,

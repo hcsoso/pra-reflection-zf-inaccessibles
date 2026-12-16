@@ -82,5 +82,6 @@ import TimeTravelZF.NegationScope
 import TimeTravelZF.BranchRows
 import TimeTravelZF.ConstructorRows
 import TimeTravelZF.StockDeductions
+import TimeTravelZF.SourceCoverage
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

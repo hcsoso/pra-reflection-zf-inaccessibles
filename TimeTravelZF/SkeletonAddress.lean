@@ -1,4 +1,5 @@
 import TimeTravelZF.SkeletonCode
+import TimeTravelZF.SchemaLeaves
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Source.Skeleton
@@ -33,7 +34,7 @@ theorem raw_ok {p : Program 2} {ρ : Fin 2 → Nat} {B : Formula} {n : Nat}
     Realizes ((rawP p).eval ρ) n [(separation 0 B).neg] := by
   have eq := emit_eq hp 0 raw.erase [(separation 0 dummy).neg] raw_allowed
   rw [List.map_cons, fill, root] at eq
-  exact ⟨_, raw_check hn sc, eq⟩
+  exact ⟨_, raw_check hn sc, Internal.Stock.noLeaves (Internal.Stock.rawPure _ _), eq⟩
 
 def selectRaw (a : Program 2) := rawP (Schema.selectMatrix 0 2 a)
 

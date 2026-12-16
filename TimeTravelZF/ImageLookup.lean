@@ -56,11 +56,11 @@ def lookupShift : ContextP (fun A => (lookupCtx A).map F.lift) :=
       (fun A => (lookupLift A).symm)
 
 def fixedProof {a d : Nat} {Γ : Seq} {Δ : Ctx} (t : Der d 0 Δ)
-    (sub : ∀ A, ∀ Z ∈ Δ, Z ∈ Γ A) : Plan a d Γ := fun g =>
+    (cov : Internal.Stock.SupportedTree t.erase Δ) (sub : ∀ A, ∀ Z ∈ Δ, Z ∈ Γ A) : Plan a d Γ := fun g =>
   ⟨weakenP (Quote.addr t.erase Δ) g.p,by
     intro k A _
     exact Matrix.import_ok (g.ok A k)
-      ⟨t.erase,Tree.moreDepth t.checked (by omega) (Nat.le_refl _),Quote.eval_addr _ _ _⟩ (sub A)⟩
+      ⟨t.erase,Tree.moreDepth t.checked (by omega) (Nat.le_refl _),cov,Quote.eval_addr _ _ _⟩ (sub A)⟩
 
 def hitWitness : Der 7 0 [F.mem 0 5,sameAt 3 0,(belongsAt 3 5).neg] :=
   Der.fromWitness (i := 3) (j := 5) (u := 0) (by decide)
@@ -81,7 +81,9 @@ def hitStep (next : Plan 2 7 seventhCtx) : Plan 2 6 lookupCtx := by
   refine witness (x.conj y) (fun _ => List.mem_cons_self ..) lookupShift ?_
   refine unpack x y (fun _ => List.mem_cons_self ..) ?_
   refine cut (atom (sameAt 3 0)) (fun _ _ _ => Der.fitSame (by omega) (by omega)) ?_ ?_
-  · refine fixedProof hitWitness ?_
+  · refine fixedProof hitWitness (Internal.Stock.memberSupport (u := 0) (i := 3) (j := 5) (d := 7)
+      (by decide) (List.mem_cons_self ..) (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+      (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)))) ?_
     intro A Z h
     simp only [List.mem_cons, List.not_mem_nil, or_false] at h
     rcases h with rfl | rfl | rfl <;> simp [lookupLift]

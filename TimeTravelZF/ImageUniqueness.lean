@@ -7,10 +7,6 @@ set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Source.Family
 open Arithmetic Arithmetic.Program Coding Stopping Lowering ZF ZF.Bisimulation TimeTravelZF.Aux.Relation
 
-def rawProof : Der 7 0 [F.mem 1 6,(belongsAt 1 6).neg] :=
-  Der.rawBelongs (i := 1) (j := 6) (by decide) (List.mem_cons_self ..)
-    (List.mem_cons_of_mem _ (List.mem_cons_self ..))
-
 def chosenCtx (A : Formula) : Ctx :=
   [((atPair (D A) 2 0 8).conj (Image.unique (D A) 2 8)).ex,
     atPair (D A) 1 3 7, atPair (D A) 1 0 7, (sameAt 3 0).neg]
@@ -26,7 +22,7 @@ def functionalStep (next : Plan 2 7 chosenCtx) : Plan 2 7 seventhCtx := by
   refine readAll first (memberP.imp choice) 1 (by decide) (fun A => Image.specialize _ 1 6 7)
     (fun _ => List.mem_cons_self ..) ?_
   refine Family.split memberP choice.neg (fun _ => List.mem_cons_self ..) ?_ ?_
-  · refine fixedProof rawProof ?_
+  · refine fixedProof rawProof Internal.Stock.rawSupport ?_
     intro A Z h
     simp only [List.mem_cons, List.not_mem_nil, or_false] at h
     rcases h with rfl | rfl <;> simp [seventhCtx]
@@ -90,18 +86,13 @@ def identify {Γ : Seq} (y : Nat) (hy : y < 8)
   · exact List.mem_cons_self ..
   · simp [h]
 
-def joinProof : Der 8 0 [sameAt 4 0,sameAt 1 0,(sameAt 4 1).neg] :=
-  Der.sameJoin (a := 4) (b := 0) (c := 1) (by decide) (by decide) (by decide)
-    (List.mem_cons_self ..) (List.mem_cons_of_mem _ (List.mem_cons_self ..))
-    (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-
 def coincide : Plan 2 7 chosenCtx := by
   refine witness ((pairP 2 0 8).conj (uniqueP 2 8)) (fun _ => List.mem_cons_self ..)
     chosenShift ?_
   refine unpack (pairP 2 0 8) (uniqueP 2 8) (fun _ => List.mem_cons_self ..) ?_
   refine identify 4 (by decide) (by intro A; simp) (by intro A; simp [chosenLift]) ?_
   refine identify 1 (by decide) (by intro A; simp) (by intro A; simp [chosenLift]) ?_
-  refine fixedProof joinProof ?_
+  refine fixedProof joinProof Internal.Stock.joinSupport ?_
   intro A Z h
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl | rfl | rfl <;> simp [chosenLift]

@@ -1,10 +1,8 @@
-import TimeTravelZF.ConstructorRows
+import TimeTravelZF.LeafPrograms
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
-open Arithmetic Arithmetic.Program PRLogic PRA
-
-variable {n : Nat} {Δ : List (Formula n)}
+open Arithmetic Arithmetic.Program
 
 namespace Stock
 

@@ -35,11 +35,11 @@ theorem assemble_ok {arity : Nat} {T : Formula → Formula} {p f : Program 2}
   have start : Valid (0+k) (T A) (pair (T A).code (f.eval (two A.code k))) := by
     rw [Nat.zero_add]
     exact ⟨_,rfl,hf sc⟩
-  obtain ⟨v,eq,t,checked,addr⟩ := close_ok start
+  obtain ⟨v,eq,t,checked,cov,addr⟩ := close_ok start
   unfold assemble
   refine import_ok (Δ := [(image ((T A).close k)).neg]) (eval_global _ _ _) ?_ ?_
   · rw [finish_eq, ht A k, eq, unpair_pair]
-    exact ⟨t,Tree.moreDepth checked (Nat.zero_le _) (Nat.le_refl _),addr⟩
+    exact ⟨t,Tree.moreDepth checked (Nat.zero_le _) (Nat.le_refl _),cov,addr⟩
   · intro X h
     cases List.mem_singleton.mp h
     exact tr_mem bad

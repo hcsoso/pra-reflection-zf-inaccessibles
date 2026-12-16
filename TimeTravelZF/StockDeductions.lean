@@ -1,4 +1,5 @@
 import TimeTravelZF.ArithmeticStock
+import TimeTravelZF.ConstructorRows
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal

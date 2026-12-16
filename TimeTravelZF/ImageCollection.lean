@@ -30,7 +30,7 @@ theorem collectLeaf_ok {m g : Program 2} {ρ : Fin 2 → Nat} {C : Formula} {Γ 
     (hm : m.eval ρ = C.code) (hg : g.eval ρ = listCode formulaCode Γ)
     (sc : C.Scoped (k+1+2)) (bad : (collect 0 C).neg ∈ Γ) :
     Realizes ((collectLeaf m g).eval ρ) (k+1) Γ := by
-  refine ⟨.collection 0 C,?_,?_⟩
+  refine ⟨.collection 0 C,?_,Internal.Stock.noLeaves (by rfl),?_⟩
   · simp only [Tree.check, Bool.and_eq_true, decide_eq_true_eq, containsAt_iff]
     exact ⟨⟨Nat.succ_pos _,sc⟩,bad⟩
   · simp only [collectLeaf, eval_cellP, fixed, app₂, eval_constNat, hm, hg, eval_pairCode,

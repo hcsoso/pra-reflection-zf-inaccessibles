@@ -26,8 +26,8 @@ theorem witness_ok {Γ : Ctx} {X : F} (ha : a.eval ρ = formulaCode X)
     (hg : g.eval ρ = listCode formulaCode Γ) (h : X.ex ∈ Γ)
     (prev : Realizes (l.eval ρ) (n+1) (X :: Γ.map F.lift)) :
     Realizes ((witnessP a g l).eval ρ) n Γ := by
-  obtain ⟨t,ht,eq⟩ := prev
-  refine ⟨.witness X t,?_,?_⟩
+  obtain ⟨t,ht,cov,eq⟩ := prev
+  refine ⟨.witness X t,?_,cov,?_⟩
   · rw [Tree.check, Bool.and_eq_true, containsAt_iff]
     exact ⟨h,ht⟩
   · simp only [witnessP, eval_cellP, fixed, app₂, eval_constNat, ha,

@@ -18,7 +18,10 @@ theorem directed_ok (r : Rel) (hx : x.eval ρ = i) (hy : y.eval ρ = j)
     (left : sameAt k i ∈ Γ) (right : sameAt j l ∈ Γ)
     (pos : image (r.atom i j) ∈ Γ) (neg : (image (r.atom k l)).neg ∈ Γ) :
     Realizes ((directed r x y u v g).eval ρ) n Γ := by
-  refine use_ok (congrClosed r) [v,u,y,x] (congr_scope r) trivial ?_ ?_ hg
+  refine use_ok (congrClosed r) (by
+    cases r
+    · exact List.mem_cons_of_mem _ (List.mem_cons_self ..)
+    · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))) [v,u,y,x] (congr_scope r) trivial ?_ ?_ hg
   · simp only [values, List.map_cons, List.map_nil, hv, hu, hy, hx, List.mem_cons,
       List.not_mem_nil, or_false]
     rintro z (rfl | rfl | rfl | rfl) <;> assumption

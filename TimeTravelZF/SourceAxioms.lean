@@ -1,4 +1,4 @@
-import TimeTravelZF.LeafPrograms
+import TimeTravelZF.SchemaStock
 
 /-! Fixed axiom instances need only a weakening at the use site. For
 each of the two schemas, pass the entire payload, including the declared
@@ -35,7 +35,7 @@ def axioms (sep rep : Program 2) :=
 def axiomsP (sep rep : Program 2) := dispatch (axioms sep rep)
 
 def Realizes (x n : Nat) (Γ : Ctx) : Prop :=
-  ∃ t : Tree, t.check n 0 Γ = true ∧ x = address t Γ
+  ∃ t : Tree, t.check n 0 Γ = true ∧ Internal.Stock.SupportedTree t Γ ∧ x = address t Γ
 
 theorem tr_mem {Γ : Context} {A : Formula} (h : A ∈ Γ) :
     tr templates A ∈ target templates Γ :=
@@ -43,15 +43,16 @@ theorem tr_mem {Γ : Context} {A : Formula} (h : A ∈ Γ) :
 
 theorem realizes_refl {n i : Nat} {Γ : Context} (hi : i < n) (h : (Formula.eq i i).neg ∈ Γ) :
     Realizes (reflexivity.eval (two i (contextCode Γ))) n (target templates Γ) :=
-  ⟨reflTree i, refl_checked hi (tr_mem h), eval_reflexivity i Γ⟩
+  ⟨reflTree i, refl_checked hi (tr_mem h), Internal.Stock.reflSupport _ _, eval_reflexivity i Γ⟩
 
 theorem realizes_fixed (I : AxiomInstance) (sc : I.WellScoped) {n : Nat} {Γ : Context}
+    (mem : Internal.Stock.book (axiomLeaf I sc) ∈ Internal.Stock.fixedBooks)
     (h : I.formula.neg ∈ Γ) {ps : List (Program 2)} {k : Nat}
     (code : I.code = node k 0) (pick : ps[k]? = some (fixedBranch I sc)) :
     Realizes ((dispatch ps).eval (two I.code (contextCode Γ))) n (target templates Γ) := by
   rw [code, eval_dispatch pick]
   exact ⟨(axiomLeaf I sc).use, (axiomLeaf I sc).checked (tr_mem h),
-    eval_useClosed _ (pair (node k 0) (pair 0 0)) Γ⟩
+    Internal.Stock.fixedUse mem _, eval_useClosed _ (pair (node k 0) (pair 0 0)) Γ⟩
 
 def SchemaOK (kind : Nat → Formula → AxiomInstance) (f : Program 2) : Prop :=
   ∀ {n Γ} k C, (kind k C).WellScoped → (kind k C).formula.neg ∈ Γ →
@@ -64,13 +65,27 @@ theorem realizes_axioms {sep rep : Program 2} (hs : SchemaOK .separation sep)
     Realizes ((axiomsP sep rep).eval (two I.code (contextCode Γ))) n (target templates Γ) := by
   unfold axiomsP
   cases I with
-  | extensionality => exact realizes_fixed _ ok h (k := 0) rfl rfl
-  | empty => exact realizes_fixed _ ok h (k := 1) rfl rfl
-  | pairing => exact realizes_fixed _ ok h (k := 2) rfl rfl
-  | union => exact realizes_fixed _ ok h (k := 3) rfl rfl
-  | powerSet => exact realizes_fixed _ ok h (k := 4) rfl rfl
-  | infinity => exact realizes_fixed _ ok h (k := 5) rfl rfl
-  | regularity => exact realizes_fixed _ ok h (k := 6) rfl rfl
+  | extensionality => exact realizes_fixed _ ok (by
+      iterate 1 apply List.mem_cons_of_mem
+      exact List.mem_cons_self ..) h (k := 0) rfl rfl
+  | empty => exact realizes_fixed _ ok (by
+      iterate 2 apply List.mem_cons_of_mem
+      exact List.mem_cons_self ..) h (k := 1) rfl rfl
+  | pairing => exact realizes_fixed _ ok (by
+      iterate 3 apply List.mem_cons_of_mem
+      exact List.mem_cons_self ..) h (k := 2) rfl rfl
+  | union => exact realizes_fixed _ ok (by
+      iterate 4 apply List.mem_cons_of_mem
+      exact List.mem_cons_self ..) h (k := 3) rfl rfl
+  | powerSet => exact realizes_fixed _ ok (by
+      iterate 5 apply List.mem_cons_of_mem
+      exact List.mem_cons_self ..) h (k := 4) rfl rfl
+  | infinity => exact realizes_fixed _ ok (by
+      iterate 6 apply List.mem_cons_of_mem
+      exact List.mem_cons_self ..) h (k := 5) rfl rfl
+  | regularity => exact realizes_fixed _ ok (by
+      iterate 7 apply List.mem_cons_of_mem
+      exact List.mem_cons_self ..) h (k := 6) rfl rfl
   | separation k C =>
     rw [AxiomInstance.code, eval_dispatch (k := 7) (f := schema sep) rfl, eval_schema]
     exact hs k C ok h sc

@@ -12,8 +12,8 @@ variable {ρ : Fin 2 → Nat} {n x y : Nat} {Γ Δ : Ctx} {A B C D : Formula}
 theorem import_ok (hg : g.eval ρ = listCode formulaCode Γ)
     (h : Realizes (l.eval ρ) n Δ) (sub : ∀ X ∈ Δ, X ∈ Γ) :
     Realizes ((weakenP l g).eval ρ) n Γ := by
-  obtain ⟨t,ht,e⟩ := h
-  refine ⟨.keep Δ t,?_,eval_weakenP _ _ _ e hg⟩
+  obtain ⟨t,ht,cov,e⟩ := h
+  refine ⟨.keep Δ t,?_,cov,eval_weakenP _ _ _ e hg⟩
   rw [Tree.check, Bool.and_eq_true, selectable_iff]
   exact ⟨sub,ht⟩
 
@@ -29,8 +29,8 @@ theorem flip_ok {X : F} (ha : a.eval ρ = formulaCode X)
     (hg : g.eval ρ = listCode formulaCode Γ) (h : X.neg.neg ∈ Γ)
     (prev : Realizes (l.eval ρ) n Δ) (sub : ∀ Y ∈ Δ, Y ∈ X :: Γ) :
     Realizes ((flipP a g l).eval ρ) n Γ := by
-  obtain ⟨t,ht,eq⟩ := import_ok (cons_ok ha hg) prev sub
-  refine ⟨.doubleNeg X t,?_,?_⟩
+  obtain ⟨t,ht,cov,eq⟩ := import_ok (cons_ok ha hg) prev sub
+  refine ⟨.doubleNeg X t,?_,cov,?_⟩
   · rw [Tree.check, Bool.and_eq_true, containsAt_iff]
     exact ⟨h,ht⟩
   · rw [flipP, eval_cellP, fixed, app₂, eval_constNat, ha, eval_nodeCode, hg, eq, eval_constNat]
@@ -56,8 +56,8 @@ theorem unpack_ok {X Y : F} (ha : a.eval ρ = formulaCode X) (hb : b.eval ρ = f
     (hg : g.eval ρ = listCode formulaCode Γ) (h : F.conj X Y ∈ Γ)
     (prev : Realizes (l.eval ρ) n (X :: Y :: Γ)) :
     Realizes ((unpackP a b g l).eval ρ) n Γ := by
-  obtain ⟨t,ht,eq⟩ := prev
-  refine ⟨.unpack X Y t,?_,?_⟩
+  obtain ⟨t,ht,cov,eq⟩ := prev
+  refine ⟨.unpack X Y t,?_,cov,?_⟩
   · rw [Tree.check, Bool.and_eq_true, containsAt_iff]
     exact ⟨h,ht⟩
   · simp only [unpackP, eval_cellP, fixed, app₂, eval_constNat, eval_pairCode, ha, hb,

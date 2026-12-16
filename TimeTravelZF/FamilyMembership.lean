@@ -34,7 +34,9 @@ def fromMember (j : Nat) (hj : j < d) (raw : ∀ A, F.mem 0 j ∈ Γ A)
   refine ⟨weakenP (Quote.addr t.erase Δ) g.p,?_⟩
   intro k A _
   refine import_ok (Δ := Δ) (g.ok A k) ⟨t.erase, Tree.moreDepth t.checked (by omega)
-    (Nat.le_refl _), Quote.eval_addr _ _ _⟩ ?_
+    (Nat.le_refl _), Internal.Stock.memberSupport (u := 0) (i := 1) (j := j) (d := d)
+      (by omega) (List.mem_cons_self ..) (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+      (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))), Quote.eval_addr _ _ _⟩ ?_
   intro Z hz
   simp only [Δ, List.mem_cons, List.not_mem_nil, or_false] at hz
   rcases hz with rfl | rfl | rfl

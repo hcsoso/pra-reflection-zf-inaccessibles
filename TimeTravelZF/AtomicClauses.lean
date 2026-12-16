@@ -1,4 +1,4 @@
-import TimeTravelZF.CheckedAssembly
+import TimeTravelZF.LeafPrograms
 
 /-! Closed counterexamples to symmetry and atomic congruence. The same
 closed derivation is used regardless of the eventual choice of slots. -/

@@ -16,8 +16,8 @@ theorem open_ok {a i l : Program 2} {A : F} {j : Nat}
     (hg : g.eval ρ = listCode formulaCode Γ) (bound : j < n) (denied : A.ex.neg ∈ Γ)
     (child : Realizes (l.eval ρ) n ((A.inst j).neg :: Γ)) :
     Realizes ((openP a i g l).eval ρ) n Γ := by
-  obtain ⟨x,hx,ex⟩ := child
-  refine ⟨.instanceAt A j x,?_,?_⟩
+  obtain ⟨x,hx,cx,ex⟩ := child
+  refine ⟨.instanceAt A j x,?_,cx,?_⟩
   · simp only [Tree.check, Bool.and_eq_true, decide_eq_true_eq, containsAt_iff]
     exact ⟨⟨bound,denied⟩,hx⟩
   · simp only [openP, eval_cellP, fixed, app₂, eval_constNat, eval_pairCode,
@@ -61,9 +61,9 @@ theorem cut_ok {a l r : Program 2} {A : F} (ha : a.eval ρ = formulaCode A)
     (hg : g.eval ρ = listCode formulaCode Γ) (fits : A.Fits n 0)
     (left : Realizes (l.eval ρ) n (A :: Γ)) (right : Realizes (r.eval ρ) n (A.neg :: Γ)) :
     Realizes ((cutP a g l r).eval ρ) n Γ := by
-  obtain ⟨x,hx,ex⟩ := left
-  obtain ⟨y,hy,ey⟩ := right
-  refine ⟨.cut A x y,?_,?_⟩
+  obtain ⟨x,hx,cx,ex⟩ := left
+  obtain ⟨y,hy,cy,ey⟩ := right
+  refine ⟨.cut A x y,?_,Internal.Stock.both cx cy rfl,?_⟩
   · simp only [Tree.check, Bool.and_eq_true, decide_eq_true_eq]
     exact ⟨⟨fits,hx⟩,hy⟩
   · simp only [cutP, eval_cellP, fixed, app₂, eval_constNat,
@@ -77,7 +77,7 @@ def useClause (D : Formula) (d : Closed (image D)) (k : Nat)
   let right := specialize k args src (extend a ctxP)
   cutP a ctxP left right
 
-theorem use_ok (d : Closed (image D)) (args : List (Program 2))
+theorem use_ok (d : Closed (image D)) (mem : Internal.Stock.book d ∈ Internal.Stock.helpers) (args : List (Program 2))
     (scope : D.Scoped 0) (shape : binders args.length D)
     (bounds : ∀ j ∈ values ρ args, j < n) (support : Supported Γ k (openAt D (values ρ args)))
     (hg : g.eval ρ = listCode formulaCode Γ) :
@@ -87,7 +87,7 @@ theorem use_ok (d : Closed (image D)) (args : List (Program 2))
       listCode formulaCode (image D :: Γ) := by rw [app₂, ha, hg, eval_nodeCode, listCode_cons]
   have fit := F.embed_fits (templates.preservesScope (Formula.scoped_mono scope (Nat.zero_le n))) 0
   exact cut_ok ha hg fit
-    ⟨d.use,d.checked (List.mem_cons_self ..),eval_weakenP _ _ _ (Quote.eval_addr _ _ _) grow⟩
+    ⟨d.use,d.checked (List.mem_cons_self ..),Internal.Stock.helperUse mem _,eval_weakenP _ _ _ (Quote.eval_addr _ _ _) grow⟩
     (specialize_ok args shape bounds (support.add _) (List.mem_cons_self ..)
       (eval_fixedZF D ρ) (extended ha hg))
 

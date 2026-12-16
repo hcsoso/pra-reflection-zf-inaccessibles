@@ -1,4 +1,5 @@
 import TimeTravelZF.AtomicClauses
+import TimeTravelZF.CheckedAssembly
 
 /-! Split the final denial along its right spine. Each left premise is
 a clash with one of the original assumptions. The right premise keeps
@@ -33,7 +34,7 @@ theorem extended {A : F} (ha : p.eval ρ = formulaCode A)
 theorem clash_ok {A : F} (ha : p.eval ρ = formulaCode A)
     (hg : g.eval ρ = listCode formulaCode Γ) (yes : A ∈ Γ) (no : A.neg ∈ Γ) :
     Realizes ((clashP p g).eval ρ) n Γ := by
-  refine ⟨.clash A,?_,?_⟩
+  refine ⟨.clash A,?_,Internal.Stock.noLeaves (by rfl),?_⟩
   · rw [Tree.check, Bool.and_eq_true, containsAt_iff, containsAt_iff]
     exact ⟨yes,no⟩
   · simp only [clashP, eval_cellP, fixed, app₂, eval_constNat, eval_nodeCode,
@@ -48,9 +49,9 @@ theorem branch_ok {a b l r : Program 2} {A B : F} (ha : a.eval ρ = formulaCode 
     (left : Realizes (l.eval ρ) n (A.neg :: Γ))
     (right : Realizes (r.eval ρ) n (B.neg :: Γ)) :
     Realizes ((branch a b g l r).eval ρ) n Γ := by
-  obtain ⟨x,hx,ex⟩ := left
-  obtain ⟨y,hy,ey⟩ := right
-  refine ⟨.split A B x y,?_,?_⟩
+  obtain ⟨x,hx,cx,ex⟩ := left
+  obtain ⟨y,hy,cy,ey⟩ := right
+  refine ⟨.split A B x y,?_,Internal.Stock.both cx cy rfl,?_⟩
   · rw [Tree.check, Bool.and_eq_true, Bool.and_eq_true, containsAt_iff]
     exact ⟨⟨denied,hx⟩,hy⟩
   · simp only [branch, eval_cellP, fixed, app₂, eval_constNat, eval_pairCode,

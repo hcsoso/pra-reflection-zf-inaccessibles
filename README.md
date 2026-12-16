@@ -809,8 +809,14 @@ derivations are erased by the instruction encoding. Lowering preserves
 membership in this list, including the context of each leaf. The fixed
 library covers the seven fixed ZF axioms and the diagonal proof.
 `StockDeductions` gives PRA introduction and elimination for lookup by
-instruction and context. Coverage of all generated proofs, including
-variable schemas, and integration into the runtime check remain open.
+instruction and context.
+
+The source library also includes fixed helpers for symmetry, congruence,
+membership and equality. `SourceCoverage` proves in Lean that this one
+finite library covers every arithmetic leaf of the lowered source compiler
+output, including the variable Separation and Replacement schemas.
+`sourceAvailable` concerns evaluation on natural numbers. The open PRA
+proof for generated code and integration into runtime checking remain open.
 
 ## Reuse and limits
 
