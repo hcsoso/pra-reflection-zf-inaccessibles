@@ -2414,6 +2414,11 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.reflexive
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.closedRoot
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.savedRoot
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Running.quotedCut
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Running.quotedKeep
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.originFetch
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.resumeTicket
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Running.resume
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans

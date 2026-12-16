@@ -13,6 +13,14 @@ The [return rule](TimeTravelZF/TripAgreementProofTreeDepthReturn.lean)
 retrieves the check for the selected occurrence. For saved roots the
 caller must still establish the binding count.
 
+For [cuts and context restriction](TimeTravelZF/TripAgreementProofTreeDepthQuoted.lean)
+the running state tracks the proof trees, the physical tape and the
+saved frames together. Each ordinary frame is checked against its
+original mark. [Resumption](TimeTravelZF/TripAgreementProofTreeDepthResume.lean)
+uses the restored page width to recover this bound and the saved
+credit to resume execution. This result requires a successful landing
+and a nonzero destination. Zero destinations have separate instructions.
+
 [Certificate assembly](TimeTravelZF/TripAgreementProofTreePathOutput.lean)
 transfers validity from a reconstructed node to the output of the
 primitive recursive assembler, given the packed request and its
