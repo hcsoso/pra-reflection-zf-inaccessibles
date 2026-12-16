@@ -617,8 +617,29 @@ the required order. [AssemblyProgram](TimeTravelZF/AssemblyProgram.lean)
 implements the second pass by primitive recursion.
 [ScriptStrategy](TimeTravelZF/ScriptStrategy.lean) reduces the numerical
 script-to-move theorem to the local address construction condition
-`Assembles`. It remains to implement the combined rule program, including
-equality transport and axiom derivations, and prove that condition.
+`Assembles`.
+
+[SourceStack](TimeTravelZF/SourceStack.lean) and
+[SourceActions](TimeTravelZF/SourceActions.lean) implement the
+eleven source tags, with three subprograms for nonlogical leaves.
+[SourceInduction](TimeTravelZF/SourceInduction.lean) proves equality to
+the interpreter's address when those subprograms supply its exact leaves.
+
+Can the compiler reuse a single proof at different depths?
+[ClosedLeaves](TimeTravelZF/ClosedLeaves.lean) proves that increasing
+the available variables preserves checking. A weakening therefore
+imports a fixed closed proof at any use site. The reflexivity program
+cuts against a fixed proof excluding a non-reflexive object and
+instantiates the opposite branch at the supplied index.
+[FixedAddress](TimeTravelZF/FixedAddress.lean) builds constants from
+syntax constructors. [SourceAxioms](TimeTravelZF/SourceAxioms.lean)
+handles the seven fixed ZF axioms this way.
+
+Sharing replaces some derivations with different checked trees.
+[CheckedAssembly](TimeTravelZF/CheckedAssembly.lean) verifies the tree
+actually produced. Its theorem `compiler_prefix` now requires programs
+for equality substitution and the two variable axiom schemas. It is a
+Lean evaluation theorem. The internal PRA deduction remains open.
 
 ## Reuse and limits
 
