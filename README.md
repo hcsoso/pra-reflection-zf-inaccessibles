@@ -414,6 +414,14 @@ rules via `build`. The bank uses three consecutive roofs so that the
 middle roof admits a draw. A request for n draws n + 1 inserts below
 that roof and returns the last one with its full row of predecessors.
 
+[TriggerCredit](TimeTravelZF/TriggerCredit.lean) bounds credit on all
+live and archived dots. Insertion and collection each start with a
+denial of grade s + 3 for an embedded formula of grade s. This supplies
+the credit needed by each choice. [TriggerValue](TimeTravelZF/TriggerValue.lean)
+checks the witness formulas, including transport of the first denial
+through the second choice. Saving a denial still requires the special
+entry test to accept its frozen page.
+
 [ReplayStages](TimeTravelZF/ReplayStages.lean) extracts the move at index
 i from the history after i + 1 blocks. With `remaining_four`, its prefix
 theorem still requires progress for insertion failures, collection,
