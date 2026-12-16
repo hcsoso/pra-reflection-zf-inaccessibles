@@ -40,6 +40,10 @@ the same receiver. The [archive](TimeTravelZF/TripAgreementProofTreeStoreClash.l
 supplies the saved tail at the selected index and transports it to the
 restored board. Scoped cuts save the current certificates. Insertion
 and collection triggers reserve empty slots to preserve the indexing.
+[Changing control fields](TimeTravelZF/TripAgreementProofTreeReframeInduction.lean)
+lets the compiler combine proofs saved at different instructions when
+their object and number bindings agree. The recursive program preserves
+the packet pointer and commutes with both binder extensions.
 Supplying the certificates throughout replay remains open.
 
 The [PRA-Prover pilot](pilot/README.md)
