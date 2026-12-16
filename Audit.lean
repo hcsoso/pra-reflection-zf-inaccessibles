@@ -1963,6 +1963,15 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.copiedNote
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.insertion
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.collection
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.memberAgree
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.prepend
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.openSeal
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.openCopied
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.choose
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.selected
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.reindex
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.shiftSelection
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.Rows.reindexedReturn
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans

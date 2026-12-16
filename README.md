@@ -1617,6 +1617,14 @@ agreement at any valid index on the restored board. Comparing the actual
 formula occurrences across renamings and preserving this evidence throughout
 the nested scanner remain open.
 
+Rows.openSeal and Rows.openCopied add the member in slot zero. Its edge
+comes from the mark history and the frozen lower relation. The remaining
+slots use the key histories. Rows.reindexedReturn also permits a common
+list of source indices to drop, repeat or reorder slots. Each selected
+entry must have a successful lookup, including entries of value zero.
+The formula transformations still need to supply the corresponding
+occurrence indices.
+
 For [object instances](TimeTravelZF/LinkVaultBookApply.lean) the premise
 is taken directly from the quoted child. Structural induction proves
 [shape and grade compatibility](TimeTravelZF/LinkBookRename.lean) for

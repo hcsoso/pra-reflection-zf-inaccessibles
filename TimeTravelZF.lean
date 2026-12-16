@@ -156,6 +156,7 @@ import TimeTravelZF.LinkVaultSpecialSupportReturn
 import TimeTravelZF.LinkVaultSpecialSupportCheckAdmit
 import TimeTravelZF.LinkVaultSpecialSupportCheckSourceCopy
 import TimeTravelZF.TripAgreementTrigger
+import TimeTravelZF.TripAgreementReindex
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel
