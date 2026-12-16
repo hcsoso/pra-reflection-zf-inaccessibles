@@ -99,5 +99,6 @@ import TimeTravelZF.WitnessRow
 import TimeTravelZF.FreshRow
 import TimeTravelZF.InstanceRow
 import TimeTravelZF.ReflexivityRow
+import TimeTravelZF.AxiomRows
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

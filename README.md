@@ -930,6 +930,17 @@ axiom row remain. The game driver can enter a fixed proof at descendants.
 Replay must justify these steps even when the structural scan recognizes
 the entire address at its root.
 
+[AxiomTags](TimeTravelZF/AxiomTags.lean) checks the nine-way axiom
+selection on numerical inputs. A nonzero output forces a valid tag.
+[AxiomDispatch](TimeTravelZF/AxiomDispatch.lean) checks the compiler's
+corresponding selection. The seven fixed cases use their checked singleton
+proofs, including Power Set and Infinity. For Separation and Replacement,
+[AxiomSchemaInputs](TimeTravelZF/AxiomSchemaInputs.lean) obtains the body
+scope from the declared parameter count and the axiom check.
+[AxiomRows](TimeTravelZF/AxiomRows.lean) reduces the remaining structural
+scan obligations to equality substitution and the two uniform schema
+proof builders. The assembly theorem is conditional on these three inputs.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
