@@ -751,6 +751,14 @@ a program on the proof code, index and packed stage. Its `annotatedPrefixes`
 and `annotatedConsistency` still require the source annotation program and
 its initialization and block deductions (`Driver.AnnotationProof`).
 
+For both `refuteZF` and `checkZF`, open PRA deductions now recover the
+successful final checker state and exclude failure at every earlier index.
+`ScriptLog` identifies the state component of the compiler's logging run
+with the checker run. `ScriptVisit` shows that each active step logs the
+same frame that it expands, while idle steps leave both components alone.
+The source trace passes the reconstruction test. It remains to prove that
+the reverse traversal builds certified executable code for these frames.
+
 ## Reuse and limits
 
 The dependency [wxkj99/PTO-ZF](https://github.com/wxkj99/PTO-ZF/tree/c9407281940570d07d9691de4b83eb303123ec5e)
