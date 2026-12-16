@@ -56,5 +56,6 @@ import TimeTravelZF.GraphProgram
 import TimeTravelZF.DirectProgram
 import TimeTravelZF.DeferredProgram
 import TimeTravelZF.ReturnProgram
+import TimeTravelZF.ReplayRecurrences
 import TimeTravelZF.ReplaySeal
 import TimeTravelZF.MahloTravel

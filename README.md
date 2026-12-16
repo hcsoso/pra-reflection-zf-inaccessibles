@@ -570,6 +570,11 @@ minimum response, including the two different dependency indices.
 [ReturnProgram](TimeTravelZF/ReturnProgram.lean) reduces execution to
 the four initial instructions for insertion, collection, regularity and
 minimum, plus the return to regularity.
+[RegularDispatch](TimeTravelZF/RegularDispatch.lean) discharges both
+regularity cases, including the variable padding and the resulting roof
+positions. [MinimumStackProgram](TimeTravelZF/MinimumStackProgram.lean)
+constructs the minimum stack. [ReplayRecurrences](TimeTravelZF/ReplayRecurrences.lean)
+gives open PRA deductions for stack, padding and trail recursion.
 
 ## Reuse and limits
 
