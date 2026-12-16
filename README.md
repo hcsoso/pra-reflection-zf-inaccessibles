@@ -258,8 +258,18 @@ of the number environment. The two insertion formulas and the collection
 formula inherit this property. Their [object bindings](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetScope.lean)
 match those of the extended frame. The [checked returns](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetAdmission.lean)
 therefore derive all three caller checks from the source scope, funding,
-context and state premises. The special handlers and the complete
-compiler invariant remain open.
+context and state premises.
+
+The [log check](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetFilter.lean)
+tests the saved frame before demanding evidence for a set trigger.
+The minimum frame fails this test because its numerical stack is nonempty.
+[Insertion and collection](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetDispatch.lean)
+issue the checked entries and hand the updated state to either successor.
+The [special return](TimeTravelZF/TripAgreementProofTreeDepthLedgerSetSplit.lean)
+retains the log position and recovers the selected source, credit, page
+and bindings for the applicable tag. The dispatch proofs assume the
+successor continuations. Responding to the three requests and preserving
+the combined invariant throughout the compiler remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
