@@ -644,8 +644,9 @@ Lean choice recovers a derivation from Nonempty in the membership proof.
 The joint numerical test now covers both kinds of states. Each accepted
 state proves legality one step ahead. [Actions.advance](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackActions.lean)
 selects the appropriate case after decoding the current witness. The
-remaining task for uniform ZF replay is to supply finite output lists for
-the ordinary scanner and the special return handlers.
+[special return handler](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackPending.lean)
+now supplies a finite output list for all minimum, insertion, collection
+and regularity cases. The ordinary scanner still needs its output list.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
