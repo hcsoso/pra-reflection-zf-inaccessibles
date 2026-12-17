@@ -36,15 +36,17 @@ open Support.Check (rep)
 variable {tape arg out : Term n}
 
 def move (q : Term n) :=
-  let i := plus q .one
-  let j := plus q (.numeral 2)
+  let i := Term.unary .succ q
+  let j := Term.unary .succ i
   tagTerm 1 (pair i (pair j (pair i (pair j i))))
 
 def moveEq {ys : Fin 3 → Term n} {op : Program 3}
     (e : Proof Δ (.eq (.app op ys) q)) :
     Proof Δ (.eq (.app (ReturnPlan.backMove op) ys) (move q)) := by
-  have a := binaryComp .add _ _ ys e (numeralEquation ys 1)
-  have b := binaryComp .add _ _ ys e (numeralEquation ys 2)
+  have first := (addSucc (Δ := Δ) q .zero).eqTrans (mapOne .succ (addZero _))
+  have a := (binaryComp .add _ _ ys e (numeralEquation ys 1)).eqTrans first
+  have b := (binaryComp .add _ _ ys e (numeralEquation ys 2)).eqTrans
+    ((addSucc q .one).eqTrans (mapOne .succ first))
   exact fixedEq 1 (binaryComp .pairCode _ _ ys a (binaryComp .pairCode _ _ ys b
     (binaryComp .pairCode _ _ ys a (binaryComp .pairCode _ _ ys b a))))
 

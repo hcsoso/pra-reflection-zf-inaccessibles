@@ -510,9 +510,13 @@ handles the left case, leaving right insertion and collection. Their
 [shared first trip](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackPlan.lean)
 and [two](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackSeal.lean)
 [replies](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackCollect.lean)
-have checked program equations given the result of that trip. Legality,
-the two remaining set continuations, global replay and the legacy scanner
-remain open.
+have checked program equations. [First-trip legality](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackGuards.lean)
+uses the saved pivot and the diagonal at the current key.
+[Playback](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackPlay.lean)
+restores the page budget for the next draw. [Right invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackInvoke.lean)
+synchronizes the emitted action given the transported denial ticket.
+Recovering this ticket, completing both set continuations, global replay
+and the legacy scanner remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
