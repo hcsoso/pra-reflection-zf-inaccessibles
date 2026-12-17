@@ -499,8 +499,14 @@ successor and special return handlers.
 retain the positive proof after removing the old numerical bound and
 recover the matching denial. [Special dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastHandler.lean)
 now treats least witnesses and regularity given successor handlers.
-The remaining special rows are insertion and collection. Global replay
-and the legacy scanner remain open.
+The remaining special rows are insertion and collection.
+A [parallel tape check](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTapeTest.lean)
+verifies each nonempty record's proof geometry on its saved page.
+[Issuance](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTapeIssue.lean)
+preserves this check and [left insertion](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTapeLeft.lean)
+uses it to copy the saved proof to its caller. Threading the check through
+the shared invariant, the other set returns, global replay and the
+legacy scanner remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
