@@ -3692,6 +3692,12 @@ open TimeTravelZF
 #print axioms ZFReduction.reflectSuccessor
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.evaluateTerm
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.compilePolynomial
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.descend
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.growRun
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.levelEq
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.nextScript
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.ScanData.inductionProof
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.ScanData.refute
 #print axioms ZFReduction.reflectPolynomial
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue

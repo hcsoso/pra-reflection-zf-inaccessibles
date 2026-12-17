@@ -143,7 +143,17 @@ it supplies numeral witnesses for both operands and constructs the graph.
 by recursion on terms. For arbitrary number parameters, `reflectPolynomial`
 derives reflection under primitive recursive stopping for a single
 universal number quantifier over any Boolean combination of polynomial
-equalities and strict inequalities. Bounded quantifiers remain open.
+equalities and strict inequalities.
+
+A false bounded existential presents a candidate below a numerical bound.
+[CounterBoundDescent](TimeTravelZF/CounterBoundDescent.lean) keeps the
+candidate in slot zero and reduces a successor bound to two cases.
+The candidate either represents the predecessor or lies below it.
+[CounterBoundIteration](TimeTravelZF/CounterBoundIteration.lean)
+checks the recursive script and its length by quantifier-free induction,
+given a child script for the first case and a preserved quantifier-free
+side condition. The concrete search predicate and body certificates
+for bounded quantifiers remain open.
 
 ## Development history
 
