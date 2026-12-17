@@ -473,10 +473,13 @@ passes the funded destination check, preserves ordinary pointer clearance
 and falls outside the set-rule filter. The [saved view](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularView.lean)
 agrees with a cut at the pinned board. [Initial](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularWrite.lean)
 and [renewed](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularAgain.lean)
-registration derive the membership dependency and store both proofs
-given the denial in the new frame. Rebinding that denial, issuing the
-outgoing witness, global replay, least witnesses and legacy proofs remain
-open.
+registration now recover the denial and store both dependencies.
+The [slot exchange](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularOutgoing.lean)
+checks both values and presence before calling the saved denial.
+The [initial witness](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularInitialWitness.lean)
+combines that call with the selected membership proof. Renewal witness
+assembly, return dispatch, global replay, least witnesses and legacy proofs
+remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
