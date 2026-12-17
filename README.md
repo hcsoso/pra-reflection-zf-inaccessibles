@@ -102,8 +102,12 @@ in the shortened domain. [CounterTraceZero](TimeTravelZF/CounterTraceZero.lean)
 recovers the initial value at zero. [CounterTraceDescent](TimeTravelZF/CounterTraceDescent.lean)
 uses the same graph to recover the predecessor value and the final
 transition for both addition and multiplication. These are fixed ZF
-deductions. Constructing exact graphs in the forward direction and
-iterating the deductions in PRA remain open.
+deductions. [CounterDecode](TimeTravelZF/CounterDecode.lean) recovers
+both coordinates of Kuratowski pairs, including the case of coincident
+coordinates. [CounterTraceSeed](TimeTravelZF/CounterTraceSeed.lean)
+constructs the exact graph at zero in ZF by taking the singleton of the
+initial ordered pair. Extending the graph and iterating the deductions
+in PRA remain open.
 
 ## Development history
 
