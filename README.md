@@ -152,8 +152,17 @@ The candidate either represents the predecessor or lies below it.
 [CounterBoundIteration](TimeTravelZF/CounterBoundIteration.lean)
 checks the recursive script and its length by quantifier-free induction,
 given a child script for the first case and a preserved quantifier-free
-side condition. The concrete search predicate and body certificates
-for bounded quantifiers remain open.
+side condition.
+
+[CounterSearchProof](TimeTravelZF/CounterSearchProof.lean) stores a
+successful index plus one. The value zero therefore means that the search
+failed, even when index zero is a possible witness. Keeping an arbitrary
+candidate free gives both directions by quantifier-free induction.
+[SpecializeProof](TimeTravelZF/SpecializeProof.lean) implements simultaneous
+substitution through every rule of the PRA calculus, including induction.
+[CounterSearchDecision](TimeTravelZF/CounterSearchDecision.lean) uses
+this to derive a decision for a bounded existential from a decision for
+its body. Connecting both outcomes to the set-theoretic scripts remains open.
 
 ## Development history
 

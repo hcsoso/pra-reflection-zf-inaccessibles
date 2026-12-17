@@ -3698,6 +3698,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.nextScript
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.ScanData.inductionProof
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.ScanData.refute
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.prove
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.sound
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.complete
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.specialize
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.ofExistence
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.toExistence
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.decision
+#print axioms Arithmetic.PRA.Specialize.proof
 #print axioms ZFReduction.reflectPolynomial
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
