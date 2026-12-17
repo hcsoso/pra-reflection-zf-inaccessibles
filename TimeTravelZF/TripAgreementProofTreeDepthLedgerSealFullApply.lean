@@ -50,8 +50,8 @@ def applyAt (ok : Proof Δ (active labels tape N p s log stack trees ctx xs cs))
     Proof Δ (completeAt labels tape N p s log stack trees t r x out) := by
   have J := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft ok))
   exact .conjIntro (LeftPlan.applyAt (.conjLeft ok) data denied arg safe arith seen phys sealedOk)
-    (Geometry.State.invoke (.conjRight ok) (Joint.book J) data (.conjLeft (Joint.guard J))
-      denied arg seen safe geo)
+    (.conjIntro (liveAt data denied) (Geometry.State.invoke (.conjRight ok) (Joint.book J) data (.conjLeft (Joint.guard J))
+      denied arg seen safe geo))
 
 def dispatch (clr : Proof Δ (Clear.archive log)) (old : Arrival Δ driver gate p i g s log stack trees ctx ann refs cs f a c)
     (ok : let t := pick ctx ann (neg f)
@@ -66,7 +66,7 @@ def dispatch (clr : Proof Δ (Clear.archive log)) (old : Arrival Δ driver gate 
   refine casesOf (P := .eq l .zero) (Q := nonzeroTerm l) (.impIntro (branchAssumption _)) ?_
     (step (labels := labels) (tape := tape) old.ordinary
       (Clear.fetch _ (PRA.under _ clr) (PRA.under _ pointer) (branchAssumption _))
-      (PRA.under _ (.conjIntro (.conjIntro check (.conjRight (.conjLeft ok))) (.conjRight ok))))
+      (PRA.under _ (.conjIntro (.conjIntro check (.conjRight (.conjLeft ok))) (.conjRight (.conjRight ok)))))
   exact special ⟨liftLanding _ old.back,assumeEq,
     .impElim (PRA.under _ (.conjLeft old.back.site)) assumeEq,
     PRA.under _ old.sites,PRA.under _ old.past⟩ (PRA.under _ clr) (PRA.under _ ok)

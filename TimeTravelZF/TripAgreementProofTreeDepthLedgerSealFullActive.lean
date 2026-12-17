@@ -40,11 +40,22 @@ def active (labels tape N p s log stack trees ctx xs cs : Term n) :=
   Formula.conj (LeftPlan.active labels tape N p s log stack trees ctx xs cs)
     (Geometry.state labels s log trees ctx xs cs)
 
+def sourceLive (N s t r : Term n) :=
+  Denials.live N s (Annotation.keyDot t) (Annotation.markDot t) (origin t)
+    (Annotation.keyData t) (Annotation.markData t) (Annotation.page t) (Annotation.pivot t) (sourceF r)
+
+def liveAt (data : Proof Δ (Store.state N p s log stack trees w ctx xs ann refs ms cs))
+    (denied : Proof Δ (mem ctx (neg f))) :
+    Proof Δ (sourceLive N s (pick ctx ann (neg f)) (pick ctx refs (neg f))) := by
+  have call := Track.fromPending (Track.Batch.selectedCall (Proof.conjRight (Proof.conjLeft data)) denied)
+  have ticket := (Track.read (Proof.conjLeft call)).acc.value
+  exact .conjRight (.conjRight (.conjRight ticket))
+
 def completeAt (labels tape N p s log stack trees t r arg out : Term n) :=
   Formula.conj (LeftPlan.completeAt labels tape N p s log stack trees t r arg out)
-    (Geometry.state labels (Mixed.boardFor s t) log trees
+    (.conj (sourceLive N s t r) (Geometry.state labels (Mixed.boardFor s t) log trees
       (push (sourceF r) (Links.context r)) (push (sent (origin t) arg) (Annotation.deps t))
-      (push out (Env.get trees (Links.number r))))
+      (push out (Env.get trees (Links.number r)))))
 
 def Next (Δ : List (Formula n)) (driver : Program 4) (gate : Program 1) (p i : Term n) (R : Formula n) :=
   ∀ {labels tape g s x ctx pc w xs log stack trees ann refs ms cs : Term n},

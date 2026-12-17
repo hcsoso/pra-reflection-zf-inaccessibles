@@ -461,9 +461,12 @@ has a checked ticket and log address with both dependencies.
 recovers the two controls from a matching saved key and the live pivot.
 The [regularity gate](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularAdmit.lean)
 checks the formula, frame, context and key on one saved row. An accepted
-live row restores the pointer to its second object. Connecting the
-challenge evidence to that object, integrating the caller into global
-replay, least witnesses and legacy proofs remain open.
+live row restores the pointer to its second object. The
+[renewed instruction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularRenew.lean)
+uses the incoming witness, its two membership edges, and the denial
+in the first dependency. The full dispatcher preserves the source
+ticket's liveness for this step. Rebuilding the caller invariant after
+the offer, global replay, least witnesses and legacy proofs remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
