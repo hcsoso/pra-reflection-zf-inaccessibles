@@ -550,7 +550,12 @@ and the transported first comparison for the roof.
 now closes the last set return.
 [The simultaneous step](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackHandlers.lean)
 takes successor continuations and the ordinary scanner case. It supplies all
-quoted and special branches. The scanner case and the global replay induction remain open.
+quoted and special branches. Ordinary.scanStep handles four restrictions,
+unpacking, clash, split and cuts with an explicit scope check. Ordinary.sourceCheck
+derives this check for rendered scoped formulas. The bare scanner does not
+constrain the scope of an arbitrary cut. The compiler must supply scope evidence
+for reachable occurrences, including generated cuts. Other scanner branches
+and the global replay induction remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
