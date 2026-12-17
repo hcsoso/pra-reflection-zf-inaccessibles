@@ -455,9 +455,13 @@ and pointer conditions. [Regularity emission and return](TimeTravelZF/TripAgreem
 now synchronize both branches with the actual machine. The
 [saved pointer check](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealClear.lean)
 recovers a clear pointer for ordinary continuations from their own saved
-pages. Constructing the regularity caller, proving its special entry
-conditions, least witnesses, legacy proofs and closing the continuations
-for global replay remain open.
+pages. The [regularity record](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularAccess.lean)
+has a checked ticket and log address with both dependencies.
+[Renewal](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularRestore.lean)
+recovers the two controls from a matching saved key and the live pivot.
+Checking that key and the caller's context at special entry, least
+witnesses, legacy proofs and closing the continuations for global replay
+remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
