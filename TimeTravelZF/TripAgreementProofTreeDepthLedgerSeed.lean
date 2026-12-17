@@ -47,10 +47,13 @@ def seedEarly (N : Term n) : Proof Δ (Env.live (count (Anchor.initial N)) (Env.
   exact replaceBound len.symmEq (mapOne .succ e.symmEq)
     (Env.emptyLive (Raise.numeralLe 1 2 (by decide)))
 
-def beginRun (driver : Program 4) (gate : Program 1) (refuted : Proof Δ (.eq (.unary refuteZF p) .one)) :
+def beginRun (driver : Program 4) (gate : Program 1) (refuted : Proof Δ (.eq (.unary refuteZF p) .one))
+    (width : Proof Δ (WidthScan.valid (Reindex.root p) .zero)) :
     Running Δ driver gate p .zero .zero (Anchor.initial ((source driver).budget p))
       (Reindex.root p) .zero .zero Reindex.emptyFrame .zero .zero .zero .zero .zero .zero .zero .zero :=
-  ⟨Funding.beginRun driver p, Depth.ordinary _ (Replace.refutation p refuted),Depth.empty gate,
+  ⟨Funding.beginRun driver p, Depth.ordinary _ (Replace.refutation p refuted)
+    (WidthScan.change (.refl _) ((mapOne Lists.size emptyObjects).eqTrans sizeNil).symmEq width),
+    Depth.empty gate,
     originsEmpty, Store.start _ _ _ _,emptyBoard _,seedEarly _⟩
 
 end Ledger

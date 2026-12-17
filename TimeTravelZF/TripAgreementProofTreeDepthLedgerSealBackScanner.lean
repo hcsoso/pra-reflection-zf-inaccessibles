@@ -93,16 +93,19 @@ def scanStep (ih : Successors Δ driver p i R)
     have en := branchAssumption (Δ := Θ) F
     have info := cutElim (rule := Replace.scanner) (x := x) (g := ctx) (.conjLeft en) (.conjRight en)
     have kids := Proof.conjRight info
+    have pass := WidthScan.atCut (PRA.under F width) en
+    have sizes := Proof.conjRight pass
     exact .impIntro (Full.cut (PRA.under F clr) ((old.weaken F).change (.conjLeft info))
-      (PRA.under F check) (Depth.ordinary w (.conjLeft kids)) (Depth.ordinary w (.conjRight kids))
-      (checkedCut (old.weaken F) (.conjLeft (WidthScan.atCut (PRA.under F width) en))) down)
+      (PRA.under F check) (Depth.ordinary w (.conjLeft kids) (.conjLeft sizes))
+      (Depth.ordinary w (.conjRight kids) (.conjRight sizes))
+      (checkedCut (old.weaken F) (.conjLeft pass)) down)
   case clash => exact applyClash (.conjRight clr) old check resume special
   case split => exact applySplit (.conjRight clr) old check resume special
-  case unpack => exact applyUnpack clr old check down
-  case keep d _ _ => exact applyKeep clr old check down d
-  case single => exact applySingle clr old check down
-  case inserted => exact applyInserted clr old check down
-  case freshKeep => exact applyFreshKeep clr old check down
+  case unpack => exact applyUnpack clr old check down width
+  case keep d _ _ => exact applyKeep clr old check down width d
+  case single => exact applySingle clr old check down width
+  case inserted => exact applyInserted clr old check down width
+  case freshKeep => exact applyFreshKeep clr old check down width
   all_goals exact other trivial
 
 end Ordinary

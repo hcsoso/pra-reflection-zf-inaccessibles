@@ -77,7 +77,7 @@ def regularCases (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver (
 
 def withRegularity (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver (withSets Gate.code) p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
-    (legacy : Proof Δ (.imp (provesAt Replace.scanner x ctx) R))
+    (legacy : Proof Δ (.imp (Depth.certified x ctx w) R))
     (more : LeastCases Δ x ctx w R)
     (down : ∀ {F : Formula n}, Full.Next (F :: Δ) driver (withSets Gate.code) p i R)
     (resume : ∀ {F G : Formula n}, Full.Next (G :: F :: Δ) driver (withSets Gate.code) p i R)

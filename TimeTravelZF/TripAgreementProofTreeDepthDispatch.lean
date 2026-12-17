@@ -1,3 +1,4 @@
+import TimeTravelZF.TripAgreementWidthUnary
 import TimeTravelZF.TripAgreementProofTreeDepthLookup
 
 set_option autoImplicit false
@@ -22,22 +23,45 @@ open Reindex Lowering Placement Funding
 open Cert.Vault.Special
 variable {ctx xs ann refs stack trees ms cs pc : Term n} {R : Formula n}
 
-def program := eitherP legacy (lookup catalogue)
+/-- Keep the width certificate inside the ordinary alternative. A matching
+catalogue address instead carries its own checked entrance bound. -/
+def widthP : Program 3 :=
+  let x : Program 3 := .proj 0
+  let d : Program 3 := .proj 1
+  (course (WidthScan.step WidthScan.rule)).apply₁
+    (pairCode.apply₂ x (add.apply₂ x (add.apply₂ x d)))
+
+def guardedLegacy := Internal.gate widthP (constNat 3 1) legacy
+def certified (x g w : Term n) :=
+  Formula.conj (provesAt Replace.scanner x g) (WidthScan.valid x (size (Env.obj w)))
+
+def guardedTest (x d z : Term n) :
+    Tests Δ (input x d z) guardedLegacy
+      (.conj (WidthScan.valid x d) (accepted Replace.scanner x)) := by
+  let ys := input x d z
+  have X := currentEq (Δ := Δ) x d z
+  have D : Proof Δ (.eq (.app (.proj 1) ys) d) := .equation (.proj 1 ys)
+  exact guardTest (unaryComp _ _ ys (binaryComp .pairCode _ _ ys X
+    (binaryComp .add _ _ ys X (binaryComp .add _ _ ys X D))))
+    (numeralEquation ys 1) (finalTest (legacyEq x d z))
+
+def program := eitherP guardedLegacy (lookup catalogue)
 def admits (x d : Term n) := Formula.eq (.ternary program x d .zero) .one
 def ready (x g w : Term n) :=
   Formula.conj (.eq (TreeScan.ctx x) g) (admits x (size (Env.obj w)))
 
-def ordinary (w : Term n) (h : Proof Δ (provesAt Replace.scanner x g)) :
+def ordinary (w : Term n) (h : Proof Δ (provesAt Replace.scanner x g))
+    (width : Proof Δ (WidthScan.valid x (size (Env.obj w)))) :
     Proof Δ (ready x g w) := by
   have b := recover h
-  exact .conjIntro (.conjLeft b) ((branchEq legacy (lookup catalogue) _ _ _).eqTrans
-    (firstChoice _ ((legacyEq _ _ _).eqTrans (.conjRight b))))
+  exact .conjIntro (.conjLeft b) ((branchEq guardedLegacy (lookup catalogue) _ _ _).eqTrans
+    (firstChoice _ ((guardedTest _ _ _).intro (.conjIntro width (.conjRight b)))))
 
 def atKey {e : Key} (mem : e ∈ catalogue) (addr : Proof Δ (.eq x (Library.address e)))
     (same : Proof Δ (.eq (TreeScan.ctx x) g))
     (bound : Proof Δ (Internal.lower (size (Env.obj w)) (.numeral (site e).objs))) :
     Proof Δ (ready x g w) :=
-  .conjIntro same ((branchEq legacy (lookup catalogue) _ _ _).eqTrans
+  .conjIntro same ((branchEq guardedLegacy (lookup catalogue) _ _ _).eqTrans
     (secondChoice _ (accept catalogue e .zero mem (.conjIntro addr bound))))
 
 def atPath {j : Nat} {path : List Bool} {z : Library.Site}
@@ -59,19 +83,21 @@ def branch (x g w : Term n) (e : Key) :=
   Formula.conj (fits x (size (Env.obj w)) e) (.eq (TreeScan.ctx x) g)
 
 def dispatch (h : Proof Δ (ready x g w))
-    (normal : Proof Δ (.imp (provesAt Replace.scanner x g) R))
+    (normal : Proof Δ (.imp (certified x g w) R))
     (quote : ∀ e ∈ catalogue, Proof Δ (.imp (branch x g w e) R)) : Proof Δ R := by
-  refine chooseCases ((branchEq legacy (lookup catalogue) x (size (Env.obj w)) .zero).symmEq.eqTrans
+  refine chooseCases ((branchEq guardedLegacy (lookup catalogue) x (size (Env.obj w)) .zero).symmEq.eqTrans
     (.conjRight h)) ?_ ?_
-  · exact .impIntro (.impElim (PRA.under _ normal) (enter
-      ((legacyEq _ _ _).symmEq.eqTrans assumeEq) (PRA.under _ (.conjLeft h))))
+  · let P := Formula.eq (.ternary guardedLegacy x (size (Env.obj w)) .zero) .one
+    have both := (guardedTest (Δ := P :: Δ) x (size (Env.obj w)) .zero).elim assumeEq
+    exact .impIntro (.impElim (PRA.under P normal) (.conjIntro
+      (enter (.conjRight both) (PRA.under P (.conjLeft h))) (.conjLeft both)))
   · refine .impIntro (eliminate (x := x) (d := size (Env.obj w)) (g := .zero) catalogue assumeEq ?_)
     intro e mem
     exact .impIntro (.impElim (PRA.under _ (PRA.under _ (quote e mem)))
       (.conjIntro (.logical (.premise .zero)) (PRA.under _ (PRA.under _ (.conjLeft h)))))
 
-def checked (h : Proof Δ (ready x g w))
-    (normal : Proof Δ (.imp (provesAt Replace.scanner x g) R))
+def checkedWidth (h : Proof Δ (ready x g w))
+    (normal : Proof Δ (.imp (certified x g w) R))
     (quote : ∀ (j : Nat) (path : List Bool), j < 13 → ∀ z : Library.Site, Reach (startAt j) path z → z.Valid →
       Proof Δ (.imp (.conj (.conj (.eq x (Library.address (j,path)))
         (Internal.lower (size (Env.obj w)) (.numeral z.objs))) (.eq (TreeScan.ctx x) g)) R)) :
@@ -81,8 +107,17 @@ def checked (h : Proof Δ (ready x g w))
   have good := readValid mem
   exact quote j path ((listed j path).mp mem).1 _ good.1 good.2
 
+def checked (h : Proof Δ (ready x g w))
+    (normal : Proof Δ (.imp (provesAt Replace.scanner x g) R))
+    (quote : ∀ (j : Nat) (path : List Bool), j < 13 → ∀ z : Library.Site, Reach (startAt j) path z → z.Valid →
+      Proof Δ (.imp (.conj (.conj (.eq x (Library.address (j,path)))
+        (Internal.lower (size (Env.obj w)) (.numeral z.objs))) (.eq (TreeScan.ctx x) g)) R)) :
+    Proof Δ R :=
+  checkedWidth h (.impIntro (.impElim (PRA.under _ normal)
+    (.conjLeft (branchAssumption (certified x g w))))) quote
+
 def forget (h : Proof Δ (ready x g w)) : Proof Δ (provesAt Library.rule x g) := by
-  refine dispatch h (.impIntro (Library.promote (.logical (.premise .zero)))) ?_
+  refine dispatch h (.impIntro (Library.promote (.conjLeft (branchAssumption (certified x g w))))) ?_
   intro e mem
   have test := branchAssumption (Δ := Δ) (branch x g w e)
   have eq := Proof.conjLeft (Proof.conjLeft test)

@@ -561,9 +561,15 @@ DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without
 a board. Ordinary.checkedCut uses it at replay. The bare scanner does not
-constrain the scope of an arbitrary cut. The compiler must supply scope evidence
-for reachable occurrences, including generated cuts. Other scanner branches
-and the global replay induction remain open.
+constrain the scope of an arbitrary cut. The ordinary branch of Depth.program
+now checks width alongside the scanner, including on saved left subtrees.
+[Root initialization](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackRoot.lean)
+requires three [compiler premises](TimeTravelZF/TripAgreementWidthFamily.lean)
+for substitution, Separation and Replacement. The logical rows, fixed books
+and iterated closures are proved. Capped.closeBinder moves the first object
+slot under an existential binder using induction restricted to the remaining
+allowance. The three premises, remaining scanner branches and global replay
+induction are still open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object

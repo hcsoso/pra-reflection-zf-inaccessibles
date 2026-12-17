@@ -38,6 +38,7 @@ variable {tape arg out : Term n}
 namespace Ordinary
 
 def project (old : Running Δ driver gate p i g s (unaryCell 3 d ctx l) ctx pc w xs log stack trees ann refs ms cs)
+    (width : Proof Δ (WidthScan.valid l (size (Env.obj w))))
     (hit : Proof Δ (mem ctx (tagTerm 9 d)))
     (child : Proof Δ (provesAt Replace.scanner l (push (fst d) (push (snd d) ctx)))) :
     let c := pick ctx cs (tagTerm 9 d)
@@ -48,17 +49,18 @@ def project (old : Running Δ driver gate p i g s (unaryCell 3 d ctx l) ctx pc w
       (Links.projected ctx xs d) log stack trees
       (push (noteAt a) (push (noteAt b) ann)) (push (refAt a) (push (refAt b) refs))
       (push a (push b ms)) (push (lhs c) (push (rhs c) cs)) := by
-  exact ⟨Links.physical old.run, Depth.ordinary w child, old.sites, old.past,
+  exact ⟨Links.physical old.run, Depth.ordinary w child width, old.sites, old.past,
     Store.atUnpack g old.data hit, Store.liveDraw _ (Anchor.index s g) .one old.live,
     outputBase _ (Anchor.index s g) .one old.early⟩
 
 def unpack (clr : Proof Δ (Clear.state s log))
     (old : Running Δ driver gate p i g s (unaryCell 3 d ctx l) ctx pc w xs log stack trees ann refs ms cs)
     (check : Proof Δ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
+    (width : Proof Δ (WidthScan.valid l (size (Env.obj w))))
     (hit : Proof Δ (mem ctx (tagTerm 9 d)))
     (child : Proof Δ (provesAt Replace.scanner l (push (fst d) (push (snd d) ctx))))
     (step : Full.Next Δ driver gate p i R) : Proof Δ R := by
-  have st := project old hit child
+  have st := project old width hit child
   have tree := Store.lookup old.data hit
   have kids := Proof.conjRight (ProofTree.split (Proof.conjLeft tree))
   have env := Proof.conjRight tree
@@ -92,12 +94,13 @@ variable (clr : Proof Δ (Clear.state s log))
   (step : ∀ {F : Formula n}, Full.Next (F :: Δ) driver gate p i R)
 include clr old check step
 
-def applyUnpack : Proof Δ (.imp (enabled unpackRule Replace.scanner x ctx) R) := by
+def applyUnpack (width : Proof Δ (WidthScan.valid x (size (Env.obj w)))) : Proof Δ (.imp (enabled unpackRule Replace.scanner x ctx) R) := by
   let F := enabled unpackRule Replace.scanner x ctx
   have info := unpackElim (branchAssumption (Δ := Δ) F)
   have st := (old.weaken F).change (Proof.conjLeft info)
   have out := Proof.conjRight info
   exact .impIntro (unpack (PRA.under F clr) st (PRA.under F check)
+    (WidthScan.unpackPart (WidthScan.change (.conjLeft info) (.refl _) (PRA.under F width)))
     (memberBridge (.conjLeft out)) (.conjRight out) step)
 
 end Ordinary

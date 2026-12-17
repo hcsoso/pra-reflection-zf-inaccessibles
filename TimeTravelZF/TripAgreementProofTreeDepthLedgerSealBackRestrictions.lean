@@ -40,7 +40,8 @@ variable (clr : Proof Δ (Clear.state s log))
   (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
   (check : Proof Δ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
   (step : ∀ {F : Formula n}, Full.Next (F :: Δ) driver gate p i R)
-include clr old check step
+  (width : Proof Δ (WidthScan.valid x (size (Env.obj w))))
+include clr old check step width
 
 def applyKeep (d : Nat) : Proof Δ (.imp (enabled (Keep.rule d) Replace.scanner x ctx) R) := by
   let F := enabled (Keep.rule d) Replace.scanner x ctx
@@ -49,7 +50,9 @@ def applyKeep (d : Nat) : Proof Δ (.imp (enabled (Keep.rule d) Replace.scanner 
   have state := (old.weaken F).change (Proof.conjLeft parts)
   have inc := subsetBridge d (Proof.conjLeft (Proof.conjRight parts))
   exact .impIntro (Full.keep (PRA.under F clr) state (PRA.under F check) inc
-    (Depth.ordinary w (.conjRight (.conjRight parts))) step)
+    (Depth.ordinary w (.conjRight (.conjRight parts))
+      (WidthScan.keepPart (WidthScan.change (.conjLeft parts) (.refl _)
+        (PRA.under F width)))) step)
 
 def applySingle : Proof Δ (.imp (enabled Single.rule Replace.scanner x ctx) R) := by
   let F := enabled Single.rule Replace.scanner x ctx
@@ -58,7 +61,9 @@ def applySingle : Proof Δ (.imp (enabled Single.rule Replace.scanner x ctx) R) 
   have state := (old.weaken F).change (Proof.conjLeft details)
   have sub := subCons (memberBridge (Proof.conjLeft (Proof.conjRight details))) (subNil ctx)
   exact .impIntro (Full.keep (PRA.under F clr) state (PRA.under F check) sub
-    (Depth.ordinary w (.conjRight (.conjRight details))) step)
+    (Depth.ordinary w (.conjRight (.conjRight details))
+      (WidthScan.keepPart (WidthScan.change (.conjLeft details) (.refl _)
+        (PRA.under F width)))) step)
 
 def applyFreshKeep : Proof Δ (.imp (enabled Fresh.keepRule Replace.scanner x ctx) R) := by
   let F := enabled Fresh.keepRule Replace.scanner x ctx
@@ -76,7 +81,9 @@ def applyFreshKeep : Proof Δ (.imp (enabled Fresh.keepRule Replace.scanner x ct
     (Travel.weaken Fresh.bank (Travel.weaken Fresh.banks diag))
   have state := (old.weaken F).change cellEq
   exact .impIntro (Full.keep (PRA.under F clr) state (PRA.under F check) inclusion
-    (Depth.ordinary w (.conjRight (.conjRight details))) step)
+    (Depth.ordinary w (.conjRight (.conjRight details))
+      (WidthScan.keepPart (WidthScan.change cellEq (.refl _)
+        (PRA.under F width)))) step)
 
 def applyInserted : Proof Δ (.imp (enabled insertedRule Replace.scanner x ctx) R) := by
   let F := enabled insertedRule Replace.scanner x ctx
@@ -89,7 +96,9 @@ def applyInserted : Proof Δ (.imp (enabled insertedRule Replace.scanner x ctx) 
     (mapTwo Lists.included (.refl _) (Proof.conjLeft details)).eqTrans
       (subCons (memHead _ _) (Travel.weaken (hd ctx) (Travel.weaken (hd (tl ctx)) diag)))
   exact .impIntro (Full.keep (PRA.under F clr) state (PRA.under F check) inclusion
-    (Depth.ordinary w (.conjRight (.conjRight details))) step)
+    (Depth.ordinary w (.conjRight (.conjRight details))
+      (WidthScan.keepPart (WidthScan.change (.conjLeft (.conjRight details)) (.refl _)
+        (PRA.under F width)))) step)
 
 
 end Ordinary

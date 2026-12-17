@@ -94,11 +94,12 @@ def extract : Proof Δ (checks labels ((source driver).budget p) p s log stack t
     (.conjRight (.conjRight (.conjRight (.conjRight a₀)))))))))
 
 omit a₀ in
-def seed (driver : Program 4) (gate : Program 1) (refuted : Proof Δ (.eq (.unary refuteZF p) .one)) :
+def seed (driver : Program 4) (gate : Program 1) (refuted : Proof Δ (.eq (.unary refuteZF p) .one))
+    (width : Proof Δ (WidthScan.valid (Reindex.root p) .zero)) :
     Proof Δ (active driver gate p .zero .zero (Anchor.initial ((source driver).budget p))
       (Reindex.root p) .zero .zero Reindex.emptyFrame .zero .zero .zero .zero .zero .zero .zero .zero
       seedLabels) :=
-  encode (beginRun driver gate refuted) (initial _ _)
+  encode (beginRun driver gate refuted width) (initial _ _)
 
 end Ledger
 end Depth

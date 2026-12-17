@@ -58,7 +58,7 @@ def quotedStep (ih : Successors Δ driver p i R)
     (old : Running Θ driver replayGate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (clr : Proof Θ (Clear.state s log))
     (active : Proof Θ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
-    (legacy : Proof Θ (.imp (provesAt Replace.scanner x ctx) R)) : Proof Θ R :=
+    (legacy : Proof Θ (.imp (Depth.certified x ctx w) R)) : Proof Θ R :=
   Minimum.Build.quoted clr old active legacy
     (fun {_} => ih.next (.skip _ e))
     (fun {_ _} => ih.next (.skip _ (.skip _ e)))
@@ -72,7 +72,7 @@ def Legacy (Δ : List (Formula n)) (driver : Program 4) (p i : Term n) (R : Form
       Running Θ driver replayGate p i g s x ctx pc w xs log stack trees ann refs ms cs →
       Proof Θ (Clear.state s log) →
       Proof Θ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs) →
-      Proof Θ (.imp (provesAt Replace.scanner x ctx) R)
+      Proof Θ (.imp (Depth.certified x ctx w) R)
 
 /-- At index i the ordinary continuation starts at i+1, while a special
 return starts at i. Both therefore use the same successor hypothesis. -/

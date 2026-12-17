@@ -88,7 +88,7 @@ def setCases (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver (with
 
 def withSetCases (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver (withSets gate) p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
-    (legacy : Proof Δ (.imp (provesAt Replace.scanner x ctx) R))
+    (legacy : Proof Δ (.imp (Depth.certified x ctx w) R))
     (more : OtherCases Δ x ctx w R)
     (down : ∀ {F : Formula n}, Next (F :: Δ) driver (withSets gate) p i R)
     (resume : ∀ {F G : Formula n}, Next (G :: F :: Δ) driver (withSets gate) p i R)

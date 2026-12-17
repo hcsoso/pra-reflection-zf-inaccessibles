@@ -37,7 +37,7 @@ variable {tape : Term n}
 
 def quoted (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver (SetLog.withSets Regular.Gate.code) p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
-    (legacy : Proof Δ (.imp (provesAt Replace.scanner x ctx) R))
+    (legacy : Proof Δ (.imp (Depth.certified x ctx w) R))
     (down : ∀ {F : Formula n}, Full.Next (F :: Δ) driver (SetLog.withSets Regular.Gate.code) p i R)
     (resume : ∀ {F G : Formula n}, Full.Next (G :: F :: Δ) driver (SetLog.withSets Regular.Gate.code) p i R)
     (special : ∀ {F G : Formula n}, Full.Handler (G :: F :: Δ) driver (SetLog.withSets Regular.Gate.code) p i R)
