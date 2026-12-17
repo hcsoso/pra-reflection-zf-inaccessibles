@@ -71,8 +71,20 @@ transfer to the old game at zero boundaries. Independently,
 [InaccessibleInduction](TimeTravelZF/InaccessibleInduction.lean) identifies
 each arithmetic induction instance with maximality for the corresponding
 definable family of legal histories under proper extension. These results
-verify the interpretations of the two schemes. The strategy for positive
-boundary counts and the PRA deductions for this game remain open.
+verify the interpretations of the two schemes.
+
+For zero boundaries, [BoundaryBoards](TimeTravelZF/BoundaryBoards.lean)
+reduces the simulation in PRA to four local checks on a relation between
+the encoded states. They cover the initial two roofs, an ordinary draw,
+descent followed by a draw at one remaining credit, and time travel.
+[BoundarySimulation](TimeTravelZF/BoundarySimulation.lean) lifts a local
+simulation to an arbitrary number of source moves by quantifier-free
+induction. [BoundaryAlignment](TimeTravelZF/BoundaryAlignment.lean) handles
+target prefixes ending partway through a translated move.
+[BoundaryReduction](TimeTravelZF/BoundaryReduction.lean) gives conditional
+consistency and Π₁ reflection deductions. Constructing the relation and
+proving the four checks in PRA remain open, as do positive boundary counts
+and the full reflection generator.
 
 ## ZF reflection under primitive recursive stopping
 
