@@ -494,8 +494,13 @@ The [outgoing proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastOffe
 combines the numerical instance with the denial from that stack.
 [Minimum.Build.quoted](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastCatalog.lean)
 covers every quoted instruction given the legacy scanner case and the
-successor and special return handlers. These premises and global replay
-remain open.
+successor and special return handlers.
+[Least-witness returns](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastRespond.lean)
+retain the positive proof after removing the old numerical bound and
+recover the matching denial. [Special dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastHandler.lean)
+now treats least witnesses and regularity given successor handlers.
+The remaining special rows are insertion and collection. Global replay
+and the legacy scanner remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
