@@ -595,8 +595,10 @@ formula. Both directions allow a nonzero starting depth.
 [Terminal reconstruction](TimeTravelZF/TripAgreementProofTreeRowsTerminal.lean)
 preserves the caller pointer and the numerical projection for an arbitrary
 encoded leaf. A denial uses the comparison on its entire formula before
-opening its body. The recursive construction and the additional checks on
-the resulting certificate remain open.
+opening its body. Path.Retain.rebuild traverses the certificate and preserves
+its caller pointer. RebuildRows.Direction transports the renaming equation
+and both environments to each child, in either direction. The path induction
+for validity and the extra certificate checks remain open.
 DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without
