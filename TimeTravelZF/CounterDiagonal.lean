@@ -16,9 +16,8 @@ def deniedSelf (i : Nat) : Signed.Formula :=
 def sameBody (i : Nat) := Pattern.conj (.eq 1 (i+2))
   (.conj (.eq 0 (i+2)) (.eq 1 0))
 
-def selfDerivation (k i : Nat) (hi : i < k+1) :
-    Derives (k+2) (evaluationContext k (deniedSelf i)) := by
-  have small : i < k+2 := by omega
+def selfProof {m : Nat} {Γ : List Pattern} (i : Nat) (small : i < m) :
+    Derives m ((Pattern.ofZF (ZF.Omega.atom (.eq (.var i) (.var i)))).neg :: Γ) := by
   refine .instanceAt (sameBody i).ex i small (List.Mem.head _) ?_
   let B := Pattern.conj (.eq (i+1) (i+1)) (.conj (.eq 0 (i+1)) (.eq (i+1) 0))
   refine .instanceAt B i small (List.Mem.head _) ?_
@@ -27,6 +26,10 @@ def selfDerivation (k i : Nat) (hi : i < k+1) :
   · refine .split (.eq i i) (.eq i i) (List.Mem.head _) ?_ ?_
     · exact .refl i (List.Mem.head _)
     · exact .refl i (List.Mem.head _)
+
+def selfDerivation (k i : Nat) (hi : i < k+1) :
+    Derives (k+2) (evaluationContext k (deniedSelf i)) :=
+  selfProof i (by omega)
 
 noncomputable def reflectDeniedSelf (k i : Nat) (hi : i < k+1) :
     WithStop (onHistories boardMoves.legal)

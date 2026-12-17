@@ -50,6 +50,17 @@ ZF script into that construction. [CounterDiagonal](TimeTravelZF/CounterDiagonal
 tests the full deduction for the matrix `xᵢ ≠ xᵢ`, with any allowed input
 slot and parameter count. General arithmetic evaluation remains open.
 
+[CounterBoolean](TimeTravelZF/CounterBoolean.lean) combines signed tests
+by negation and conjunction. A failed conjunction uses the test on its
+first operand to choose both the script and its exact length.
+[CounterCompare](TimeTravelZF/CounterCompare.lean) reduces translated
+variable comparisons to direct equality and membership tests.
+To prove uniqueness for a numeral, suppose two distinct sets represent it.
+[CounterConflict](TimeTravelZF/CounterConflict.lean) closes this case
+for zero and reduces it for a successor to the same assertion for its
+predecessor. Iterating these scripts in PRA still requires identifying
+the successor formula codes and proving the recursive length invariant.
+
 ## Development history
 
 The notes below describe intermediate constructions. Earlier open obligations
