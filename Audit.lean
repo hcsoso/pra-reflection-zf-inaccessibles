@@ -3205,6 +3205,14 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.TraceOrder.earlierPayload
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.TraceOrder.pastePayload
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.TraceOrder.pasteBank
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Geometry.rebind
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Geometry.lookupBank
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Geometry.lookupRow
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Geometry.lookupMember
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.LeftPlan.catalog
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Geometry.transfer
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Geometry.paste
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Geometry.receive
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans

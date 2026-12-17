@@ -424,8 +424,16 @@ consecutive edges and the final point's edge to the upper roof.
 links that roof to the initial bank. [Supply](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanSupply.lean)
 requires this link at the selected occurrence. The link and both forms
 of [row payload](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTracePayload.lean)
-survive shifted copying. Establishing the evidence at all reachable reads,
-the other axiom cases and global replay remain open.
+survive shifted copying.
+
+[Occurrence checks](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealGeometryLookup.lean)
+recover bank, row and conditional membership evidence from the exact
+selected tree, including when its stored frame differs from the caller's.
+The [catalogue dispatcher](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanCatalog.lean)
+uses an aligned context of these checks for both supply and ascent.
+[Transfer to a receiver](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealGeometryReceive.lean)
+is verified at individual nodes. Preservation of the aligned checks through
+all compiler steps, the deferred and legacy cases and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
