@@ -15,15 +15,15 @@ def failureAt (k : Nat) (δ : Signed.Formula) : Formula (k+2) :=
 def TupleCertificate (d : Data) (k : Nat) (δ : Signed.Formula) (badCode : Term (k+2)) :=
   Proof [failureAt k δ, (Reflection.premiseAt k (universal δ)).weaken] (d.passes badCode)
 
-private def consistent (d : Data) (k : Nat) : Formula k :=
+def consistent (d : Data) (k : Nat) : Formula k :=
   .all (d.passes (.var 0)).neg
 
-private theorem liftCon (d : Data) (k : Nat) :
+theorem liftCon (d : Data) (k : Nat) :
     (consistent d k).weaken = consistent d (k+1) := by
   simp only [consistent, Data.passes, Formula.neg, Formula.weaken, Formula.rename,
     Term.rename_unary, Term.rename_one, Term.rename, Fin.cases_zero]
 
-private def bindParams (d : Data) (k : Nat) (A : Formula k)
+def bindParams (d : Data) (k : Nat) (A : Formula k)
     (h : Proof [consistent d k] A) : Proof [d.consistency] (Formula.close k A) := by
   induction k with
   | zero => exact h
@@ -31,7 +31,7 @@ private def bindParams (d : Data) (k : Nat) (A : Formula k)
     refine ih (.all A) (.allIntro ?_)
     simpa only [List.map_cons, List.map_nil, liftCon] using h
 
-private def rejectAt {d : Data} {k : Nat} {Δ : List (Formula k)} (t : Term k)
+def rejectAt {d : Data} {k : Nat} {Δ : List (Formula k)} (t : Term k)
     (pos : Position Δ (consistent d k)) : Proof Δ (d.passes t).neg := by
   have h : Proof Δ (.all (d.passes (.var 0)).neg) := .logical (.premise pos)
   simpa only [Data.passes, Formula.instantiate, Formula.neg, Formula.subst,
