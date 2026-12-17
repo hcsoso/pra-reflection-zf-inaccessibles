@@ -41,6 +41,15 @@ instantiate the universal formula. The missing deduction `AtInstance`
 must now close the translated matrix against the false arithmetic
 instance in a specified number of steps.
 
+[CounterEnvironment](TimeTravelZF/CounterEnvironment.lean) supplies
+the original parameters and the counterexample in arithmetic input order.
+[CounterRecipe](TimeTravelZF/CounterRecipe.lean) compiles deductions that
+use a variable numeral predicate as an abbreviation for a pure formula.
+[CounterImport](TimeTravelZF/CounterImport.lean) imports any fixed checked
+ZF script into that construction. [CounterDiagonal](TimeTravelZF/CounterDiagonal.lean)
+tests the full deduction for the matrix `xᵢ ≠ xᵢ`, with any allowed input
+slot and parameter count. General arithmetic evaluation remains open.
+
 ## Development history
 
 The notes below describe intermediate constructions. Earlier open obligations
