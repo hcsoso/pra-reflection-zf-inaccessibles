@@ -55,8 +55,24 @@ Internalizing this derivation in PRA remains open.
 canonical codes for batches and histories. [InaccessibleReplay](TimeTravelZF/InaccessibleReplay.lean)
 reduces the primitive recursive legality checker to initialization and
 one move, with a proof that applies even to malformed histories.
-Initialization and descent have verified programs for every fixed n.
-The draw and travel programs and the combined dispatch remain open.
+For every fixed n, [InaccessibleTrip](TimeTravelZF/InaccessibleTrip.lean)
+proves `Machine.legalityOK` for the complete primitive recursive program
+on all budgets and history codes. [InaccessibleDraw](TimeTravelZF/InaccessibleDraw.lean)
+checks the debit once and folds over the batch in birth order. Each birth
+archives the current page. The trip checks the particular marked pair,
+the marker, its page, the pivot, the image, the credits and the birth
+ticks. [InaccessiblePaste](TimeTravelZF/InaccessiblePaste.lean)
+then constructs the combined board, fixing the permanent slots. Only
+the bridge sources are restricted by the target level.
+
+[InaccessibleStopping](TimeTravelZF/InaccessibleStopping.lean) interprets
+the stopping formula for each schedule. Its `transferStop` gives semantic
+transfer to the old game at zero boundaries. Independently,
+[InaccessibleInduction](TimeTravelZF/InaccessibleInduction.lean) identifies
+each arithmetic induction instance with maximality for the corresponding
+definable family of legal histories under proper extension. These results
+verify the interpretations of the two schemes. The strategy for positive
+boundary counts and the PRA deductions for this game remain open.
 
 ## ZF reflection under primitive recursive stopping
 
