@@ -56,7 +56,7 @@ def numberBody (A : F) (t : Num)
   have trace := ReframeCheck.seals (w := w) (Proof.conjLeft prior)
     (Seal.Tree.select (Seal.State.active (.conjLeft (.conjRight left))) hit)
   have geo := Geometry.rebind (w := w) (Proof.conjLeft prior)
-    (Geometry.select (Geometry.State.active (.conjRight active)) hit)
+    (Geometry.select (Geometry.State.active (.conjRight (.conjRight active))) hit)
   have P := Edges.numbers (N := N) (p := p) (s := s) (log := log)
     (x := pick ctx xs f) (c := Reframe.run w (pick ctx cs f)) A (ZF.push t Signed.Term.var) Signed.Term.var eq
   have T := Marks.numbers (labels := labels) (tape := tape) (bound := size tape)

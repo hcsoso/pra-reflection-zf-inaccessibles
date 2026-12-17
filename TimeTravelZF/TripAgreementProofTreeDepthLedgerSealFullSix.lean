@@ -52,7 +52,7 @@ def supplyCases (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver ga
   have hh := PRA.under test joint
   have J := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft hh))
   have safe₀ := Joint.guard J
-  have geom' := Geometry.State.active (Proof.conjRight hh)
+  have geom' := Geometry.State.active (.conjRight (Proof.conjRight hh))
   have ok := valid.2
   cases t
   case bankSupply B t =>

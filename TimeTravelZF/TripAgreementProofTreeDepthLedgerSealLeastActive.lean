@@ -59,7 +59,7 @@ def generationActive (A : F) (x k : Term n) (ok : Accepts gate A)
   have left := Proof.conjLeft moved
   have physical := Proof.conjLeft (Proof.conjRight (Proof.conjLeft left))
   have trace := Proof.conjLeft (Proof.conjRight left)
-  have geo := Proof.conjRight moved
+  have geo := Proof.conjRight (Proof.conjRight moved)
   have saved := generationDrawing A x k budget store denied
     (Proof.conjIntro (Physical.State.saved physical)
       (Proof.conjIntro (Seal.State.saved trace) (Geometry.State.saved geo)))
@@ -72,7 +72,7 @@ def generationActive (A : F) (x k : Term n) (ok : Accepts gate A)
       (.conjIntro (.conjLeft saved) (Physical.State.active physical))
   · exact .conjIntro (Seal.State.sync trace)
       (.conjIntro (.conjLeft archive) (Seal.State.active trace))
-  · exact .conjIntro (.conjRight archive) (Geometry.State.active geo)
+  · exact .conjIntro (.conjLeft (.conjRight moved)) (.conjIntro (.conjRight archive) (Geometry.State.active geo))
 
 end Minimum.Build
 end Ledger

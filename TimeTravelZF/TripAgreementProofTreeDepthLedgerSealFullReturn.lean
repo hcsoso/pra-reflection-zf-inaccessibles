@@ -74,7 +74,8 @@ def completeReturn (old : LeftPlan.Frozen Δ labels tape N p s log stack trees)
     (site : Proof Δ (pointsTo log (size log) (sourceF r) t r))
     (ticket : Proof Δ (Mixed.ticket N p s (sourceF r) (Mixed.payload t) t))
     (ready : Proof Δ (LeftPlan.completeAt labels tape N p s log stack trees t r arg out))
-    (head : Proof Δ (Geometry.ok labels (Mixed.boardFor s t) out)) :
+    (head : Proof Δ (Geometry.ok labels (Mixed.boardFor s t) out))
+    (tapeOk : Proof Δ (TapeGeometry.valid labels tape (Mixed.boardFor s t))) :
     Proof Δ (completeAt labels tape N p s log stack trees t r arg out) := by
   have live := Proof.conjRight (Proof.conjRight (Proof.conjRight ticket))
   have past := (Denials.useLive live).past
@@ -83,8 +84,8 @@ def completeReturn (old : LeftPlan.Frozen Δ labels tape N p s log stack trees)
   have facts := Ledger.Saved.fetch old.book site
   have rest := GeometryKeep.resume (Annotation.keyData t) (Annotation.markData t)
     (Annotation.pivot t) (origin t) (Annotation.markDot t) rows sync facts (GeometryArchive.fetch geo site)
-  exact .conjIntro ready (.conjIntro live (.conjIntro (moveGeometry _ _ _ _ _ _ old geo)
-    (Geometry.add rest head)))
+  exact .conjIntro ready (.conjIntro live (.conjIntro tapeOk (.conjIntro (moveGeometry _ _ _ _ _ _ old geo)
+    (Geometry.add rest head))))
 
 end Seal.Full
 end Ledger

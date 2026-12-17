@@ -63,7 +63,7 @@ def split (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver gate p i
   have L := Ledger.State.active (Joint.book J)
   have P := Physical.State.active (Proof.conjLeft (Proof.conjRight base))
   have S := Seal.State.active (Proof.conjLeft (Proof.conjRight (Proof.conjLeft check)))
-  have H := Geometry.State.active (Proof.conjRight check)
+  have H := Geometry.State.active (.conjRight (Proof.conjRight check))
   refine dispatch clr ret (applyAt check old.data denied (Reframe.join .zero l r) ?_ ?_ ?_ ?_ ?_ ?_) step special
   · exact Inspect.combine
       (Depth.Rebind.preserve (.conjLeft l) (Inspect.select I left))

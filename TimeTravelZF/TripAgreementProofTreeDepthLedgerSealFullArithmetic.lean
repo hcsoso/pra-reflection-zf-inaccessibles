@@ -86,7 +86,7 @@ def rowEq {a b : Num} {e : Aux.Equation} (same : Builds Δ (Encode.env Γ) ctx)
   exact finish ok old denied (Calc.plain (by omega))
     (TreeCheck.leaf (by decide) (Facts.rowAt (a := b) (.refl _) h))
     (Inspect.leaf (by decide) (Atomic.ofRow (Atomic.row (Inspect.lookup old (.conjRight (Joint.guard joint)) hit))))
-    (rowLeaf (Geometry.lookupRow old (Geometry.State.active (.conjRight ok)) hit))
+    (rowLeaf (Geometry.lookupRow old (Geometry.State.active (.conjRight (.conjRight ok))) hit))
     (LeftPlan.rowEq old (.conjLeft ok) same yes hit denied)
 
 end Seal.Full

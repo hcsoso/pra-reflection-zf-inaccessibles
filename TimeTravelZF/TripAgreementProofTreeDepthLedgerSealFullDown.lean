@@ -45,7 +45,7 @@ def labeledDraw (x k : Term n) (old : Proof Δ (active labels tape N p s log sta
       N p (output N s x amount) log stack trees ctx xs cs) := by
   have J := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft old))
   exact .conjIntro (LeftPlan.labeledDraw x k (.conjLeft old) rows E E' len)
-    (Geometry.State.advance (.conjRight old) (Joint.book J) (.conjLeft (Joint.guard J)) _ _ E' rows)
+    (.conjIntro (advanceTape _ E' old) (Geometry.State.advance (.conjRight (.conjRight old)) (Joint.book J) (.conjLeft (Joint.guard J)) _ _ E' rows))
 
 def bankMember (old : Proof Δ (Store.state N p s log stack trees w ctx xs ann refs ms cs))
     (activeOk : Proof Δ (active labels tape N p s log stack trees ctx xs cs))
@@ -60,7 +60,7 @@ def bankMember (old : Proof Δ (Store.state N p s log stack trees w ctx xs ann r
   have book := Joint.book J
   have top := Facts.lookupBank old (Ledger.State.active book) target
   have h := Member.bankRead (Proof.conjRight top) (Facts.lookupMember old (Ledger.State.active book) hit)
-  have req := Geometry.lookupMember old (Geometry.State.active (.conjRight activeOk)) hit
+  have req := Geometry.lookupMember old (Geometry.State.active (.conjRight (.conjRight activeOk))) hit
   have tag := Proof.conjRight top
   have path := Proof.impElim (Proof.conjLeft (Proof.impElim req (.conjLeft tag)))
     ((headEqOf (Inputs.value (.conjRight tag))).eqTrans (headEq _ _))
@@ -83,7 +83,7 @@ def rowDown {c : Num} (old : Proof Δ (Store.state N p s log stack trees w ctx x
   have book := Joint.book J
   have top := Facts.lookupRow (c := c) old (Ledger.State.active book) target
   have h := Member.rowRead (Subject.tag top) (Facts.lookupMember old (Ledger.State.active book) hit)
-  have req := Geometry.lookupMember old (Geometry.State.active (.conjRight activeOk)) hit
+  have req := Geometry.lookupMember old (Geometry.State.active (.conjRight (.conjRight activeOk))) hit
   have tag := Subject.tag top
   have path := Proof.impElim (Proof.conjRight (Proof.impElim req (.conjLeft tag)))
     ((headEqOf (Inputs.value (.conjRight tag))).eqTrans (headEq _ _))

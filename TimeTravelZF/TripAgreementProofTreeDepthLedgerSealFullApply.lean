@@ -50,8 +50,8 @@ def applyAt (ok : Proof Δ (active labels tape N p s log stack trees ctx xs cs))
     Proof Δ (completeAt labels tape N p s log stack trees t r x out) := by
   have J := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft ok))
   exact .conjIntro (LeftPlan.applyAt (.conjLeft ok) data denied arg safe arith seen phys sealedOk)
-    (.conjIntro (liveAt data denied) (Geometry.State.invoke (.conjRight ok) (Joint.book J) data (.conjLeft (Joint.guard J))
-      denied arg seen safe geo))
+    (.conjIntro (liveAt data denied) (.conjIntro (returnTape ok) (Geometry.State.invoke (.conjRight (.conjRight ok)) (Joint.book J) data (.conjLeft (Joint.guard J))
+      denied arg seen safe geo)))
 
 def dispatch (clr : Proof Δ (Clear.archive log)) (old : Arrival Δ driver gate p i g s log stack trees ctx ann refs cs f a c)
     (ok : let t := pick ctx ann (neg f)
@@ -93,7 +93,7 @@ def clash (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver gate p i
     (TreeCheck.select (Ledger.State.active (Joint.book J)) hit)
     (Physical.select (Physical.State.active (.conjLeft (.conjRight base))) hit)
     (Tree.select (Seal.State.active (.conjLeft (.conjRight (.conjLeft ok)))) hit)
-    (Geometry.select (Geometry.State.active (.conjRight ok)) hit)) step special
+    (Geometry.select (Geometry.State.active (.conjRight (.conjRight ok))) hit)) step special
 
 end Seal.Full
 end Ledger

@@ -1,4 +1,4 @@
-import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealClear
+import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealTapeIssue
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -38,7 +38,7 @@ variable {arg out tape bound e : Term n}
 
 def active (labels tape N p s log stack trees ctx xs cs : Term n) :=
   Formula.conj (LeftPlan.active labels tape N p s log stack trees ctx xs cs)
-    (Geometry.state labels s log trees ctx xs cs)
+    (.conj (TapeGeometry.valid labels tape s) (Geometry.state labels s log trees ctx xs cs))
 
 def sourceLive (N s t r : Term n) :=
   Denials.live N s (Annotation.keyDot t) (Annotation.markDot t) (origin t)
@@ -53,9 +53,10 @@ def liveAt (data : Proof Δ (Store.state N p s log stack trees w ctx xs ann refs
 
 def completeAt (labels tape N p s log stack trees t r arg out : Term n) :=
   Formula.conj (LeftPlan.completeAt labels tape N p s log stack trees t r arg out)
-    (.conj (sourceLive N s t r) (Geometry.state labels (Mixed.boardFor s t) log trees
+    (.conj (sourceLive N s t r) (.conj (TapeGeometry.valid labels tape (Mixed.boardFor s t))
+      (Geometry.state labels (Mixed.boardFor s t) log trees
       (push (sourceF r) (Links.context r)) (push (sent (origin t) arg) (Annotation.deps t))
-      (push out (Env.get trees (Links.number r)))))
+      (push out (Env.get trees (Links.number r))))))
 
 def Next (Δ : List (Formula n)) (driver : Program 4) (gate : Program 1) (p i : Term n) (R : Formula n) :=
   ∀ {labels tape g s x ctx pc w xs log stack trees ann refs ms cs : Term n},
@@ -71,13 +72,27 @@ def Handler (Δ : List (Formula n)) (driver : Program 4) (gate : Program 1) (p i
 
 def initial (N p : Term n) :
     Proof Δ (active seedLabels seedLabels N p (Anchor.initial N) .zero .zero .zero .zero .zero .zero) :=
-  .conjIntro (LeftPlan.initial N p) (Geometry.start N)
+  .conjIntro (LeftPlan.initial N p) (.conjIntro (TapeGeometry.initial N) (Geometry.start N))
 
 def restrict (old : Proof Δ (active labels tape N p s log stack trees ctx xs cs))
     (sub : Proof Δ (Travel.sub h ctx)) :
     Proof Δ (active labels tape N p s log stack trees h (Reindex.subset ctx h xs)
       (Reindex.subset ctx h cs)) := by
-  exact .conjIntro (LeftPlan.restrict (.conjLeft old) sub) (Geometry.State.restrict (.conjRight old) sub)
+  exact .conjIntro (LeftPlan.restrict (.conjLeft old) sub)
+    (.conjIntro (.conjLeft (.conjRight old)) (Geometry.State.restrict (.conjRight (.conjRight old)) sub))
+
+def advanceTape (k : Term n) (E : Extends (rise labels) (rise next))
+    (old : Proof Δ (active labels tape N p s log stack trees ctx xs cs)) :
+    Proof Δ (TapeGeometry.valid next (Support.Check.Origin.next tape k) t) := by
+  have pages := Proof.conjRight (Proof.conjRight (Proof.conjLeft old))
+  exact TapeGeometry.advance k E (.conjLeft pages) (LeftPlan.Pages.board pages)
+    (LeftPlan.Pages.records pages) (.conjLeft (.conjRight old))
+
+def returnTape (old : Proof Δ (active labels tape N p s log stack trees ctx xs cs)) :
+    Proof Δ (TapeGeometry.valid labels tape t) := by
+  have pages := Proof.conjRight (Proof.conjRight (Proof.conjLeft old))
+  exact TapeGeometry.evolve (fun h => h) (.conjLeft pages) (LeftPlan.Pages.board pages)
+    (LeftPlan.Pages.records pages) (.conjLeft (.conjRight old))
 
 def draw (x k : Term n) (old : Proof Δ (active labels tape N p s log stack trees ctx xs cs))
     (rows : Proof Δ (Context.checks N p s log w ctx xs cs)) :
@@ -86,7 +101,8 @@ def draw (x k : Term n) (old : Proof Δ (active labels tape N p s log stack tree
       N p (output N s x amount) log stack trees ctx xs cs) := by
   have J := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft old))
   exact .conjIntro (LeftPlan.draw x k (.conjLeft old) rows)
-    (Geometry.State.plain (.conjRight old) (Joint.book J) (.conjLeft (Joint.guard J)) _ _ rows)
+    (.conjIntro (advanceTape _ (blankRise _ _) old)
+      (Geometry.State.plain (.conjRight (.conjRight old)) (Joint.book J) (.conjLeft (Joint.guard J)) _ _ rows))
 
 def keep (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver gate p i g s (unaryCell 1 h ctx l) ctx pc w xs
     log stack trees ann refs ms cs)

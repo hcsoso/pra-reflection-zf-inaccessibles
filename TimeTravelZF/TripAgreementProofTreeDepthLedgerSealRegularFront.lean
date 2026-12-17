@@ -55,7 +55,7 @@ def overlapEvidence
   have ledger := front (Ledger.State.active (Joint.book joint))
   have phys := front (Physical.State.active (.conjLeft (.conjRight now)))
   have recd := front (Seal.State.active (.conjLeft (.conjRight (.conjLeft active))))
-  have geo := front (Geometry.State.active (.conjRight active))
+  have geo := front (Geometry.State.active (.conjRight (.conjRight active)))
   have root : Entry Δ labels tape N p s log (Context.owner c) (tagTerm 10 matrix) x c :=
     ⟨.conjIntro (.conjIntro (.conjLeft head)
       (.conjIntro ((Inspect.testEq _ _ _ _).symmEq.eqTrans safe)

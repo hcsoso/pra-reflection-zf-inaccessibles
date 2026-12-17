@@ -504,9 +504,15 @@ A [parallel tape check](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTapeTe
 verifies each nonempty record's proof geometry on its saved page.
 [Issuance](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTapeIssue.lean)
 preserves this check and [left insertion](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTapeLeft.lean)
-uses it to copy the saved proof to its caller. Threading the check through
-the shared invariant, the other set returns, global replay and the
-legacy scanner remain open.
+uses it to copy the saved proof to its caller. Both active and return
+states carry this tape check. [Set dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullSetReturns.lean)
+handles the left case, leaving right insertion and collection. Their
+[shared first trip](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackPlan.lean)
+and [two](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackSeal.lean)
+[replies](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackCollect.lean)
+have checked program equations given the result of that trip. Legality,
+the two remaining set continuations, global replay and the legacy scanner
+remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object

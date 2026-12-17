@@ -64,7 +64,7 @@ theorem subst (N s labels tape p log stack trees w ctx xs ann refs ms cs : Term 
     PhysicalSaved.valid,PhysicalSaved.config,Physical.aligned,SetLog.valid,Seal.state,
     ArchiveCheck.valid,ArchiveCheck.config,Tree.aligned,LeftPlan.pages,WidthCheck.valid,
     WidthCheck.points,WidthCheck.pages,Match.valid,Records.valid,Records.params,
-    Geometry.state,GeometryArchive.valid,GeometryArchive.config,Geometry.aligned,
+    TapeGeometry.valid,Geometry.state,GeometryArchive.valid,GeometryArchive.config,Geometry.aligned,
     Inputs.aligned,Inputs.bundle,Entries.allAt,Inputs.passes,Inputs.bad,Birth.below,diagram,
     Travel.graph,count,dots,size,pair,fst,snd,Formula.subst,Term.subst_binary,Term.subst_unary,
     Term.subst_zero,Term.subst,Fin.cases_zero]

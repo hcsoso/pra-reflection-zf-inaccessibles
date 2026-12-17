@@ -71,7 +71,7 @@ def full (old : Proof Δ (Full.active labels tape N p (offered N g s y) log stac
   have basic := Proof.conjLeft prev
   have physical := Proof.conjLeft (Proof.conjRight basic)
   have marks := Proof.conjLeft (Proof.conjRight prev)
-  have geo := Proof.conjRight old
+  have geo := Proof.conjRight (Proof.conjRight old)
   have bound : Proof Δ (mem (fst (offered N g s y)) (sheet N g s y)) := Saved.reserve _ _ _
   have P := PhysicalSaved.append (u := sheet N g s y) question (count q) (Birth.fresh N q)
     .zero .zero (frame a y) ann₀ refs₀ (Physical.State.saved physical) rows.physical
@@ -85,7 +85,7 @@ def full (old : Proof Δ (Full.active labels tape N p (offered N g s y) log stac
       (preserveLog _ _ _ _ _ _ _ _ _ (.conjRight (.conjRight basic)))))
     (.conjIntro (.conjIntro (Seal.State.sync marks) (.conjIntro T (Seal.State.active marks)))
       (LeftPlan.Pages.append (.conjRight (.conjRight prev)) _)))
-    (.conjIntro G (Geometry.State.active geo))
+    (.conjIntro (.conjLeft (.conjRight old)) (.conjIntro G (Geometry.State.active geo)))
 
 end Write
 

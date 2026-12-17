@@ -127,7 +127,7 @@ def eqMember (eq : Proof Δ (mem ctx (joinCode 0 a b))) (hit : Proof Δ (mem ctx
   have pos := Proof.conjRight (Facts.deniedPair (idx := 1) old (by decide) denied)
   have color := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft (Ledger.State.boards (Joint.book joint))))
   have rev := Graph.reverseEq board (Physical.lookupSame old good eq)
-  have recd := Geometry.lookupMember old (Geometry.State.active (.conjRight ok)) hit
+  have recd := Geometry.lookupMember old (Geometry.State.active (.conjRight (.conjRight ok))) hit
   exact finish ok old denied (atomValid (by decide))
     (TreeCheck.leaf (by decide)
       (memberEntry pos (Member.subject (.conjLeft e) (.conjRight (.conjRight e))
@@ -154,7 +154,7 @@ def eqContainer (eq : Proof Δ (mem ctx (joinCode 0 a b))) (hit : Proof Δ (mem 
   have e := Facts.lookupEq old rows eq
   have color := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft (Ledger.State.boards (Joint.book joint))))
   have rev := Graph.reverseEq board (Physical.lookupSame old good eq)
-  have recd := Geometry.lookupMember old (Geometry.State.active (.conjRight ok)) hit
+  have recd := Geometry.lookupMember old (Geometry.State.active (.conjRight (.conjRight ok))) hit
   have pos := Proof.conjLeft (Facts.deniedPair (idx := 1) old (by decide) denied)
   exact finish ok old denied (atomValid (by decide))
     (TreeCheck.leaf (by decide)

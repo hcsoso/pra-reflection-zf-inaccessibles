@@ -44,7 +44,7 @@ def singleActive (A : F) (d w z : Term n)
   have ready := Proof.conjLeft left
   have phys := Proof.conjLeft (Proof.conjRight ready)
   have trace := Proof.conjLeft (Proof.conjRight left)
-  have geo := Proof.conjRight active
+  have geo := Proof.conjRight (Proof.conjRight active)
   refine .conjIntro (.conjIntro (.conjIntro (singleChecks (.conjLeft ready) h)
     (.conjIntro ?_ (.conjRight (.conjRight ready)))) (.conjIntro ?_ (.conjRight (.conjRight left)))) ?_
   · exact .conjIntro (Physical.State.board phys) (.conjIntro (Physical.State.saved phys)
@@ -52,7 +52,8 @@ def singleActive (A : F) (d w z : Term n)
         (Physical.other (by decide) (by decide) (by decide)))))
   · exact .conjIntro (Seal.State.sync trace) (.conjIntro (Seal.State.saved trace)
       (Seal.Tree.add (Seal.Tree.empty _ _ _ _) (Seal.Tree.leaf (by decide) (inactive (j := 1) (by decide)))))
-  · exact .conjIntro (Geometry.State.saved geo) (Geometry.add (Geometry.empty _ _)
+  · refine .conjIntro (.conjLeft (.conjRight active)) ?_
+    exact .conjIntro (Geometry.State.saved geo) (Geometry.add (Geometry.empty _ _)
       (Geometry.leaf (by decide) (Geometry.other (by decide) (by decide) (by decide))))
 
 end Minimum.Reply

@@ -48,13 +48,13 @@ def cut (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver gate p i g
   have C := Proof.conjRight (Proof.conjLeft check)
   have J := Proof.conjLeft A
   have G := Proof.conjLeft (Joint.guard J)
-  have geo := Geometry.State.cut (.conjRight check) (Joint.book J) old.data G g f pc l
+  have geo := Geometry.State.cut (.conjRight (.conjRight check)) (Joint.book J) old.data G g f pc l
   refine step (old.right left right obj)
     (Clear.cut _ _ _ _ _ _ clr (Funding.enough old.run.funds.localBound))
     (.conjIntro (.conjIntro (.conjIntro (Joint.cut J old.data g f pc l)
     (.conjIntro (Physical.State.cut (.conjLeft B) old.data G g f pc l)
       (SetLog.cut g pc w xs ann refs (.conjRight B) (Depth.forget left)))) (.conjIntro
-        (Seal.State.cut (.conjLeft C) (Joint.book J) old.data G g f pc l) ?_)) geo)
+        (Seal.State.cut (.conjLeft C) (Joint.book J) old.data G g f pc l) ?_)) (.conjIntro (advanceTape _ (blankRise _ _) check) geo))
   exact LeftPlan.Pages.append (LeftPlan.Pages.plain (.conjRight C) (Anchor.index s g) (.numeral 2)) _
 
 def quotedCut (clr : Proof Δ (Clear.state s log)) (A : F) (u v : Aux.Tree) (lt : idx < 13)

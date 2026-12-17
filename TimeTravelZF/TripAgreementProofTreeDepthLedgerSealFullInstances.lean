@@ -70,7 +70,7 @@ def objectInstance (A : F) (b : Nat)
   rw [ObjectLift.identity] at r
   have transferred := r nums src chk
   have chk := Geometry.rebind (w := y) (Proof.conjLeft prior)
-    (Geometry.select (Geometry.State.active (.conjRight allOk)) hit)
+    (Geometry.select (Geometry.State.active (.conjRight (.conjRight allOk))) hit)
   have r := GeometrySlots.objects (Δ := Δ) (labels := labels) (N := N) (p := p) (s := s) (log := log)
     (x := Exit.get ctx xs (Exit.premise l)) (c := Reframe.run y (pick ctx cs (Exit.premise l)))
     A (ObjectLift.instanceBindings b inside)
@@ -79,12 +79,12 @@ def objectInstance (A : F) (b : Nat)
   have link := Links.join (Links.formulaEq prem)
     (Signature.reverse (Signature.objects A (ZF.push b id)))
   exact .conjIntro (LeftPlan.objectInstance A b old inside live (.conjLeft allOk) prem hit denied)
-    (.conjIntro (liveAt old denied) (Geometry.State.invoke (.conjRight allOk) (Joint.book joint) old (.conjLeft (Joint.guard joint))
+    (.conjIntro (liveAt old denied) (.conjIntro (returnTape allOk) (Geometry.State.invoke (.conjRight (.conjRight allOk)) (Joint.book joint) old (.conjLeft (Joint.guard joint))
       denied (Context.useExact (packObject .zero .zero self body)) (TreeCheck.object transferred)
       (Depth.Inspect.object (Depth.Inspect.rebuildAt A
         (Reframe.exactFrame prior) (Depth.Rebind.preserve (.conjLeft prior)
           (Depth.Inspect.select (.conjRight (Joint.guard joint)) hit)) link))
-      (Geometry.object sealBody)))
+      (Geometry.object sealBody))))
 
 def numericInstance (A : F) (b : Num)
     (old : Proof Δ (Store.state N p s log stack trees y ctx xs ann refs ms cs))
@@ -115,7 +115,7 @@ def numericInstance (A : F) (b : Num)
   rw [subN_id] at r
   have transferred := r nums src chk
   have chk := Geometry.rebind (w := y) (Proof.conjLeft prior)
-    (Geometry.select (Geometry.State.active (.conjRight allOk)) hit)
+    (Geometry.select (Geometry.State.active (.conjRight (.conjRight allOk))) hit)
   have r := GeometrySlots.numbers (Δ := Δ) (labels := labels) (N := N) (p := p) (s := s) (log := log)
     (x := Exit.get ctx xs (Exit.premise l)) (c := Reframe.run y (pick ctx cs (Exit.premise l)))
     A (ZF.push b Signed.Term.var) Signed.Term.var
@@ -125,12 +125,12 @@ def numericInstance (A : F) (b : Num)
   have link := Links.join (Links.formulaEq prem)
     (Signature.reverse (Signature.numbers A (ZF.push b Signed.Term.var)))
   exact .conjIntro (LeftPlan.numericInstance A b old (.conjLeft allOk) prem hit denied)
-    (.conjIntro (liveAt old denied) (Geometry.State.invoke (.conjRight allOk) (Joint.book joint) old (.conjLeft (Joint.guard joint))
+    (.conjIntro (liveAt old denied) (.conjIntro (returnTape allOk) (Geometry.State.invoke (.conjRight (.conjRight allOk)) (Joint.book joint) old (.conjLeft (Joint.guard joint))
       denied (Context.useExact (packNumber .zero .zero body)) (TreeCheck.number transferred)
       (Depth.Inspect.number (Depth.Inspect.rebuildAt A
         (Reframe.exactFrame prior) (Depth.Rebind.preserve (.conjLeft prior)
           (Depth.Inspect.select (.conjRight (Joint.guard joint)) hit)) link))
-      (Geometry.number sealBody)))
+      (Geometry.number sealBody))))
 
 
 def quotedObjectInstance (clr : Proof Δ (Clear.archive log)) (A : F) (b : Nat) (u : Aux.Tree)

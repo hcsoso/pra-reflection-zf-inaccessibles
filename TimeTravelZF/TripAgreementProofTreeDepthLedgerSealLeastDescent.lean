@@ -46,7 +46,7 @@ def receiveDrawing (A : F)
   have left := Proof.conjLeft active
   have P := front (Physical.State.active (Proof.conjLeft (Proof.conjRight (Proof.conjLeft left))))
   have T := front (Seal.State.active (Proof.conjLeft (Proof.conjRight left)))
-  have G := front (Geometry.State.active (Proof.conjRight active))
+  have G := front (Geometry.State.active (.conjRight (Proof.conjRight active)))
   exact .conjIntro (ReframeCheck.physical prior ((Physical.testEq _ _ _ _).symmEq.eqTrans P))
     (.conjIntro (ReframeCheck.seals prior ((Seal.Tree.testEq _ _ _ _ _ _ _).symmEq.eqTrans T))
       (Geometry.rebind prior ((Geometry.testEq _ _ _ _ _).symmEq.eqTrans G)))

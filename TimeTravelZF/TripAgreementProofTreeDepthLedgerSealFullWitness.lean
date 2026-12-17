@@ -49,7 +49,7 @@ def openObject (g : Term n) (same : Builds Δ (Library.Encode.env Γ) ctx)
   have base := Proof.conjLeft (Proof.conjLeft allOk)
   have J := Proof.conjLeft base
   have G := Proof.conjLeft (Joint.guard J)
-  have S := Proof.conjRight allOk
+  have S := Proof.conjRight (Proof.conjRight allOk)
   have checked := Cert.Vault.Rows.rewrite same.symmEq (.refl _) (.refl _) (Store.current old)
   have rows := Context.add (Store.current (ObjectLift.atObject (lhs (Exit.get ctx xs (tagTerm 10 d))) same old)) body
   have kid := Geometry.unpackObject (Proof.conjLeft tree)
@@ -67,7 +67,8 @@ def openObject (g : Term n) (same : Builds Δ (Library.Encode.env Γ) ctx)
           (Cert.Vault.Rows.rewrite same.symmEq (.refl _) (.refl _) (Ledger.State.active (Joint.book J))))
           (TreeCheck.unpackObject (.conjLeft tree)
             (TreeCheck.select (Ledger.State.active (Joint.book J)) hit)))))) G (Anchor.index s g) .one rows
-  exact .conjIntro (LeftPlan.openObject g same old (.conjLeft allOk) hit) geo
+  exact .conjIntro (LeftPlan.openObject g same old (.conjLeft allOk) hit)
+    (.conjIntro (advanceTape _ (blankRise _ _) allOk) geo)
 
 def openNumber (g : Term n) (same : Builds Δ (Library.Encode.env Γ) ctx)
     (old : Proof Δ (Store.state N p s log stack trees y ctx xs ann refs ms cs))
@@ -83,7 +84,7 @@ def openNumber (g : Term n) (same : Builds Δ (Library.Encode.env Γ) ctx)
   have base := Proof.conjLeft (Proof.conjLeft allOk)
   have J := Proof.conjLeft base
   have G := Proof.conjLeft (Joint.guard J)
-  have S := Proof.conjRight allOk
+  have S := Proof.conjRight (Proof.conjRight allOk)
   have checked := Cert.Vault.Rows.rewrite same.symmEq (.refl _) (.refl _) (Store.current old)
   have rows := Context.add (Store.current (NumericLift.atNumber (lhs (Exit.get ctx xs (tagTerm 11 d))) same old)) body
   have kid := Geometry.unpackNumber (Proof.conjLeft tree)
@@ -101,7 +102,8 @@ def openNumber (g : Term n) (same : Builds Δ (Library.Encode.env Γ) ctx)
           (Cert.Vault.Rows.rewrite same.symmEq (.refl _) (.refl _) (Ledger.State.active (Joint.book J))))
           (TreeCheck.unpackNumber (.conjLeft tree)
             (TreeCheck.select (Ledger.State.active (Joint.book J)) hit)))))) G (Anchor.index s g) .one rows
-  exact .conjIntro (LeftPlan.openNumber g same old (.conjLeft allOk) hit) geo
+  exact .conjIntro (LeftPlan.openNumber g same old (.conjLeft allOk) hit)
+    (.conjIntro (advanceTape _ (blankRise _ _) allOk) geo)
 
 end Seal.Full
 end Ledger

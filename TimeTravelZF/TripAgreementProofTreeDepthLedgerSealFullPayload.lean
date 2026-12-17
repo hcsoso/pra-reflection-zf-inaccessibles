@@ -50,8 +50,8 @@ def finish (ok : Proof Δ (active labels tape N p s log stack trees ctx xs cs))
     let out := Term.binary Path.Copy.applyCode (pick ctx cs (neg f)) c
     Proof Δ (completeAt labels tape N p s log stack trees t r x out) := by
   have J := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft ok))
-  exact .conjIntro ret (.conjIntro (liveAt data denied) (Geometry.State.invoke (.conjRight ok) (Joint.book J) data
-    (.conjLeft (Joint.guard J)) denied arg seen safe geo))
+  exact .conjIntro ret (.conjIntro (liveAt data denied) (.conjIntro (returnTape ok) (Geometry.State.invoke (.conjRight (.conjRight ok)) (Joint.book J) data
+    (.conjLeft (Joint.guard J)) denied arg seen safe geo)))
 
 def rowLeaf (h : Proof Δ (TraceOrder.valid s (Facts.pt w a) x)) :
     Proof Δ (Geometry.ok labels s (atom w (joinCode 5 b a) x)) :=

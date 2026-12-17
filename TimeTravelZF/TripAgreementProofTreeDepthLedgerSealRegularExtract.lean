@@ -48,7 +48,7 @@ def Evidence.selected (old : Proof Δ (Snapshot.holds N s labels tape p log stac
     Facts.lookupMember rows (Ledger.State.active (Joint.book joint)) hit,
     Physical.lookupMember rows (Physical.State.active (.conjLeft (.conjRight (.conjLeft base)))) hit,
     Graph.lookup rows (Seal.State.active (.conjLeft (.conjRight base))) hit,
-    Geometry.lookupMember rows (Geometry.State.active (.conjRight (.conjRight old))) hit⟩
+    Geometry.lookupMember rows (Geometry.State.active (.conjRight (.conjRight (.conjRight old)))) hit⟩
 
 def Entry.evidence (h : Entry Δ labels tape N p s log w (joinCode 1 i j) m c) :
     Evidence Δ labels tape s (Facts.pt w i) (Facts.pt w j) m := by

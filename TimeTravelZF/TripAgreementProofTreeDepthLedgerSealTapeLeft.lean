@@ -1,4 +1,4 @@
-import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealTapeMove
+import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealFullReturn
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -66,7 +66,6 @@ def continueGeometry (back : SpecialReturn Δ driver gate p i g s log stack tree
     (selected : Proof Δ (SetLog.applies (Links.target t r)))
     (clr : Proof Δ (Clear.archive log))
     (full : Proof Δ (Full.completeAt labels tape ((source driver).budget p) p s log stack trees t r arg out))
-    (geo : Proof Δ (TapeGeometry.valid labels tape (Mixed.boardFor s t)))
     (step : ∀ {F : Formula n}, Full.Next (F :: Δ) driver gate p (.unary .succ i) R)
     (special : ∀ {F : Formula n}, Full.Handler (F :: Δ) driver gate p (.unary .succ i) R) :
     Proof Δ R := by
@@ -82,11 +81,13 @@ def continueGeometry (back : SpecialReturn Δ driver gate p i g s log stack tree
   have legal := Match.legal D records (Pages.boundTo archive) (Pages.board archive) guard
   have old := freeze archive h ok
   have mid := old.trip (Pages.trip archive past (Proof.conjRight legal))
-  have saved := Geometry.State.saved (Proof.conjRight (Proof.conjRight full))
+  have geo := Proof.conjLeft (Proof.conjRight (Proof.conjRight full))
+  have saved := Geometry.State.saved (Proof.conjRight (Proof.conjRight (Proof.conjRight full)))
   have arrived := landLeft back tag selected archive h ok
   have head := receiveGeometry D back.zero tag archive guard geo parts
   exact Full.resolveReturn arrived.1 clr (Full.completeReturn mid
-    (Full.moveGeometry _ _ _ _ _ _ old saved) arrived.1.site arrived.1.ticket arrived.2 head) step special
+    (Full.moveGeometry _ _ _ _ _ _ old saved) arrived.1.site arrived.1.ticket arrived.2 head
+    (TapeGeometry.evolve (fun h => h) (.conjLeft archive) (Pages.board archive) records geo)) step special
 
 end Seal.LeftPlan
 end Ledger
