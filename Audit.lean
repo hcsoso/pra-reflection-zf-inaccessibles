@@ -3649,6 +3649,13 @@ open TimeTravelZF
 #print axioms ZFReduction.progress
 #print axioms ZFReduction.prefixes
 #print axioms ZFReduction.consistency
+#print axioms Arithmetic.PiOne.tupleFromConsistency
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.joinAccepted
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.segmentQF
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.cut
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.immediate
+#print axioms ZFReduction.fromSegment
+#print axioms ZFReduction.reflectLeft
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.checkedWidth
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.cut
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.WidthScan.Projection.project

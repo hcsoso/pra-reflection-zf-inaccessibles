@@ -14,6 +14,16 @@ construction uses classical choice to extract proofs from nonempty types.
 The moves themselves are given by a primitive recursive program.
 Reflection and the extension to positive numbers of inaccessibles remain open.
 
+[TuplePiOne](TimeTravelZF/TuplePiOne.lean) binds an arbitrary finite list
+of number parameters in PRA. Given a counterexample, the remaining task
+is to generate the left branch of a cut on the translated sentence.
+[CounterTuple](TimeTravelZF/CounterTuple.lean) reduces the certificate to
+an exact return from this branch. The original proof waits on the stack
+and supplies the right branch. [CounterLength](TimeTravelZF/CounterLength.lean)
+proves the combined length bound and pads the run only after the stack
+has become empty. [CounterSegment](TimeTravelZF/CounterSegment.lean)
+gives the quantifier-free return assertion and its cut and clash rules.
+
 ## Development history
 
 The notes below describe intermediate constructions. Earlier open obligations
