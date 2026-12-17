@@ -573,9 +573,17 @@ saving one slot per removed head. The [matrix induction](TimeTravelZF/TripAgreem
 checks the width of generated comparison proofs. Both shifted coordinates
 stay in range under a binder. The [atomic case](TimeTravelZF/TripAgreementWidthOrient.lean)
 handles reflexivity, symmetry and congruence for arbitrary in-range slots.
-This proves the substitution and Separation body premises. Only Replacement
-remains for [initialization](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackSchemas.lean).
-The other scanner branches and global replay induction remain open.
+This proves the substitution and Separation body premises.
+[Replacement](TimeTravelZF/TripAgreementWidthReplacement.lean) applies the
+Separation proof to the filter at parameter count k+1. At each new witness,
+both the ambient width and the available slot count increase by one. The
+lookup handles the empty fibre and the successful hit separately. Two
+applications of uniqueness identify the outputs at slots 4 and 1.
+[Initialization](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackInitialize.lean)
+now derives Running directly from the checked refutation. The initial tape,
+geometry and clear archive are supplied by enter. Its successor and pending
+branch hypotheses still require the remaining scanner cases and global replay
+induction.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
