@@ -402,7 +402,14 @@ now check both endpoints when equality changes a membership argument.
 The cover rule uses the physical order premise and the roof flag.
 [Arithmetic instructions](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanCalcCases.lean)
 preserve the same checks for calculation, row equality, predecessor and
-gap witnesses. The other axiom instructions and global replay remain open.
+gap witnesses.
+
+[Draw cases](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanRoof.lean)
+include the two physical edges to the common roof, including a default
+lookup at zero. [Row descent](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanDown.lean)
+and bank membership recover numerical witnesses. Bank supply and row
+ascent still need physical order evidence connecting the stored trace
+to its current endpoint. The remaining axiom cases and global replay are open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
