@@ -3697,6 +3697,10 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.Decode.coordinate
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.Decode.existsPair
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.Decode.exactZero
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.Decode.Insert.existsAdjoin
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.Decode.Insert.Growth.function
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.Decode.Insert.extendTrace
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.Decode.Insert.exactStep
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.checkedWidth
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.cut
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.WidthScan.Projection.project

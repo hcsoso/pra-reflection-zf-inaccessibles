@@ -106,8 +106,12 @@ deductions. [CounterDecode](TimeTravelZF/CounterDecode.lean) recovers
 both coordinates of Kuratowski pairs, including the case of coincident
 coordinates. [CounterTraceSeed](TimeTravelZF/CounterTraceSeed.lean)
 constructs the exact graph at zero in ZF by taking the singleton of the
-initial ordered pair. Extending the graph and iterating the deductions
-in PRA remain open.
+initial ordered pair. [CounterExactStep](TimeTravelZF/CounterExactStep.lean)
+extends an exact graph by adjoining the ordered pair of the next index
+and the new output. Every old entry has an index belonging to the new
+index, so a collision would give a self-membership. Regularity rules
+this out. The proof checks all old transitions and the final transition.
+Iteration of these deductions in PRA remains open.
 
 ## Development history
 
