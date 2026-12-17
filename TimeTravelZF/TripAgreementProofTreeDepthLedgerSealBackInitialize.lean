@@ -44,14 +44,14 @@ def initialRun (driver : Program 4) (ok : Proof Δ (.eq (.unary refuteZF p) .one
 /-- Ordinary execution begins at zero, before the first call to Next.
 The initial tape, archive and both geometries are supplied here. -/
 def enter (ih : Successors Δ driver p .zero R)
-    (remaining : Ordinary.Pending Δ driver p .zero R)
+    (ops : DynamicRows.Reindexing n)
     (ok : Proof Δ (.eq (.unary refuteZF p) .one)) : Proof Δ R := by
   let N := (source driver).budget p
   have old := initialRun driver ok
   have clr := Clear.seed (Δ := Δ) N
   have active := Full.initial (Δ := Δ) N p
   exact quotedStep ih (.ident Δ) old clr active
-    (Ordinary.legacy ih remaining (.ident Δ) old clr active)
+    (Ordinary.legacy ih ops (.ident Δ) old clr active)
 
 end Seal.Back
 end Ledger

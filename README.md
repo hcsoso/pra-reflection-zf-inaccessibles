@@ -560,7 +560,24 @@ WidthScan uses the index (x, x + (x + d)) for address x and width d. Both
 coordinates decrease even when entry into a witness increases d by one.
 The scan checks the formula at a cut, both children, the child of each
 entering unary instruction at its own width, and the object index at an
-instance. It does not certify the separate entrance widths of fixed books.
+instance. For [insertion and collection](TimeTravelZF/TripAgreementWidthPayload.lean)
+it checks the original formula before renaming. The renamed trigger alone
+cannot distinguish malformed code 0 from code 1. The compiler proves these
+checks at the two sites where it emits the leaves.
+[Replay](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackSetLeaves.lean)
+uses the checks to dispatch the same argument and payload.
+[Arithmetic leaves](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackStock.lean)
+use the calculation stored with the matching context. Closed proofs require
+no object slots. For the two saved Replacement proofs,
+[following a free occurrence](TimeTravelZF/TripAgreementProofTreeDepthLedgerSavedScope.lean)
+in the selected denial recovers widths seven and five. This uses the right
+side of the comparison because the caller can use different slot numbers.
+[Witness and instance](TimeTravelZF/TripAgreementProofTreeDepthLedgerDynamicBranches.lean)
+now reduce to [two reindexing operations](TimeTravelZF/TripAgreementProofTreeDepthLedgerDynamicTransfer.lean).
+The witness map preserves each packet by position, even for repeated formulas.
+An instance must reconstruct a proof of the body under the extended environment.
+These constructions remain open. Neither premise receives the desired conclusion
+or a continuation.
 DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without

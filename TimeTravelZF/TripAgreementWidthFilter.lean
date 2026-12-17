@@ -69,10 +69,17 @@ def boundWidth (h : Level Δ a k d 0) : Fit Δ (Replace.inputs a b) d (boundP 0 
   exact neg (bind (conj (h.next.fixed (.mem 0 2)) (conj f (neg hit))))
 
 def collectWidth (h : Level Δ a k (.unary .succ d) 0) (child : OK Δ (Replace.inputs a b) (.unary .succ d) P) :
-    OK Δ (Replace.inputs a b) d (collectProgram P) :=
-  chooseWidth (boundP 0 2 2).ex.p firstCode.p firstUp (boundWidth h)
+    OK Δ (Replace.inputs a b) d (collectProgram P) := by
+  let xs := Replace.inputs a b
+  have e : Proof Δ (.eq (.app (.proj 0) xs) a) := .equation (.proj 0 _)
+  have eq := binaryComp .pairCode _ _ xs (numeralEquation xs 0)
+    (Transfer.translatedSlots (Source.Schema.relationP 0 1 3) h.scope e)
+  have width := replaceBound (.refl _) (addZero k) h.room
+  have fit := ImageScope.preserve (widen (Replace.skipScope h.scope) (incBound width))
+  exact chooseWidth (boundP 0 2 2).ex.p firstCode.p firstUp (boundWidth h)
     (weakenAt secondCode.p child)
-    (Emit.endAt (j := 19) _ _ _ d (by decide) (by decide) (by decide) (by decide) (by decide))
+    (Emit.scopedEnd (j := 19) (C (boundP 0 1 1).ex.neg.p firstCode.p) eq
+      (WidthScan.collectLeaf _ (Inst.strip h.slots) fit))
 
 end Compiler.Replacement
 end WidthScan

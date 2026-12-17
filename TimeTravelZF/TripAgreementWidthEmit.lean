@@ -1,3 +1,4 @@
+import TimeTravelZF.TripAgreementImageScope
 import TimeTravelZF.TripAgreementWidthSkeleton
 
 set_option autoImplicit false
@@ -82,6 +83,20 @@ def emitWidth {b d : Term n} {m : Nat} (sc : Proof Δ (fitsAt k a))
       (extendBound slots (Raise.numeralLe (j+1) (1+m) ok.1.1)) eq
       (skeletonWidth (b := b) sc room slots (A.inst j) fit.1)
       (emitWidth (b := b) sc room slots t _ ok.2 (scope.cons fit) good.2)
+  case insertFailures i j B =>
+    simp only [decide_eq_true_eq] at good
+    obtain ⟨rfl,rfl,rfl,rfl⟩ := good
+    have next : Proof Δ (Internal.lower (.unary .succ d) (Raise.plus k 2)) :=
+      replaceBound (.refl _) (addSucc k .one).symmEq (incBound room)
+    have image := ImageScope.preserve (widen (Raise.scope (selectSlots (j := 0) (m := 2)
+      (by decide)) .zero sc) next)
+    have mem := Clauses.atomScope 1 (by decide)
+      (incBound (fitOfGap (zeroAdd d))) (incBound slots)
+    have fit : Proof Δ (fitsAt (.unary .succ d) (Separate.predicate a)) := formJoin mem image
+    have e : Proof Δ (.eq (.app (.proj 0) xs) a) := .equation (.proj 0 _)
+    have arg := binaryComp .pairCode _ _ xs (numeralEquation xs 1)
+      (binaryComp .pairCode _ _ xs (numeralEquation xs 0) (Separate.rawMatrix sc e))
+    exact Emit.scopedEnd (j := 18) (context seed 1 Γ) arg (insertLeaf _ _ _ fit)
   all_goals
     simp only [emit]
     exact Emit.endAt _ _ xs d (by decide) (by decide) (by decide) (by decide) (by decide)

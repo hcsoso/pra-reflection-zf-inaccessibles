@@ -1,6 +1,7 @@
+import TimeTravelZF.TripAgreementProofTreeDepthLedgerDynamicBranches
 import TimeTravelZF.TripAgreementWidthUnary
 import TimeTravelZF.TripAgreementDiagonalCompile
-import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealBackEdges
+import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealBackBooks
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -60,22 +61,16 @@ def checkedCut (old : Running Δ driver gate p i g s x ctx pc w xs log stack tre
     Proof Δ (cutCheck driver p s g w x) :=
   ObjectWalk.DiagonalRead.useWidth (cutBindings _ g old.early) width
 
-def pending {q : Program 3} : Replace.Branch q → Prop
-  | .freshLeaf | .roof | .edge | .trans | .cut | .clash | .split | .unpack | .keep .. | .single | .inserted | .freshKeep => False
-  | _ => True
-
-def Remaining (Δ : List (Formula n)) (x ctx : Term n) (R : Formula n) :=
-  ∀ {q : Program 3} (br : Replace.Branch q), pending br →
-    Proof Δ (.imp (enabled q Replace.scanner x ctx) R)
-
 def scanStep (ih : Successors Δ driver p i R)
     {Θ : List (Formula n)} (e : Embedding Δ Θ)
     (old : Running Θ driver replayGate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (clr : Proof Θ (Clear.state s log))
     (check : Proof Θ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (width : Proof Θ (WidthScan.valid x (size (Env.obj w))))
-    (arith : Links.ArithmeticCases Θ x ctx R)
-    (rest : Remaining Θ x ctx R) : Proof Θ (.imp (provesAt Replace.scanner x ctx) R) := by
+    (ops : DynamicRows.Reindexing n) : Proof Θ (.imp (provesAt Replace.scanner x ctx) R) := by
+  have arith : Links.ArithmeticCases Θ x ctx R := Full.stockCases (.conjRight clr) old check
+    (fun {_ _} => ih.next (.skip _ (.skip _ e)))
+    (fun {_ _} => ih.special (.skip _ (.skip _ e)))
   suffices steps : Replace.BranchProofs Replace.scanner Θ x ctx R from
     .impIntro (Replace.casesAt (.logical (.premise .zero))
       (fun a h v => PRA.under _ (arith a h v)) (fun b => PRA.under _ (steps b)))
@@ -86,7 +81,6 @@ def scanStep (ih : Successors Δ driver p i R)
   have special : ∀ {F G : Formula n}, Full.Handler (G :: F :: Θ) driver replayGate p i R :=
     fun {_ _} => ih.special (.skip _ (.skip _ e))
   intro q br
-  have other := rest br
   cases br
   case cut =>
     let F := enabled cutRule Replace.scanner x ctx
@@ -99,6 +93,19 @@ def scanStep (ih : Successors Δ driver p i R)
       (PRA.under F check) (Depth.ordinary w (.conjLeft kids) (.conjLeft sizes))
       (Depth.ordinary w (.conjRight kids) (.conjRight sizes))
       (checkedCut (old.weaken F) (.conjLeft pass)) down)
+  case insert => exact applyInsert (.conjRight clr) old check width resume special
+  case collection => exact applyCollection (.conjRight clr) old check width resume special
+  case diagonal => exact applyClosed clr old check down Source.diagonalLeaf 0 (by decide) rfl rfl
+  case axiomLeaf j lt => exact applyClosed clr old check down (Ax.leaf j) (j+6) (by omega) rfl rfl
+  case symmetry => exact applyClosed clr old check down Source.Clause.symmClosed 1 (by decide) rfl rfl
+  case congrEq => exact applyClosed clr old check down (Source.Clause.congrClosed .eq) 2 (by decide) rfl rfl
+  case congrMem => exact applyClosed clr old check down (Source.Clause.congrClosed .mem) 3 (by decide) rfl rfl
+  case raw =>
+    exact applySaved clr old check down Replace.rawBook 4 (by decide) rfl
+      SavedScope.raw (List.mem_cons_of_mem _ (List.mem_cons_self ..)) rfl
+  case join =>
+    exact applySaved clr old check down Replace.joinBook 5 (by decide) rfl
+      SavedScope.joined (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))) rfl
   case freshLeaf => exact applyFreshLeaf (.conjRight clr) old check resume special
   case roof => exact applyRoof (.conjRight clr) old check resume special
   case edge => exact applyEdge (.conjRight clr) old check resume special
@@ -110,7 +117,8 @@ def scanStep (ih : Successors Δ driver p i R)
   case single => exact applySingle clr old check down width
   case inserted => exact applyInserted clr old check down width
   case freshKeep => exact applyFreshKeep clr old check down width
-  all_goals exact other trivial
+  case witness => exact DynamicRows.applyWitness ops old width clr check down
+  case inst => exact DynamicRows.applyInstance ops old width clr check resume special
 
 end Ordinary
 

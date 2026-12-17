@@ -37,18 +37,7 @@ variable {tape arg out : Term n}
 
 namespace Ordinary
 
-/-- The unimplemented branches receive the same occurrence certificate
-as the cut and restriction cases, even under the scanner case split. -/
-structure Pending (Δ : List (Formula n)) (driver : Program 4) (p i : Term n) (R : Formula n) where
-  branches : ∀ {Θ : List (Formula n)}, Embedding Δ Θ →
-    ∀ {labels tape g s x ctx pc w xs log stack trees ann refs ms cs : Term n},
-      Running Θ driver replayGate p i g s x ctx pc w xs log stack trees ann refs ms cs →
-      Proof Θ (Clear.state s log) →
-      Proof Θ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs) →
-      Proof Θ (Depth.certified x ctx w) →
-      Links.ArithmeticCases Θ x ctx R × Remaining Θ x ctx R
-
-def legacy (ih : Successors Δ driver p i R) (remaining : Pending Δ driver p i R) :
+def legacy (ih : Successors Δ driver p i R) (ops : DynamicRows.Reindexing n) :
     Legacy Δ driver p i R := by
   intro Θ e labels tape g s x ctx pc w xs log stack trees ann refs ms cs old clr check
   let F := Depth.certified x ctx w
@@ -56,13 +45,12 @@ def legacy (ih : Successors Δ driver p i R) (remaining : Pending Δ driver p i 
   have state := old.weaken F
   have C := PRA.under F clr
   have A := PRA.under F check
-  have rest := remaining.branches (.skip F e) state C A both
   exact .impIntro (.impElim (scanStep ih (.skip F e) state C A (.conjRight both)
-    rest.1 rest.2) (.conjLeft both))
+    ops) (.conjLeft both))
 
 def successor (ih : Successors Δ driver p (.unary .succ i) R)
-    (remaining : Pending Δ driver p (.unary .succ i) R) : Successors Δ driver p i R :=
-  descend ih (legacy ih remaining)
+    (ops : DynamicRows.Reindexing n) : Successors Δ driver p i R :=
+  descend ih (legacy ih ops)
 
 end Ordinary
 

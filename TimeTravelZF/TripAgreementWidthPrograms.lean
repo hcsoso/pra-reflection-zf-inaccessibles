@@ -23,12 +23,20 @@ open ObjectWalk.DiagonalRead (accepts widthTest)
 variable {xs : Fin 2 → Term n} {U V P Q G : Program 2}
 
 def endAt {j : Nat} (U G : Program 2) (xs : Fin 2 → Term n) (d : Term n)
-    (h1 : j ≠ 1) (h2 : j ≠ 2) (h3 : j ≠ 3) (h6 : j ≠ 6) (h7 : j ≠ 7) :
+    (h1 : j ≠ 1) (h2 : j ≠ 2) (h3 : j ≠ 3) (h6 : j ≠ 6) (h7 : j ≠ 7)
+    (h18 : j ≠ 18 := by decide) (h19 : j ≠ 19 := by decide) :
     Proof Δ (rawValid (.app (cellP 0 (fixed j U) G (constNat 2 0) (constNat 2 0)) xs) d) := by
   have z := numeralEquation (Δ := Δ) xs 0
   have eq := buildCell 0 (fixedEq j (.refl (.app U xs))) (.refl (.app G xs)) z z
   exact change ((mapOne lowerCode eq).eqTrans (lowerLeaf _ _)).symmEq (.refl _)
-    (terminal _ _ _ _ _ _ h1 h2 h3 h6 h7)
+    (terminal _ _ _ _ _ _ h1 h2 h3 h6 h7 h18 h19)
+
+def scopedEnd {j : Nat} (G : Program 2) (eq : Proof Δ (.eq (.app U xs) a))
+    (proof : Proof Δ (valid (Separate.Leaf.cell j a (.app G xs)) d)) :
+    Proof Δ (rawValid (.app (cellP 0 (fixed j U) G (constNat 2 0) (constNat 2 0)) xs) d) := by
+  have z := numeralEquation (Δ := Δ) xs 0
+  have e := buildCell 0 (fixedEq j eq) (.refl (.app G xs)) z z
+  exact change ((mapOne lowerCode e).eqTrans (lowerLeaf _ _)).symmEq (.refl _) proof
 
 def clash (U G : Program 2) (xs : Fin 2 → Term n) (d : Term n) :
     Proof Δ (rawValid (.app (clashP U G) xs) d) :=
