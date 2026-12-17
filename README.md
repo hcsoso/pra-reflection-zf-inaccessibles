@@ -525,7 +525,15 @@ uses the common history to identify the copied representative with the original 
 encodes the actual first trip without adding a log entry.
 [Both positive proofs](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackPositive.lean)
 are valid on the restored board with the shifted witness and original parameters.
-The auxiliary checks on those copies, both continuations, global replay and the legacy scanner remain open.
+[Copying the evidence](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackEvidence.lean)
+preserves the checks for both positive witnesses on the same rebuilt trees.
+[Right insertion](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackWrite.lean)
+stores its witness on the birth page. The shifted representative has the same stamp,
+so [membership](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackMembership.lean)
+can be supplied to the original caller.
+[Dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackDispatch.lean)
+now handles both insertion branches given the successor handlers.
+Collection, global replay and the legacy scanner remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
