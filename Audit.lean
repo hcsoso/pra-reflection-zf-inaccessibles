@@ -3690,6 +3690,9 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Atom.mono
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Atom.check
 #print axioms ZFReduction.reflectSuccessor
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.evaluateTerm
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.compilePolynomial
+#print axioms ZFReduction.reflectPolynomial
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
@@ -3719,6 +3722,9 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.ProductRun.innerRun
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.ProductRun.growRun
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.refute
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.Composite.read
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.Composite.produce
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.Composite.meaning
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.checkedWidth
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.cut
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.WidthScan.Projection.project

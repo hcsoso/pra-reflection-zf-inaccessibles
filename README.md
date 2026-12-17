@@ -78,7 +78,7 @@ This rules out both equality and reverse membership.
 script and length for each outcome. [CounterOrder](TimeTravelZF/CounterOrder.lean)
 derives `reflectOrder` under primitive recursive stopping whenever the
 matrix is a Boolean combination of equality and order comparisons of
-variables. Arithmetic operations and bounded quantifiers remain open.
+variables.
 
 [CounterChoose](TimeTravelZF/CounterChoose.lean) introduces any finite
 list of numeral witnesses while retaining the least inductive set and
@@ -132,7 +132,18 @@ Infinity and applies numeral existence inside the resulting inductive set.
 witness and the addition script at the old product.
 [CounterProductRun](TimeTravelZF/CounterProductRun.lean) closes the
 same induction for multiplication. Binary.refute now handles all four
-closed failures. Connecting them to composite arithmetic terms remains open.
+closed failures.
+
+How does the proof apply when an operand is itself a sum or product?
+[CounterCompositeRules](TimeTravelZF/CounterCompositeRules.lean) moves
+the operand proofs under the output binder. In the forward direction
+it reads the two operands of the offered graph. In the reverse direction
+it supplies numeral witnesses for both operands and constructs the graph.
+[CounterPolynomial](TimeTravelZF/CounterPolynomial.lean) applies the rules
+by recursion on terms. For arbitrary number parameters, `reflectPolynomial`
+derives reflection under primitive recursive stopping for a single
+universal number quantifier over any Boolean combination of polynomial
+equalities and strict inequalities. Bounded quantifiers remain open.
 
 ## Development history
 
