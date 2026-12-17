@@ -519,7 +519,13 @@ synchronizes the emitted action given the transported denial ticket.
 recovers the caller from the returned triple and moves it through the trip and draw.
 [Right insertion](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackRight.lean)
 now invokes the caller directly. Collection gets its ticket on the same board.
-The positive witness, both continuations, global replay and the legacy scanner remain open.
+[The copied edge](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackEdge.lean)
+uses the common history to identify the copied representative with the original one.
+[The copy index](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackPermit.lean)
+encodes the actual first trip without adding a log entry.
+[Both positive proofs](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackPositive.lean)
+are valid on the restored board with the shifted witness and original parameters.
+The auxiliary checks on those copies, both continuations, global replay and the legacy scanner remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
