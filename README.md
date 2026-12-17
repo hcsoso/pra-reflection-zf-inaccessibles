@@ -459,9 +459,11 @@ pages. The [regularity record](TimeTravelZF/TripAgreementProofTreeDepthLedgerSea
 has a checked ticket and log address with both dependencies.
 [Renewal](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularRestore.lean)
 recovers the two controls from a matching saved key and the live pivot.
-Checking that key and the caller's context at special entry, least
-witnesses, legacy proofs and closing the continuations for global replay
-remain open.
+The [regularity gate](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularAdmit.lean)
+checks the formula, frame, context and key on one saved row. An accepted
+live row restores the pointer to its second object. Connecting the
+challenge evidence to that object, integrating the caller into global
+replay, least witnesses and legacy proofs remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
