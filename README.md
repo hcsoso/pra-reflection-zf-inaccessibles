@@ -485,12 +485,17 @@ uses the returned overlap at the restored frame. The
 [renewal dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularResume.lean)
 skips the overlap by its tag and selects the first saved denial in the
 restored context. [Quoted replay](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularCases.lean)
-now defers only least witnesses among the quoted instructions.
+reduces the remaining quoted case to least witnesses.
 The [least-witness transfer](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastTransfer.lean)
 preserves clearance, set checks and drawing records on the same generated
-stack as the original store and ledger. The physical, trace and geometry
-checks on saved proof trees still need to be carried through generation.
-Global replay, the successor handlers and legacy proofs remain open.
+stack as the original store and ledger. [Stack induction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastInduction.lean)
+checks physical edges, traces and geometry on the saved proof trees.
+The [outgoing proof](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastOffer.lean)
+combines the numerical instance with the denial from that stack.
+[Minimum.Build.quoted](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastCatalog.lean)
+covers every quoted instruction given the legacy scanner case and the
+successor and special return handlers. These premises and global replay
+remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
