@@ -3679,6 +3679,11 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Conflict.refute
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Conflict.translatedRun
 #print axioms ZFReduction.reflectDifferent
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Strict.refute
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Strict.Cycle.closed
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Branch.equal
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Branch.less
+#print axioms ZFReduction.reflectOrder
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.checkedWidth
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.cut
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.WidthScan.Projection.project

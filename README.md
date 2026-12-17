@@ -65,8 +65,20 @@ scripts by quantifier-free induction in PRA. The induction tracks the
 context after each cut and the exact length of the remaining script.
 [CounterDisequality](TimeTravelZF/CounterDisequality.lean) proves
 reflection for the universal closure over the counterexample variable
-of `xᵤ ≠ xᵥ`, where either slot can also be a number parameter. The
-reverse comparison for unequal input values remains open.
+of `xᵤ ≠ xᵥ`, where either slot can also be a number parameter.
+
+For unequal numbers, how can a script distinguish their representatives?
+[CounterStrictIteration](TimeTravelZF/CounterStrictIteration.lean)
+shows that a representative of x belongs to every representative of
+x + i + 1. The proof uses quantifier-free induction on i, starting with
+uniqueness at x. [CounterCycle](TimeTravelZF/CounterCycle.lean) applies
+Pairing and Regularity to exclude a two-cycle, including a self-loop.
+This rules out both equality and reverse membership.
+[CounterBranches](TimeTravelZF/CounterBranches.lean) selects the required
+script and length for each outcome. [CounterOrder](TimeTravelZF/CounterOrder.lean)
+derives `reflectOrder` under primitive recursive stopping whenever the
+matrix is a Boolean combination of equality and order comparisons of
+variables. Arithmetic operations and bounded quantifiers remain open.
 
 ## Development history
 
