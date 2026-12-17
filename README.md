@@ -568,12 +568,14 @@ requires three [compiler premises](TimeTravelZF/TripAgreementWidthFamily.lean)
 for substitution, Separation and Replacement. The logical rows, fixed books
 and iterated closures are proved. Capped.closeBinder moves the first object
 slot under an existential binder using induction restricted to the remaining
-allowance. For Separation, [the bridge](TimeTravelZF/TripAgreementWidthBridge.lean)
-reduces the body premise to width of the comparison proof. The raw tree and
-the scope of the extracted existential are checked. At a positive index the
-renaming tail receives its predecessor, saving one slot per removed head.
-Substitution, the Separation comparison, Replacement, remaining scanner
-branches and global replay induction are still open.
+allowance. At a positive index the renaming tail receives its predecessor,
+saving one slot per removed head. The [matrix induction](TimeTravelZF/TripAgreementWidthDescent.lean)
+checks the width of generated comparison proofs. Both shifted coordinates
+stay in range under a binder. The [atomic case](TimeTravelZF/TripAgreementWidthOrient.lean)
+handles reflexivity, symmetry and congruence for arbitrary in-range slots.
+This proves the substitution and Separation body premises. Only Replacement
+remains for [initialization](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackSchemas.lean).
+The other scanner branches and global replay induction remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
