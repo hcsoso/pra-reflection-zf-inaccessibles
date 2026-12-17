@@ -589,8 +589,14 @@ lets a free occurrence read the same value at any additional binder depth.
 follows the original formula and its image with separate size allowances.
 [The instance rule](TimeTravelZF/TripAgreementSlotFrames.lean) recovers
 the comparison in the extended environment from the comparison at the
-substituted formula. Rebuilding the full certificate still requires the
-remaining checks on its proof tree.
+substituted formula. [Forward comparison](TimeTravelZF/TripAgreementPromoteInduction.lean)
+uses the same slot check when the available comparison concerns the original
+formula. Both directions allow a nonzero starting depth.
+[Terminal reconstruction](TimeTravelZF/TripAgreementProofTreeRowsTerminal.lean)
+preserves the caller pointer and the numerical projection for an arbitrary
+encoded leaf. A denial uses the comparison on its entire formula before
+opening its body. The recursive construction and the additional checks on
+the resulting certificate remain open.
 DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without
