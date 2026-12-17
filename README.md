@@ -468,8 +468,11 @@ in the first dependency. The full dispatcher preserves the source
 ticket's liveness for this step. [Quantifier-free induction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularIteration.lean)
 preserves the proof store and full active checks through the variable
 number of padding moves and the final draws for [both branches](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularBranches.lean).
-Registering the new caller with its two proofs, global replay, least
-witnesses and legacy proofs remain open.
+The [regularity log entry](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularSites.lean)
+passes the funded destination check, preserves ordinary pointer clearance
+and falls outside the set-rule filter. Storing the two proof dependencies
+on the saved page, global replay, least witnesses and legacy proofs remain
+open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
