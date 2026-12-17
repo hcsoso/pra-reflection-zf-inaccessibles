@@ -448,9 +448,12 @@ It recovers bank edges and row traces from the active state.
 [Insertion and collection](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullSetCases.lean)
 now pass from quoted source instructions through registration and invocation
 to the ordinary or special continuation. The proof derives the scope checks
-from the live environment width. Regularity and least witnesses remain
-deferred. Legacy proofs and closing the continuations, including the
-handlers for saved requests, remain open.
+from the live environment width. For [regularity](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularOffer.lean),
+PRA induction verifies the variable padding block, the pinning draw and
+the two-roof draw for initial and renewed offers under the stated credit
+and pointer conditions. Connecting those moves to the emitted instruction
+and saved caller remains open, as do least witnesses, legacy proofs and
+closing the continuations, including the handlers for saved requests.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
