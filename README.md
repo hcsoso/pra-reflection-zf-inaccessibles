@@ -470,8 +470,12 @@ preserves the proof store and full active checks through the variable
 number of padding moves and the final draws for [both branches](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularBranches.lean).
 The [regularity log entry](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularSites.lean)
 passes the funded destination check, preserves ordinary pointer clearance
-and falls outside the set-rule filter. Storing the two proof dependencies
-on the saved page, global replay, least witnesses and legacy proofs remain
+and falls outside the set-rule filter. The [saved view](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularView.lean)
+agrees with a cut at the pinned board. [Initial](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularWrite.lean)
+and [renewed](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularAgain.lean)
+registration derive the membership dependency and store both proofs
+given the denial in the new frame. Rebinding that denial, issuing the
+outgoing witness, global replay, least witnesses and legacy proofs remain
 open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
