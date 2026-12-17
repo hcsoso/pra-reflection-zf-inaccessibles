@@ -542,8 +542,15 @@ now reaches that caller.
 [The translated matrix](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackGap.lean)
 ignores its third object slot, so the first copy can already carry the future roof index.
 [The existential answer](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackExistential.lean)
-combines the preserved matrix with the new roof membership. It remains to compare
-its object bindings with the twice-shifted caller. Global replay and the legacy scanner remain open.
+combines the preserved matrix with the new roof membership.
+[Object comparison](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackCompare.lean)
+uses the lower edge for the argument, shared history for earlier parameters,
+and the transported first comparison for the roof.
+[Collection dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackComplete.lean)
+now closes the last set return.
+[The simultaneous step](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackHandlers.lean)
+takes successor continuations and the ordinary scanner case. It supplies all
+quoted and special branches. The scanner case and the global replay induction remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
