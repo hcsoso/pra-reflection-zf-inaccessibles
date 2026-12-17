@@ -80,6 +80,13 @@ derives `reflectOrder` under primitive recursive stopping whenever the
 matrix is a Boolean combination of equality and order comparisons of
 variables. Arithmetic operations and bounded quantifiers remain open.
 
+[CounterChoose](TimeTravelZF/CounterChoose.lean) introduces any finite
+list of numeral witnesses while retaining the least inductive set and
+the original hypotheses. [CounterSuccessorMeaning](TimeTravelZF/CounterSuccessorMeaning.lean)
+compiles both implications between a term's value formula and the numeral
+predicate at its arithmetic value for terms built from variables, zero
+and successor. Both scripts apply to arbitrary candidate outputs.
+
 ## Development history
 
 The notes below describe intermediate constructions. Earlier open obligations
