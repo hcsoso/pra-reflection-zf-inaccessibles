@@ -576,8 +576,9 @@ side of the comparison because the caller can use different slot numbers.
 now reduce to [two reindexing operations](TimeTravelZF/TripAgreementProofTreeDepthLedgerDynamicTransfer.lean).
 The witness map preserves each packet by position, even for repeated formulas.
 An instance must reconstruct a proof of the body under the extended environment.
-These constructions remain open. Neither premise receives the desired conclusion
-or a continuation.
+[Retain.operations](TimeTravelZF/TripAgreementProofTreePathRetainReindex.lean)
+now supplies both constructions, using one primitive recursive program for
+the lifted rows and a separate tree reconstruction for the instance.
 
 Why can an instance recover a comparison when substitution merges two slots?
 [The slot check](TimeTravelZF/TripAgreementSlotBind.lean) compares each original
@@ -601,8 +602,10 @@ and both environments to each child, in either direction. Path.Retain.liftValid
 and restoreValid prove ordinary validity for arbitrary encoded trees by
 quantifier-free path induction in PRA. Retain.AuxCheck.preserve lifts
 a local check to the entire rebuilt tree. Its inspection and deep instances
-preserve atomic safety and numerical truth separately. Four further checks
-and the construction on whole contexts remain open.
+preserve atomic safety and numerical truth separately. The remaining four
+checks use exact equality of the board points read at the original and
+renamed slots. Rows.moves lifts every context entry by its position and
+preserves the pointer of that particular entry.
 DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without
@@ -627,9 +630,11 @@ lookup handles the empty fibre and the successful hit separately. Two
 applications of uniqueness identify the outputs at slots 4 and 1.
 [Initialization](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackInitialize.lean)
 now derives Running directly from the checked refutation. The initial tape,
-geometry and clear archive are supplied by enter. Its successor and pending
-branch hypotheses still require the remaining scanner cases and global replay
-induction.
+geometry and clear archive are supplied by enter. [Back.fixed](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackFinite.lean)
+constructs a PRA proof for each externally fixed prefix length with a free
+proof code. Both ordinary and special returns supply legality at the final
+stage. The recursion over lengths runs in Lean. A single PRA derivation
+with the length free remains open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
