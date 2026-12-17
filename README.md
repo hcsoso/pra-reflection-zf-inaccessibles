@@ -515,8 +515,11 @@ uses the saved pivot and the diagonal at the current key.
 [Playback](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackPlay.lean)
 restores the page budget for the next draw. [Right invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackInvoke.lean)
 synchronizes the emitted action given the transported denial ticket.
-Recovering this ticket, completing both set continuations, global replay
-and the legacy scanner remain open.
+[Denial transport](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackDenial.lean)
+recovers the caller from the returned triple and moves it through the trip and draw.
+[Right insertion](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackRight.lean)
+now invokes the caller directly. Collection gets its ticket on the same board.
+The positive witness, both continuations, global replay and the legacy scanner remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
