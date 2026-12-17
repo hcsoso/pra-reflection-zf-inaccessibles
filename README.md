@@ -533,7 +533,13 @@ so [membership](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackMembership
 can be supplied to the original caller.
 [Dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackDispatch.lean)
 now handles both insertion branches given the successor handlers.
-Collection, global replay and the legacy scanner remain open.
+[Collection's second trip](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackCrossPlay.lean)
+checks the older pivot against the fresh marker and carries the archives.
+[The second denial copy](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackCrossCaller.lean)
+retains the caller with both object shifts.
+[The emitted collection reply](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackCrossInvoke.lean)
+now reaches that caller. Dispatch still needs the checked existential answer at the
+twice-shifted environment. Global replay and the legacy scanner remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
