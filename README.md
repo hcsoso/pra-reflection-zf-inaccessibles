@@ -599,8 +599,10 @@ opening its body. Path.Retain.rebuild traverses the certificate and preserves
 its caller pointer. RebuildRows.Direction transports the renaming equation
 and both environments to each child, in either direction. Path.Retain.liftValid
 and restoreValid prove ordinary validity for arbitrary encoded trees by
-quantifier-free path induction in PRA. The six additional certificate
-checks and the construction on whole contexts remain open.
+quantifier-free path induction in PRA. Retain.AuxCheck.preserve lifts
+a local check to the entire rebuilt tree. Its inspection and deep instances
+preserve atomic safety and numerical truth separately. Four further checks
+and the construction on whole contexts remain open.
 DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without
