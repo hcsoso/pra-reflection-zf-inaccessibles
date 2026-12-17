@@ -538,8 +538,12 @@ checks the older pivot against the fresh marker and carries the archives.
 [The second denial copy](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackCrossCaller.lean)
 retains the caller with both object shifts.
 [The emitted collection reply](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackCrossInvoke.lean)
-now reaches that caller. Dispatch still needs the checked existential answer at the
-twice-shifted environment. Global replay and the legacy scanner remain open.
+now reaches that caller.
+[The translated matrix](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackGap.lean)
+ignores its third object slot, so the first copy can already carry the future roof index.
+[The existential answer](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackExistential.lean)
+combines the preserved matrix with the new roof membership. It remains to compare
+its object bindings with the twice-shifted caller. Global replay and the legacy scanner remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
