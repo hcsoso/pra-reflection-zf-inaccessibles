@@ -444,9 +444,13 @@ The [logical dispatcher](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullL
 carries both components through the logical rules, including witness
 opening and instantiation for both sorts. The [combined dispatcher](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullGraphCases.lean)
 also handles graph and arithmetic rules and the [six drawing and row cases](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullSix.lean).
-It recovers bank edges and row traces from the active state. The four
-deferred leaves (insertFailures, collection, regular, least), legacy proofs,
-and closing the continuations for global replay remain open.
+It recovers bank edges and row traces from the active state.
+[Insertion and collection](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullSetCases.lean)
+now pass from quoted source instructions through registration and invocation
+to the ordinary or special continuation. The proof derives the scope checks
+from the live environment width. Regularity and least witnesses remain
+deferred. Legacy proofs and closing the continuations, including the
+handlers for saved requests, remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
