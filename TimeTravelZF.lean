@@ -330,6 +330,7 @@ import TimeTravelZF.CounterTraceSeed
 import TimeTravelZF.CounterExactStep
 import TimeTravelZF.CounterMultiplication
 import TimeTravelZF.CounterSumRun
+import TimeTravelZF.CounterProductRun
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal

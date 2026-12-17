@@ -126,7 +126,13 @@ a common quantifier-free induction in PRA. Counting back from the final
 index reconstructs the pending cuts at each recursive call.
 [CounterSumRun](TimeTravelZF/CounterSumRun.lean) supplies the programs
 and lengths for both addition deductions at arbitrary numeral inputs.
-Multiplication still needs its nested calls to these programs.
+[CounterProductWitness](TimeTravelZF/CounterProductWitness.lean) opens
+Infinity and applies numeral existence inside the resulting inductive set.
+[CounterProductStep](TimeTravelZF/CounterProductStep.lean) uses this
+witness and the addition script at the old product.
+[CounterProductRun](TimeTravelZF/CounterProductRun.lean) closes the
+same induction for multiplication. Binary.refute now handles all four
+closed failures. Connecting them to composite arithmetic terms remains open.
 
 ## Development history
 
