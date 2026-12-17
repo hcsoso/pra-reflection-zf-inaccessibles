@@ -94,6 +94,17 @@ Boolean combinations of such comparisons under a universal number
 quantifier. The same comparison proof accepts further term constructors
 once their two evaluation scripts are supplied.
 
+How can a proof read a finite graph backward without constructing a
+new set at every step? [CounterTrace](TimeTravelZF/CounterTrace.lean)
+keeps functionality, the initial and final entries and the transition
+rule. It drops the requirement that every graph member have an index
+in the shortened domain. [CounterTraceZero](TimeTravelZF/CounterTraceZero.lean)
+recovers the initial value at zero. [CounterTraceDescent](TimeTravelZF/CounterTraceDescent.lean)
+uses the same graph to recover the predecessor value and the final
+transition for both addition and multiplication. These are fixed ZF
+deductions. Constructing exact graphs in the forward direction and
+iterating the deductions in PRA remain open.
+
 ## Development history
 
 The notes below describe intermediate constructions. Earlier open obligations
