@@ -3537,6 +3537,10 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.applySplit
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.sourceCheck
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.scanStep
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.applyEdge
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.applyTrans
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.applyRoof
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.applyFreshLeaf
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.checkedWidth
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.cut
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.WidthScan.Projection.project

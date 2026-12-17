@@ -1,6 +1,6 @@
 import TimeTravelZF.TripAgreementWidthUnary
 import TimeTravelZF.TripAgreementDiagonalCompile
-import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealBackTerminals
+import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealBackEdges
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -61,7 +61,7 @@ def checkedCut (old : Running Δ driver gate p i g s x ctx pc w xs log stack tre
   ObjectWalk.DiagonalRead.useWidth (cutBindings _ g old.early) width
 
 def pending {q : Program 3} : Replace.Branch q → Prop
-  | .cut | .clash | .split | .unpack | .keep .. | .single | .inserted | .freshKeep => False
+  | .freshLeaf | .roof | .edge | .trans | .cut | .clash | .split | .unpack | .keep .. | .single | .inserted | .freshKeep => False
   | _ => True
 
 def Remaining (Δ : List (Formula n)) (x ctx : Term n) (R : Formula n) :=
@@ -99,6 +99,10 @@ def scanStep (ih : Successors Δ driver p i R)
       (PRA.under F check) (Depth.ordinary w (.conjLeft kids) (.conjLeft sizes))
       (Depth.ordinary w (.conjRight kids) (.conjRight sizes))
       (checkedCut (old.weaken F) (.conjLeft pass)) down)
+  case freshLeaf => exact applyFreshLeaf (.conjRight clr) old check resume special
+  case roof => exact applyRoof (.conjRight clr) old check resume special
+  case edge => exact applyEdge (.conjRight clr) old check resume special
+  case trans => exact applyTrans (.conjRight clr) old check resume special
   case clash => exact applyClash (.conjRight clr) old check resume special
   case split => exact applySplit (.conjRight clr) old check resume special
   case unpack => exact applyUnpack clr old check down width

@@ -552,6 +552,10 @@ now closes the last set return.
 takes successor continuations and the ordinary scanner case. It supplies all
 quoted and special branches. Ordinary.scanStep handles four restrictions,
 unpacking, clash, split and cuts given WidthScan.valid on the current subtree.
+[Four further cases](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackEdges.lean)
+handle membership edges, transitivity, common roofs and fresh banks. They
+decode arbitrary numerical arguments and use the physical board and return
+proofs shared with quoted execution.
 WidthScan uses the index (x, x + (x + d)) for address x and width d. Both
 coordinates decrease even when entry into a witness increases d by one.
 The scan checks the formula at a cut, both children, the child of each
