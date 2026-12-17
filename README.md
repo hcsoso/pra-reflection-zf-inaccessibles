@@ -486,6 +486,10 @@ uses the returned overlap at the restored frame. The
 skips the overlap by its tag and selects the first saved denial in the
 restored context. [Quoted replay](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularCases.lean)
 now defers only least witnesses among the quoted instructions.
+The [least-witness transfer](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealLeastTransfer.lean)
+preserves clearance, set checks and drawing records on the same generated
+stack as the original store and ledger. The physical, trace and geometry
+checks on saved proof trees still need to be carried through generation.
 Global replay, the successor handlers and legacy proofs remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
