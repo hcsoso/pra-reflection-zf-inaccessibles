@@ -24,6 +24,14 @@ proves the combined length bound and pads the run only after the stack
 has become empty. [CounterSegment](TimeTravelZF/CounterSegment.lean)
 gives the quantifier-free return assertion and its cut and clash rules.
 
+[CounterTarget](TimeTravelZF/CounterTarget.lean) evaluates the translation
+program inside PRA for a fixed formula with arbitrary parameter terms.
+[CounterMatrix](TimeTravelZF/CounterMatrix.lean) now opens the least
+inductive set and each numeral binder. Each opening uses two instructions.
+The missing deduction starts at the translated universal formula in
+that context. It must return to the pending proof in a specified number
+of steps. This is the hypothesis `AtMatrix` of `reflectMatrix`.
+
 ## Development history
 
 The notes below describe intermediate constructions. Earlier open obligations
