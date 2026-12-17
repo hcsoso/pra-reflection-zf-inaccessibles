@@ -42,9 +42,21 @@ obtains equality of birth ticks from the old archive invariant.
 
 [ZeroStream](TimeTravelZF/ZeroStream.lean) proves that a legal prefix
 of length i suffices for the first i moves of the translated schedule.
-The Lean theorem `stopTransfer` concerns individual streams. The
-primitive recursive implementation and the internal PRA proof of
-this translation remain open.
+The Lean theorem `stopTransfer` concerns individual streams.
+[ZeroSchedule](TimeTravelZF/ZeroSchedule.lean) gives a primitive recursive
+translator on programs. Given the translated budget N+1, a parameter
+and an index i, it replays i+1 source moves at N and reads position i
+from the accumulated output. The theorem `singlePrefix` requires only
+the success of the numerical source history of the requested length.
+It proves success for the corresponding numerical output history in Lean.
+Internalizing this derivation in PRA remains open.
+
+[InaccessibleDecode](TimeTravelZF/InaccessibleDecode.lean) verifies
+canonical codes for batches and histories. [InaccessibleReplay](TimeTravelZF/InaccessibleReplay.lean)
+reduces the primitive recursive legality checker to initialization and
+one move, with a proof that applies even to malformed histories.
+Initialization and descent have verified programs for every fixed n.
+The draw and travel programs and the combined dispatch remain open.
 
 ## ZF reflection under primitive recursive stopping
 

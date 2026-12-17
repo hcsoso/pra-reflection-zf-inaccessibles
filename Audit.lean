@@ -3738,6 +3738,16 @@ open TimeTravelZF
 #print axioms Inaccessible.Zero.agreement
 #print axioms Inaccessible.Zero.prefixOK
 #print axioms Inaccessible.Zero.stopTransfer
+#print axioms Inaccessible.Zero.PR.evalCombine
+#print axioms Inaccessible.Zero.PR.stages
+#print axioms Inaccessible.Zero.PR.evalTranslator
+#print axioms Inaccessible.Zero.PR.singlePrefix
+#print axioms Inaccessible.decode_iff
+#print axioms Inaccessible.legalCode_iff
+#print axioms Inaccessible.result_node
+#print axioms Inaccessible.Machine.Correct.legalOK
+#print axioms Inaccessible.Machine.initOK
+#print axioms Inaccessible.Machine.descendOK
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
