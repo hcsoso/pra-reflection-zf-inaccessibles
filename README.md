@@ -641,8 +641,11 @@ reduces uniform induction to finite lists of seed and update candidates
 and a proof that a successful check implies legality one step ahead.
 The selector tests each candidate in PRA. The output term uses no choice.
 Lean choice recovers a derivation from Nonempty in the membership proof.
-The two state descriptions are quantifier-free. Encoding them as one
-test and producing lists for the actual scanner remain open.
+The joint numerical test now covers both kinds of states. Each accepted
+state proves legality one step ahead. [Actions.advance](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackActions.lean)
+selects the appropriate case after decoding the current witness. The
+remaining task for uniform ZF replay is to supply finite output lists for
+the ordinary scanner and the special return handlers.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
