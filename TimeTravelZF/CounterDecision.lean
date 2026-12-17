@@ -49,43 +49,49 @@ def no (p : Decision P) (h : Proof Δ P.neg) (a b : Term n) :
 
 end Decision
 
-structure Environment (Δ : List (Formula n)) (xs : List (Term n)) (d g : Term n) where
+structure Environment (Δ : List (Formula n)) (xs : List (Term n)) (d g : Term n) (need : Bool := false) where
   scope : Proof Δ (inScope d g)
   values : Numerals.Values Δ g xs
   cover : Clauses.Covers Δ d (xs.length+1) Term.numeral
+  omegaWhen : need = true → Proof Δ (present g (Numerals.omegaAt xs.length)) := by
+    intro e; contradiction
+
+variable {need : Bool}
 
 namespace Environment
 
-def under (h : Environment Δ xs d g) (A : Formula n) : Environment (A :: Δ) xs d g where
+def under (h : Environment Δ xs d g need) (A : Formula n) : Environment (A :: Δ) xs d g need where
   scope := PRA.under _ h.scope
   values j i e := PRA.under _ (h.values j i e)
   cover j e := PRA.under _ (h.cover j e)
+  omegaWhen e := PRA.under _ (h.omegaWhen e)
 
-def add (h : Environment Δ xs d g) (e : Proof Δ (fitsAt d x)) :
-    Environment Δ xs d (TreeScan.push x g) where
+def add (h : Environment Δ xs d g need) (e : Proof Δ (fitsAt d x)) :
+    Environment Δ xs d (TreeScan.push x g) need where
   scope := scopeCons e h.scope
   values := Numerals.addHead _ h.values
   cover := h.cover
+  omegaWhen e := presentTail _ (h.omegaWhen e)
 
 end Environment
 
 /-- A positive arithmetic result closes a denied set formula. A
 negative result closes the set formula itself. Each script has its
 own exact length so that it can be used as the first branch of a cut. -/
-structure Checks (xs : List (Term n)) (P : Formula n) (x : Term n) where
+structure Checks (xs : List (Term n)) (P : Formula n) (x : Term n) (need : Bool := false) where
   decision : Decision P
   yesCode : Term n
   yesCost : Term n
   noCode : Term n
   noCost : Term n
-  positive : ∀ {Δ : List (Formula n)} {d g : Term n}, (b : Term n) → Environment Δ xs d g →
+  positive : ∀ {Δ : List (Formula n)} {d g : Term n}, (b : Term n) → Environment Δ xs d g need →
     Proof Δ P → Proof Δ (present g (negCode x)) → Proof Δ (segment yesCode d g b yesCost)
-  negative : ∀ {Δ : List (Formula n)} {d g : Term n}, (b : Term n) → Environment Δ xs d g →
+  negative : ∀ {Δ : List (Formula n)} {d g : Term n}, (b : Term n) → Environment Δ xs d g need →
     Proof Δ P.neg → Proof Δ (present g x) → Proof Δ (segment noCode d g b noCost)
 
 namespace Checks
 
-def neg (a : Checks xs P x) : Checks xs P.neg (negCode x) where
+def neg (a : Checks xs P x need) : Checks xs P.neg (negCode x) need where
   decision := a.decision.neg
   yesCode := forceCode x a.noCode
   yesCost := .unary .succ a.noCost
@@ -98,8 +104,8 @@ def neg (a : Checks xs P x) : Checks xs P.neg (negCode x) where
     a.positive b env (.impElim (.peirce (B := .falsum))
       (.impIntro (.absurd (.impElim (PRA.under _ h) (.logical (.premise .zero)))))) mem
 
-def conjYes (a : Checks xs P x) (c : Checks xs Q y)
-    (b : Term n) (env : Environment Δ xs d g) (ok : Proof Δ (.conj P Q))
+def conjYes (a : Checks xs P x need) (c : Checks xs Q y need)
+    (b : Term n) (env : Environment Δ xs d g need) (ok : Proof Δ (.conj P Q))
     (mem : Proof Δ (present g (negCode (sourceJoin x y)))) :
     Proof Δ (segment (splitCode x y a.yesCode c.yesCode) d g b
       (.unary .succ (.binary .add a.yesCost c.yesCost))) := by
@@ -108,8 +114,8 @@ def conjYes (a : Checks xs P x) (c : Checks xs Q y)
     (a.positive _ (env.add (negateFit (.conjLeft parts))) (.conjLeft ok) (presentHead _ _))
     (c.positive b (env.add (negateFit (.conjRight parts))) (.conjRight ok) (presentHead _ _))
 
-def conjNo (a : Checks xs P x) (c : Checks xs Q y)
-    (b : Term n) (env : Environment Δ xs d g) (bad : Proof Δ (Formula.conj P Q).neg)
+def conjNo (a : Checks xs P x need) (c : Checks xs Q y need)
+    (b : Term n) (env : Environment Δ xs d g need) (bad : Proof Δ (Formula.conj P Q).neg)
     (mem : Proof Δ (present g (sourceJoin x y))) :
     Proof Δ (segment (Numerals.unpackCode x y (a.decision.choose c.noCode a.noCode)) d g b
       (.unary .succ (a.decision.choose c.noCost a.noCost))) := by
@@ -127,7 +133,7 @@ def conjNo (a : Checks xs P x) (c : Checks xs Q y)
     exact Numerals.moveScript (a.decision.no h _ _).symmEq
       (moveLength (a.decision.no h _ _).symmEq run)
 
-def conj (a : Checks xs P x) (c : Checks xs Q y) : Checks xs (.conj P Q) (sourceJoin x y) where
+def conj (a : Checks xs P x need) (c : Checks xs Q y need) : Checks xs (.conj P Q) (sourceJoin x y) need where
   decision := a.decision.conj c.decision
   yesCode := splitCode x y a.yesCode c.yesCode
   yesCost := .unary .succ (.binary .add a.yesCost c.yesCost)

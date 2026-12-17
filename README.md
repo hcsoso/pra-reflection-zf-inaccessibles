@@ -86,6 +86,13 @@ the original hypotheses. [CounterSuccessorMeaning](TimeTravelZF/CounterSuccessor
 compiles both implications between a term's value formula and the numeral
 predicate at its arithmetic value for terms built from variables, zero
 and successor. Both scripts apply to arbitrary candidate outputs.
+[CounterTermCheck](TimeTravelZF/CounterTermCheck.lean) connects these
+scripts to reflection. For a true comparison the proof constructs both
+witnesses. For a false comparison it opens the two witnesses offered by
+the translated formula. The theorem `reflectSuccessor` permits arbitrary
+Boolean combinations of such comparisons under a universal number
+quantifier. The same comparison proof accepts further term constructors
+once their two evaluation scripts are supplied.
 
 ## Development history
 

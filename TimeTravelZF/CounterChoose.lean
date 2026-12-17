@@ -33,14 +33,11 @@ def chooseCost (p t : Term n) :=
   Term.unary .succ (.unary .succ (.unary .succ
     (.binary .add (.unary .succ (.unary .succ t)) (total p))))
 
-/-- Open the required numeral on the left of a cut. Its existence
-is checked by the earlier induction on the right. -/
-def choose (p : Term n)
-    (t : Task (p :: xs) ρ (.mem 0 (xs.length+1) :: Γ.map Pattern.lift)) :
-    Task xs ρ Γ where
-  program := chooseCode xs.length p t.program
-  cost := chooseCost p t.cost
-  run := fun {Δ} {d g} b env s => by
+def chooseRun (p b : Term n) (env : Rich Δ xs d g) (s : Supply Δ ρ Term.numeral g Γ)
+    (sub : ∀ {g' b' : Term n}, Rich Δ (p :: xs) (.unary .succ d) g' →
+      Supply Δ ρ Term.numeral g' (.mem 0 (xs.length+1) :: Γ.map Pattern.lift) →
+      Proof Δ (segment q (.unary .succ d) g' b' t)) :
+    Proof Δ (segment (chooseCode xs.length p q) d g b (chooseCost p t)) := by
     refine extract env.scope env.omegaHere ?_
     intro sc
     let j := xs.length
@@ -55,8 +52,17 @@ def choose (p : Term n)
     refine openBlock (x := memAt (.numeral j)) (y := num p) more.scope (presentHead _ _) ?_
     have fresh := more.insert (x := memAt (.numeral j)) (y := num p) (p := p)
       (presentHead _ _) (presentTail _ (presentHead _ _))
-    refine t.run _ fresh (.cons (presentHead _ _) ?_)
+    refine sub fresh (.cons (presentHead _ _) ?_)
     exact preserve (((((s.keep _).keep _).keep _).keep _).keep _) _ _
+
+/-- Open the required numeral on the left of a cut. Its existence
+is checked by the earlier induction on the right. -/
+def choose (p : Term n)
+    (t : Task (p :: xs) ρ (.mem 0 (xs.length+1) :: Γ.map Pattern.lift)) :
+    Task xs ρ Γ where
+  program := chooseCode xs.length p t.program
+  cost := chooseCost p t.cost
+  run b env s := chooseRun p b env s (fun fresh hyps => t.run _ fresh hyps)
 
 def bind (p : Term n) (t : Task (p :: xs) ρ (Γ.map Pattern.lift)) : Task xs ρ Γ :=
   choose p (t.weaken (fun _ h => .tail _ h))
