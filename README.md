@@ -415,9 +415,17 @@ to its current endpoint.
 checks consecutive edges and physical equality at the actual endpoint.
 Quantifier-free induction connects each earlier point to that endpoint.
 [Row ascent](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanAscent.lean)
-now returns the checked argument given this trace condition. Establishing
-the condition on all reachable rows, bank issuance, the other axiom cases
-and global replay remain open.
+now returns the checked argument given this trace condition.
+
+[Bank issuance](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealIssueRun.lean)
+uses quantifier-free induction on the number of insertions to prove the
+consecutive edges and the final point's edge to the upper roof.
+[Bank creation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealIssueBank.lean)
+links that roof to the initial bank. [Supply](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanSupply.lean)
+requires this link at the selected occurrence. The link and both forms
+of [row payload](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTracePayload.lean)
+survive shifted copying. Establishing the evidence at all reachable reads,
+the other axiom cases and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
