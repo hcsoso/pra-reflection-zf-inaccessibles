@@ -432,8 +432,12 @@ selected tree, including when its stored frame differs from the caller's.
 The [catalogue dispatcher](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanCatalog.lean)
 uses an aligned context of these checks for both supply and ascent.
 [Transfer to a receiver](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealGeometryReceive.lean)
-is verified at individual nodes. Preservation of the aligned checks through
-all compiler steps, the deferred and legacy cases and global replay remain open.
+is verified at individual nodes. [Recursive copying](TimeTravelZF/TripAgreementProofTreePathGeometryApply.lean)
+uses the original path program and carries the atomic safety and ledger
+checks at each child. [Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealGeometryInvoke.lean)
+combines the copied argument with the restored context given its saved
+evidence. Maintaining this evidence across the archive and all compiler
+steps, the deferred and legacy cases and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
