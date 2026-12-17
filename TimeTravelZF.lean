@@ -339,6 +339,7 @@ import TimeTravelZF.CounterGuardCompile
 import TimeTravelZF.CounterPrefixReflection
 import TimeTravelZF.InaccessibleTicks
 import TimeTravelZF.InaccessibleExamples
+import TimeTravelZF.ZeroStream
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal

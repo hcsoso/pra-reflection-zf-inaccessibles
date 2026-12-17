@@ -3729,6 +3729,15 @@ open TimeTravelZF
 #print axioms Inaccessible.draw_size
 #print axioms Inaccessible.ready
 #print axioms Inaccessible.returnPair
+#print axioms Inaccessible.Zero.Covers.add
+#print axioms Inaccessible.Zero.Covers.paste
+#print axioms Inaccessible.Zero.initialOK
+#print axioms Inaccessible.Zero.Match.draw
+#print axioms Inaccessible.Zero.Match.trip
+#print axioms Inaccessible.Zero.simulation
+#print axioms Inaccessible.Zero.agreement
+#print axioms Inaccessible.Zero.prefixOK
+#print axioms Inaccessible.Zero.stopTransfer
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

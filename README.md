@@ -29,10 +29,22 @@ to prove Lemma 2.1 for every reachable marked pair. The second individual
 can serve as the marker. The restored page contains the full-credit pivot,
 and the proof checks the credit bounds and all parameter matches.
 
-These are Lean theorems about finite boards. The ZF reduction above uses
-the original game. Even at zero boundaries the new game starts empty,
-charges separately for draws and records marks within each draw.
-Connecting the two games and formalizing the new strategy in PRA remain open.
+Even at zero boundaries the new game starts empty and records marks
+within each draw. [ZeroHistory](TimeTravelZF/ZeroHistory.lean) translates
+each legal old history at budget N into a legal new history at N+1.
+An initial draw supplies the two roofs. A refill becomes a descent
+followed by a draw. All other moves take one step each.
+[ZeroCompanion](TimeTravelZF/ZeroCompanion.lean) proves that every
+old companion pair in this simulation has a physical mark. On a trip
+the two individuals must come from the same side because the companion's
+history contains the key. [ZeroTrip](TimeTravelZF/ZeroTrip.lean)
+obtains equality of birth ticks from the old archive invariant.
+
+[ZeroStream](TimeTravelZF/ZeroStream.lean) proves that a legal prefix
+of length i suffices for the first i moves of the translated schedule.
+The Lean theorem `stopTransfer` concerns individual streams. The
+primitive recursive implementation and the internal PRA proof of
+this translation remain open.
 
 ## ZF reflection under primitive recursive stopping
 
