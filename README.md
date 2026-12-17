@@ -442,9 +442,11 @@ now preserve the paired log and tree checks through cuts and calls.
 preserves bank edges, row traces and conditional membership checks.
 The [logical dispatcher](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullLogical.lean)
 carries both components through the logical rules, including witness
-opening and instantiation for both sorts. It requires continuations for
-axioms, special returns and legacy proofs. Closing those obligations
-and proving global replay remain open.
+opening and instantiation for both sorts. The [combined dispatcher](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullGraphCases.lean)
+also handles graph and arithmetic rules and the [six drawing and row cases](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealFullSix.lean).
+It recovers bank edges and row traces from the active state. The four
+deferred leaves (insertFailures, collection, regular, least), legacy proofs,
+and closing the continuations for global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
