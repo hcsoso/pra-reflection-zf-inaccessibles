@@ -4,7 +4,20 @@ The current milestone covers ZF and then ZF with each fixed finite
 number of inaccessible cardinals. The consistency reduction uses
 primitive recursive stopping. Full arithmetic reflection requires
 arithmetic induction on histories and a uniform proof generator.
-Both reductions remain open.
+For ZF, [ZFReduction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackZF.lean)
+now supplies the PRA derivation `prefixes` for arbitrary proof codes and lengths.
+Its `consistency` uses one stopping instance for `Source.sourceMoves`.
+[Targets](TimeTravelZF/Targets.lean) relates this instance to legal histories,
+and [Checker](TimeTravelZF/Checker.lean) identifies the conclusion with
+absence of a checked ZF script deriving contradiction. The Lean proof
+construction uses classical choice to extract proofs from nonempty types.
+The moves themselves are given by a primitive recursive program.
+Reflection and the extension to positive numbers of inaccessibles remain open.
+
+## Development history
+
+The notes below describe intermediate constructions. Earlier open obligations
+for the ZF replay are superseded by the proof above.
 
 When a conjunction is split, its children can become active. The
 [recursive arithmetic check](TimeTravelZF/TripAgreementProofTreeDepthDeep.lean)
@@ -2685,8 +2698,8 @@ possible comparison with initial control 3N+2. The direct replay uses no
 transfer of termination from that game.
 
 The outstanding work includes verifying the numerical implementation
-of the translation in PRA, the compiled strategy and its PRA progress
-derivations, and the bounded counterexample deductions. Full reflection also
+of the arithmetic translation in PRA and the bounded counterexample
+deductions. Full reflection also
 requires the local history-family deductions for all formulas and parameters,
 a numerical U-proof checker and a uniform proof in PRA
 that the generator succeeds. The fixed-instance deductions do not give this
