@@ -465,8 +465,11 @@ live row restores the pointer to its second object. The
 [renewed instruction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularRenew.lean)
 uses the incoming witness, its two membership edges, and the denial
 in the first dependency. The full dispatcher preserves the source
-ticket's liveness for this step. Rebuilding the caller invariant after
-the offer, global replay, least witnesses and legacy proofs remain open.
+ticket's liveness for this step. [Quantifier-free induction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularIteration.lean)
+preserves the proof store and full active checks through the variable
+number of padding moves and the final draws for [both branches](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularBranches.lean).
+Registering the new caller with its two proofs, global replay, least
+witnesses and legacy proofs remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
