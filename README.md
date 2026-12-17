@@ -28,9 +28,18 @@ gives the quantifier-free return assertion and its cut and clash rules.
 program inside PRA for a fixed formula with arbitrary parameter terms.
 [CounterMatrix](TimeTravelZF/CounterMatrix.lean) now opens the least
 inductive set and each numeral binder. Each opening uses two instructions.
-The missing deduction starts at the translated universal formula in
-that context. It must return to the pending proof in a specified number
-of steps. This is the hypothesis `AtMatrix` of `reflectMatrix`.
+How does an arbitrary counterexample become a member of the inductive
+set? Write E(i) for the existence of a member satisfying the numeral
+predicate for i. [CounterInductive](TimeTravelZF/CounterInductive.lean)
+gives a sixteen-step contradiction from E(i), the closure clause and
+the denial of E(i+1). A cut on E(i) leaves only its denial on the
+recursive branch, so that branch keeps the original variable depth.
+[CounterIteration](TimeTravelZF/CounterIteration.lean) proves the
+resulting script correct by quantifier-free induction.
+[CounterInstance](TimeTravelZF/CounterInstance.lean) uses it to
+instantiate the universal formula. The missing deduction `AtInstance`
+must now close the translated matrix against the false arithmetic
+instance in a specified number of steps.
 
 ## Development history
 

@@ -318,6 +318,7 @@ import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealBackPending
 import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealBackZF
 import TimeTravelZF.CounterTuple
 import TimeTravelZF.CounterMatrix
+import TimeTravelZF.CounterInstance
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
