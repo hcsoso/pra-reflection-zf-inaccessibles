@@ -578,6 +578,19 @@ The witness map preserves each packet by position, even for repeated formulas.
 An instance must reconstruct a proof of the body under the extended environment.
 These constructions remain open. Neither premise receives the desired conclusion
 or a continuation.
+
+Why can an instance recover a comparison when substitution merges two slots?
+[The slot check](TimeTravelZF/TripAgreementSlotBind.lean) compares each original
+slot with its own image, both for its value and for its presence in the list.
+Under a binder the two lists acquire the same head. The
+[nested index equation](TimeTravelZF/TripAgreementSlotNested.lean) then
+lets a free occurrence read the same value at any additional binder depth.
+[Inverse comparison](TimeTravelZF/TripAgreementRestoreInduction.lean)
+follows the original formula and its image with separate size allowances.
+[The instance rule](TimeTravelZF/TripAgreementSlotFrames.lean) recovers
+the comparison in the extended environment from the comparison at the
+substituted formula. Rebuilding the full certificate still requires the
+remaining checks on its proof tree.
 DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without
