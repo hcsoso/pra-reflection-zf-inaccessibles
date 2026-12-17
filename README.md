@@ -436,8 +436,12 @@ is verified at individual nodes. [Recursive copying](TimeTravelZF/TripAgreementP
 uses the original path program and carries the atomic safety and ledger
 checks at each child. [Invocation](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealGeometryInvoke.lean)
 combines the copied argument with the restored context given its saved
-evidence. Maintaining this evidence across the archive and all compiler
-steps, the deferred and legacy cases and global replay remain open.
+evidence. [Archive updates](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealGeometryCut.lean)
+now preserve the paired log and tree checks through cuts and calls.
+[Substitution](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealGeometrySlots.lean)
+preserves bank edges, row traces and conditional membership checks.
+Combining these checks throughout the compiler, the deferred and legacy
+cases and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
