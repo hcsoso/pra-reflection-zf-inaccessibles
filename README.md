@@ -597,8 +597,10 @@ preserves the caller pointer and the numerical projection for an arbitrary
 encoded leaf. A denial uses the comparison on its entire formula before
 opening its body. Path.Retain.rebuild traverses the certificate and preserves
 its caller pointer. RebuildRows.Direction transports the renaming equation
-and both environments to each child, in either direction. The path induction
-for validity and the extra certificate checks remain open.
+and both environments to each child, in either direction. Path.Retain.liftValid
+and restoreValid prove ordinary validity for arbitrary encoded trees by
+quantifier-free path induction in PRA. The six additional certificate
+checks and the construction on whole contexts remain open.
 DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without
