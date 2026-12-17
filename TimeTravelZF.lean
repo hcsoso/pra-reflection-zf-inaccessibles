@@ -321,6 +321,7 @@ import TimeTravelZF.CounterMatrix
 import TimeTravelZF.CounterInstance
 import TimeTravelZF.CounterDiagonal
 import TimeTravelZF.CounterConflict
+import TimeTravelZF.CounterDisequality
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal

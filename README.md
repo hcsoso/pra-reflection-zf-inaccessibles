@@ -58,8 +58,15 @@ variable comparisons to direct equality and membership tests.
 To prove uniqueness for a numeral, suppose two distinct sets represent it.
 [CounterConflict](TimeTravelZF/CounterConflict.lean) closes this case
 for zero and reduces it for a successor to the same assertion for its
-predecessor. Iterating these scripts in PRA still requires identifying
-the successor formula codes and proving the recursive length invariant.
+predecessor. [CounterNaturality](TimeTravelZF/CounterNaturality.lean)
+proves substitution commutes with compilation of both code and cost.
+[CounterUniqueness](TimeTravelZF/CounterUniqueness.lean) iterates these
+scripts by quantifier-free induction in PRA. The induction tracks the
+context after each cut and the exact length of the remaining script.
+[CounterDisequality](TimeTravelZF/CounterDisequality.lean) proves
+reflection for the universal closure over the counterexample variable
+of `xᵤ ≠ xᵥ`, where either slot can also be a number parameter. The
+reverse comparison for unequal input values remains open.
 
 ## Development history
 
