@@ -36,7 +36,7 @@ open Annotation (origin counter)
 open Cert (sent)
 variable {arg out tape bound e : Term n}
 
-def split (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def split (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (check : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (A B : F) (u v : Aux.Tree)
     (h : Reach (startAt idx) path ⟨.split A B u v,o,m,Γ⟩)
@@ -64,7 +64,7 @@ def split (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees an
   have P := Physical.State.active (Proof.conjLeft (Proof.conjRight base))
   have S := Seal.State.active (Proof.conjLeft (Proof.conjRight (Proof.conjLeft check)))
   have H := Geometry.State.active (Proof.conjRight check)
-  refine dispatch ret (applyAt check old.data denied (Reframe.join .zero l r) ?_ ?_ ?_ ?_ ?_ ?_) step special
+  refine dispatch clr ret (applyAt check old.data denied (Reframe.join .zero l r) ?_ ?_ ?_ ?_ ?_ ?_) step special
   · exact Inspect.combine
       (Depth.Rebind.preserve (.conjLeft l) (Inspect.select I left))
       (Depth.Rebind.preserve (.conjLeft r) (Inspect.select I right))

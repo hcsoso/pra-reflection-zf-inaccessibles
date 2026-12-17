@@ -37,7 +37,7 @@ open Cert (sent)
 variable {arg out tape bound e : Term n}
 
 
-def logical (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def logical (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (legacy : Proof Δ (.imp (provesAt Replace.scanner x ctx) R))
     (axioms : AxiomCases Δ x ctx w R)
@@ -53,30 +53,34 @@ def logical (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees 
   have bound := Proof.conjRight key
   have st := old.weaken test
   have J := PRA.under test joint
+  have C := PRA.under test clr
+  have H := Proof.conjRight C
   have same := (Library.Encode.context (Δ := test :: Δ) h).symmEq.eqTrans
     ((ctxMap addr).symmEq.eqTrans (.conjLeft st.code))
   cases t
-  case cut A u v => exact .impIntro (quotedCut A u v lt h ok.2 bound addr st J down)
-  case keep H u => exact .impIntro (quotedKeep H u lt h ok.2 bound addr st J down)
-  case unpack A B u => exact .impIntro (unpack st J A B u lt h ok.2 addr bound down)
+  case cut A u v => exact .impIntro (quotedCut C A u v lt h ok.2 bound addr st J down)
+  case keep H u => exact .impIntro (quotedKeep C H u lt h ok.2 bound addr st J down)
+  case unpack A B u => exact .impIntro (unpack C st J A B u lt h ok.2 addr bound down)
   case witness A u =>
     have ret := st.quotedObjectWitness A u lt h ok.2 addr bound
     have valid := ok.2
     simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at valid
     have hit := memberBridge (presentAt same valid.1 (Encode.tag 10 (Encode.ident (form A))))
-    exact .impIntro (down ret (openObject g same st.data J hit))
+    exact .impIntro (down ret (Clear.draw _ _ _ C (Funding.enough st.run.funds.localBound))
+      (openObject g same st.data J hit))
   case witnessN A u =>
     have ret := st.quotedNumberWitness A u lt h ok.2 addr bound
     have valid := ok.2
     simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at valid
     have hit := memberBridge (presentAt same valid.1 (Encode.tag 11 (Encode.ident (form A))))
-    exact .impIntro (down ret (openNumber g same st.data J hit))
-  case clash A => exact .impIntro (clash st J A h ok.2 addr resume special)
-  case split A B u v => exact .impIntro (split st J A B u v h ok addr resume special)
+    exact .impIntro (down ret (Clear.draw _ _ _ C (Funding.enough st.run.funds.localBound))
+      (openNumber g same st.data J hit))
+  case clash A => exact .impIntro (clash H st J A h ok.2 addr resume special)
+  case split A B u v => exact .impIntro (split H st J A B u v h ok addr resume special)
   case instanceAt A b u =>
-    exact .impIntro (quotedObjectInstance A b u h ok addr bound st J resume special)
+    exact .impIntro (quotedObjectInstance H A b u h ok addr bound st J resume special)
   case instanceN A b u =>
-    exact .impIntro (quotedNumberInstance A b u h ok addr st J resume special)
+    exact .impIntro (quotedNumberInstance H A b u h ok addr st J resume special)
   case doubleNeg => exact False.elim (by simp [Library.Site.Valid,Normal] at ok)
   all_goals exact axioms j path lt _ h ok trivial
 

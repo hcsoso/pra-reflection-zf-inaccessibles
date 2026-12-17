@@ -93,7 +93,7 @@ def rowDown {c : Num} (old : Proof Δ (Store.state N p s log stack trees w ctx x
       (Geometry.leaf (by decide) (Geometry.other (by decide) (by decide) (by decide))) (payloadRow path)))
     (LeftPlan.rowDown (c := c) old (.conjLeft activeOk) target hit denied)
 
-def rowCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def rowCases (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (resume : ∀ {F G : Formula n}, Next (G :: F :: Δ) driver gate p i R)
     (special : ∀ {F G : Formula n}, Handler (G :: F :: Δ) driver gate p i R)
@@ -118,7 +118,7 @@ def rowCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees
     have hit := memberBridge (presentAt same ok.2 (Encode.tag 8 (Encode.tag 11 row)))
     have top := memberBridge (presentAt same ok.1.1 (Encode.tag 4 eb))
     have mem₁ := memberBridge (presentAt same ok.1.2 (Encode.tag 1 (Encode.join ex eb)))
-    exact .impIntro (dispatch (active.direct (Row.dispatch _ _ _ _ _ _ _ _ _ (Or.inl rfl))
+    exact .impIntro (dispatch (PRA.under _ clr) (active.direct (Row.dispatch _ _ _ _ _ _ _ _ _ (Or.inl rfl))
       (Row.send22 (.numeral B) (.numeral X) ctx w xs) hit (Row.bankValid _))
       (bankMember st.data hh top mem₁ hit) resume special)
   case rowDown X Y t =>
@@ -135,7 +135,7 @@ def rowCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees
     have hit := memberBridge (presentAt same ok.2 (Encode.tag 8 (Encode.tag 11 body)))
     have top := memberBridge (presentAt same ok.1.1.2 (Encode.tag 5 (Encode.join (Encode.ident (num t)) ex)))
     have mem₁ := memberBridge (presentAt same ok.1.2 (Encode.tag 1 (Encode.join ey ex)))
-    exact .impIntro (dispatch (active.direct (Row.dispatch _ _ _ _ _ _ _ _ _ (Or.inr (Or.inl rfl)))
+    exact .impIntro (dispatch (PRA.under _ clr) (active.direct (Row.dispatch _ _ _ _ _ _ _ _ _ (Or.inr (Or.inl rfl)))
       (Row.send24 (.numeral X) (.numeral Y) (val (num t)) ctx w xs) hit
       (Row.downValid _))
       (rowDown (c := t) st.data hh top mem₁ hit) resume special)

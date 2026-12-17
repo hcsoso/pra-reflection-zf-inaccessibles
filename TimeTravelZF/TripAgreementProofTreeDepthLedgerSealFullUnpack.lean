@@ -45,7 +45,7 @@ def add (old : Proof Δ (active labels tape N p s log stack trees ctx xs cs))
   exact .conjIntro (LeftPlan.add (.conjLeft old) safe arith seen phys sealedOk)
     (Geometry.State.add (.conjRight old) geo)
 
-def unpack (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def unpack (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (check : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (A B : F) (u : Aux.Tree) (lt : idx < 13)
     (h : Reach (startAt idx) path ⟨.unpack A B u,o,m,Γ⟩)
@@ -77,7 +77,8 @@ def unpack (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees a
     (Tree.select (Seal.State.active (.conjLeft (.conjRight (.conjLeft check)))) hit)
   have H := Geometry.split (Proof.conjLeft tree)
     (Geometry.select (Geometry.State.active (.conjRight check)) hit)
-  exact step st (draw (Anchor.index s g) .zero
+  exact step st (Clear.draw _ _ _ clr (Funding.enough old.run.funds.localBound))
+    (draw (Anchor.index s g) .zero
     (add (add check (.conjRight I) (.conjRight D) (.conjRight L) (.conjRight P) (.conjRight S) (.conjRight H))
       (.conjLeft I) (.conjLeft D) (.conjLeft L) (.conjLeft P) (.conjLeft S) (.conjLeft H)) rows)
 

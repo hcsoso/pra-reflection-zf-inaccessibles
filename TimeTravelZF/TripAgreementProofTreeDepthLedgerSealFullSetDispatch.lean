@@ -41,7 +41,7 @@ open SetLog (withSets)
 
 open SetLog (insertionSites collectionSites)
 
-def dispatchInsert (old : Running Δ driver (withSets gate) p j g s
+def dispatchInsert (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver (withSets gate) p j g s
       (Funding.terminal 18 (pair i (pair b c)) ctx) ctx pc w xs log stack trees ann refs ms cs)
     (full : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (sc : Proof Δ (fitsAt (.unary .succ (size (Env.obj w))) c))
@@ -67,6 +67,7 @@ def dispatchInsert (old : Running Δ driver (withSets gate) p j g s
   have calls := insertCallers x y log p old.early old.live pos (Joint.diag J) charge sc
     (SetNumbers.agreement (leftIndependent _ sc)) (SetNumbers.agreement (rightIndependent _ sc))
   refine respond (c := insertProof ((source driver).budget p) s y log w i b c)
+    (Clear.special _ _ _ _ _ _ _ _ _ _ (Clear.special _ _ _ _ _ _ _ _ _ _ clr))
     sites (Store.atInsertion x y c old.data) post denied (Support.Check.Origin.insertKey i b c)
     (insertVerified _ first (Joint.diag J) (.conjLeft calls) (.conjRight calls)) ?_ ?_ run step handler
   · exact Tree.object (Tree.combine (Tree.leaf (by decide) (inactive (j := 1) (by decide)))
@@ -78,7 +79,7 @@ def dispatchInsert (old : Running Δ driver (withSets gate) p j g s
         (Geometry.combine (Geometry.leaf (by decide) (Geometry.other (by decide) (by decide) (by decide)))
           (Geometry.leaf (by decide) (Geometry.other (by decide) (by decide) (by decide))))))
 
-def dispatchCollect (old : Running Δ driver (withSets gate) p j g s
+def dispatchCollect (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver (withSets gate) p j g s
       (Funding.terminal 19 (pair a c) ctx) ctx pc w xs log stack trees ann refs ms cs)
     (full : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (idx : Proof Δ (Inputs.inRange (Env.obj w) a))
@@ -100,6 +101,7 @@ def dispatchCollect (old : Running Δ driver (withSets gate) p j g s
   have call := collectionCaller x log p old.early old.live (Joint.diag J) charge idx sc
     (SetNumbers.agreement (collectionIndependent _ _ sc))
   refine respond (c := collectProof ((source driver).budget p) s x log w a c)
+    (Clear.special _ _ _ _ _ _ _ _ _ _ clr)
     sites (Store.atCollection x a c old.data) post denied (Support.Check.Origin.collectionKey a c)
     (collectVerified _ (Joint.diag J) call) ?_ ?_ run step handler
   · exact Tree.object (Tree.leaf (by decide) (inactive (j := 1) (by decide)))

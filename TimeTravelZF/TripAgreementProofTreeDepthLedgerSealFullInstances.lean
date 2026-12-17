@@ -133,7 +133,7 @@ def numericInstance (A : F) (b : Num)
       (Geometry.number sealBody))
 
 
-def quotedObjectInstance (A : F) (b : Nat) (u : Aux.Tree)
+def quotedObjectInstance (clr : Proof Δ (Clear.archive log)) (A : F) (b : Nat) (u : Aux.Tree)
     (h : Reach (startAt idx) path ⟨.instanceAt A b u,o,m,Γ⟩)
     (ok : Library.Site.Valid ⟨.instanceAt A b u,o,m,Γ⟩)
     (addr : Proof Δ (.eq x (Library.address (idx,path))))
@@ -156,9 +156,9 @@ def quotedObjectInstance (A : F) (b : Nat) (u : Aux.Tree)
   have inside : Proof Δ (inRange (Env.obj w) (val (lit b))) :=
     replaceBound (.refl _) (mapOne .succ (numeralEquation Encode.args b).symmEq)
       (extendBound bound (Raise.numeralLe (b+1) o (of_decide_eq_true fit)))
-  exact dispatch ret (objectInstance A b old.data inside old.live joint prem hit no) step special
+  exact dispatch clr ret (objectInstance A b old.data inside old.live joint prem hit no) step special
 
-def quotedNumberInstance (A : F) (b : Num) (u : Aux.Tree)
+def quotedNumberInstance (clr : Proof Δ (Clear.archive log)) (A : F) (b : Num) (u : Aux.Tree)
     (h : Reach (startAt idx) path ⟨.instanceN A b u,o,m,Γ⟩)
     (ok : Library.Site.Valid ⟨.instanceN A b u,o,m,Γ⟩)
     (addr : Proof Δ (.eq x (Library.address (idx,path))))
@@ -177,7 +177,7 @@ def quotedNumberInstance (A : F) (b : Num) (u : Aux.Tree)
   have prem : Proof (Δ) (.eq (Exit.premise (TreeScan.clashCell y (deniedCtx y ctx))) y) :=
     Inst.suppliedEq (cellContext _ _ _ _ _)
   have hit := memberBridge (presentAt same pos prem.symmEq)
-  exact dispatch ret (numericInstance A b old.data joint prem hit no) step special
+  exact dispatch clr ret (numericInstance A b old.data joint prem hit no) step special
 
 end Seal.Full
 end Ledger

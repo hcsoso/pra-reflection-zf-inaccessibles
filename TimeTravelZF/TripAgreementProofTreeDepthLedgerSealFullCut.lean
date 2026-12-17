@@ -36,7 +36,7 @@ open Annotation (origin counter)
 open Cert (sent)
 variable {arg out tape bound e : Term n}
 
-def cut (old : Running Δ driver gate p i g s (cutCell f ctx l r) ctx pc w xs
+def cut (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver gate p i g s (cutCell f ctx l r) ctx pc w xs
     log stack trees ann refs ms cs)
     (check : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (left : Proof Δ (Depth.ready l (push f ctx) w))
@@ -49,13 +49,15 @@ def cut (old : Running Δ driver gate p i g s (cutCell f ctx l r) ctx pc w xs
   have J := Proof.conjLeft A
   have G := Proof.conjLeft (Joint.guard J)
   have geo := Geometry.State.cut (.conjRight check) (Joint.book J) old.data G g f pc l
-  refine step (old.right left right obj) (.conjIntro (.conjIntro (.conjIntro (Joint.cut J old.data g f pc l)
+  refine step (old.right left right obj)
+    (Clear.cut _ _ _ _ _ _ clr (Funding.enough old.run.funds.localBound))
+    (.conjIntro (.conjIntro (.conjIntro (Joint.cut J old.data g f pc l)
     (.conjIntro (Physical.State.cut (.conjLeft B) old.data G g f pc l)
       (SetLog.cut g pc w xs ann refs (.conjRight B) (Depth.forget left)))) (.conjIntro
         (Seal.State.cut (.conjLeft C) (Joint.book J) old.data G g f pc l) ?_)) geo)
   exact LeftPlan.Pages.append (LeftPlan.Pages.plain (.conjRight C) (Anchor.index s g) (.numeral 2)) _
 
-def quotedCut (A : F) (u v : Aux.Tree) (lt : idx < 13)
+def quotedCut (clr : Proof Δ (Clear.state s log)) (A : F) (u v : Aux.Tree) (lt : idx < 13)
     (h : Reach (startAt idx) path ⟨.cut A u v,o,m,Γ⟩)
     (ok : (Aux.Tree.cut A u v).check o m Γ = true)
     (bound : Proof Δ (Internal.lower (size (Env.obj w)) (.numeral o)))
@@ -70,13 +72,13 @@ def quotedCut (A : F) (u v : Aux.Tree) (lt : idx < 13)
   have shape := Encode.two ea same (Encode.ident (Source.Quote.addr u (A :: Γ)))
     (Encode.ident (Source.Quote.addr v (A.neg :: Γ)))
   have curr := old.change (e.eqTrans shape)
-  exact cut curr check
+  exact cut clr curr check
     (Depth.change (.refl _) (Encode.cons ea same) (.refl _) (atPath lt (h.append (.left .here)) bound))
     (Depth.change (.refl _) (Encode.cons (Encode.tag 8 ea) same) (.refl _)
       (atPath lt (h.append (.right .here)) bound))
     (Depth.reflexive A (of_decide_eq_true ok.1.1).1 bound (cutBindings _ g old.early)) step
 
-def quotedKeep (H : Ctx) (u : Aux.Tree) (lt : idx < 13)
+def quotedKeep (clr : Proof Δ (Clear.state s log)) (H : Ctx) (u : Aux.Tree) (lt : idx < 13)
     (h : Reach (startAt idx) path ⟨.keep H u,o,m,Γ⟩)
     (ok : (Aux.Tree.keep H u).check o m Γ = true)
     (bound : Proof Δ (Internal.lower (size (Env.obj w)) (.numeral o)))
@@ -88,7 +90,7 @@ def quotedKeep (H : Ctx) (u : Aux.Tree) (lt : idx < 13)
   have e := eq.eqTrans (exactAddress h)
   have same := ((ctxMap e).eqTrans (Stock.addressContext _ _ _ _)).symmEq.eqTrans (.conjLeft old.code)
   have shape := Encode.one 1 (Encode.ident (Encode.env H)) same (Encode.ident (Source.Quote.addr u H))
-  exact keep (old.change (e.eqTrans shape)) check (Library.Encode.subset H ok.1 same)
+  exact keep clr (old.change (e.eqTrans shape)) check (Library.Encode.subset H ok.1 same)
     (atPath lt (h.append (.keep .here)) bound) step
 
 end Seal.Full

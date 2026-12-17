@@ -37,7 +37,7 @@ open Cert (sent)
 variable {arg out tape bound e : Term n}
 
 
-def calcCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def calcCases (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (resume : ∀ {F G : Formula n}, Next (G :: F :: Δ) driver gate p i R)
     (special : ∀ {F G : Formula n}, Handler (G :: F :: Δ) driver gate p i R)
@@ -61,7 +61,7 @@ def calcCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack tree
     have shape := Encode.cell 0 (Encode.tag 27 key) same Encode.zero Encode.zero
     have active := st.change (eq.eqTrans shape)
     have hit := memberBridge (presentAt same ok.2 (Encode.tag 8 (Encode.tag 6 key)))
-    exact .impIntro (dispatch (active.direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
+    exact .impIntro (dispatch (PRA.under _ clr) (active.direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
       (Calc.send27 _ _ _ _ _) hit (Calc.plain (by decide)))
       (numericAtom st.data hh (.inl rfl) hit
         (Deep.calculate (a := a) (b := b) (e := cert) st.data ar same ok.1 hit)) resume special)
@@ -73,7 +73,7 @@ def calcCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack tree
       same Encode.zero Encode.zero
     have active := st.change (eq.eqTrans shape)
     have hit := memberBridge (presentAt same ok.2 (Encode.tag 8 (Encode.tag 5 tail)))
-    exact .impIntro (dispatch (active.direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
+    exact .impIntro (dispatch (PRA.under _ clr) (active.direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
       (Calc.send29 _ _ _ _ _ _) hit (Calc.plain (by decide)))
       (rowEq (a := a) (b := b) (e := cert) st.data hh same ok.1.2
         (memberBridge (presentAt same ok.1.1 (Encode.tag 5 (Encode.join (Encode.ident (num a)) ex)))) hit) resume special)
@@ -90,11 +90,11 @@ def calcCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack tree
     have pos := memberBridge (presentAt same ok.2 (Encode.tag 8 (Encode.tag 11 body)))
     let value := Term.binary numberAt w (val (num a))
     refine .impIntro (Env.onList value ?_ ?_)
-    · exact (dispatch ((active.weaken _).direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
+    · exact (dispatch (PRA.under _ (PRA.under _ clr)) ((active.weaken _).direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
         (Calc.sendZero _ _ assumeEq) (PRA.under _ zero) (Calc.plain (by decide)))
       (numericAtom (active.weaken _).data (PRA.under _ hh) (.inl rfl) (PRA.under _ zero)
           (Deep.zero (a := a) (active.weaken _).data (PRA.under _ ar) assumeEq (PRA.under _ zero))) branch trigger)
-    · exact (dispatch ((active.weaken _).direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
+    · exact (dispatch (PRA.under _ (PRA.under _ clr)) ((active.weaken _).direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
         (Calc.sendPred _ _ (branchAssumption _)) (PRA.under _ pos) (Calc.treeValid _))
       (numericWitness (active.weaken _).data (PRA.under _ hh) _ (PRA.under _ pos)
           (Deep.pred (a := a) (active.weaken _).data (PRA.under _ ar) (branchAssumption _) (PRA.under _ pos))) branch trigger)
@@ -107,7 +107,7 @@ def calcCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack tree
     have sum := Encode.tag 3 (Encode.join (Shift.quoted a).symmEq one)
     have body := Encode.tag 6 (Encode.join sum (Shift.quoted b).symmEq)
     have hit := memberBridge (presentAt same ok.2 (Encode.tag 8 (Encode.tag 11 body)))
-    exact .impIntro (dispatch (active.direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
+    exact .impIntro (dispatch (PRA.under _ clr) (active.direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
       (Calc.send31 _ _ _ _ _) hit (Calc.treeValid _))
       (numericWitness st.data hh _ hit (Deep.toGap (a := a) (b := b) st.data ar same ok.1.2 hit)) resume special)
   case readGap a b =>
@@ -116,7 +116,7 @@ def calcCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack tree
     have shape := Encode.cell 0 (Encode.tag 32 key) same Encode.zero Encode.zero
     have active := st.change (eq.eqTrans shape)
     have hit := memberBridge (presentAt same ok.2 (Encode.tag 8 (Encode.tag 7 key)))
-    exact .impIntro (dispatch (active.direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
+    exact .impIntro (dispatch (PRA.under _ clr) (active.direct (Calc.dispatch _ _ _ _ _ _ _ _ _ (by decide))
       (Calc.send32 _ _ _ _ _) hit (Calc.plain (by decide)))
       (numericAtom st.data hh (.inr rfl) hit (Deep.fromGap (a := a) (b := b) st.data ar same ok.1.2 hit)) resume special)
   all_goals exact more j path lt _ h valid leaf

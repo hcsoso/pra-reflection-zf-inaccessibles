@@ -37,7 +37,7 @@ open Cert (sent)
 variable {arg out tape bound e : Term n}
 
 
-def supplyCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def supplyCases (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (resume : ∀ {F G : Formula n}, Next (G :: F :: Δ) driver gate p i R)
     (special : ∀ {F G : Formula n}, Handler (G :: F :: Δ) driver gate p i R)
@@ -64,7 +64,7 @@ def supplyCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack tr
     have hit := memberBridge (presentAt same ok.1.2 (Encode.tag 4 eb))
     have denied := memberBridge (presentAt same ok.2 (Encode.tag 8 (supplyQuote B t)))
     have safe := Atomic.bank (Inspect.lookup st.data (.conjRight safe₀) hit)
-    exact .impIntro (dispatch (active.supply denied safe)
+    exact .impIntro (dispatch (PRA.under _ clr) (active.supply denied safe)
       (supply (b := t) st.data hh hit denied (Geometry.lookupBank st.data geom' hit)) resume special)
   case rowUp X t u =>
     simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at ok
@@ -76,18 +76,18 @@ def supplyCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack tr
       (Encode.tag 5 (Encode.join (Encode.ident (num t)) ex)))
     have denied := memberBridge (presentAt same ok.2 (Encode.tag 8 (supplyQuote X u)))
     have safe := Atomic.row (Inspect.lookup st.data (.conjRight safe₀) hit)
-    exact .impIntro (dispatch (active.rowUp denied (Joint.diag J) (.conjRight safe))
+    exact .impIntro (dispatch (PRA.under _ clr) (active.rowUp denied (Joint.diag J) (.conjRight safe))
       (rowUp (b := t) (c := u) st.data hh hit same ok.1.2 denied
         (Geometry.lookupRow st.data geom' hit)) resume special)
   all_goals exact more j path lt _ h valid leaf
 
-def six (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def six (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (resume : ∀ {F G : Formula n}, Next (G :: F :: Δ) driver gate p i R)
     (special : ∀ {F G : Formula n}, Handler (G :: F :: Δ) driver gate p i R)
     (more : RemainingCases Δ x ctx w R) : Remaining Δ x ctx w R :=
-  drawCases old joint resume special
-    (rowCases old joint resume special (supplyCases old joint resume special more))
+  drawCases clr old joint resume special
+    (rowCases clr old joint resume special (supplyCases clr old joint resume special more))
 
 end Seal.Full
 end Ledger

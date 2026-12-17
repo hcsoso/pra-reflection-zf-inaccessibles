@@ -1,4 +1,4 @@
-import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealGeometryMapped
+import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealClear
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -49,11 +49,13 @@ def completeAt (labels tape N p s log stack trees t r arg out : Term n) :=
 def Next (Δ : List (Formula n)) (driver : Program 4) (gate : Program 1) (p i : Term n) (R : Formula n) :=
   ∀ {labels tape g s x ctx pc w xs log stack trees ann refs ms cs : Term n},
     Running Δ driver gate p (.unary .succ i) g s x ctx pc w xs log stack trees ann refs ms cs →
+    Proof Δ (Clear.state s log) →
     Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs) → Proof Δ R
 
 def Handler (Δ : List (Formula n)) (driver : Program 4) (gate : Program 1) (p i : Term n) (R : Formula n) :=
   ∀ {labels tape g s log stack trees t r arg out : Term n},
     SpecialReturn Δ driver gate p i g s log stack trees t r arg out →
+    Proof Δ (Clear.archive log) →
     Proof Δ (completeAt labels tape ((source driver).budget p) p s log stack trees t r arg out) → Proof Δ R
 
 def initial (N p : Term n) :
@@ -75,12 +77,13 @@ def draw (x k : Term n) (old : Proof Δ (active labels tape N p s log stack tree
   exact .conjIntro (LeftPlan.draw x k (.conjLeft old) rows)
     (Geometry.State.plain (.conjRight old) (Joint.book J) (.conjLeft (Joint.guard J)) _ _ rows)
 
-def keep (old : Running Δ driver gate p i g s (unaryCell 1 h ctx l) ctx pc w xs
+def keep (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver gate p i g s (unaryCell 1 h ctx l) ctx pc w xs
     log stack trees ann refs ms cs)
     (ok : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (sub : Proof Δ (Travel.sub h ctx)) (child : Proof Δ (Depth.ready l h w))
     (step : Next Δ driver gate p i R) : Proof Δ R :=
-  step (old.keep sub child) (draw (Anchor.index s g) .zero (restrict ok sub)
+  step (old.keep sub child) (Clear.draw _ _ _ clr (Funding.enough old.run.funds.localBound))
+    (draw (Anchor.index s g) .zero (restrict ok sub)
     (Store.current (Store.atRestriction old.data sub)))
 
 end Seal.Full

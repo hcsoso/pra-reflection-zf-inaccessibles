@@ -39,7 +39,7 @@ open Support.Check.Origin (leftHole rightHole colHole insertionTape collectionTa
 open TriggerDraw
 open SetLog (withSets)
 
-def respond
+def respond (clr : Proof Δ (Clear.archive log))
     (safe : Proof Δ (Minimum.Build.destinations gate log))
     (rows : Proof Δ (Store.state ((source driver).budget p) p s log stack trees w ctx xs ann refs ms cs))
     (ok : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
@@ -62,7 +62,7 @@ def respond
   have arrival : Arrival Δ driver gate p i g s log stack trees ctx ann refs cs f arg c :=
     ⟨back,sites,past,resumeAfter (PRA.under _ sites) (PRA.under _ past)
       (PRA.under _ rows) (PRA.under _ denied) (liftLanding _ back) (branchAssumption _)⟩
-  exact dispatch arrival (applyAt ok rows denied use (.conjLeft checks) (.conjLeft tail)
+  exact dispatch clr arrival (applyAt ok rows denied use (.conjLeft checks) (.conjLeft tail)
     (.conjRight tail) (.conjRight data) record geo) step handler
 
 end Seal.Full

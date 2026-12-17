@@ -82,7 +82,7 @@ def common (old : Proof Δ (Store.state N p s log stack trees w ctx xs ann refs 
         (Geometry.leaf (by decide) (Geometry.other (by decide) (by decide) (by decide))))))
     (LeftPlan.common old (.conjLeft ok) live g denied)
 
-def drawCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def drawCases (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (resume : ∀ {F G : Formula n}, Next (G :: F :: Δ) driver gate p i R)
     (special : ∀ {F G : Formula n}, Handler (G :: F :: Δ) driver gate p i R)
@@ -108,13 +108,13 @@ def drawCases (old : Running Δ driver gate p i g s x ctx pc w xs log stack tree
     have mark := Encode.tag 9 (Encode.join (Encode.tag 3 Encode.zero)
       (Encode.tag 9 (Encode.join (pathEq A) (pathEq B))))
     have hit := memberBridge (presentAt same ok (Encode.tag 8 (Encode.tag 10 mark)))
-    exact .impIntro (dispatch (active.common hit) (common st.data hh st.live g hit) resume special)
+    exact .impIntro (dispatch (PRA.under _ clr) (active.common hit) (common st.data hh st.live g hit) resume special)
   case bankExists =>
     simp only [Aux.Tree.check,containsAt_iff] at ok
     have shape := Encode.cell 0 (Encode.tag 21 Encode.zero) same Encode.zero Encode.zero
     have active := st.change (eq.eqTrans shape)
     have hit := memberBridge (presentAt same ok (Encode.tag 8 (Encode.tag 10 (Encode.tag 4 Encode.zero))))
-    exact .impIntro (dispatch (active.bank hit) (newBank st.data hh g hit) resume special)
+    exact .impIntro (dispatch (PRA.under _ clr) (active.bank hit) (newBank st.data hh g hit) resume special)
   all_goals exact more j path lt _ h valid leaf
 
 end Seal.Full

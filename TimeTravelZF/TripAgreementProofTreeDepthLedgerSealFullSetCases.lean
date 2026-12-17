@@ -46,7 +46,7 @@ def OtherCases (Δ : List (Formula n)) (x ctx w : Term n) (R : Formula n) :=
     Proof Δ (.imp (.conj (.conj (.eq x (Library.address (j,path)))
       (Internal.lower (size (Env.obj w)) (.numeral z.objs))) (.eq (TreeScan.ctx x) ctx)) R)
 
-def setCases (old : Running Δ driver (withSets gate) p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def setCases (clr : Proof Δ (Clear.archive log)) (old : Running Δ driver (withSets gate) p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (resume : ∀ {F G : Formula n}, Next (G :: F :: Δ) driver (withSets gate) p i R)
     (special : ∀ {F G : Formula n}, Handler (G :: F :: Δ) driver (withSets gate) p i R)
@@ -70,7 +70,7 @@ def setCases (old : Running Δ driver (withSets gate) p i g s x ctx pc w xs log 
     have order := memberBridge (presentAt same ok.1.2 (Encode.tag 2 (Encode.join ei eb)))
     have no := memberBridge (presentAt same ok.2 (Encode.tag 8 (insertKey I B C)))
     have scope := scopeAt (C := C) (o := o+1) (of_decide_eq_true ok.1.1.1) (incBound width)
-    exact .impIntro (dispatchInsert (st.change (eq.eqTrans shape)) (PRA.under _ joint)
+    exact .impIntro (dispatchInsert (PRA.under _ clr) (st.change (eq.eqTrans shape)) (PRA.under _ joint)
       scope roof order no resume special)
   case collection A C =>
     simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at ok
@@ -80,13 +80,13 @@ def setCases (old : Running Δ driver (withSets gate) p i g s x ctx pc w xs log 
     have scope := scopeAt (C := C) (o := o+2) (of_decide_eq_true ok.1.2) (incBound (incBound width))
     have range : Proof (test :: Δ) (Inputs.inRange (Env.obj w) (.numeral A)) :=
       extendBound width (Raise.numeralLe (A+1) o (of_decide_eq_true ok.1.1))
-    exact .impIntro (dispatchCollect (st.change (eq.eqTrans shape)) (PRA.under _ joint)
+    exact .impIntro (dispatchCollect (PRA.under _ clr) (st.change (eq.eqTrans shape)) (PRA.under _ joint)
       range scope no resume special)
   case regular => exact more j path lt _ h valid trivial
   case least => exact more j path lt _ h valid trivial
   all_goals contradiction
 
-def withSetCases (old : Running Δ driver (withSets gate) p i g s x ctx pc w xs log stack trees ann refs ms cs)
+def withSetCases (clr : Proof Δ (Clear.state s log)) (old : Running Δ driver (withSets gate) p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (joint : Proof Δ (active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
     (legacy : Proof Δ (.imp (provesAt Replace.scanner x ctx) R))
     (more : OtherCases Δ x ctx w R)
@@ -95,7 +95,7 @@ def withSetCases (old : Running Δ driver (withSets gate) p i g s x ctx pc w xs 
     (special : ∀ {F G : Formula n}, Handler (G :: F :: Δ) driver (withSets gate) p i R)
     (branch : ∀ {F G H : Formula n}, Next (H :: G :: F :: Δ) driver (withSets gate) p i R)
     (trigger : ∀ {F G H : Formula n}, Handler (H :: G :: F :: Δ) driver (withSets gate) p i R) : Proof Δ R :=
-  catalog old joint legacy (setCases old joint resume special more) down resume special branch trigger
+  catalog clr old joint legacy (setCases (.conjRight clr) old joint resume special more) down resume special branch trigger
 
 end Seal.Full
 end Ledger
