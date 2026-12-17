@@ -481,8 +481,12 @@ combines that call with the selected membership proof. The
 [initial dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularDispatch.lean)
 routes it to the successor handlers. The
 [renewal witness](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularRenewedWitness.lean)
-uses the returned overlap at the restored frame. Renewal dispatch,
-global replay, least witnesses and legacy proofs remain open.
+uses the returned overlap at the restored frame. The
+[renewal dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularResume.lean)
+skips the overlap by its tag and selects the first saved denial in the
+restored context. [Quoted replay](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularCases.lean)
+now defers only least witnesses among the quoted instructions.
+Global replay, the successor handlers and legacy proofs remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
