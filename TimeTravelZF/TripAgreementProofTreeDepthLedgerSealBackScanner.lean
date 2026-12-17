@@ -1,3 +1,4 @@
+import TimeTravelZF.TripAgreementWidthUnary
 import TimeTravelZF.TripAgreementDiagonalCompile
 import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealBackTerminals
 
@@ -72,7 +73,7 @@ def scanStep (ih : Successors Δ driver p i R)
     (old : Running Θ driver replayGate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (clr : Proof Θ (Clear.state s log))
     (check : Proof Θ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
-    (scope : Proof Θ (.imp (enabled cutRule Replace.scanner x ctx) (accepts (size (Env.obj w)) (argument x))))
+    (width : Proof Θ (WidthScan.valid x (size (Env.obj w))))
     (arith : Links.ArithmeticCases Θ x ctx R)
     (rest : Remaining Θ x ctx R) : Proof Θ (.imp (provesAt Replace.scanner x ctx) R) := by
   suffices steps : Replace.BranchProofs Replace.scanner Θ x ctx R from
@@ -94,7 +95,7 @@ def scanStep (ih : Successors Δ driver p i R)
     have kids := Proof.conjRight info
     exact .impIntro (Full.cut (PRA.under F clr) ((old.weaken F).change (.conjLeft info))
       (PRA.under F check) (Depth.ordinary w (.conjLeft kids)) (Depth.ordinary w (.conjRight kids))
-      (checkedCut (old.weaken F) (.impElim (PRA.under F scope) en)) down)
+      (checkedCut (old.weaken F) (.conjLeft (WidthScan.atCut (PRA.under F width) en))) down)
   case clash => exact applyClash (.conjRight clr) old check resume special
   case split => exact applySplit (.conjRight clr) old check resume special
   case unpack => exact applyUnpack clr old check down

@@ -551,7 +551,12 @@ now closes the last set return.
 [The simultaneous step](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackHandlers.lean)
 takes successor continuations and the ordinary scanner case. It supplies all
 quoted and special branches. Ordinary.scanStep handles four restrictions,
-unpacking, clash, split and cuts with a binary PR test on width and formula.
+unpacking, clash, split and cuts given WidthScan.valid on the current subtree.
+WidthScan uses the index (x, x + (x + d)) for address x and width d. Both
+coordinates decrease even when entry into a witness increases d by one.
+The scan checks the formula at a cut, both children, the child of each
+entering unary instruction at its own width, and the object index at an
+instance. It does not certify the separate entrance widths of fixed books.
 DiagonalRead.recover transfers the masked self-comparison to a live board by
 quantifier-free induction on a single formula and its remaining allowance.
 Ordinary.compileSource proves the test for rendered scoped formulas without
