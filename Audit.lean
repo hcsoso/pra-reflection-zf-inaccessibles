@@ -3708,8 +3708,15 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.ScanFrame.refute
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Parameters.child
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Parameters.run
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.readGuard
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.positive
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Reject.openCandidate
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.negative
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.check
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.compile
 #print axioms Arithmetic.PRA.Specialize.proof
 #print axioms ZFReduction.reflectPolynomial
+#print axioms ZFReduction.reflectBounded
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
