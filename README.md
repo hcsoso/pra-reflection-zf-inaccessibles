@@ -477,9 +477,12 @@ registration now recover the denial and store both dependencies.
 The [slot exchange](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularOutgoing.lean)
 checks both values and presence before calling the saved denial.
 The [initial witness](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularInitialWitness.lean)
-combines that call with the selected membership proof. Renewal witness
-assembly, return dispatch, global replay, least witnesses and legacy proofs
-remain open.
+combines that call with the selected membership proof. The
+[initial dispatch](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularDispatch.lean)
+routes it to the successor handlers. The
+[renewal witness](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealRegularRenewedWitness.lean)
+uses the returned overlap at the restored frame. Renewal dispatch,
+global replay, least witnesses and legacy proofs remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
