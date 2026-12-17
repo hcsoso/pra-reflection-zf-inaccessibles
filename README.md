@@ -636,6 +636,14 @@ proof code. Both ordinary and special returns supply legality at the final
 stage. The recursion over lengths runs in Lean. A single PRA derivation
 with the length free remains open.
 
+[Uniform.Selection](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackSelection.lean)
+reduces uniform induction to finite lists of seed and update candidates
+and a proof that a successful check implies legality one step ahead.
+The selector tests each candidate in PRA. The output term uses no choice.
+Lean choice recovers a derivation from Nonempty in the membership proof.
+The two state descriptions are quantifier-free. Encoding them as one
+test and producing lists for the actual scanner remain open.
+
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
 bindings. A repeated address can occur under different binders.
