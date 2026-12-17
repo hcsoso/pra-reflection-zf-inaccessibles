@@ -3537,6 +3537,15 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.applySplit
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.sourceCheck
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.scanStep
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.DiagonalRead.recover
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.DiagonalRead.canonical
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.DiagonalRead.certify
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.DiagonalRead.useWidth
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.DiagonalRead.compile
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.DiagonalRead.openBinder
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ObjectWalk.DiagonalRead.rejectEmpty
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.compileSource
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.Ledger.Seal.Back.Ordinary.checkedCut
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.graph
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyEdge
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Dynamic.Dispatch.applyTrans

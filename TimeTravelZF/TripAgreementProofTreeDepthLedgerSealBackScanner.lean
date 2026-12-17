@@ -1,3 +1,4 @@
+import TimeTravelZF.TripAgreementDiagonalCompile
 import TimeTravelZF.TripAgreementProofTreeDepthLedgerSealBackTerminals
 
 set_option autoImplicit false
@@ -47,6 +48,17 @@ def sourceCheck (old : Running Δ driver gate p i g s x ctx pc w xs log stack tr
     Proof Δ (cutCheck driver p s g w x) :=
   (Track.Batch.renderedPresentation sc eq).check (cutBindings _ g old.early)
 
+open ObjectWalk.DiagonalRead (accepts)
+
+def compileSource (sc : Proof Δ (fitsAt d a)) (eq : Proof Δ (.eq f (rendered a))) :
+    Proof Δ (accepts d f) :=
+  ObjectWalk.DiagonalRead.compile (Track.Batch.renderedPresentation sc eq)
+
+def checkedCut (old : Running Δ driver gate p i g s x ctx pc w xs log stack trees ann refs ms cs)
+    (width : Proof Δ (accepts (size (Env.obj w)) (argument x))) :
+    Proof Δ (cutCheck driver p s g w x) :=
+  ObjectWalk.DiagonalRead.useWidth (cutBindings _ g old.early) width
+
 def pending {q : Program 3} : Replace.Branch q → Prop
   | .cut | .clash | .split | .unpack | .keep .. | .single | .inserted | .freshKeep => False
   | _ => True
@@ -60,7 +72,7 @@ def scanStep (ih : Successors Δ driver p i R)
     (old : Running Θ driver replayGate p i g s x ctx pc w xs log stack trees ann refs ms cs)
     (clr : Proof Θ (Clear.state s log))
     (check : Proof Θ (Full.active labels tape ((source driver).budget p) p s log stack trees ctx xs cs))
-    (scope : Proof Θ (.imp (enabled cutRule Replace.scanner x ctx) (cutCheck driver p s g w x)))
+    (scope : Proof Θ (.imp (enabled cutRule Replace.scanner x ctx) (accepts (size (Env.obj w)) (argument x))))
     (arith : Links.ArithmeticCases Θ x ctx R)
     (rest : Remaining Θ x ctx R) : Proof Θ (.imp (provesAt Replace.scanner x ctx) R) := by
   suffices steps : Replace.BranchProofs Replace.scanner Θ x ctx R from
@@ -82,7 +94,7 @@ def scanStep (ih : Successors Δ driver p i R)
     have kids := Proof.conjRight info
     exact .impIntro (Full.cut (PRA.under F clr) ((old.weaken F).change (.conjLeft info))
       (PRA.under F check) (Depth.ordinary w (.conjLeft kids)) (Depth.ordinary w (.conjRight kids))
-      (.impElim (PRA.under F scope) en) down)
+      (checkedCut (old.weaken F) (.impElim (PRA.under F scope) en)) down)
   case clash => exact applyClash (.conjRight clr) old check resume special
   case split => exact applySplit (.conjRight clr) old check resume special
   case unpack => exact applyUnpack clr old check down

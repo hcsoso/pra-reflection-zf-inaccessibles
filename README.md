@@ -551,8 +551,11 @@ now closes the last set return.
 [The simultaneous step](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackHandlers.lean)
 takes successor continuations and the ordinary scanner case. It supplies all
 quoted and special branches. Ordinary.scanStep handles four restrictions,
-unpacking, clash, split and cuts with an explicit scope check. Ordinary.sourceCheck
-derives this check for rendered scoped formulas. The bare scanner does not
+unpacking, clash, split and cuts with a binary PR test on width and formula.
+DiagonalRead.recover transfers the masked self-comparison to a live board by
+quantifier-free induction on a single formula and its remaining allowance.
+Ordinary.compileSource proves the test for rendered scoped formulas without
+a board. Ordinary.checkedCut uses it at replay. The bare scanner does not
 constrain the scope of an arbitrary cut. The compiler must supply scope evidence
 for reachable occurrences, including generated cuts. Other scanner branches
 and the global replay induction remain open.
