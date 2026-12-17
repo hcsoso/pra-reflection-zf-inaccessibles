@@ -3705,6 +3705,9 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.ofExistence
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.toExistence
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Search.decision
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.ScanFrame.refute
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Parameters.child
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Bounded.Parameters.run
 #print axioms Arithmetic.PRA.Specialize.proof
 #print axioms ZFReduction.reflectPolynomial
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides

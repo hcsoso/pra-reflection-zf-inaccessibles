@@ -162,7 +162,16 @@ candidate free gives both directions by quantifier-free induction.
 substitution through every rule of the PRA calculus, including induction.
 [CounterSearchDecision](TimeTravelZF/CounterSearchDecision.lean) uses
 this to derive a decision for a bounded existential from a decision for
-its body. Connecting both outcomes to the set-theoretic scripts remains open.
+its body.
+
+[CounterBoundChild](TimeTravelZF/CounterBoundChild.lean) applies the
+negative body script directly at the fresh arithmetic variable of the
+induction step. The quantifier-free condition records the parameters,
+the least inductive set, the body at the candidate, the slot bound and
+the failed search. The scan now handles the negative case given the
+candidate's membership in a numeral for the bound. Deriving this
+membership from the translated comparison and handling the positive
+case remain open.
 
 ## Development history
 

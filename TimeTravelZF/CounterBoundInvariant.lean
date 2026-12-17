@@ -26,7 +26,7 @@ open Numerals (moveContext moveScript)
 /-- The side condition records the fixed parameters, the matrix at
 the candidate and the arithmetic evidence that the search failed.
 It is independent of the decreasing index. -/
-structure ScanData (m : Nat) where
+structure ScanFrame (m : Nat) where
   code : Term (m+1)
   cost : Term (m+1)
   side : {n : Nat} → (Fin m → Term n) → Term n → Term n → Term n → Formula n
@@ -39,14 +39,23 @@ structure ScanData (m : Nat) where
     Proof Δ (.eq h g) → Proof Δ (side σ p d g) → Proof Δ (side σ p d h)
   push : ∀ {n} {Δ : List (Formula n)} {σ : Fin m → Term n} {p d g : Term n} (i : Term n),
     Proof Δ (side σ p d g) → Proof Δ (side σ p d (deeper i g))
+
+structure ScanData (m : Nat) extends ScanFrame m where
   child : ∀ {n} {Δ : List (Formula n)} {σ : Fin m → Term n} {p d g i : Term n} (b : Term n),
-    Proof Δ (side σ p d g) → Proof Δ (Internal.lower p (.unary .succ i)) →
+    Proof Δ (toScanFrame.side σ p d g) → Proof Δ (Internal.lower p (.unary .succ i)) →
     Proof Δ (inScope d (TreeScan.push (test i) g)) →
     Proof Δ (present (TreeScan.push (test i) g) (Numerals.num i)) →
-    Proof Δ (segment (call code σ i) d (TreeScan.push (test i) g) b (call cost σ i))
+    Proof Δ (segment (call toScanFrame.code σ i) d (TreeScan.push (test i) g) b (call toScanFrame.cost σ i))
 
-namespace ScanData
-variable (S : ScanData m) {σ : Fin m → Term n} {r : Term n}
+namespace ScanFrame
+variable (S : ScanFrame m) {σ : Fin m → Term n} {r : Term n}
+
+def AtIndex (σ : Fin m → Term n) (i : Term n) :=
+  ∀ {Δ : List (Formula n)} {p d g : Term n} (b : Term n),
+    Proof Δ (S.side σ p d g) → Proof Δ (Internal.lower p (.unary .succ i)) →
+    Proof Δ (inScope d (TreeScan.push (test i) g)) →
+    Proof Δ (present (TreeScan.push (test i) g) (Numerals.num i)) →
+    Proof Δ (segment (call S.code σ i) d (TreeScan.push (test i) g) b (call S.cost σ i))
 
 def conditions (σ : Fin m → Term n) (p d g i : Term n) :=
   Formula.conj (Internal.lower p i) (.conj (S.side σ p d g)
@@ -86,7 +95,7 @@ def firstCase (σ : Fin m → Term n) (p d g b : Term n) : Proof Δ (S.claim σ 
   have sub := baseRun b (S.cover (.conjLeft (.conjRight h))) (.conjLeft ctx) (.conjRight ctx)
   exact .impIntro (moveScript (firstScript S.code σ).symmEq (moveLength (firstTotal S.cost σ).symmEq sub))
 
-def nextCase (ih : Proof Δ (S.claim σ p d g b i)) :
+def nextCase (child : S.AtIndex σ i) (ih : Proof Δ (S.claim σ p d g b i)) :
     Proof Δ (S.claim σ p d g b (.unary .succ i)) := by
   let P := S.conditions σ p d (here p g (.unary .succ i)) (.unary .succ i)
   have h : Proof (P :: Δ) P := .logical (.premise .zero)
@@ -95,11 +104,11 @@ def nextCase (ih : Proof Δ (S.claim σ p d g b i)) :
   have side := Proof.conjLeft (.conjRight h)
   have ctx := Proof.conjRight (.conjRight h)
   have run := growRun (S.cover side) (.conjLeft ctx) (.conjRight ctx)
-    (fun b' => S.child b' side (.conjLeft h)) sub
+    (fun b' => child b' side (.conjLeft h)) sub
   exact .impIntro (moveScript (nextScript S.code σ i).symmEq
     (moveLength (nextTotal S.cost σ i).symmEq run))
 
-end ScanData
+end ScanFrame
 end Bounded
 end Graph
 
