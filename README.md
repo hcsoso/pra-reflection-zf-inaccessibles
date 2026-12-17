@@ -111,7 +111,16 @@ extends an exact graph by adjoining the ordered pair of the next index
 and the new output. Every old entry has an index belonging to the new
 index, so a collision would give a self-membership. Regularity rules
 this out. The proof checks all old transitions and the final transition.
-Iteration of these deductions in PRA remains open.
+[CounterReindex](TimeTravelZF/CounterReindex.lean) transports all eleven
+rules to new slots. Numeral labels are independent of the object slots
+shifted by a binder. [CounterAddition](TimeTravelZF/CounterAddition.lean)
+and [CounterMultiplication](TimeTravelZF/CounterMultiplication.lean) use
+the graph deductions to close the base and step cases for two failures.
+One failure offers a trace with a wrong output. The other offers the
+correct output and denies that an exact trace exists. The multiplication
+step also uses addition at the old product and the left operand. Its
+forward proof needs a witness for that old product. Iteration of these
+deductions in PRA remains open.
 
 ## Development history
 
