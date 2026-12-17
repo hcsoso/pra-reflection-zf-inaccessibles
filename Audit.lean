@@ -3709,6 +3709,12 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.addDown
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.mulUp
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.mulDown
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.Code.addStep
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.Code.mulStep
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.Code.levelEq
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.Scheme.iterateClaim
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.Scheme.refute
+#print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Binary.SumRun.refute
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.checkedWidth
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Depth.cut
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.WidthScan.Projection.project

@@ -119,8 +119,14 @@ the graph deductions to close the base and step cases for two failures.
 One failure offers a trace with a wrong output. The other offers the
 correct output and denies that an exact trace exists. The multiplication
 step also uses addition at the old product and the left operand. Its
-forward proof needs a witness for that old product. Iteration of these
-deductions in PRA remains open.
+forward proof needs a witness for that old product.
+
+[CounterBinaryIteration](TimeTravelZF/CounterBinaryIteration.lean) proves
+a common quantifier-free induction in PRA. Counting back from the final
+index reconstructs the pending cuts at each recursive call.
+[CounterSumRun](TimeTravelZF/CounterSumRun.lean) supplies the programs
+and lengths for both addition deductions at arbitrary numeral inputs.
+Multiplication still needs its nested calls to these programs.
 
 ## Development history
 
