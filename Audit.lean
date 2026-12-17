@@ -3779,6 +3779,13 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.tripTapeEq
 #print axioms Inaccessible.Deduction.Boards.doubleEq
 #print axioms Inaccessible.Deduction.reduceBoards
+#print axioms Inaccessible.Deduction.Target.charge
+#print axioms Inaccessible.Deduction.Target.extend
+#print axioms Inaccessible.Deduction.Target.roofBirth
+#print axioms Inaccessible.Deduction.Target.seedEq
+#print axioms Inaccessible.Deduction.Target.seedLive
+#print axioms Inaccessible.Deduction.Source.seed
+#print axioms Inaccessible.Deduction.startOfSeed
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

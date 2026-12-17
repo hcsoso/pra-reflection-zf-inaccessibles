@@ -82,9 +82,15 @@ simulation to an arbitrary number of source moves by quantifier-free
 induction. [BoundaryAlignment](TimeTravelZF/BoundaryAlignment.lean) handles
 target prefixes ending partway through a translated move.
 [BoundaryReduction](TimeTravelZF/BoundaryReduction.lean) gives conditional
-consistency and Π₁ reflection deductions. Constructing the relation and
-proving the four checks in PRA remain open, as do positive boundary counts
-and the full reflection generator.
+consistency and Π₁ reflection deductions.
+
+[BoundaryInitial](TimeTravelZF/BoundaryInitial.lean) proves the source
+seed equation. [BoundaryPlanProof](TimeTravelZF/BoundaryPlanProof.lean)
+proves that the opening target draw succeeds at budget N+1 and returns
+the state obtained by saving two pages and closing the two roof boards.
+The remaining initial check compares these states under the simulation
+relation. Constructing this relation and proving its preservation in PRA
+remain open, as do positive boundary counts and the full reflection generator.
 
 ## ZF reflection under primitive recursive stopping
 

@@ -344,6 +344,7 @@ import TimeTravelZF.ZeroSchedule
 import TimeTravelZF.InaccessibleDescend
 import TimeTravelZF.InaccessibleInduction
 import TimeTravelZF.BoundaryBoards
+import TimeTravelZF.BoundaryInitial
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
