@@ -408,8 +408,16 @@ gap witnesses.
 include the two physical edges to the common roof, including a default
 lookup at zero. [Row descent](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanDown.lean)
 and bank membership recover numerical witnesses. Bank supply and row
-ascent still need physical order evidence connecting the stored trace
-to its current endpoint. The remaining axiom cases and global replay are open.
+ascent require physical order evidence connecting the stored trace
+to its current endpoint.
+
+[Trace order](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealTraceOrder.lean)
+checks consecutive edges and physical equality at the actual endpoint.
+Quantifier-free induction connects each earlier point to that endpoint.
+[Row ascent](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealPlanAscent.lean)
+now returns the checked argument given this trace condition. Establishing
+the condition on all reachable rows, bank issuance, the other axiom cases
+and global replay remain open.
 
 The [depth check](TimeTravelZF/TripAgreementProofTreeDepthDispatch.lean)
 compares each quoted address with the number of available object
