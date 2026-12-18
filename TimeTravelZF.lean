@@ -505,6 +505,7 @@ import TimeTravelZF.BoundaryTableNestedLinkedRepeat
 import TimeTravelZF.BoundaryTableNestedLinkedHeadRepeat
 import TimeTravelZF.BoundaryTableNestedLinkedTailFull
 import TimeTravelZF.BoundaryTableNestedLinkedBookStep
+import TimeTravelZF.BoundaryTableNestedLinkedBookSeed
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction

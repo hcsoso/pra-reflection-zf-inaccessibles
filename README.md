@@ -2193,6 +2193,15 @@ instruction and bounds the level of its input. For a zero continuation
 the theorem supplies the service queue and records, leaving service
 execution to the next proof.
 
+### How does the mixed controller start?
+
+`Tail.Book.zfInPRA` derives its live state at time zero from the ZF
+refutation checker. The initial program reads the actual seed register
+and routes the selected source command. Equality of the two seed words
+transfers the earlier fuel, environment and grade proofs. The initial
+record book and both context checks are empty. The proof for a nonempty
+tower context still requires its initial witness.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
