@@ -157,6 +157,17 @@ guards by shifting both ends of the mark and the saved index together.
 General challenge replay must still supply these premises, transport
 the formula and denial and establish the required order relations.
 
+`Merge.challengeInPRA` now derives the order and agreement conclusions
+for the same moves and final state as the positive collection challenge.
+The incoming input is below the restored key by the domain link and
+transitivity. A graph at a different position follows the archived
+alignment, the saved parameter link and the copied alignment. The
+witness keeps its level even at a permanent boundary. This uses the
+current marked pair, archive lookup, credit, time and identification
+conditions, the two saved parameter slots, position bounds, the input
+edge and level bounds on the archived domain and incoming witness.
+The compiler must supply these data and move the formula and denial.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
