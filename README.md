@@ -2455,6 +2455,19 @@ than the saved bound. The physical and label checks leave arithmetic
 comparisons unconstrained. The next step is to preserve the arithmetic
 truth check on the nested certificates, including saved contexts.
 
+### Why must a minimum reply name a smaller number?
+
+ArithmeticReturn.receiveInPRA assumes arithmetic checks on the live
+and saved contexts. It preserves those checks during a clash with
+zero continuation. The copy keeps the number environment and the
+numerical witness. Rebuilding for the receiver preserves the closed
+arithmetic expression by the caller agreement. The left child of
+the returned conjunction therefore proves the strict inequality
+for the very number carried by the reply. This places the earlier
+denial at the successor of that number in the saved context.
+The arithmetic checks must still be established at initialization
+and preserved by the other instructions.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
