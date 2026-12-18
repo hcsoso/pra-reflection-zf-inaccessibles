@@ -2251,6 +2251,18 @@ proves both pair results and the legal landing at the selected page
 from a live enabled instruction with that request queued. Constructing
 the request and restoring the live invariant are separate obligations.
 
+### Does the saved page contain the three dots needed later?
+
+Two pairs alone leave the marker page one dot short when the second
+dot is the representative. The actual router now starts instruction
+19 with a triple at the selected object, followed by both pairs and
+the return. With initial width m and clock h, the representative
+is m+2. Page h+4 contains it and its successor. The later marker
+page also contains m+4. Collection.runInPRA proves Support.stored
+for these pages and checks all four prefixes from the live state
+and the instruction alone. The predecessor edge and the returned
+live invariant still require separate proofs.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

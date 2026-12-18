@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedPrepareRun
+import TimeTravelZF.BoundaryTableNestedLinkedCollectRequest
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -140,13 +140,14 @@ open Support.Check.Origin (leftHole rightHole)
 
 namespace Prepare
 
-/-- Only a raw branch with source instruction 18 is lowered here. -/
+/-- The two set instructions share the raw branch. -/
 def instruction (q : Term n) := WidthScan.opcode (snd (fst (snd q)))
 
 def route (g reg q : Term n) :=
   Path.pick (Commute.delta (fst q) (.numeral 4))
     (Path.pick (Commute.delta (instruction q) (.numeral 18))
-      (.ternary program g reg q) q) q
+      (.ternary program g reg q) (Path.pick (Commute.delta (instruction q) (.numeral 19))
+        (.ternary CollectRequest.program g reg q) q)) q
 
 def router : Program 3 := Test.term (route (.var 0) (.var 1) (.var 2))
 
@@ -170,7 +171,8 @@ def inspect (g reg pc x w ctx xs cs log shelf : Term n) :
     let q := Decode.branch pc x w ctx xs cs log shelf
     Proof Δ (.eq (.ternary router g reg q)
       (Path.pick (Commute.delta (WidthScan.opcode x) (.numeral 18))
-        (.ternary program g reg q) q)) := by
+        (.ternary program g reg q) (Path.pick (Commute.delta (WidthScan.opcode x) (.numeral 19))
+          (.ternary CollectRequest.program g reg q) q))) := by
   let q := Decode.branch pc x w ctx xs cs log shelf
   have r : Proof Δ (.eq (snd q)
       (pair (pair pc x) (pair w (pair (pair ctx xs) (pair cs (pair log shelf)))))) :=
@@ -183,13 +185,14 @@ def inspect (g reg pc x w ctx xs cs log shelf : Term n) :
   have tag : Proof Δ (.eq (fst q) (.numeral 4)) := pairFields.left _ _
   exact (compute _ _ _).eqTrans ((Path.yes tag _ _).eqTrans
     (mapThree .ifZero (mapTwo .add (mapTwo .sub op (.refl _)) (mapTwo .sub (.refl _) op))
-      (.refl _) (.refl _)))
+      (.refl _) (mapThree .ifZero (mapTwo .add (mapTwo .sub op (.refl _)) (mapTwo .sub (.refl _) op))
+        (.refl _) (.refl _))))
 
 def pass (g reg pc w xs cs log shelf : Term n)
-    (ne : Proof Δ (WidthScan.atom 18 x).neg) :
+    (ne : Proof Δ (WidthScan.atom 18 x).neg) (nc : Proof Δ (WidthScan.atom 19 x).neg) :
     let q := Decode.branch pc x w ctx xs cs log shelf
     Proof Δ (.eq (.ternary router g reg q) q) :=
-  (inspect _ _ _ _ _ _ _ _ _ _).eqTrans (Path.no ne _ _)
+  (inspect _ _ _ _ _ _ _ _ _ _).eqTrans ((Path.no ne _ _).eqTrans (Path.no nc _ _))
 
 def lower (g reg pc w xs cs log shelf : Term n)
     (en : Proof Δ (TreeScan.enabled (Leaf.rule 18 Leaf.insertKeys) scanner x ctx)) :
@@ -203,6 +206,22 @@ def lower (g reg pc w xs cs log shelf : Term n)
   exact (mapThree router (.refl _) (.refl _) r).eqTrans
     ((inspect _ _ _ _ _ _ _ _ _ _).eqTrans ((Path.yes tag _ _).eqTrans
       (mapThree program (.refl _) (.refl _) r.symmEq)))
+
+def lowerCollect (g reg pc w xs cs log shelf : Term n)
+    (en : Proof Δ (TreeScan.enabled Replace.rule scanner x ctx)) :
+    Proof Δ (.eq (.ternary router g reg (Schedule.choose pc x w ctx xs cs log shelf))
+      (CollectRequest.assemble g reg pc x w ctx cs log shelf)) := by
+  have cell := Proof.conjLeft (Leaf.elim (j := 19) (keys := [Lowering.fixed 8 TriggerKeys.collectKey]) en)
+  have key := mapOne .leftCode (mapOne .rightCode (mapOne .leftCode (mapOne .pred cell)))
+  have tag : Proof Δ (WidthScan.atom 19 x) :=
+    (mapOne .leftCode (mapOne .pred key)).eqTrans (WidthScan.tag _ _ _ _ _ _)
+  have ne : Proof Δ (WidthScan.atom 18 x).neg :=
+    .impIntro (.impElim (Anchor.distinct 19 18 (by decide)) ((PRA.under _ tag).symmEq.eqTrans assumeEq))
+  have r := CollectRequest.raw pc w xs cs log shelf en
+  exact (mapThree router (.refl _) (.refl _) r).eqTrans
+    ((inspect _ _ _ _ _ _ _ _ _ _).eqTrans ((Path.no ne _ _).eqTrans ((Path.yes tag _ _).eqTrans
+      ((mapThree CollectRequest.program (.refl _) (.refl _) r.symmEq).eqTrans
+        (CollectRequest.equation _ _ _ _ _ _ _ _ en)))))
 
 end Prepare
 
