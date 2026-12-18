@@ -2588,6 +2588,17 @@ minimality, satisfy Synthesis.inputs three machine steps after the
 original call. This statement checks the logical inputs. The controller
 still has to select the corresponding request.
 
+### Executing the renewed call
+
+Service.Regular.Refill.dispatchInPRA computes the next request from
+the saved register and the queued call. Service.Regular.Refill.fireInPRA
+executes it. The incoming call sets the grade to one and the refill and
+pair draw preserve it. This supplies the grade check without assuming a
+new source deduction. The fourth step returns the ordinary or service
+outcome, including the restored depth invariant and the conditional
+minimum bound. This handles renewal from a pending regularity call.
+The first offer from a source axiom needs its own initialization.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
