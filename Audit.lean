@@ -3924,6 +3924,10 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.Merge.viaParameter
 #print axioms Inaccessible.Deduction.Permanent.Merge.viaLower
 #print axioms Inaccessible.Deduction.Permanent.Merge.secondInPRA
+#print axioms Inaccessible.Deduction.Permanent.Merge.leftOrdinary
+#print axioms Inaccessible.Deduction.Permanent.Merge.rightOrdinary
+#print axioms Inaccessible.Deduction.Permanent.Merge.fullCopy
+#print axioms Inaccessible.Deduction.Permanent.Merge.receiveInPRA
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

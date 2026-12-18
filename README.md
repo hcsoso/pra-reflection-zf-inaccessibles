@@ -137,6 +137,12 @@ left witness lies below the copied roof. The lower input agrees with its
 copy by the lower link and the graph by its saved slot, at any height.
 This local statement still needs the first return to supply its premises.
 
+`Merge.receiveInPRA` reads the copied roof at that same destination.
+It keeps the level, flag and timestamp, reduces full credit to the
+predecessor of the budget and translates the saved slot. The bridge
+connects the left witness to this roof without identifying the witness
+with its right copy.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
