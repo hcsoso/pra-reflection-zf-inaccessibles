@@ -1578,6 +1578,21 @@ at its shifted handle or a number at its original value. The denial case
 requires enough credit for its referenced source formula. Extending this
 to all descendants still requires a recursive program and a credit bound.
 
+### Does the root formula pay for all nested denials?
+
+Yes. Right.copyTreeInPRA takes one bound on the rank of the root.
+A conjunction bounds the ranks of both children. Either binder preserves
+the body rank. At a denial, compatibility equates the receiver body rank
+with the saved source rank. The outer negation supplies the successor
+needed for the source charge. No list of individual leaf bounds is needed.
+
+Right.run is a primitive recursive program on certificate codes. It
+selects the live children, reads their transformed payloads and rebuilds
+the parent. The proof uses quantifier-free induction on a bounded table
+of results for smaller codes. It establishes the nested certificate
+predicate for the output on the merged board. The compiler still has
+to furnish the initial certificate and root bound at each call.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
