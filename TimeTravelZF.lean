@@ -437,6 +437,7 @@ import TimeTravelZF.BoundaryTableChildProof
 import TimeTravelZF.BoundaryTableStableProof
 import TimeTravelZF.BoundaryTablePowerProof
 import TimeTravelZF.BoundaryTableTowerLaw
+import TimeTravelZF.BoundaryTableLocatedLaw
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction

@@ -1279,6 +1279,16 @@ objects, depth bound and permanent slot. It still assumes that the
 compiler reaches this frame with checked rows, placement, funds,
 credit and the specified queue event.
 
+### Computing the program counter
+
+`Fixed.placed` proves placement for every reachable book site in the
+source table for k+1 boundaries. Unary nodes preserve the counter.
+A cut consumes its own row and the right branch also skips the left
+subtable. Starting at the right child of the refutation cut gives
+`Fixed.locatedInPRA`, which derives placement at the power call
+without a supplied counter or placement hypothesis. This is a table
+identity. Execution must still produce the required state there.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
