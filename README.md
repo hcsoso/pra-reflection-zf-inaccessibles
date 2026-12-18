@@ -1961,6 +1961,23 @@ ticket. These laws cover the stored contexts. The active proof trees,
 the production of the entry queue and the exit handler remain separate
 obligations.
 
+### What proof trees can the caller use after insertion?
+
+The two copied records now give active denial trees. The proof checks
+the transported object coordinates against themselves, using the
+preserved mask to read the width test. The right branch changes the
+outer membership test to the order test using the scoped retagging
+lemma. Both width tests follow from the original one-argument scope.
+
+The return reduces the available credit by one. The controller needs
+one more unit in reserve for the next use of a denial. In
+`Controller.Labels.Active.runInPRA` the premise that the budget
+exceeds the parent insertion key's requirement by at least one
+supplies both bounds. The theorem includes the four commands, the
+checked archive, and both trees at the final log. The entry still
+requires a queued request and its physical and source premises.
+Integration with the surrounding derivation remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
