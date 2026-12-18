@@ -168,6 +168,21 @@ conditions, the two saved parameter slots, position bounds, the input
 edge and level bounds on the archived domain and incoming witness.
 The compiler must supply these data and move the formula and denial.
 
+`Merge.Reserve` packages the third and fourth roofs, their shared
+credit, timestamps, archive entry, companion mark and current domain
+and graph positions into a quantifier-free invariant. The initial batch
+establishes it. A paid roof batch of each fixed positive length preserves
+it. Travel restores a pair from the left or carries the current pair on
+the right. The copied credit is the minimum of its old value and the
+trip cap, including when the old value is smaller. A key with credit
+at least H+1 preserves a lower bound H if the previous bound covers H.
+
+`consumeInPRA` derives the challenge checks from this invariant, a
+positive lower bound, the initial domain and parameter conditions,
+a successful replay state and the incoming input and witness data.
+Global replay must still schedule the moves, establish the credit bounds
+and transport the formula value and denial.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
