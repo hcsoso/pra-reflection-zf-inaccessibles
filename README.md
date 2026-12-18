@@ -2409,6 +2409,19 @@ slots unchanged. These facts supply the scope premise at every node.
 The receiver can use a different formula and environment, so the
 next step must transfer both checks to that representation.
 
+### Can the saved caller use the copied proof?
+
+Returning.receiveInPRA transfers both checks along the path that
+rebuilds the certificate in the caller's environment. The physical
+diagram transports equalities and membership edges. Coherence of
+the labels transports the evidence recorded at the same points.
+
+Returning.attachInPRA applies the two inductions to a clash with a
+nonzero continuation. The negative entry supplies the scope and
+credit for the positive entry. The proof recovers the caller's
+instruction, prepends the returned proof to the saved context and
+checks every input. The scheduler still has to select that instruction.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
