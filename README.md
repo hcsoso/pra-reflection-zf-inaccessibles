@@ -2229,6 +2229,18 @@ Book.progressInPRA uses the checked source and the actual selected
 occurrence to exclude zero. From a live state and enabled insertion
 it proves all four successive prefix checks and the returned live state.
 
+### What can the Collection instruction recover before drawing?
+
+Its object binder opens to a denial. Every service with an object
+binder opens to a conjunction, and the minimum service binds a number.
+Collection.checkInPRA therefore rules out a zero caller and recovers
+the argument index and the two extra slots of the matrix.
+
+Collection.startInPRA reads the link at this same denial. After the
+credit decrement, the cap still covers the target, one extra unit over
+the inner denial's required credit, and the charge of the original
+matrix via the swap of its first two slots. The moves remain to be proved.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
