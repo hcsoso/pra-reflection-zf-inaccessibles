@@ -1978,6 +1978,24 @@ checked archive, and both trees at the final log. The entry still
 requires a queued request and its physical and source premises.
 Integration with the surrounding derivation remains open.
 
+### Where do the two order facts come from?
+
+The lower endpoint must be the selected argument. The upper endpoint
+must be a roof above it. Insertion alone would give only the first
+edge. With these premises the new point lies between the two endpoints.
+Both edges survive the two roof births, both pairs and the return.
+All three points are then read through the same copy map.
+
+For a frame with empty numerical bindings, both transported denial
+trees can be rebuilt at the same extended frame. The returned point
+agrees with itself by the saved coordinate check on the first record.
+`Controller.Labels.Active.Edges.executeInPRA` combines the two order
+atoms and the two denials, binds the new point and produces a proof
+of the parent insertion key. It verifies both the nested proof and the
+physical checker on the very same tree. The entry and endpoint
+premises still have to follow from the source branch. Resuming the
+caller with the computed proof remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
