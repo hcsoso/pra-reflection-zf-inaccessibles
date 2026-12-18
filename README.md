@@ -752,6 +752,21 @@ Dispatch uses this same match and recovers the child's earlier context.
 An arbitrary request still requires a matching physical row. Preserving
 coverage through the other proof rules and validating positive data remain open.
 
+### Reading the entire saved call from a request
+
+Three primitive recursive checks use one list of physical indices for the
+payload, annotation and reference arrays. At each negative formula they
+check the same parent number, formula and saved row. From this coverage
+condition, a request for any negative member retrieves its row and all
+nine other fields without a separate slot premise. The return theorem
+still requires the return command and sufficient grade.
+
+Coverage holds at the initial positive tower call. It survives extension
+of the physical list and restriction to a subcontext. Insertion at a
+funded cut requires coverage of the tail at the new parent number.
+Constructing such tails from active calls and restoring the child's own
+coverage recursively remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
