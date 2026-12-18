@@ -1166,6 +1166,20 @@ arrays, and eight command equations. Generating these commands at
 the appropriate compiled sites and continuing the service remain
 separate obligations.
 
+### The compiled site
+
+`Direct.entryEq` proves the cell equation for the lowered
+`withHigher` deduction. Its five remaining subtrees are the actual
+instance, split, witness and two clash sites (the witness is the left
+child of the inner cut). The order assumption comes from membership
+in the source context. Reachability from the compiled starting site
+gives the two index bounds through the witness path.
+
+`Direct.siteInPRA` uses these facts for the actual source table and
+the encoded entry cell. It still takes the placement and funds at
+that entry, the logical and physical arrays, the environment and
+grade bounds, and the eight command equations as hypotheses.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
