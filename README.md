@@ -2856,6 +2856,19 @@ on the recorded board. The seal check retains the images of the recorded
 points. The saved proof has a strictly smaller cutoff. Transport to a
 common board and preservation of these hypotheses during replay remain open.
 
+### Can the next saved page carry a new insertion record?
+
+`Ticket.blankInPRA` retains all earlier records when appending a page
+with a blank record. `Ticket.issueRightInPRA` handles a checked right
+return on the board being saved. It extracts the positive subtree,
+uses the edge and insertion label to identify its frame, and writes
+the proof into the new slot. The resulting tape has the size of the
+new archive and the ticket is readable at the old tape length.
+The induction in `Seal.ParamKeep` preserves the earlier seal checks
+while the archive grows. These results assume the input records and
+tree checks. Applying them at the precise controller steps, including
+transport across the intervening draws, remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
