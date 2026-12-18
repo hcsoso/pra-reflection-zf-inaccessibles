@@ -1365,6 +1365,17 @@ commands from the entry assumptions. It checks the saved and live
 budgets, the grade and the table location at the leaf. The subsequent
 insertion and return still require their own argument.
 
+### Why must insertion and both roofs share a draw?
+
+The first roof must mark the inserted point, and the second roof must
+mark the first roof. Starting a new draw resets the continuation flag.
+The three births therefore use flags 0, 1, 1. Insertion.marksInPRA checks
+both marks and optionsInPRA verifies both immediate returns when the
+budget is positive. Fixed.leafInPRA derives permission from the actual
+service request and proves that the draw extends the legal history,
+spends one unit and preserves the caller's link. The last draw here is
+a physical history extension. Its scheduling remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
