@@ -654,6 +654,20 @@ for the initial reserve directly from the contradiction check. This uses
 the extra outer cut in the actual compiled program. The propagation of
 these records through the logical environment and subsequent calls is open.
 
+### Ordinary call annotations
+
+`OrdinaryCall.launchInPRA` appends the initial reference and verifies
+the saved record, physical payload, source, frame and object rows.
+It works for arbitrary supplied dependency data. Their recursive
+correctness is a separate obligation. `issuePair` covers later fresh
+pairs under diagonal equality and a bound on the captured objects.
+The proof keeps the order and multiplicity of the object slots.
+
+The resulting assertion specializes to `Track.holds` on the ZF table.
+It survives log extension, projected draws and projected copies under
+the proved grade bound. These last two operations are on the abstract
+travel state. Physical replay and the recursive context check remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
