@@ -1914,6 +1914,18 @@ scope check, collection hole, charge bound and page demand at one.
 `Safe.deliverInPRA` proves this disjunction alongside the minimum
 and regular alternatives, retaining the selected record throughout.
 
+### How are both insertion records admitted?
+
+For the mixed stream, `Safe.insertionInPRA` checks the insertion,
+two pair commands and return. Given the command and input checks,
+scope, prices and synchronized labels, both new records pass the
+funded gate. The proof obtains each grade bound from the corresponding
+origin check and reads the credit of the actual new roof. It preserves
+the filtered checks for earlier records and recovers the copied pair
+and synchronized labels at the fourth step. The mixed stream has its
+own register recursion. The scheduled controller still needs a proof
+linking its commands to this construction.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
