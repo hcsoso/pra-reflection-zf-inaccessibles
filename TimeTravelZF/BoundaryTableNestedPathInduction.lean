@@ -32,7 +32,7 @@ def prove (ih : Proof Δ (below (test k) H (context N p s log key r) (addr H d i
     (e : Proof Δ (.eq (request branch i r) (pack t v f x c h m y g))) :
     Proof Δ (query (test k) H (context N p s log key r) d i) := by
   let A := allowed H d i c
-  let B := matchAt s y v g f
+  let B := eitherAt s y v g f
   let C := Parametric.valid (physicalTest k) N p s log y g x c
   have F : Frame k (C :: B :: A :: Δ) H r d i N p s log key t v f x c h m y g :=
     ⟨PRA.under C (PRA.under B (PRA.under A ih)),PRA.under C (PRA.under B (PRA.under A e)),
@@ -48,7 +48,7 @@ def inductionStep (k : Nat) : Step (test k) := by
 
 /-- The induction is on numerical path addresses in PRA. No external
 well-formedness hypothesis on the proof code is needed. -/
-def rebuildValid (dir : Proof Δ (matchAt s y v g f))
+def rebuildEither (dir : Proof Δ (eitherAt s y v g f))
     (old : Proof Δ (Parametric.valid (physicalTest k) N p s log y g x c)) :
     Proof Δ (Parametric.valid (physicalTest k) N p s log v f x (rebuild t v f x c h y g)) := by
   let r := pack t v f x c h .zero y g
@@ -56,6 +56,16 @@ def rebuildValid (dir : Proof Δ (matchAt s y v g f))
     (atRoot branch r)
   exact .impElim (.impElim (.impElim law (root c)) dir) old
 
+
+def rebuildValid (dir : Proof Δ (matchAt s y v g f))
+    (old : Proof Δ (Parametric.valid (physicalTest k) N p s log y g x c)) :
+    Proof Δ (Parametric.valid (physicalTest k) N p s log v f x (rebuild t v f x c h y g)) :=
+  rebuildEither (viaBoard dir) old
+
+def reframe (eq : Proof Δ (Context.equalEnv v y))
+    (old : Proof Δ (Parametric.valid (physicalTest k) N p s log y f x c)) :
+    Proof Δ (Parametric.valid (physicalTest k) N p s log v f x (rebuild t v f x c h y f)) :=
+  rebuildEither (viaEnv (.refl _) eq) old
 
 end PhysicalReturn
 end Retain

@@ -37,7 +37,7 @@ structure Frame (k : Nat) (Δ : List (Formula n))
 def readAt (H d i r j : Term n) := lookup branch assemble j (addr H d i) r
 
 def input (k : Nat) (N p s log _t v f x c _h y g : Term n) :=
-  Formula.conj (matchAt s y v g f) (Parametric.valid (physicalTest k) N p s log y g x c)
+  Formula.conj (eitherAt s y v g f) (Parametric.valid (physicalTest k) N p s log y g x c)
 
 def smallerChildren (old : Proof Δ (Parametric.valid (physicalTest k) N p s log y g x c)) :
     Proof Δ (.conj (Internal.lower c (.unary .succ (lhs c)))
@@ -59,7 +59,7 @@ def Frame.recode (ef : Proof Δ (.eq f a)) (eg : Proof Δ (.eq g b)) :
 def Frame.child {v₁ f₁ x₁ c₁ h₁ m₁ y₁ g₁ : Term n}
     (lt : Proof Δ (Internal.lower c (.unary .succ c₁))) (bit : Proof Δ (Internal.lower .one j))
     (e : Proof Δ (.eq (request branch (push j i) r) (pack t v₁ f₁ x₁ c₁ h₁ m₁ y₁ g₁)))
-    (dir : Proof Δ (matchAt s y₁ v₁ g₁ f₁))
+    (dir : Proof Δ (eitherAt s y₁ v₁ g₁ f₁))
     (old : Proof Δ (Parametric.valid (physicalTest k) N p s log y₁ g₁ x₁ c₁)) :
     Proof Δ (Parametric.valid (physicalTest k) N p s log v₁ f₁ x₁ (readAt H d i r j)) := by
   have law := extract (childQuery F.ih F.fits lt bit) e

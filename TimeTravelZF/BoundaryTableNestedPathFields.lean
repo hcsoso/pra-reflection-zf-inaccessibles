@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedPathFrame
+import TimeTravelZF.BoundaryTableNestedPathAlign
 
 set_option autoImplicit false
 namespace TimeTravelZF.Aux.Replay.Numeric.Internal
@@ -59,13 +59,33 @@ def replaceHead (eq : Proof Δ (.eq x w))
   exact Parametric.changeCert e
     (Parametric.relabel (.refl _) (.refl _) eq.symmEq (restoreTreeAt old))
 
+open TimeTravelZF.Inaccessible.Deduction.Permanent
+open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy
+
+def sameRow {table bound : Term n} (eq : Proof Δ (Context.equalEnv v y))
+    (old : Proof Δ (Inputs.row (physicalTest k)
+      (Nested.config N table p b s log bound y (Env.obj y)) f x z)) :
+    Proof Δ (Inputs.row (physicalTest k) (Nested.config N table p b s log bound v (Env.obj v)) f x z) := by
+  have src := Nested.take old
+  exact Nested.give (.conjIntro (ByTable.give (.impIntro
+    (ByTable.callerEnv (PRA.under _ eq)
+      (.impElim (PRA.under _ (ByTable.take (.conjLeft src))) assumeEq)))) (.conjRight src))
+
 def terminalTree (old : Proof Δ (input k N p s log t v f x c h y g))
     (stop : Proof Δ (Cert.terminalTag f)) :
     Proof Δ (Parametric.valid (physicalTest k) N p s log v f x
       (node (header f x v (pointer c)) .zero .zero)) := by
   have rel := Proof.conjLeft old
-  have data := TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Restore.row (Proof.conjLeft rel) (Proof.conjRight rel)
-    (Parametric.active (unpackTree (Proof.conjRight old)))
+  have data : Proof Δ (Inputs.row (physicalTest k)
+      (Nested.config N (fst p) (fst (snd p)) (snd (snd p)) s (fst log) (snd log) v (Env.obj v))
+      f x (pointer c)) := by
+    refine casesOf (P := matchAt s y v g f) (Q := sameAt y v g f) rel ?_ ?_
+    · have h : Proof (matchAt s y v g f :: Δ) (matchAt s y v g f) := .logical (.premise .zero)
+      exact TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Restore.row (.conjLeft h) (.conjRight h)
+        (Parametric.active (unpackTree (PRA.under _ (.conjRight old))))
+    · have h : Proof (sameAt y v g f :: Δ) (sameAt y v g f) := .logical (.premise .zero)
+      exact sameRow (.conjRight h) (Parametric.active (unpackTree
+        (Parametric.relabel (.refl _) (.conjLeft h) (.refl _) (PRA.under _ (.conjRight old)))))
   exact restoreTreeAt (Parametric.make (.conjIntro data
     (.conjIntro (.impIntro (.absurd (.impElim (PRA.under _ (Proof.conjLeft stop)) assumeEq)))
       (.conjIntro (.impIntro (.absurd (.impElim (PRA.under _ (Proof.conjLeft (Proof.conjRight stop))) assumeEq)))

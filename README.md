@@ -1807,6 +1807,23 @@ through the parent. Thin.unaryStep supplies the common draw and
 archive update for this instruction and weakening. Thin.insertedInPRA
 also handles removal of the inserted second assumption.
 
+### Joining two selected proofs at a terminal split
+
+Two stored proofs can agree with the current environment on both lists
+of bindings while carrying different frame codes. The numerical path
+induction now admits a second case for identical formulas with equal
+binding lists. Entering either binder preserves that equality. At a
+denial the caller is transported along the two list equalities and the
+registration data are retained. This gives Join.align without an extra
+board hypothesis. The original physical return case still checks board
+closure and occurrence agreement.
+
+Join.splitStepInPRA builds a pair from the two selected proofs at the
+current frame, then executes the same return as an ordinary clash.
+The denial is read in the extended context. A zero continuation leaves
+the original branch available for service, as checked by Join.service.
+The service transition itself remains separate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

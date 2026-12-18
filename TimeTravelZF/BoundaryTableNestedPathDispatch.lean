@@ -39,11 +39,11 @@ def specialize (ef : Proof Δ (.eq f a)) (eg : Proof Δ (.eq g b))
       Proof Δ (Parametric.valid (physicalTest k) N p s log v a x (output H d i r))) :
     Proof Δ (Parametric.valid (physicalTest k) N p s log v f x (output H d i r)) :=
   Parametric.relabel (.refl _) ef.symmEq (.refl _) (step (F.recode ef eg)
-    (.conjIntro (.conjIntro (.conjLeft (.conjLeft old)) (recode ef eg (.conjRight (.conjLeft old))))
+    (.conjIntro (eitherRecode ef eg (.conjLeft old))
       (Parametric.relabel (.refl _) eg (.refl _) (.conjRight old))))
 
 def dispatch : Proof Δ (Parametric.valid (physicalTest k) N p s log v f x (output H d i r)) := by
-  have tag := tagEq (Proof.conjRight (Proof.conjLeft old))
+  have tag := eitherTag (Proof.conjLeft old)
   let A := Formula.eq (hd f) (.numeral 9)
   let B := Formula.eq (hd f) (.numeral 10)
   let C := Formula.eq (hd f) (.numeral 11)

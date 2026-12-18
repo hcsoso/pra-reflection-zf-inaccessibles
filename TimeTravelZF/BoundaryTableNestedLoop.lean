@@ -111,9 +111,8 @@ open Saved.Dependencies.Scope.Coverage.Directory.Stage.Mobile.RoofStep.Higher.Di
 
 namespace Schedule
 
-def atLeft (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
-    (p i table x log ctx cs shelf : Term n) :=
-  let f := TreeScan.argument x
+def arrivalAt (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
+    (p i table f log ctx cs shelf : Term n) :=
   let z := selectedKey ctx cs f
   let N := (header (SourceBudget.input k p)).budget
   state k init rest decide scanner p (.unary .succ i) table (.unary .succ (counter (note z)))
@@ -121,6 +120,35 @@ def atLeft (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (TreeScan.push (ProofTree.Move.proofAt (liveTree k N ctx cs f)) (savedXs z))
     (TreeScan.push (source z) (savedCtx z))
     (TreeScan.push (returnedTree k N ctx cs f) (savedTrees shelf z)) shelf
+
+def fire
+    (checked : Proof Δ (Inputs.passes (checkCode k (compile k (driverCode k init rest decide))) i (SourceBudget.input k p)))
+    (active : Proof Δ (Shelf.active k (driverCode k init rest decide) (SourceBudget.input k p) i table log (size log) w ctx xs cs))
+    (store : Proof Δ (Store.holds k (header (SourceBudget.input k p)).budget table
+      (here k (driverCode k init rest decide) (SourceBudget.input k p) i).log log shelf))
+    (saved : Proof Δ (holds k scanner p log))
+    (grade : Proof Δ (reserve k (driverCode k init rest decide) p i))
+    (hit : Proof Δ (mem ctx f)) (deny : Proof Δ (mem ctx (Exit.neg f)))
+    (nz : Proof Δ (nonzeroTerm (Annotation.left (note (selectedKey ctx cs f)))))
+    (q : Proof Δ (.eq (queue k init rest decide (SourceBudget.input k p) i) (Control.callState ctx cs f log shelf))) :
+    Proof Δ (arrivalAt k init rest decide scanner p i table f log ctx cs shelf) := by
+  have cmds := clashTrace q
+  have now := Proof.conjLeft (recoverCurrent checked)
+  have price := Carrier.sufficient true (Carrier.actualCredit (Proof.conjLeft (book active deny nz)))
+    (Carrier.fundFromTree true (selectedSurplus active deny) grade)
+  have done := Carrier.advance active deny hit nz checked now
+    (Proof.conjLeft cmds) (.conjLeft price) (.conjRight price) store
+  have proof := SourceLog.restore active saved deny nz done
+  have receipt := Proof.conjLeft (Proof.conjRight (Proof.conjLeft (Proof.conjLeft done)))
+  have arrival := Proof.conjLeft receipt
+  have grade := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight arrival)))
+  have level := grade.eqTrans (Carrier.valueEq true)
+  exact .conjIntro proof (.conjIntro saved
+    (.conjIntro (replaceBound level.symmEq (.refl _) (withinSelf _)) (.conjRight cmds)))
+
+def atLeft (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
+    (p i table x log ctx cs shelf : Term n) :=
+  arrivalAt k init rest decide scanner p i table (TreeScan.argument x) log ctx cs shelf
 
 def enterLeft
     (old : Proof Δ (state k init rest decide scanner p i table pc x log w xs ctx cs shelf))
@@ -130,7 +158,6 @@ def enterLeft
   have start := Proof.conjLeft old
   have archive := Proof.conjRight old
   have extra := Proof.conjRight archive
-  have cmds := clashTrace ((Proof.conjRight extra).eqTrans (clashCommand pc w xs log shelf enabled nz))
   have hits := Proof.conjRight (clashElim enabled)
   have deny := Links.memberBridge (Proof.conjRight hits)
   have src := Proof.conjRight (Proof.conjRight start)
@@ -138,18 +165,9 @@ def enterLeft
   have rows := Proof.conjRight (Proof.conjRight env)
   have active := Proof.conjLeft rows
   have checked := Proof.conjLeft start
-  have now := Proof.conjLeft (recoverCurrent checked)
-  have price := Carrier.sufficient true (Carrier.actualCredit (Proof.conjLeft (book active deny nz)))
-    (Carrier.fundFromTree true (selectedSurplus active deny) (.conjLeft extra))
-  have done := Carrier.advance active deny (Links.memberBridge (Proof.conjLeft hits)) nz checked now
-    (Proof.conjLeft cmds) (.conjLeft price) (.conjRight price) (.conjLeft (.conjRight rows))
-  have proof := SourceLog.restore active (Proof.conjLeft archive) deny nz done
-  have receipt := Proof.conjLeft (Proof.conjRight (Proof.conjLeft (Proof.conjLeft done)))
-  have arrival := Proof.conjLeft receipt
-  have grade := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight arrival)))
-  have level := grade.eqTrans (Carrier.valueEq true)
-  exact .conjIntro proof (.conjIntro (.conjLeft archive)
-    (.conjIntro (replaceBound level.symmEq (.refl _) (withinSelf _)) (.conjRight cmds)))
+  exact fire checked active (.conjLeft (.conjRight rows)) (.conjLeft archive) (.conjLeft extra)
+    (Links.memberBridge (Proof.conjLeft hits)) deny nz
+    ((Proof.conjRight extra).eqTrans (clashCommand pc w xs log shelf enabled nz))
 
 def cutStepInPRA (k : Nat) (init : Program 1) (rest decide scanner : Program 3) :
     Proof (n := 0) [] ( .all ( .all ( .all ( .all ( .all ( .all ( .all ( .all ( .all ( .all ( .all ( .imp

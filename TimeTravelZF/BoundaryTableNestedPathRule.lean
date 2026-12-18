@@ -31,8 +31,15 @@ variable {k : Nat} {key H out : Term n}
 
 def matchAt (s y v g f : Term n) := Formula.conj (boardClosed s) (relation s y v g f)
 
+def sameAt (y v g f : Term n) := Formula.conj (.eq g f) (Context.equalEnv v y)
+
+/-- At a return we compare occurrences on a closed board. At a split
+the two environments can instead agree on their projections outright. -/
+def eitherAt (s y v g f : Term n) :=
+  Formula.imp (matchAt s y v g f).neg (sameAt y v g f)
+
 def rule (k : Nat) (H d i N p s log _key _t v f x c _h _m y g out : Term n) :=
-  Formula.imp (allowed H d i c) (.imp (matchAt s y v g f)
+  Formula.imp (allowed H d i c) (.imp (eitherAt s y v g f)
     (.imp (Parametric.valid (physicalTest k) N p s log y g x c) (Parametric.valid (physicalTest k) N p s log v f x out)))
 
 def schema (k : Nat) : Formula 18 := rule k (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7) (.var 8) (.var 9) (.var 10) (.var 11) (.var 12) (.var 13) (.var 14) (.var 15) (.var 16) (.var 17)
@@ -40,13 +47,13 @@ def schema (k : Nat) : Formula 18 := rule k (.var 0) (.var 1) (.var 2) (.var 3) 
 
 set_option maxHeartbeats 1000000 in
 theorem free (k : Nat) : QuantifierFree (schema k) := by
-  repeat' first | apply QuantifierFree.conj | apply QuantifierFree.imp | exact .eq _ _
+  repeat' first | apply QuantifierFree.conj | apply QuantifierFree.imp | exact .eq _ _ | apply QuantifierFree.falsum
 
 set_option maxHeartbeats 1600000 in
 theorem inst (k : Nat) (H d i N p s log key t v f x c h m y g out : Term n) :
     (schema k).subst (vals H d i N p s log key t v f x c h m y g out) =
       rule k H d i N p s log key t v f x c h m y g out := by
-  simp only [schema,rule,allowed,Path.limit,Path.depth,Internal.lower,matchAt,boardClosed,
+  simp only [schema,rule,allowed,Path.limit,Path.depth,Internal.lower,eitherAt,sameAt,Context.equalEnv,Formula.neg,matchAt,boardClosed,
     Depth.Ledger.Floyd.closed,Depth.Ledger.Floyd.valid,Inputs.passes,bad,Travel.Birth.count,
     Travel.Birth.below,Travel.Birth.diagram,Travel.graph,dots,size,relation,
     compatible,Links.shape,Denials.rank,Cert.Vault.Correspondence.agreement,Library.Partial.Walk.code,
