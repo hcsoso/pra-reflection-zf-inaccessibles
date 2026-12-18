@@ -2713,6 +2713,14 @@ physical supply of the linked pairs and valid rows on the current board.
 For starting value j the intended draw supplies j+2 roofs, sharing one
 endpoint between successive pairs.
 
+### Drawing the entire row in one move
+
+`Series.Dynamic.legalInPRA` proves that a replayed position with positive
+fuel admits a single draw of j + 2 level-zero roofs for any input j.
+The induction computes the archive, board and width after each birth
+inside the draw. Only the first birth uses the initial flag. The remaining
+task is to use these intermediate pages to certify the overlapping pairs.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
