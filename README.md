@@ -2760,6 +2760,26 @@ The remaining compiler work includes deriving the request from the
 calling instruction and dispatching the clash. This result alone does
 not establish uniform replay or reflection.
 
+### Dispatching a minimum instruction
+
+How can a single controller choose the right minimum construction when
+different source leaves use different formulas and numerical terms?
+The opcode 26 payload already stores both operands. The controller
+searches a finite list of pairs collected from the thirteen source trees.
+The PRA derivations in `Apart` distinguish unequal operands by reading
+constructor tags and projecting subterms. Repeated occurrences of a pair
+therefore select the same program. The preceding regularity test passes
+the minimum request on to this search.
+
+`Drawing.Route.Unified.fireInPRA` uses the same programs at every reachable
+minimum site. Its premises are a live controller state, the deep archive
+checks and equality with the site's address. Source validity gives both
+context entries. The stored caller supplies the budget through
+`originalCost`. The selected programs issue the draw and compute the
+continuation from the old register and the queue. The result is the
+first clash outcome after the draw. Iteration across arbitrary compiler
+states and the reflection reductions remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
