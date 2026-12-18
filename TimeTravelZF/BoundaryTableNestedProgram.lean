@@ -94,11 +94,17 @@ open ProofTree.Context (owner)
 open Cert (header pointer details)
 open ProofTree.Path (pick gap useLeft useRight)
 
+/-- Membership and row evidence can contain an ordinary board trace.
+Shift that trace when copying the proof into the merged board. -/
+def atomicValue (v f x : Term n) :=
+  let shifted := Term.binary sendCode x (Merge.count v)
+  Path.pick (Path.gap f 1) shifted (Path.pick (Path.gap f 5) shifted x)
+
 def copiedValue (k : Nat) (v f x z a b : Term n) :=
   Path.pick (Path.gap f 8) (Copy.payload k v (noteAt (fst z)))
     (Path.pick (Path.gap f 9) (evidencePair (proofAt a) (proofAt b))
       (Path.pick (Path.gap f 10) (tagTerm 3 (pair (Merge.image k v (lhs x)) (proofAt a)))
-        (Path.pick (Path.gap f 11) (tagTerm 4 (pair (lhs x) (proofAt a))) x)))
+        (Path.pick (Path.gap f 11) (tagTerm 4 (pair (lhs x) (proofAt a))) (atomicValue v f x))))
 
 def assemble (k : Nat) (v q f x y z a b : Term n) :=
   TreeScan.node (Cert.header f (copiedValue k v f x z a b) (moved k v y) (update k v q z))
@@ -114,7 +120,7 @@ def slotsAt (v q f x y z a b : Term n) : Fin 8 → Term n :=
 set_option maxHeartbeats 1600000 in
 theorem substitute (k : Nat) (v q f x y z a b : Term n) :
     (blueprint k).subst (slotsAt v q f x y z a b) = assemble k v q f x y z a b := by
-  simp only [blueprint,slotsAt,assemble,TreeScan.node,Cert.header,copiedValue,moved,update,renew,
+  simp only [blueprint,slotsAt,assemble,TreeScan.node,Cert.header,copiedValue,atomicValue,moved,update,renew,
     record,packet,packetNote,Copy.payload,Mixed.frameFor,dest,Exit.branch,Travel.denial,Env.frozen,
     Annotation.encode,keyDot,markDot,Annotation.origin,Annotation.page,Annotation.pivot,counter,
     Annotation.left,Annotation.frame,Annotation.deps,newKey,roof,remaining,Merge.cap,Return.credit,

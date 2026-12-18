@@ -2389,6 +2389,17 @@ records and checked history. The saved context passes both
 input checks on the destination board. Attaching the selected
 positive proof still requires copying its evidence.
 
+### Which addresses move inside a proof?
+
+At a membership or row test the proof can contain a chain of
+tagged points. Each such point has flag zero. Permanent boundaries
+have flag one, so shifting every address in this chain agrees with
+the board map. Object arguments still use the board map itself,
+which fixes the permanent boundaries. Collection.atomInPRA proves
+that this operation preserves the local ledger and physical checks
+for in-scope arguments. Applying it at every node remains a separate
+induction.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
