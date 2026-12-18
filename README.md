@@ -1344,6 +1344,17 @@ extended environment, even if that command changes the board.
 legal moves and child checks. The next command's legality and the
 production of the entry request remain obligations.
 
+### Entering the bounded definition
+
+The lowered child of the power service starts with the cut from
+`withInsert`. The continuation issues a progress draw and queues a
+marked pair. Its remaining program receives the recovered environment
+and both register states of the draw. `Fixed.screenInPRA` extends
+the legal prefix by twelve commands in all, preserves grade one,
+and checks placement and funding of the cut, including the saved
+and live boards. It remains conditional on the service entry
+invariant. The proof does not yet execute the insertion leaf.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
