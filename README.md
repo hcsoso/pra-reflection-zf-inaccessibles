@@ -1559,6 +1559,14 @@ also handles an intervening object binder and number binder. These
 are local constructors and elimination rules. Preservation during
 copying and integration into the compiler remain separate steps.
 
+### Does a saved composite still work when the caller returns?
+
+Nested.acrossInPRA carries the same recursive certificate through
+the seven new pages and two appended failures. Travel restores
+the saved side of the merge, including the links at every nested
+denial. The proof uses course induction on the certificate code.
+It does not yet cover the live argument on the moved side.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
