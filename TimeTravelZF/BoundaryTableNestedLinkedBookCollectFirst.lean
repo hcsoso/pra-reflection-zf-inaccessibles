@@ -152,7 +152,7 @@ variable {fallback : Program 3}
 def pulse (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
     (a i table log labels shelf y : Term n) :=
   let g := SourceBudget.input k a
-  let d := Shared.update k (decideAt fallback)
+  let d := Shared.update k (decideAt k fallback)
   let pol := Block.policyAt k init (emitAt k rest) d
   let j := Term.unary .succ i
   let dst := Batch.Mixed.now k pol g j
@@ -164,12 +164,12 @@ def pulse (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
         (tagged 5 (pair (Batch.Mixed.reg k pol g j) y)))))
 
 def play {next : Term n}
-    (pre : Proof Δ (live k init (emitAt k rest) (Shared.update k (decideAt fallback)) scanner
+    (pre : Proof Δ (live k init (emitAt k rest) (Shared.update k (decideAt k fallback)) scanner
       a i table pc x log labels w shelf ctx xs cs next))
     (sel : Proof Δ (.eq (.unary Schedule.selectCode (Decode.branch pc x w ctx xs cs log shelf)) (tagged 4 y))) :
     Proof Δ (pulse k init rest fallback scanner a i table log labels shelf y) := by
   let g := SourceBudget.input k a
-  let d := Shared.update k (decideAt fallback)
+  let d := Shared.update k (decideAt k fallback)
   let pol := Block.policyAt k init (emitAt k rest) d
   let src := Batch.Mixed.now k pol g i
   let dst := Batch.Mixed.now k pol g (.unary .succ i)
@@ -218,7 +218,7 @@ def play {next : Term n}
 def first (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (a i table pc x log labels w shelf ctx xs cs : Term n) :=
   let g := SourceBudget.input k a
-  let pol := Block.policyAt k init (emitAt k rest) (Shared.update k (decideAt decide))
+  let pol := Block.policyAt k init (emitAt k rest) (Shared.update k (decideAt k decide))
   let dst := Batch.Mixed.now k pol g (.unary .succ i)
   let y := payload pc (TreeScan.argument x) (lhs x) (rhs x) log w xs ctx .zero .zero cs shelf
   Formula.conj (pulse k init rest decide scanner a i table log labels shelf y)
@@ -226,7 +226,7 @@ def first (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
       (checks (padLabels labels 1) (snapshot k dst.log dst.board) ctx xs cs))
 
 def beginCut {next : Term n}
-    (pre : Proof Δ (live k init (emitAt k rest) (Shared.update k (decideAt decide)) scanner
+    (pre : Proof Δ (live k init (emitAt k rest) (Shared.update k (decideAt k decide)) scanner
       a i table pc x log labels w shelf ctx xs cs next))
     (en : Proof Δ (TreeScan.enabled cutRule scanner x ctx)) :
     Proof Δ (first k init rest decide scanner a i table pc x log labels w shelf ctx xs cs) := by
@@ -239,7 +239,7 @@ def beginCut {next : Term n}
 
 def firstLaw (k : Nat) (init : Program 1) (rest decide scanner : Program 3) : Formula 0 :=
   (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.imp
-    (live k init (emitAt k rest) (Shared.update k (decideAt decide)) scanner (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0))
+    (live k init (emitAt k rest) (Shared.update k (decideAt k decide)) scanner (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0))
     (.imp (TreeScan.enabled cutRule scanner (.var 8) (.var 3))
       (first k init rest decide scanner (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1)))))))))))))))))
 

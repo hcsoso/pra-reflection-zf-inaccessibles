@@ -200,7 +200,7 @@ def fitLeft (site : Proof Δ (localSite k scanner a table pc x w ctx src))
 def registration (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (a i table pc x log labels w shelf ctx xs cs : Term n) :=
   let g := SourceBudget.input k a
-  let d := Shared.update k (decideAt decide)
+  let d := Shared.update k (decideAt k decide)
   let pol := Block.policyAt k init (emitAt k rest) d
   let mid := Batch.Mixed.now k pol g (.unary .succ i)
   let j := Term.unary .succ (.unary .succ i)
@@ -212,12 +212,12 @@ def registration (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
       (Book.holds k (padLabels labels 3) dst.log newLog (Travel.snoc shelf cs)))
 
 def registerCut {next : Term n}
-    (pre : Proof Δ (live k init (emitAt k rest) (Shared.update k (decideAt decide)) scanner
+    (pre : Proof Δ (live k init (emitAt k rest) (Shared.update k (decideAt k decide)) scanner
       a i table pc x log labels w shelf ctx xs cs next))
     (en : Proof Δ (TreeScan.enabled cutRule scanner x ctx)) :
     Proof Δ (registration k init rest decide scanner a i table pc x log labels w shelf ctx xs cs) := by
   let g := SourceBudget.input k a
-  let pol := Block.policyAt k init (emitAt k rest) (Shared.update k (decideAt decide))
+  let pol := Block.policyAt k init (emitAt k rest) (Shared.update k (decideAt k decide))
   let mid := Batch.Mixed.now k pol g (.unary .succ i)
   let dst := Batch.Mixed.now k pol g (.unary .succ (.unary .succ i))
   have run := both pre en
@@ -244,7 +244,7 @@ def registerCut {next : Term n}
 
 def registrationLaw (k : Nat) (init : Program 1) (rest decide scanner : Program 3) : Formula 0 :=
   (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.imp
-    (live k init (emitAt k rest) (Shared.update k (decideAt decide)) scanner (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0))
+    (live k init (emitAt k rest) (Shared.update k (decideAt k decide)) scanner (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0))
     (.imp (TreeScan.enabled cutRule scanner (.var 8) (.var 3))
       (registration k init rest decide scanner (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1)))))))))))))))))
 

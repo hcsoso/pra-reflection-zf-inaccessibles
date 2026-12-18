@@ -2356,11 +2356,10 @@ returns a live deduction at the next mixed prefix.
 Cutting.traceInPRA derives the two checked prefixes from the
 enabled cut and the live parent. A single roof consumes one unit,
 and the depth bound for the left premise supplies the fuel for
-the following pair. The queue at tag 6 contains the two resulting
-registers in reverse chronological order. Three new pages preserve
-the saved book, shelf and both input checks. Registering the new
-cut continuation and entering the right premise remain separate
-obligations.
+the following pair. The second update packs the resulting registers
+in reverse chronological order under tag 6 and decodes that packet
+before selecting the next command. Three new pages preserve the
+saved book, shelf and both input checks.
 
 ### Which board does the cut continuation remember?
 
@@ -2370,6 +2369,16 @@ the saved pivot and proves that the final archive contains this
 board there. It registers the proof of the left premise, its
 environment and its input certificates. Both checks use the
 saved board with the final archive and the final label list.
+
+### How does the right premise use the continuation?
+
+Cutting.enterInPRA proves that a live parent and an enabled
+cut give a live right premise two moves later. The freshly
+marked pair supplies the denial certificate. The intermediate
+board retains enough fuel for the saved left premise, and the
+last board retains enough for the right one. Decoding the tag 6
+packet yields the exact extended log and right premise used by
+the proof, so no further move is needed to select its command.
 
 ## The game with permanent boundaries
 

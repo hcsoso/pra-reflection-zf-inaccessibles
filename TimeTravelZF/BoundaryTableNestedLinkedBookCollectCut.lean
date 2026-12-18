@@ -164,7 +164,24 @@ def ticketEq (k : Nat) (i v g x : Term n) :
 
 def sendAt (k : Nat) (rest : Program 3) := switchAt 5 (ticket k) (switchAt 6 Block.roofTicket rest)
 def emitAt (k : Nat) (rest : Program 3) := Unary.emitAt (sendAt k rest)
-def decideAt (fallback : Program 3) := Unary.decideAt (Dispatch.updates fallback)
+def resumeCode (k : Nat) : Program 3 :=
+  Prepare.router.apply₃ (.proj 2) regPart
+    (Schedule.selectCode.apply₁ ((Decode.program k).apply₂ (.proj 2) (Dispatch.nextTag 5)))
+
+def routed (k : Nat) (g v y : Term n) :=
+  Term.ternary Prepare.router g v (.unary Schedule.selectCode
+    (.binary (Decode.program k) g (tagged 6 (pair v y))))
+
+def resumeEq (k : Nat) (i v g y : Term n) :
+    Proof Δ (.eq (.ternary (resumeCode k) i (pair v (tagged 5 y)) g) (routed k g v y)) := by
+  let σ := Generate.triple i (pair v (tagged 5 y)) g
+  exact ternaryComp Prepare.router (.proj 2) regPart _ σ (.equation (.proj 2 σ))
+    (regEq i g (.refl _)) (unaryComp Schedule.selectCode _ σ
+      (binaryComp (Decode.program k) (.proj 2) (Dispatch.nextTag 5) σ
+        (.equation (.proj 2 σ)) (Dispatch.nextEq 5 _ _ _ _)))
+
+def decideAt (k : Nat) (fallback : Program 3) :=
+  Unary.decideAt (switchAt 5 (Dispatch.nextTag 4) (switchAt 6 (resumeCode k) fallback))
 
 def emit4 (k : Nat) (rest : Program 3) (i v g x : Term n) :
     Proof Δ (.eq (.ternary (Block.tickets k (emitAt k rest)) i (pair v (tagged 4 x)) g)
@@ -177,7 +194,7 @@ def emit4 (k : Nat) (rest : Program 3) (i v g x : Term n) :
     ((hit 4 _ _ _ _ _ _).eqTrans (ticketEq _ _ _ _ _))))))
 
 def decide4 (k : Nat) (fallback : Program 3) (i v g x : Term n) :
-    Proof Δ (.eq (.ternary (Block.updatesAt (Shared.update k (decideAt fallback))) i (pair v (tagged 4 x)) g)
+    Proof Δ (.eq (.ternary (Block.updatesAt (Shared.update k (decideAt k fallback))) i (pair v (tagged 4 x)) g)
       (tagged 5 (pair v x))) :=
   (Dispatch.skip (j := 4) (a := 11) (by decide) _ _ _ _ _ _).eqTrans
     ((Dispatch.skip (j := 4) (a := 12) (by decide) _ _ _ _ _ _).eqTrans
@@ -199,8 +216,8 @@ def emit5 (k : Nat) (rest : Program 3) (i v g x : Term n) :
     ((hit 5 _ _ _ _ _ _).eqTrans (Block.roofEq _ _ _ _)))))))
 
 def decide5 (k : Nat) (fallback : Program 3) (i v g x : Term n) :
-    Proof Δ (.eq (.ternary (Block.updatesAt (Shared.update k (decideAt fallback))) i (pair v (tagged 5 x)) g)
-      (tagged 6 (pair v x))) :=
+    Proof Δ (.eq (.ternary (Block.updatesAt (Shared.update k (decideAt k fallback))) i (pair v (tagged 5 x)) g)
+      (routed k g v x)) :=
   (Dispatch.skip (j := 5) (a := 11) (by decide) _ _ _ _ _ _).eqTrans
     ((Dispatch.skip (j := 5) (a := 12) (by decide) _ _ _ _ _ _).eqTrans
     ((Dispatch.skip (j := 5) (a := 13) (by decide) _ _ _ _ _ _).eqTrans
@@ -208,7 +225,7 @@ def decide5 (k : Nat) (fallback : Program 3) (i v g x : Term n) :
     ((Dispatch.skip (j := 5) (a := 15) (by decide) _ _ _ _ _ _).eqTrans
     ((Dispatch.skip (j := 5) (a := 8) (by decide) _ _ _ _ _ _).eqTrans
     ((Dispatch.skip (j := 5) (a := 5) (by decide) _ _ _ _ _ _).eqTrans
-    ((hit 5 _ _ _ _ _ _).eqTrans (Dispatch.nextEq 5 _ _ _ _))))))))
+    ((hit 5 _ _ _ _ _ _).eqTrans (resumeEq _ _ _ _ _))))))))
 
 def carried (step : Proof Δ (Batch.Mixed.roofResult k policy (SourceBudget.input k a) i))
     (len : Proof Δ (.eq (size labels) (size (Batch.Mixed.now k policy (SourceBudget.input k a) i).log)))
