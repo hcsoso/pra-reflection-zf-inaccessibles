@@ -183,6 +183,21 @@ a successful replay state and the incoming input and witness data.
 Global replay must still schedule the moves, establish the credit bounds
 and transport the formula value and denial.
 
+`Merge.Reserve.History.segmentInPRA` checks a collection segment of
+arbitrary coded length. Row zero records the four-roof batch on a
+successful incoming tape. Each next row specifies a single planned
+birth, a descent checked by the physical program, or travel carrying
+the reserved pair on the right. The primitive recursive test checks
+the move data and new registers. Quantifier-free induction proves the
+reserve invariant and replay equation for every row. Dropping the last
+J−i moves from row J recovers row i with the exact size difference.
+
+Under the final input, witness and grade conditions the same derivation
+gives both returns and their geometry. The initial tape, table and
+local transition checks remain compiler obligations. This covers a
+segment with the indicated moves. It leaves arbitrary batches, changes
+of tracked side, formula transport and global replay open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
