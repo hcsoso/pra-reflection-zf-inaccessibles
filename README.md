@@ -2869,6 +2869,18 @@ while the archive grows. These results assume the input records and
 tree checks. Applying them at the precise controller steps, including
 transport across the intervening draws, remains open.
 
+### How does the new ticket answer the denial?
+
+`Ticket.runPairInPRA` carries a checked right return through the two
+level-zero roof births. The first page gets a blank record. The second
+gets the positive matrix proof on the intermediate board. The marker
+history and the two point images identify the ticket on the final
+board. `Ticket.opposeInPRA` constructs a checked membership leaf and
+recovers its certified denial in the same extended environment.
+These deductions start with `rightData` on the board before the births.
+The controller must still supply this input, account for the charge
+and continue from the resulting clash.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
