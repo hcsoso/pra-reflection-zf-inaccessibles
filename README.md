@@ -2432,6 +2432,17 @@ the clock by one, preserves the log of source instructions and uses
 the restored context with its new first proof. The zero continuation
 selects a service request and requires a different computation.
 
+### Does the clash move depend on knowing the kind of service?
+
+Service.progressInPRA proves the next prefix check for every enabled
+clash in a live state. Both branches use the same driver. A nonzero
+continuation restores a live caller. At zero the driver also travels,
+copies the argument and transfers it to the saved frame. It retains
+the original instruction and the exact request in the next queue.
+Service.clashInPRA supplies the classification of the saved entry
+and both checks on the returned proof. Processing that request is
+the next obligation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

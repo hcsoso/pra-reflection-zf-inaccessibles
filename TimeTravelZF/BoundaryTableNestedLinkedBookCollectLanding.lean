@@ -164,13 +164,12 @@ def landedAt (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (.conj (contextAt k N table log shelf z dst)
       (checks labels (snapshot k dst.log dst.board) (savedCtx z) (savedXs z) (savedTrees shelf z)))))))
 
-def rebuild (q : Proof Δ (.eq (Block.queued k init (emitAt k rest) decide (SourceBudget.input k a) i)
-      (Control.callState ctx cs f log shelf)))
+def fromLinked {driver : Program 3}
+    (act : Proof Δ (Batch.Mixed.atCall k (Block.policyAt k init (emitAt k rest) decide) driver (SourceBudget.input k a) i))
+    (done : Proof Δ (Selected.linked k (Block.policyAt k init (emitAt k rest) decide) (SourceBudget.input k a) i (selectedKey ctx cs f)))
     (old : Proof Δ (Records.ready k init (Block.tickets k (emitAt k rest)) (Block.updatesAt decide)
       scanner a i table log shelf labels))
     (prior : Proof Δ (Book.current k init (emitAt k rest) decide a i labels log shelf))
-    (grade : let pol := Block.policyAt k init (emitAt k rest) decide
-             Proof Δ (Internal.lower (Batch.Mixed.now k pol (SourceBudget.input k a) i).grade .one))
     (rows : let g := SourceBudget.input k a
             let r := Batch.Mixed.now k (Block.policyAt k init (emitAt k rest) decide) g i
             Proof Δ (Shelf.valid k (header g).budget table r.log r.board log (size log) w ctx xs cs))
@@ -183,12 +182,11 @@ def rebuild (q : Proof Δ (.eq (Block.queued k init (emitAt k rest) decide (Sour
   have cur := Proof.conjLeft old
   have passed := Proof.conjLeft cur
   have active := Proof.conjLeft (Batch.Mixed.reached passed)
-  have done := land q passed active grade rows deny
   have pages := Proof.conjLeft (Proof.conjRight (Proof.conjRight done))
   have clk := Proof.conjRight cur
   have sync := Proof.conjRight clk
   have len := (Proof.conjLeft sync).eqTrans (mapOne Lists.size pages).symmEq
-  have tape := (Labels.advancePlain (Proof.conjLeft clk) (Proof.conjLeft (commands q))).eqTrans
+  have tape := (Labels.advancePlain (Proof.conjLeft clk) act).eqTrans
     (Labels.fixed _ (mapOne Lists.size pages))
   have safe := Safe.relocate dst.board pages (Proof.conjRight sync)
   have store := Proof.conjRight old
@@ -210,6 +208,24 @@ def rebuild (q : Proof Δ (.eq (Block.queued k init (emitAt k rest) decide (Sour
   exact .conjIntro done (.conjIntro (.conjIntro (.conjIntro (.conjLeft done)
     (.conjIntro tape (.conjIntro len safe))) reg)
     (.conjIntro book (.conjIntro caller (.conjIntro (.conjLeft result) (.conjIntro (.conjRight result) check)))))
+
+def rebuild (q : Proof Δ (.eq (Block.queued k init (emitAt k rest) decide (SourceBudget.input k a) i)
+      (Control.callState ctx cs f log shelf)))
+    (old : Proof Δ (Records.ready k init (Block.tickets k (emitAt k rest)) (Block.updatesAt decide)
+      scanner a i table log shelf labels))
+    (prior : Proof Δ (Book.current k init (emitAt k rest) decide a i labels log shelf))
+    (grade : let pol := Block.policyAt k init (emitAt k rest) decide
+             Proof Δ (Internal.lower (Batch.Mixed.now k pol (SourceBudget.input k a) i).grade .one))
+    (rows : let g := SourceBudget.input k a
+            let r := Batch.Mixed.now k (Block.policyAt k init (emitAt k rest) decide) g i
+            Proof Δ (Shelf.valid k (header g).budget table r.log r.board log (size log) w ctx xs cs))
+    (deny : Proof Δ (mem ctx (Exit.neg f))) :
+    Proof Δ (landedAt k init rest decide scanner a i table log labels w shelf f (selectedKey ctx cs f)) := by
+  have cur := Proof.conjLeft old
+  have passed := Proof.conjLeft cur
+  have active := Proof.conjLeft (Batch.Mixed.reached passed)
+  have done := land q passed active grade rows deny
+  exact fromLinked (Proof.conjLeft (commands q)) done old prior rows deny
 
 def clash {next : Term n}
     (pre : Proof Δ (live k init (emitAt k rest) decide scanner a i table pc x log labels w shelf ctx xs cs next))
