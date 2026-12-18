@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableDebit
+import TimeTravelZF.BoundaryTableCarryFuel
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -165,11 +165,15 @@ def fundedLaw {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Program
     (.imp (.eq (Queue.event init step g i)
       (.ternary (Queue.loadCode k) (Theory.Compile.TowerReplay.point bookIndex (bs ++ powerPath))
         (width k (here k driver g i).board) (pair (Env.obj w) z)))
+      (.conj (available ((toChild bookIndex j).length+1) (here k driver g .zero).board
+        (here k driver g (two (two (two (two (two i)))))).board)
       (.conj (.eq (Queue.event init step g (two (two (two (two (two i)))))) z)
        (.conj (Inputs.passes (checkCode k (compile k driver)) (two (two (two (two (two i))))) g)
         (.conj (.conj (childState k depth driver g i (neg f) w)
             (.eq (here k driver g (two (two (two (two (two i)))))).grade .one))
-          (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m)))))))))))
+          (.conj (costBetween 6 (here k driver g i).board
+            (here k driver g (two (two (two (two (two i)))))).board)
+            (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m)))))))))))))
 
 set_option maxHeartbeats 1600000 in
 def fundedLawProof {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Program 3) (p i log xs cs ann kids ann₁ kids₁ d m z x y : Term n) :
@@ -216,6 +220,7 @@ def fundedLawProof {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Pr
   have h8 : Proof Ξ (.eq (Queue.event init step g i)
       (.ternary (Queue.loadCode k) (Theory.Compile.TowerReplay.point bookIndex (bs ++ powerPath))
         (width k (here k driver g i).board) (pair (Env.obj w) z))) := (.logical (.premise .zero))
+  have entryCredit := h2
   have h2 := atDestination bookIndex driver p (serviceAt hj) h2
   have law := locatedLawProof (Δ := Ξ) hj init step rest p i log xs cs ann kids ann₁ kids₁ d m z x y
   have law := Proof.impElim law h0
@@ -225,7 +230,9 @@ def fundedLawProof {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Pr
   have law := Proof.impElim law h5
   have law := Proof.impElim law h6
   have law := Proof.impElim law h7
-  exact Proof.impElim law h8
+  have done := Proof.impElim law h8
+  have spent := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight done)))
+  exact .conjIntro (atChildCredit bookIndex j entryCredit spent) done
 
 def fundedInPRA {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Program 3) : Proof (n := 0) []
     (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (fundedLaw hj init step rest

@@ -165,7 +165,9 @@ def locatedLaw {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Progra
        (.conj (Inputs.passes (checkCode k (compile k driver)) (two (two (two (two (two i))))) g)
         (.conj (.conj (childState k depth driver g i (neg f) w)
             (.eq (here k driver g (two (two (two (two (two i)))))).grade .one))
-          (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m)))))))))))
+          (.conj (costBetween 6 (here k driver g i).board
+            (here k driver g (two (two (two (two (two i)))))).board)
+            (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m))))))))))))
 
 set_option maxHeartbeats 1600000 in
 def locatedLawProof {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Program 3) (p i log xs cs ann kids ann₁ kids₁ d m z x y : Term n) :

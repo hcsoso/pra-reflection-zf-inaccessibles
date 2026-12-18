@@ -126,12 +126,10 @@ open ByTable (checks)
 namespace Fixed
 variable {distance : Nat}
 
-def twoCharges (old : Proof Δ (available distance b u))
-    (first : Proof Δ (SourceBudget.spent u v)) (last : Proof Δ (SourceBudget.spent v t)) :
-    Proof Δ (available (distance+1) b t) := by
-  have eq := (Proof.conjLeft first).eqTrans (mapOne .succ (Proof.conjLeft last))
-  exact accumulate old (.conjIntro ((Proof.conjRight last).eqTrans (Proof.conjRight first))
-    (withinNext (withinNext (replaceBound (.refl _) eq.symmEq (withinSelf _)))))
+def pairCredit (old : Proof Δ (available distance b u)) (cost : Proof Δ (costBetween 2 u t)) :
+    Proof Δ (available (distance+1) b t) :=
+  accumulate old (.conjIntro (.conjRight cost)
+    (withinNext (withinNext (replaceBound (.refl _) (Proof.conjLeft cost).symmEq (withinSelf _)))))
 
 def cutCredit (old : Proof Δ (available distance b (here k driver g i).board))
     (paid : Proof Δ (SourceBudget.funds (header g).budget (here k driver g i).board
@@ -140,13 +138,8 @@ def cutCredit (old : Proof Δ (available distance b (here k driver g i).board))
     Proof Δ (.conj
       (available (distance+1) b (ChoiceBatch.savedAt k driver g (.unary .succ i) .zero))
       (available (distance+1) b (here k driver g (two i)).board)) := by
-  have first := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjLeft ready)))
-  have bounds := SourceBudget.cutBounds (f := f) (g := ctx) (l := l) (r := r)
-    (.refl _) (Proof.conjRight paid)
-  have right := Proof.conjRight (Proof.conjRight bounds)
-  have pos := Ordinary.live (Proof.conjLeft (SourceBudget.liveChild paid right first))
-  have next := ChoiceBatch.cost (Proof.conjLeft (Proof.conjRight ready)) pos
-  exact .conjIntro (twoCharges old first (.conjLeft next)) (twoCharges old first (.conjRight next))
+  have paidBoth := costCut paid ready
+  exact .conjIntro (pairCredit old (.conjLeft paidBoth)) (pairCredit old (.conjRight paidBoth))
 
 end Fixed
 end Direct

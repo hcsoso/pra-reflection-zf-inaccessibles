@@ -1303,6 +1303,18 @@ existing prelude and establishes the comparison on both the saved
 and live boards. Later returns and queue dispatch still require a
 dynamic invariant. Board fuel and return grade remain separate.
 
+### The exact cost after the three returns
+
+The ten-command power-set service spends exactly six units of board
+fuel. The first two cuts use their live boards. The third contributes
+the saved board, whose controls are recovered from the final receipt.
+This accounts for the intervening draw without charging it against
+the restored page. `Fixed.fundedInPRA` now propagates the cumulative
+fuel comparison to the child ten edges below the service site.
+`Fixed.exitInPRA` supplies placement and funding there from that
+exact cost and the entry comparison. This still requires the compiler
+to issue the service at the correct frame.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
