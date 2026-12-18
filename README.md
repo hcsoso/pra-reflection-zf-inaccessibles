@@ -2397,8 +2397,17 @@ have flag one, so shifting every address in this chain agrees with
 the board map. Object arguments still use the board map itself,
 which fixes the permanent boundaries. Collection.atomInPRA proves
 that this operation preserves the local ledger and physical checks
-for in-scope arguments. Applying it at every node remains a separate
-induction.
+for in-scope arguments.
+
+### Does the same copy work under binders?
+
+Right.Carry.copyInPRA proves both checks for the entire copied
+certificate by quantifier-free induction over smaller certificates.
+The two branches of a conjunction inherit the same object slots.
+An object witness adds a slot. A numerical witness leaves the object
+slots unchanged. These facts supply the scope premise at every node.
+The receiver can use a different formula and environment, so the
+next step must transfer both checks to that representation.
 
 ## The game with permanent boundaries
 
