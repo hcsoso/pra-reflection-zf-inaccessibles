@@ -115,6 +115,15 @@ def narrow (pc x w ctx xs cs log shelf : Term n) :=
   let h := TreeScan.argument x
   branch pc (lhs x) w h (Reindex.subset ctx h xs) (Reindex.subset ctx h cs) log shelf
 
+def splitRows (ctx d xs : Term n) :=
+  let a := Inputs.pick ctx xs (tagTerm 9 d)
+  TreeScan.push (lhs a) (TreeScan.push (rhs a) xs)
+
+def unpackBranch (pc x w ctx xs cs log shelf : Term n) :=
+  let d := TreeScan.argument x
+  branch pc (lhs x) w (TreeScan.push (fst d) (TreeScan.push (snd d) ctx))
+    (splitRows ctx d xs) (splitRows ctx d cs) log shelf
+
 /-- Test complete source cells and leave unrecognized branches to the next handler. -/
 def choose (pc x w ctx xs cs log shelf : Term n) :=
   let f := TreeScan.argument x
@@ -124,7 +133,9 @@ def choose (pc x w ctx xs cs log shelf : Term n) :=
       (Path.pick (Annotation.left (note (selectedKey ctx cs f)))
         (branch pc x w ctx xs cs log shelf) (Control.callState ctx cs f log shelf))
       (Path.pick (Commute.delta x (unaryCell 1 f ctx (lhs x)))
-        (tagged 7 (narrow pc x w ctx xs cs log shelf)) (branch pc x w ctx xs cs log shelf)))
+        (tagged 7 (narrow pc x w ctx xs cs log shelf))
+        (Path.pick (Commute.delta x (unaryCell 3 f ctx (lhs x)))
+          (tagged 7 (unpackBranch pc x w ctx xs cs log shelf)) (branch pc x w ctx xs cs log shelf))))
 
 def layout : Term 8 :=
   choose (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7)
@@ -135,7 +146,7 @@ def params (pc x w ctx xs cs log shelf : Term n) : Fin 8 → Term n :=
 theorem instantiate (pc x w ctx xs cs log shelf : Term n) :
     layout.subst (params pc x w ctx xs cs log shelf) = choose pc x w ctx xs cs log shelf := by
   simp only [layout,params,choose,Path.pick,Commute.delta,TreeScan.argument,TreeScan.instr,
-    TreeScan.fields,unaryCell,narrow,Reindex.subset,cutCell,clashCell,Stock.cellTerm,tagTerm,requestAt,payload,tagged,
+    TreeScan.fields,unaryCell,narrow,unpackBranch,splitRows,Reindex.subset,cutCell,clashCell,Stock.cellTerm,tagTerm,requestAt,payload,tagged,
     Control.callState,Saved.Dependencies.Scope.Coverage.Directory.Stage.Mobile.RoofStep.Higher.Direct.Feedback.control,
     Annotation.left,note,noteAt,selectedKey,Cert.pointer,Cert.details,Inputs.pick,Exit.pos,Env.get,Exit.neg,TreeScan.push,
     branch,lhs,rhs,hd,tl,fst,snd,pair,Term.numeral,Term.subst_ternary,Term.subst_binary,

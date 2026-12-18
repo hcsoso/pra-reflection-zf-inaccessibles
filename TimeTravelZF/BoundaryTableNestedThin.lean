@@ -113,8 +113,8 @@ namespace Schedule
 
 namespace Thin
 
-def miss {j : Nat} (ne : 1 ≠ j) (u v a b : Term n)
-    (cell : Proof Δ (.eq x (unaryCell 1 h ctx l))) :
+def miss {j tag : Nat} (ne : 1 ≠ j) (u v a b : Term n)
+    (cell : Proof Δ (.eq x (unaryCell tag h ctx l))) :
     Proof Δ (Formula.eq x (Stock.cellTerm (.numeral j) u v a b)).neg := by
   let other := Stock.cellTerm (.numeral j) u v a b
   apply Proof.impIntro

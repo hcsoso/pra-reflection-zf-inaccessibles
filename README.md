@@ -1797,6 +1797,16 @@ the grade, and extends the physical archive. The log is unchanged.
 The resulting state is already scheduled. The same handlers for cuts
 and clashes apply with Thin.send and Thin.advance as the fallbacks.
 
+### What happens when the instruction opens a pair?
+
+Thin.unpackInPRA selects the checked conjunction and adds both child
+trees and payloads in the order required by the child context. The
+payload and proof lists are read independently at the same formula.
+The stored owner of each child agrees with the current environment
+through the parent. Thin.unaryStep supplies the common draw and
+archive update for this instruction and weakening. Thin.insertedInPRA
+also handles removal of the inserted second assumption.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

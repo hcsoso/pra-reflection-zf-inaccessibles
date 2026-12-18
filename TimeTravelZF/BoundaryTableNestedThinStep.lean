@@ -123,19 +123,23 @@ def child (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
   hereAt k init rest decide scanner p (.unary .succ i) table pc (lhs x) log w
     (Reindex.subset ctx h xs) h (Reindex.subset ctx h cs) shelf
 
-def step
+def unaryStep {tag : Nat} {G : Term n}
     (old : Proof Δ (hereAt k init rest decide scanner p i table pc x log w xs ctx cs shelf))
-    (shape : Proof Δ (.eq x (unaryCell 1 (TreeScan.argument x) ctx (lhs x))))
-    (sub : Proof Δ (Travel.sub (TreeScan.argument x) ctx))
-    (proof : Proof Δ (TreeScan.provesAt scanner (lhs x) (TreeScan.argument x))) :
-    Proof Δ (child k init rest decide scanner p i table pc x log w xs ctx cs shelf) := by
+    (shape : Proof Δ (.eq x (unaryCell tag (TreeScan.argument x) ctx (lhs x))))
+    (cmd : Proof Δ (.eq (.unary selectCode (branch pc x w ctx xs cs log shelf))
+      (tagged 7 (branch pc (lhs x) w G X C log shelf))))
+    (transform : ∀ {N P b : Term n}, Proof Δ (valid k N table P b log (size log) w ctx xs cs) →
+      Proof Δ (valid k N table P b log (size log) w G X C))
+    (fit : Proof Δ (WidthScan.valid (lhs x) (size (Env.obj w))))
+    (proof : Proof Δ (TreeScan.provesAt scanner (lhs x) G)) :
+    Proof Δ (hereAt k init rest decide scanner p (.unary .succ i) table pc (lhs x) log w X G C shelf) := by
   let driver := driverCode k init (send rest) (advance decide)
   let g := SourceBudget.input k p
   let b := (here k driver g i).board
   have src := Proof.conjLeft old
   have saved := Proof.conjRight old
   have extra := Proof.conjRight saved
-  have moves := commandsAt ((Proof.conjRight extra).eqTrans (select _ _ _ _ _ _ shape))
+  have moves := commandsAt ((Proof.conjRight extra).eqTrans cmd)
   have tick := Proof.conjLeft moves
   have now := Proof.conjLeft (recoverCurrent (Proof.conjLeft src))
   have site := Placement.place (Placement.expand (Proof.conjLeft (Proof.conjRight src)) (mapOne tableCode shape))
@@ -150,9 +154,8 @@ def step
   have frame := Proof.conjRight (Proof.conjRight amounts)
   have env := Proof.conjLeft frame
   have widthEq := (Frame.debitWidth (Δ := Δ) k _).symmEq.eqTrans (progressWidth now tick entry)
-  have fit := WidthScan.keepPart (WidthScan.change shape (.refl _) (Proof.conjLeft (Proof.conjRight frame)))
   have rows := Proof.conjRight (Proof.conjRight frame)
-  have tail := restrict (Proof.conjLeft rows) sub
+  have tail := transform (Proof.conjLeft rows)
   have plan := roofPlan (k := k) (Δ := Δ) (debit b) (i := .zero) (fitOfGap (zeroAdd _))
   have step := Command.draw now tick (Frame.paid (Ordinary.live entry)) plan
   have eq := Proof.conjRight (Proof.conjRight (Proof.conjRight step))
@@ -167,6 +170,16 @@ def step
   exact Shelf.rows tail (fun h => Nested.change (PRA.under _ (.conjLeft eq)) (PRA.under _ (.conjRight eq))
     (Nested.draw .zero .zero .one (.binary (Machine.upperEdges k) (debit b) .zero)
       (Nested.pay h)))
+
+def step
+    (old : Proof Δ (hereAt k init rest decide scanner p i table pc x log w xs ctx cs shelf))
+    (shape : Proof Δ (.eq x (unaryCell 1 (TreeScan.argument x) ctx (lhs x))))
+    (sub : Proof Δ (Travel.sub (TreeScan.argument x) ctx))
+    (proof : Proof Δ (TreeScan.provesAt scanner (lhs x) (TreeScan.argument x))) :
+    Proof Δ (child k init rest decide scanner p i table pc x log w xs ctx cs shelf) := by
+  have frame := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjLeft old))))
+  have fit := WidthScan.keepPart (WidthScan.change shape (.refl _) (Proof.conjLeft (Proof.conjRight frame)))
+  exact unaryStep old shape (select _ _ _ _ _ _ shape) (fun rows => restrict rows sub) fit proof
 
 def keep (d : Nat)
     (old : Proof Δ (hereAt k init rest decide scanner p i table pc x log w xs ctx cs shelf))
