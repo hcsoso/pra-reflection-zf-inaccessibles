@@ -1,4 +1,5 @@
 import TimeTravelZF.BoundaryTableNestedWitness
+import TimeTravelZF.BoundaryTableNestedDiagonal
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -142,11 +143,9 @@ def service (pc log shelf : Term n)
 
 def start (k : Nat) (init : Program 1) (rest decide : Program 3)
     (p i table pc x log w xs ctx cs shelf : Term n) :=
-  let row := here k (driverCode k init rest decide) (SourceBudget.input k p) i
   Formula.conj (state k init rest decide Replace.scanner p i table pc x log w xs ctx cs shelf)
     (.conj (TreeScan.enabled Inst.rule Replace.scanner x ctx)
-    (.conj (Depth.Color.Checked.diagonal (snapshot k row.log row.board))
-      (nonzeroTerm (Annotation.left (note (keyAt x w ctx xs cs))))))
+      (nonzeroTerm (Annotation.left (note (keyAt x w ctx xs cs)))))
 
 def finish (k : Nat) (init : Program 1) (rest decide : Program 3)
     (p i table x log w xs ctx cs shelf : Term n) :=
@@ -160,8 +159,8 @@ def runInstance (e : Proof Δ (start k init rest decide p i table pc x log w xs 
   have old := Proof.conjLeft e
   have conditions := Proof.conjRight e
   have en := Proof.conjLeft conditions
-  have diag := Proof.conjLeft (Proof.conjRight conditions)
-  have nz := Proof.conjRight (Proof.conjRight conditions)
+  have diag := Reflexivity.checked (Proof.conjLeft (Proof.conjLeft old))
+  have nz := Proof.conjRight conditions
   have start₀ := Proof.conjLeft old
   have archive := Proof.conjRight old
   have extra := Proof.conjRight archive

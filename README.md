@@ -1853,6 +1853,16 @@ Instance.service leaves the original branch available at zero.
 The diagonal premise and the zero continuation still require separate
 proofs in the global replay argument.
 
+### Why does every reachable object agree with itself?
+
+Reflexivity.checkedInPRA proves this for every policy and every checked
+prefix. The fourth initial roof and each subsequent draw end with a birth,
+which closes the graph. A return uses the diagonal of the merged graph.
+Descent changes only the controls and preserves width and edges. These
+cases give quantifier-free induction on prefix length. The incoming
+board needs no diagonal assumption. Instance.stepInPRA now obtains
+self-agreement from the prefix already stored in the running state.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
