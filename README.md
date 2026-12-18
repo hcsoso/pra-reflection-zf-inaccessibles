@@ -2578,6 +2578,16 @@ a callable denial of overlap at the actual new entry. It bounds both
 objects by the pre-draw width using the membership edge. Turning that
 denial into the positive minimality argument remains a separate step.
 
+### Reconstructing the minimality argument
+
+Service.Regular.Refill.restartInPRA exchanges the two object slots of
+the overlap question under the existential binder. The membership edge
+and the callable denial of overlap form a positive proof of minimality.
+The extended history and that proof, together with the saved denial of
+minimality, satisfy Synthesis.inputs three machine steps after the
+original call. This statement checks the logical inputs. The controller
+still has to select the corresponding request.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
