@@ -2810,6 +2810,22 @@ and the complete register invariant. This is conditional on staying in
 that instruction class. The other branches still require their own
 transitions before induction can apply to a general derivation.
 
+### What happens at the end of an ordinary chain?
+
+The next clash may select a service. `Replay.Call.entryInPRA` recovers
+the input checks and the outcome of the clash from the active register,
+including the saved numerical comparison used by minimum. The destination
+can now be classified without an additional hypothesis on its mode.
+
+`Replay.Call.branchInPRA` proves progress for every enabled clash with
+one policy. For a nonzero destination it recovers the active register.
+For a service it retains the pending request and distinguishes regularity,
+minimum and the remaining set operations. Regularity yields the input
+checks and next outcome after the refill and pair draw. Minimum yields
+the checked finite alternatives selected by the saved body. The remaining
+alternative is exactly the two insertion cases or collection. Their
+continuations and uniform iteration across these cases are still open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
