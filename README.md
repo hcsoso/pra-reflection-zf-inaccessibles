@@ -2123,6 +2123,22 @@ the exact call using the selected denial. The remaining scheduling
 obligation is to issue this queue from the preceding controller update
 and to maintain all the entry checks across the other rules.
 
+### Can the caller immediately request another insertion?
+
+The fourth move produces a return packet. Storing that packet as the next
+command would consume a turn just to read it. The final update now passes
+the packet and the new register directly to the continuation. The label
+tape therefore sees the next executable request at the correct time.
+
+`Prepare.scheduleInPRA` proves both queue equations. A zero continuation
+passes the packet to a service program whose correctness is still required.
+An ordinary continuation selects the branch and prepares an insertion
+only on a raw branch with opcode 18. `Prepare.twiceInPRA` composes two
+four-move blocks on the same stream. The second block assumes the local
+instruction, physical and label checks, edge scope and level bound. Its
+queue and source state follow from the first block. Preserving these local
+checks across every return remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

@@ -204,13 +204,13 @@ def state (k : Nat) (init : Program 1) (rest decide : Program 3)
   let pol := Block.policyAt k init rest decide
   let src := Batch.Mixed.now k pol g i
   let out := finalLog k pol g i log pc w (bodyArg x) src
-  let code := Block.queued k init rest decide g (Ordinary.bump 4 i)
+  let code := Block.exitCode k init rest decide g i
   makeFrame k w (targetAt x) (keyAt x ctx cs) out (padLabels shelf 2) (.binary (ReturnCode.direct k) g code)
 
 def decode (old : Proof Δ (returned k init rest decide scanner a i x table log pc labels w
       (pair (keyAt x ctx cs) shelf) shelf ctx cs)) :
     let g := SourceBudget.input k a
-    let code := Block.queued k init rest decide g (Ordinary.bump 4 i)
+    let code := Block.exitCode k init rest decide g i
     Proof Δ (.eq (.binary (program k) g code) (state k init rest decide a i x log pc w shelf ctx cs)) := by
   let g := SourceBudget.input k a
   let pol := Block.policyAt k init rest decide

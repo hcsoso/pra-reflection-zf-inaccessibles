@@ -123,7 +123,7 @@ def finished (k : Nat) (init : Program 1) (rest decide : Program 3)
   let policy := policyAt k init rest decide
   Formula.conj (Batch.Mixed.finishedAt k policy g i p b (.numeral 12))
     (.conj (inserted k policy g i p b table log pc labels w c)
-      (.eq (queued k init rest decide g (Ordinary.bump 4 i)) (endWith k policy g i x p b y)))
+      (.eq (exitCode k init rest decide g i) (endWith k policy g i x p b y)))
 
 def statement (k : Nat) (init : Program 1) (rest decide : Program 3)
     (a i x p b table log pc labels w c y : Term n) :=

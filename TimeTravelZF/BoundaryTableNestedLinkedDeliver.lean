@@ -156,7 +156,7 @@ def exitAt (k : Nat) (init : Program 1) (rest decide : Program 3)
   let pol := Block.policyAt k init rest decide
   let src := Batch.Mixed.now k pol g i
   let dst := Batch.Mixed.now k pol g (Ordinary.bump 4 i)
-  let code := Block.queued k init rest decide g (Ordinary.bump 4 i)
+  let code := Block.exitCode k init rest decide g i
   let c := bodyArg x
   let out := finalLog k pol g i log pc w c src
   let env := Nested.Right.moved k (Shelf.saved (keyAt x ctx cs)) w

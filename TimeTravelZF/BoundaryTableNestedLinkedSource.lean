@@ -194,7 +194,7 @@ def post (k : Nat) (init : Program 1) (rest decide : Program 3) (a i x w y ctx c
       (History.Insertion.issue k (header g) src o))
     (.conj (Batch.Mixed.Linked.post k pol g i (keyDot (note z)) (markDot (note z)) (Shelf.saved z) (Annotation.origin (note z))
     (levelAt z) (Shelf.first z) (Shelf.second z) (amountAt z) (historyA z) (historyB z))
-    (.conj (.eq (Block.queued k init rest decide g (Ordinary.bump 4 i))
+    (.conj (.eq (Block.exitCode k init rest decide g i)
       (Block.endLink k pol g i o z (Labels.data w c y)))
     (.conj (endpoints k src o w (firstArg x) (secondArg x))
     (.conj (Active.budget (amountAt z) c) (paidAt (header g).budget z c)))))

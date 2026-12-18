@@ -177,7 +177,7 @@ def stop (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
   let c := bodyArg x
   let out := finalLog k pol g i log pc w c src
   let parent := Nested.Right.moved k (Batch.Mixed.callerPage k N p b) w
-  let q := Block.queued k init rest decide g (Ordinary.bump 4 i)
+  let q := Block.exitCode k init rest decide g i
   let F := Term.unary TriggerKeys.insertKey (pair (firstArg x) (pair (secondArg x) c))
   Formula.conj (Active.result k init rest decide scanner a i (pt w (firstArg x)) p b table log pc labels w c
       (memo k pol g i x p b log pc w y) shelf)

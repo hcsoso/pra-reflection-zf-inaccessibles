@@ -125,6 +125,26 @@ def callAt (k : Nat) (init : Program 1) (rest decide : Program 3) :=
 def queued (k : Nat) (init : Program 1) (rest decide : Program 3) (g i : Term n) :=
   saved k init (tickets k rest) (updatesAt decide) g i
 
+/-- The packet seen inside the final update. It need never occupy a queue slot. -/
+def exitCode (k : Nat) (init : Program 1) (rest decide : Program 3) (g i : Term n) :=
+  tagged 14 (pair (Batch.Mixed.reg k (policyAt k init rest decide) g (Ordinary.bump 4 i))
+    (snd (queued k init rest decide g (Ordinary.bump 3 i))))
+
+def exitEq (q : Proof Δ (.eq (queued k init rest decide g (Ordinary.bump 3 i)) (tagged 13 x))) :
+    Proof Δ (.eq (exitCode k init rest decide g i) (tagged 14
+      (pair (Batch.Mixed.reg k (policyAt k init rest decide) g (Ordinary.bump 4 i)) x))) :=
+  mapTwo .pairCode (.refl _) (mapTwo .pairCode (.refl _) (rightField q))
+
+def exitUpdate (q : Proof Δ (.eq (queued k init rest decide g (Ordinary.bump 3 i)) (tagged 13 x))) :
+    let v := Batch.Mixed.reg k (policyAt k init rest decide) g
+    let j := Ordinary.bump 3 i
+    Proof Δ (.eq (queued k init rest decide g (Ordinary.bump 4 i))
+      (.ternary decide (pair j (v j)) (pair (v (Ordinary.bump 4 i))
+        (exitCode k init rest decide g i)) g)) :=
+  (Proof.conjRight (output q)).eqTrans ((go13 _ _ _ _ _).eqTrans
+    (mapThree decide (.refl _) (mapTwo .pairCode (.refl _)
+      (exitEq (k := k) (init := init) (rest := rest) (decide := decide) (i := i) q).symmEq) (.refl _)))
+
 def readCall (q : Proof Δ (.eq (queued k init rest decide g i) x)) :
     let v := Batch.Mixed.reg k (policyAt k init rest decide) g i
     Proof Δ (.eq (.ternary (callAt k init rest decide) i v g) (.ternary target i (pair v x) g)) := by
@@ -146,7 +166,7 @@ def endWith (k : Nat) (policy : Program 3) (g i x p b y : Term n) :=
 def trace (q : Proof Δ (.eq (queued k init rest decide g i) (beginWith k g x p b y))) :
     let policy := policyAt k init rest decide
     Proof Δ (.conj (Batch.Mixed.commandsAt k policy (callAt k init rest decide) g i x p b)
-      (.eq (queued k init rest decide g (Ordinary.bump 4 i)) (endWith k policy g i x p b y))) := by
+      (.eq (exitCode k init rest decide g i) (endWith k policy g i x p b y))) := by
   let policy := policyAt k init rest decide
   let v := fun j => Batch.Mixed.reg k policy g (Ordinary.bump j i)
   have h₀ := output q
@@ -156,7 +176,7 @@ def trace (q : Proof Δ (.eq (queued k init rest decide g i) (beginWith k g x p 
   have h₂ := output q₂
   have q₃ := (Proof.conjRight h₂).eqTrans (go12 _ _ _ _ _)
   have h₃ := output q₃
-  have q₄ := (Proof.conjRight h₃).eqTrans (go13 _ _ _ _ _)
+  have q₄ := exitEq (k := k) (init := init) (rest := rest) (decide := decide) (i := i) q₃
   have cmd := (Proof.conjLeft h₀).eqTrans ((on10 _ _ _ _ _ _).eqTrans (firstEq _ _ _ _ _))
   have one := (Proof.conjLeft h₁).eqTrans ((on11 _ _ _ _ _ _).eqTrans (roofEq _ _ _ _))
   have two := (Proof.conjLeft h₂).eqTrans ((on12 _ _ _ _ _ _).eqTrans (roofEq _ _ _ _))

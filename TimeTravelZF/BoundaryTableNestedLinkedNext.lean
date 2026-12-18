@@ -158,7 +158,7 @@ def resumedAt (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
   let pol := Block.policyAt k init rest decide
   let src := Batch.Mixed.now k pol g i
   let j := Ordinary.bump 4 i
-  let code := Block.queued k init rest decide g j
+  let code := Block.exitCode k init rest decide g i
   let out := finalLog k pol g i log pc w (bodyArg x) src
   let z := keyAt x ctx cs
   let t := note z
@@ -179,7 +179,7 @@ def live (pre : Proof Δ (Selected.entry k init rest decide scanner a i x table 
     Proof Δ (resumedAt k init rest decide scanner a i x table log pc labels w shelf ctx cs) := by
   let g := SourceBudget.input k a
   let pol := Block.policyAt k init rest decide
-  let code := Block.queued k init rest decide g (Ordinary.bump 4 i)
+  let code := Block.exitCode k init rest decide g i
   have status := Proof.conjLeft done
   have path := Proof.conjLeft (Proof.conjLeft status)
   have link := Proof.conjLeft (Proof.conjRight path)

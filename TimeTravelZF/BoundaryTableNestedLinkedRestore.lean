@@ -168,7 +168,7 @@ def returned (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
   let dst := Batch.Mixed.now k pol g (Ordinary.bump 4 i)
   let c := bodyArg x
   let out := finalLog k pol g i log pc w c src
-  let code := Block.queued k init rest decide g (Ordinary.bump 4 i)
+  let code := Block.exitCode k init rest decide g i
   let answer := Term.binary (ReturnCode.direct k) g code
   Formula.conj (resumed k init rest decide scanner a i x table log pc labels w y shelf ctx cs)
     (restored k (header g).budget table out (padLabels shelf 2) (keyAt x ctx cs) w (targetAt x) answer dst)

@@ -130,9 +130,13 @@ def tickets (k : Nat) (rest : Program 3) :=
   switchAt 11 firstTicket (switchAt 12 roofTicket (switchAt 13 roofTicket
     (switchAt 14 (liftCommand k target) rest)))
 
+/-- Feed the return packet to the continuation before issuing the next ticket. -/
+def finish (decide : Program 3) : Program 3 :=
+  decide.apply₃ (.proj 0) (Program.pairCode.apply₂ regPart (nextTag 13)) (.proj 2)
+
 def updatesAt (decide : Program 3) :=
   switchAt 11 (nextTag 10) (switchAt 12 (nextTag 11) (switchAt 13 (nextTag 12)
-    (switchAt 14 (nextTag 13) decide)))
+    (switchAt 14 (finish decide) decide)))
 
 def firstEq (i v g x y : Term n) :
     Proof Δ (.eq (.ternary firstTicket i (pair v (tagged 10 (pair x y))) g)
@@ -208,13 +212,21 @@ def on13 (k : Nat) (rest : Program 3) (i v g x : Term n) :
     ((Dispatch.skip (j := 13) (a := 13) (by decide) _ _ _ _ _ _).eqTrans
     (hit 13 _ _ _ _ _ _)))
 
+def finishEq (decide : Program 3) (i v g x : Term n) :
+    Proof Δ (.eq (.ternary (finish decide) i (pair v (tagged 13 x)) g)
+      (.ternary decide i (pair v (tagged 14 (pair v x))) g)) := by
+  let σ := Generate.triple i (pair v (tagged 13 x)) g
+  exact ternaryComp decide (.proj 0) _ (.proj 2) σ (.equation (.proj 0 σ))
+    (binaryComp .pairCode regPart (nextTag 13) σ (regEq i g (.refl _))
+      (Dispatch.nextEq 13 _ _ _ _)) (.equation (.proj 2 σ))
+
 def go13 (decide : Program 3) (i v g x : Term n) :
     Proof Δ (.eq (.ternary (updatesAt decide) i (pair v (tagged 13 x)) g)
-      (tagged 14 (pair v x))) :=
+      (.ternary decide i (pair v (tagged 14 (pair v x))) g)) :=
   (Dispatch.skip (j := 13) (a := 11) (by decide) _ _ _ _ _ _).eqTrans
     ((Dispatch.skip (j := 13) (a := 12) (by decide) _ _ _ _ _ _).eqTrans
     ((Dispatch.skip (j := 13) (a := 13) (by decide) _ _ _ _ _ _).eqTrans
-    ((hit 13 _ _ _ _ _ _).eqTrans (Dispatch.nextEq 13 _ _ _ _))))
+    ((hit 13 _ _ _ _ _ _).eqTrans (finishEq _ _ _ _ _))))
 
 
 end Block

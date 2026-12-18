@@ -143,7 +143,7 @@ namespace Restart
 def law (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (a i x table log pc labels w shelf ctx xs cs : Term n) :=
   let g := SourceBudget.input k a
-  let code := Block.queued k init rest decide g (Ordinary.bump 4 i)
+  let code := Block.exitCode k init rest decide g i
   let extra := pair (keyAt x ctx cs) shelf
   Formula.imp (Selected.entry k init rest decide scanner a i x table log pc labels w extra shelf ctx xs cs)
     (.conj (returned k init rest decide scanner a i x table log pc labels w extra shelf ctx cs)
