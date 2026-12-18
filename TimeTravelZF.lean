@@ -348,6 +348,7 @@ import TimeTravelZF.BoundaryInitial
 import TimeTravelZF.BoundaryOpeningGraph
 import TimeTravelZF.BoundaryViewStep
 import TimeTravelZF.BoundaryDrawProof
+import TimeTravelZF.BoundaryTripProof
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal

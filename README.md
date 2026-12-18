@@ -112,10 +112,17 @@ cases for the shared fields, including the intermediate descent. The
 proof works for a stronger relation given proofs of preservation by
 individual births and payment.
 
-Travel also requires a separate invariant relating companions to marks,
-together with the archive tick conditions. These invariants, their
-preservation, travel itself, positive boundary counts and the full
-reflection generator remain open.
+[BoundaryTicks](TimeTravelZF/BoundaryTicks.lean) uses the archive proofs
+to identify the pivot and key birth ticks and preserve that invariant.
+[BoundaryTripRead](TimeTravelZF/BoundaryTripRead.lean) recovers all seven
+successful source lookups and the guards from an accepted travel move.
+[BoundaryTravelExecution](TimeTravelZF/BoundaryTravelExecution.lean)
+then executes the target move given the companion mark and returns
+the actual target paste program. [BoundaryTripProof](TimeTravelZF/BoundaryTripProof.lean)
+links this calculation to the replay theorem. The remaining zero-boundary
+work is to prove companion coverage and preservation of the strengthened
+relation through births, payment and the two paste programs. Positive
+boundary counts and the full reflection generator remain open.
 
 ## ZF reflection under primitive recursive stopping
 

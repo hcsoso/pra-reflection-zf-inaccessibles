@@ -3822,6 +3822,16 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Sequence.Pay.Rules.drawAt
 #print axioms Inaccessible.Deduction.Sequence.Pay.Rules.refillAt
 #print axioms Inaccessible.Deduction.Sequence.Pay.Rules.simulation
+#print axioms Inaccessible.Deduction.Sequence.Ticks.agreeTime
+#print axioms Inaccessible.Deduction.Sequence.Ticks.rules
+#print axioms Inaccessible.Deduction.Sequence.Ticks.start
+#print axioms Inaccessible.Deduction.Sequence.Ticks.trip
+#print axioms Inaccessible.Deduction.Sequence.TripRead.guards
+#print axioms Inaccessible.Deduction.Sequence.Journey.marker
+#print axioms Inaccessible.Deduction.Sequence.Journey.pageSlot
+#print axioms Inaccessible.Deduction.Sequence.Journey.execute
+#print axioms Inaccessible.Deduction.Sequence.Journey.Laws.tripAt
+#print axioms Inaccessible.Deduction.Sequence.Journey.Laws.localProof
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
