@@ -2296,6 +2296,15 @@ environment and binds the transported representative. The result
 passes the formula, physical and tree checks. Reading the answer from
 the exit packet and restarting the caller remain open.
 
+### What does the controller recover from the exit packet?
+
+Collection.deliverInPRA reads the answer from the actual register
+history. Collection.choiceInPRA reads the caller and chooses the
+instruction with the extended context. Collection.recoverInPRA
+checks the caller site, the restored proof context, its physical
+and tree checks, and all historical records. The last obligation
+for this branch is routing the output to that choice.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
