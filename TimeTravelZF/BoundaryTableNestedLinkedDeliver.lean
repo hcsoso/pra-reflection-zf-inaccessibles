@@ -148,8 +148,7 @@ def entry (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
   let g := SourceBudget.input k a
   let pol := Block.policyAt k init rest decide
   let data := carry k pol g i x log pc w y ctx cs
-  Formula.conj (start k init rest decide scanner a i x table log labels w data shelf ctx xs cs)
-    (.eq (Env.nums w) .zero)
+  start k init rest decide scanner a i x table log labels w data shelf ctx xs cs
 
 def exitAt (k : Nat) (init : Program 1) (rest decide : Program 3)
     (a i x table log pc labels w y ctx cs : Term n) :=
@@ -173,9 +172,9 @@ def deliver (pre : Proof Δ (entry k init rest decide scanner a i x table log pc
   let v := Shelf.saved z
   let q := trip (header g).budget z
   let reg := fun m => Batch.Mixed.reg k pol g (Ordinary.bump m i)
-  have done := play (Proof.conjLeft pre)
-  have pairTrees := activate pc (Proof.conjLeft pre)
-  have joint := unite pairTrees (Proof.conjRight pre)
+  have done := play pre
+  have pairTrees := activate pc pre
+  have joint := unite pairTrees (scope pre) (closed (.conjLeft (.conjRight done)))
   have h := Proof.conjRight done
   have h₂ := Proof.conjRight h
   have ends := Proof.conjLeft (Proof.conjRight h₂)

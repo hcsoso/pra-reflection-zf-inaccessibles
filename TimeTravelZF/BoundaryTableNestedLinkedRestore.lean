@@ -186,7 +186,7 @@ def evidenceAt (pre : Proof Δ (entry k init rest decide scanner a i x table log
       (Nested.recovered k (header g).budget table src.log src.board log (size log) Y f X (keyAt x ctx cs))) := by
   have step := Proof.conjLeft path
   have run := Proof.conjLeft (Proof.conjRight path)
-  have h := Proof.conjLeft pre
+  have h := pre
   have h₃ := Proof.conjRight (Proof.conjRight (Proof.conjRight h))
   have h₅ := Proof.conjRight (Proof.conjRight h₃)
   have h₆ := Proof.conjRight h₅

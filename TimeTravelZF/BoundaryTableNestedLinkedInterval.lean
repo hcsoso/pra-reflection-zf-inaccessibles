@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedTrees
+import TimeTravelZF.BoundaryTableNestedLinkedNumbers
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -211,14 +211,19 @@ def joined (k : Nat) (policy : Program 3) (g i Z table log pc w c : Term n) :=
       (TreeScan.node (Cert.header (inner c) value y .zero) cert₁ cert₂))
 
 def unite (e : Proof Δ (trees k policy g i Z table log pc w c))
-    (num : Proof Δ (.eq (Env.nums w) .zero)) :
+    (fit : Proof Δ (fitsAt d c))
+    (board : Proof Δ (Ledger.Floyd.boardClosed (snapshot k
+      (Batch.Mixed.now k policy g (Ordinary.bump 4 i)).log
+      (Batch.Mixed.now k policy g (Ordinary.bump 4 i)).board))) :
     Proof Δ (joined k policy g i Z table log pc w c) := by
   let src := Batch.Mixed.now k policy g i
   let v := Shelf.saved Z
   let z := width k src.board
   let h := size src.log
-  have l := atReceiver (same k v z h c 3 num) (Proof.conjLeft (Proof.conjRight e))
-  have r := atReceiver (same k v z h c 4 num) (Proof.conjRight (Proof.conjRight e))
+  have l := rebind (Proof.conjLeft (Proof.conjRight e)) board (objects k v w z h c 3)
+    (TriggerDraw.leftIndependent _ fit)
+  have r := rebind (Proof.conjRight (Proof.conjRight e)) board (objects k v w z h c 4)
+    (TriggerDraw.rightIndependent _ fit)
   have live := Active.self 3 (Proof.conjLeft (Proof.conjLeft e))
   exact .conjIntro live (Nested.combine .zero l r)
 

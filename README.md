@@ -2106,6 +2106,23 @@ retain the classification proved above. The selected entry, the positive
 checks needed in the following step and the execution of service
 destinations still need integration.
 
+### What if the caller has numerical parameters?
+
+Both insertion holes are independent of the numerical environment by
+the checked set-formula scope lemma. The two object arrays agree after
+copying. The caller comparison on each denial and closure of the
+returned board supply the corresponding comparison on that array with
+itself. Combining these facts lets the proof rebuild each denial under
+the caller's numerical parameters. The empty-array hypothesis has
+therefore been removed from the selected block.
+
+`Prepare.stepInPRA` starts from the selected branch, its source and
+positive context checks, scope and level bounds, and a queue computed
+by the preparation program. The program decodes the branch and constructs
+the exact call using the selected denial. The remaining scheduling
+obligation is to issue this queue from the preceding controller update
+and to maintain all the entry checks across the other rules.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

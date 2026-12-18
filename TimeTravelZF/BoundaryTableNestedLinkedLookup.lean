@@ -165,7 +165,7 @@ def preserved (pre : Proof Δ (entry k init rest decide scanner a i x table log 
     let out := finalLog k pol g i log pc w (bodyArg x) src
     let z := keyAt x ctx cs
     Proof Δ (pointsTo out (size out) (source z) (note z) (refAt (fst z))) := by
-  have h := Proof.conjLeft pre
+  have h := pre
   have h₃ := Proof.conjRight (Proof.conjRight (Proof.conjRight h))
   have h₅ := Proof.conjRight (Proof.conjRight h₃)
   have h₆ := Proof.conjRight h₅

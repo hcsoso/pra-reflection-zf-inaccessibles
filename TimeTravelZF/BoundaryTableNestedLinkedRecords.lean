@@ -187,7 +187,7 @@ def records (pre : Proof Δ (entry k init rest decide scanner a i x table log pc
     Proof Δ (Records.ready k init (Block.tickets k rest) (Block.updatesAt decide) scanner
       a (Ordinary.bump 4 i) table (finalLog k pol g i log pc w c src) (padLabels shelf 2)
       (labelsAfter labels w c)) := by
-  have old := Proof.conjLeft pre
+  have old := pre
   have logOK := Proof.conjLeft old
   have clock := Proof.conjRight (Proof.conjLeft logOK)
   have sync := Proof.conjRight clock
