@@ -728,6 +728,16 @@ log entries persist and the parent's stamps are consecutive. The child
 keeps its credit and object positions. The recursive check on all log
 entries and arbitrary compiler traversal remain open.
 
+### Checking lists of ordinary dependencies
+
+A primitive recursive test checks each saved call against its physical archive
+and logical ledger. The object-level proofs preserve the whole list through
+a checked interval, insert a call at a funded cut and restore a selected
+entry on a return. The restored call has a strictly earlier ledger reference.
+For a positive tower, a checked contradiction initializes this invariant
+with an empty dependency list. The initial reference still takes auxiliary
+metadata as inputs. Completeness of the list for logical requests remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
