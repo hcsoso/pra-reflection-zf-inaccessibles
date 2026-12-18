@@ -2507,6 +2507,17 @@ membership facts. Synthesis.instanceInPRA first restores the chosen object
 slot and then builds the binder. Both constructions preserve the physical,
 ledger and arithmetic checks. Routing the resulting calls is a further step.
 
+### Routing terminal calls
+
+The mixed machine can issue an insertion or a numerical batch between
+ordinary steps. MixedDiagonal.diagonalInPRA proves reflexivity along this
+actual stream by quantifier-free induction. This supplies the self-edge
+required at object instantiation. Synthesis.fireSplitInPRA and
+Synthesis.fireInstanceInPRA each advance the checked prefix by one,
+restore the arithmetic archive, and give the next live state for a nonzero
+continuation. At zero they give the pending request and strict descent
+when the selected record is a minimum request.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
