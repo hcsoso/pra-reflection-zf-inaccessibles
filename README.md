@@ -296,6 +296,19 @@ the checks at the end of any accepted command prefix by quantifier-free
 induction. Establishing acceptance for the compiler and connecting its
 input to this opening still require separate proofs.
 
+### Can the live representative be a permanent boundary?
+
+`Identity.recoverInPRA` rules this out. Given a checked board and a
+successful regularity seal check, the saved insert maps through the
+supporting roof's history and then through the equality graph to the
+live representative. An insert carries a positive first coordinate,
+whereas a permanent boundary carries zero. The live record therefore
+exists. Its level, insert flag and birth time agree with the saved
+record. The proof retrieves the saved label at the live birth time
+while leaving credit and private history unconstrained. This transports
+a lookup in the supplied table. The compiler still has to provide
+the table and the seal.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

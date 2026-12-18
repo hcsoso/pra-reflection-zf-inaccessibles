@@ -4010,6 +4010,12 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.generated
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.initial
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.twoRoofs
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.throughRoof
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.openSeal
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.liveLabel
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.recover
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.recoverSeal
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.recoverInPRA
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
