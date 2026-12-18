@@ -403,9 +403,21 @@ Quantifier-free induction proves that the fold succeeds and computes
 the new width. A second induction keeps W a roof above the current
 endpoint. The proof uses the game's filter of roofs above the base,
 so it works for every boundary count. The whole batch costs one draw.
-This proves legality and the endpoint bound. The simultaneous survival
-of earlier labelled points and their use as row witnesses, as well as
-integration into the command selector, remain open.
+This proves legality and the endpoint bound.
+
+### Can a later request recover a shorter row on that board?
+
+`Numerals.Prefix.suppliedInPRA` adds a universally quantified position i
+to the requested index j. The first insert survives even when j is zero.
+Whenever i < j, the final board retains the link from i to i+1 and a
+direct edge from i to j. Each link includes the inserted record, its
+row label and the preceding board at the very same archive index.
+The label table grows by primitive recursion alongside the batch.
+
+The proof retains W < I, the original bank record, its label and its
+birth page. Graph closure then gives the edge from j to I. These facts
+supply the physical witnesses. Their use in the logical membership
+test and integration into the command selector remain open.
 
 ## The game with permanent boundaries
 
