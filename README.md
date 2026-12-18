@@ -1488,6 +1488,16 @@ archive must pass these checks. Their preservation uses no assumption
 on the source table. Physical validity of the certificates indexed
 by those slots is a separate obligation.
 
+### Does the selected certificate still hold on its saved board?
+
+PhysicalBook.physicalInPRA verifies the physical book across the
+insertion, two pairs and return. Each row uses the supplied source
+table for a nonzero continuation. Its saved board is addressed through
+the parent entry. On a child request the directory selects one row
+for the payload, annotation and reference together. This proves
+preservation from an incoming checked book. Construction of that book
+through arbitrary calls remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
