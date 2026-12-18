@@ -143,6 +143,20 @@ predecessor of the budget and translates the saved slot. The bridge
 connects the left witness to this roof without identifying the witness
 with its right copy.
 
+`Merge.routeInPRA` checks four consecutive moves from a state with
+two remaining draw units or more. It draws four roofs, returns with
+the third and fourth, draws a fresh marker and returns with the first
+two. The first return restores the draw budget of the page saved just
+before the fourth roof. Its first pair retains full credit and its mark.
+
+`Merge.carriedInPRA` checks the two returns and intervening draw after
+a paste. It assumes the marked pair and saved index before copying,
+the current archive lookup, matching time, positive cap bounded by both
+credits, positive budget and the pasted state. It derives the travel
+guards by shifting both ends of the mark and the saved index together.
+General challenge replay must still supply these premises, transport
+the formula and denial and establish the required order relations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
