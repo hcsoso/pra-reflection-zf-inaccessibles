@@ -2568,6 +2568,16 @@ to the new candidate and charges one unit against the pivot's credit.
 The gate reads the same candidate from the second slot of the saved frame.
 The remaining checks concern the whole extended log and the caller.
 
+### Using the saved regularity entry
+
+Service.Regular.Refill.historyInPRA proves that the extended history
+passes the source, safety, book and depth checks. The frame selector
+excludes the set operations. The pivot credit pays the cost of the
+overlap question. Service.Regular.Refill.issueInPRA also constructs
+a callable denial of overlap at the actual new entry. It bounds both
+objects by the pre-draw width using the membership edge. Turning that
+denial into the positive minimality argument remains a separate step.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
