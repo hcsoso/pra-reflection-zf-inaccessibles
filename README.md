@@ -1509,6 +1509,16 @@ starts with a checked book and one child, registers the parent and reads
 the child back. It assumes the saved page, the child's physical data
 and clock, its quoted formula and matching shadow certificate.
 
+### Where does the saved page come from?
+
+Packing.cutInPRA derives it from the marker of the actual pair drawn
+after the cut tick. The child's live physical data survive the tick
+and the first draw. The marker then saves precisely that board. The
+theorem produces the passing prefix, the armed parent and the checked
+child lookup at the parent's actual log entry. Packing.mixedInPRA
+gives the pair part for a mixed prefix. The one-child statements
+still require a live incoming child and matching numerical evidence.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
