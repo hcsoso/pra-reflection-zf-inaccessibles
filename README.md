@@ -1714,6 +1714,18 @@ inherit their budget bounds. The theorem takes the command equations,
 cut position, width, environment and initial invariants as premises.
 It does not yet derive those premises for every compiler state.
 
+### Can the same controller choose both cut commands?
+
+Fresh.Dispatch.cutInPRA removes the two command equations from the
+premises. The controller receives a cut request, emits the preliminary
+draw and then the pair, and retains both resulting register states
+with the request payload. The previously checked clash handler runs
+on the same controller with these branches as its fallback. The cut
+request still has to come from instruction decoding. In this local
+theorem its payload is arbitrary and the output contains the two
+register snapshots. A further decoding step must construct the right
+branch state from them.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
