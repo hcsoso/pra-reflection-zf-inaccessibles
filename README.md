@@ -1024,6 +1024,19 @@ receiver on the intermediate board saved by the pair and the current rows
 on the final board. `forkAtCut` recovers the receiver for a matching packet
 at that cut. Later use still requires persistence through intervening moves.
 
+### How long can the saved receiver wait?
+
+`delayInPRA` transports the receiver across any checked interval starting
+at the end of the cut. Quantifier-free induction treats a draw, paired draw,
+descent and return. The archive retains the original slot. The proof pads
+the label table to the later archive length and uses only its old entries.
+
+`deferredInPRA` also allows an arbitrary suffix on the logical log. It
+derives the saved rows needed for replay from the issuing cut. It still
+requires the original item in the live pool and a matching packet at the
+later leaf, along with the current command, row and resource checks. This
+does not establish that a copied caller has the original packet.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
