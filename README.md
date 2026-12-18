@@ -219,8 +219,17 @@ from its address and verifies the draw and child proof in PRA. The new roof
 lies between the input and the boundary on the generated board. The proof
 also checks all three variable lookups after extending the environment.
 This is a local rule. It assumes branch selection, available credit, the
-bindings and their board bounds. A global strategy must establish these
-conditions and cover the other instructions.
+bindings and their board bounds.
+
+`Command.Selector.execute` removes the separate branch-selection and
+binding premises for a higher-roof instruction. A finite table contains
+exactly the paths to those witnesses in the lowered tower proof. The
+runtime program tests the address against this table and delegates misses
+to a supplied continuation. The scope proof propagates the bounds through
+all seven path constructors. Given sufficient frame length, both reads
+are defined and the extended frame satisfies the child width check.
+The current address, frame length, credit and geometric bounds still
+have to be maintained by the enclosing strategy.
 
 ## The game with permanent boundaries
 

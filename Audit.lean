@@ -3960,6 +3960,14 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.witnessRequest
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.witnessDraw
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Located.step
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.listed
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.recoverSite
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.casesHit
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.miss
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.scopeAlong
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.indicesFit
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.enterObject
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.execute
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
