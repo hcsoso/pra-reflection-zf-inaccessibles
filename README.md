@@ -2478,6 +2478,16 @@ index and restores the arithmetic checks for both clash branches.
 This covers the cut and clash instructions. The other instructions
 still need preservation proofs.
 
+### Does introducing an object change a numerical comparison?
+
+ArithmeticReturn.witnessInPRA checks the selected child and rebuilds
+every older proof under the new object binder. The path comparison
+preserves the closed arithmetic expression at each node, including
+the witness value for a number binder. The four restriction rules
+use the same sublist operation on values and proofs. Unpacking a
+conjunction uses the two child checks of the selected proof. All
+six deductions preserve the arithmetic checks on the saved archive.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
