@@ -1528,6 +1528,15 @@ be special. Resume.roundInPRA composes registration and return for
 one negative input. It proves the next passing prefix and preserves
 the checked book. The return command and grade remain hypotheses.
 
+### How is the immediate return chosen?
+
+Resume.runInPRA takes one primitive recursive queue entry computed
+from the initial width, the parent formula and the remaining queue.
+It derives all three commands and leaves the specified tail. The grade
+required at return follows from the incoming grade by preservation
+through the cut. This is a local queue segment with a given initial
+entry. Scheduling the whole proof still requires a compiler.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
