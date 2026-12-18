@@ -1266,6 +1266,19 @@ Agreement with a permanent point forces literal equality, including
 after a copy. The compiler still needs to establish the frame hypotheses
 and issue the queue on every traversal of this path.
 
+### All levels of the compiled book
+
+For each j ≤ k, `Fixed.serviceAt` follows a concrete path from the
+actual manuscript to the higher call at depth j+3. Distinct levels
+have distinct paths. The frame context is computed by following
+the path, including the substitution under each shared witness.
+`Fixed.canonicalInPRA` verifies the ten-command transition on the
+frame obtained by opening k through k-j in order and then binding
+two in-range arguments. The proof derives the width check, live
+objects, depth bound and permanent slot. It still assumes that the
+compiler reaches this frame with checked rows, placement, funds,
+credit and the specified queue event.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
