@@ -481,6 +481,7 @@ import TimeTravelZF.BoundaryTableNestedLoop
 import TimeTravelZF.BoundaryTableNestedThinStep
 import TimeTravelZF.BoundaryTableNestedUnpack
 import TimeTravelZF.BoundaryTableNestedSplit
+import TimeTravelZF.BoundaryTableNestedInstance
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction

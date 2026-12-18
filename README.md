@@ -1824,6 +1824,24 @@ The denial is read in the extended context. A zero continuation leaves
 the original branch available for service, as checked by Join.service.
 The service transition itself remains separate.
 
+### Binding a witness and recovering its instance
+
+The two binder operations use the same numerical path induction with
+opposite directions of slot transport. Binding.liftValid lifts an old
+formula when a witness enters the frame. Binding.restoreValid recovers
+a body from its substitution at an in-range slot. At a denial both
+operations transfer the caller comparison and keep the entire saved
+registration, including the original credit and strict reference bound.
+
+Raise.witnessInPRA opens the selected proof, proves the witness is on
+the board and checks the lifted tail by position. Equal formulas at
+different positions can still carry different proof records.
+Instance.instanceInPRA uses the source width check to justify the slot
+and a diagonal board hypothesis to justify self-agreement. It constructs
+the existential proof and retains the matching denial. These two
+statements concern proof contexts. Scheduling the corresponding game
+instructions and supplying the diagonal invariant remain separate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
