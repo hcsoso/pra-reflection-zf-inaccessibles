@@ -2881,6 +2881,20 @@ These deductions start with `rightData` on the board before the births.
 The controller must still supply this input, account for the charge
 and continue from the resulting clash.
 
+### Does the clash occur on the controller's next board?
+
+`Ticket.continueRightInPRA` starts with the synthesis inputs and
+outcome. On the right insertion branch it identifies the page of the
+selected denial, reads the stored point there and carries that point
+through the actual return. The guarded frame and insertion label give
+the object bindings. The proof charges the board and executes the pair
+command. On the resulting controller row both the ordinary checks
+and the seal checks hold for the two opposing formulas together.
+
+The branch still assumes the pair command, positive fuel, synchronized
+record checks and the seal check on the returned tree. The result
+does not yet install the next instruction or establish general replay.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
