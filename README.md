@@ -526,6 +526,36 @@ quantifier-free induction in PRA on the batch index, starting with the
 first insertion. Thus `Delivery.returnInPRA` only needs the source
 context at entry to the command.
 
+### Can the same receiver trigger a physical return?
+
+The ZF companion test does not record whether the two roofs were born
+in the same batch. The physical machine keeps a mark for this purpose.
+`Physical.registered` uses the key, marker and pivot in the selected
+receiver's annotation to look up a marked physical pair and its saved
+page. `Physical.all` proves by quantifier-free induction that the entire
+registration survives the draw. `Physical.funded` obtains the key credit
+from the incoming source proof.
+
+`Physical.finishInPRA` schedules the bank instruction followed by a trip
+using the receiver at the head of the proof list. Given the incoming
+context and registration, it proves that the physical travel program
+succeeds and that the projected checker accepts the copied proof.
+The grade bounds then give legality through move five. The theorem
+requires the compiler to supply this context, registration and grade.
+
+### Can we reuse every edge of the projected return?
+
+`BridgeExample.discrepancy` checks a counterexample by kernel reduction.
+With one permanent boundary, draw two roofs at level zero in one batch.
+Both travel guards accept the return to the first roof. In the ZF paste
+every saved slot gets a bridge to the copied marker, including the
+permanent slot. The boundary game excludes that bridge by level.
+After closure the copied marker has a strict self-edge in the ZF paste
+at slot 4. Its physical counterpart at slot 3 has none. Even queries
+with ordinary endpoints can therefore disagree. Subsequent replay
+needs physical witnesses for the graph edges it uses, including the
+level conditions for bridges before closure.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

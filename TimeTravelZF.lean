@@ -386,6 +386,8 @@ import TimeTravelZF.BoundarySupplyLeaf
 import TimeTravelZF.BoundarySupplyArchive
 import TimeTravelZF.BoundarySupplyContext
 import TimeTravelZF.BoundarySupplyReturn
+import TimeTravelZF.BoundarySupplyFinish
+import TimeTravelZF.BoundarySupplyObstruction
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal

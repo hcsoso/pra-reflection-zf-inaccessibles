@@ -116,8 +116,8 @@ def invoke (ctx xs cs : Term n) (h : Proof Δ (result k policy g i L w a b j z l
     (PRA.under _ (PRA.under _ (Proof.conjLeft data))) (.logical (.premise (.succ .zero))))
     (.logical (.premise .zero))
 
-def denialHit (atPC : Proof Δ (.eq pc (code (site 0 term depth nums (Leaf.context term Γ))))) :
-    Proof Δ (mem (TreeScan.ctx pc) (denial .zero (val (num term)))) := by
+def denialSlot (atPC : Proof Δ (.eq pc (code (site 0 term depth nums (Leaf.context term Γ))))) :
+    Proof Δ (Travel.slot (TreeScan.ctx pc) .zero (denial .zero (val (num term)))) := by
   have one : Library.Encode.Builds Δ (Source.Quote.lit 1) (.binary .add .zero .one) :=
     (numeralEquation Library.Encode.args 1).eqTrans (zeroAdd .one).symmEq
   have left := Library.Encode.tag 1 (Library.Encode.join Library.Encode.zero one)
@@ -128,7 +128,11 @@ def denialHit (atPC : Proof Δ (.eq pc (code (site 0 term depth nums (Leaf.conte
   have ctxEq := (TreeScan.ctxMap atPC).eqTrans
     ((Stock.addressContext (.bankSupply 0 term) (Leaf.context term Γ) .zero .zero).eqTrans
       (Library.Encode.cons head (Library.Encode.ident (Source.Quote.contextP (.bank 0 :: Γ)))))
-  exact changeMem ctxEq (Travel.memHead _ _)
+  exact (mapTwo Lists.lookup ctxEq (.refl _)).eqTrans (lookupFirst _ _)
+
+def denialHit (atPC : Proof Δ (.eq pc (code (site 0 term depth nums (Leaf.context term Γ))))) :
+    Proof Δ (mem (TreeScan.ctx pc) (denial .zero (val (num term)))) :=
+  Color.slotMem (denialSlot atPC)
 
 def atCutLeaf (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx)
     (env denialValue tail fallback : Program 3) (log p cs : Term n) :=
