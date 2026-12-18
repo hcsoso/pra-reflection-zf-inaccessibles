@@ -3887,6 +3887,11 @@ open TimeTravelZF
 #print axioms Aux.Boundary.transitive
 #print axioms Aux.Boundary.withScreen
 #print axioms Aux.Boundary.fullPower
+#print axioms Aux.Boundary.infinity
+#print axioms Aux.Boundary.collection
+#print axioms Aux.Boundary.universeProof
+#print axioms Inaccessible.Theory.Compile.boundaryRefutation
+#print axioms Inaccessible.Theory.Compile.boundaryProof
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

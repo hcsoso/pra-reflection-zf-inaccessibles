@@ -78,8 +78,18 @@ keeping the raw members of a that belong to X under the interpretation.
 [BoundaryPower](TimeTravelZF/BoundaryPower.lean) applies this argument
 without restricting X. [BoundaryFullPower](TimeTravelZF/BoundaryFullPower.lean)
 transports the conclusion to arbitrary representatives of a. These
-are auxiliary derivations conditional on the roof hypotheses. Realizing
-those hypotheses in the game and proving the collection clause remain open.
+are auxiliary derivations conditional on the roof hypotheses.
+
+For Collection, the graph can be outside the universe. The
+[lookup proof](TimeTravelZF/BoundaryLookup.lean) replaces the input and
+an eligible output by equivalent representatives. The raw collection
+test then gives some output in the chosen roof. It need not be the
+original output. [BoundaryUniverseProof](TimeTravelZF/BoundaryUniverseProof.lean)
+derives the interpreted tower from the raw tests, the banks and the
+roof relations. [BoundaryTheoryCut](TimeTravelZF/BoundaryTheoryCut.lean)
+combines this derivation with any checked script in the auxiliary calculus.
+Verifying the numerical cut inside PRA and realizing the raw tests by
+legal play at positive levels remain open.
 
 ## The game with permanent boundaries
 
