@@ -41,9 +41,19 @@ def chooseRight (h : Proof Δ (nonzeroTerm x)) (a b : Term n) :
     Proof Δ (.eq (.ternary .ifZero x a b) b) :=
   (mapThree .ifZero (.impElim (zeroCases _) h) (.refl _) (.refl _)).eqTrans (succBranch _ _ _)
 
-def first (eq : Proof Δ (.eq R (compute k a v z))) (op : Proof Δ (.eq (opcode z) .zero)) :
-    Proof Δ (.eq R (drawWord k a v (raw z))) :=
+def drawMode (eq : Proof Δ (.eq R (compute k a v z))) (op : Proof Δ (.eq (opcode z) .zero)) :
+    Proof Δ (.eq R (.ternary .ifZero (grade z) (drawWord k a v (raw z)) (pairWord k a v (raw z)))) :=
   eq.eqTrans ((mapThree .ifZero op (.refl _) (.refl _)).eqTrans (zeroBranch _ _))
+
+def first (eq : Proof Δ (.eq R (compute k a v z))) (op : Proof Δ (.eq (opcode z) .zero))
+    (mode : Proof Δ (.eq (grade z) .zero)) :
+    Proof Δ (.eq R (drawWord k a v (raw z))) :=
+  (drawMode eq op).eqTrans ((mapThree .ifZero mode (.refl _) (.refl _)).eqTrans (zeroBranch _ _))
+
+def paired (eq : Proof Δ (.eq R (compute k a v z))) (op : Proof Δ (.eq (opcode z) .zero))
+    (mode : Proof Δ (.eq (grade z) .one)) :
+    Proof Δ (.eq R (pairWord k a v (raw z))) :=
+  (drawMode eq op).eqTrans (chooseRight (liveEq mode.symmEq (.succNotZero _)) _ _)
 
 def second (eq : Proof Δ (.eq R (compute k a v z))) (op : Proof Δ (.eq (opcode z) .one)) :
     Proof Δ (.eq R (resetWord k a v (raw z))) := by
@@ -63,7 +73,7 @@ def generatedStep (eq : Proof Δ (.eq R (compute k a v z)))
     (guard : Proof Δ (commandGuard k (config a) (decode v) (raw z) z)) :
     Proof Δ (History.transition k (config a) (decode v) (decode R) (raw z)) := by
   let t := raw z
-  let draw := Formula.conj (.eq (opcode z) .zero) (drawGuard k (decode v) (fst (fst (fst t)))
+  let draw := Formula.conj (.eq (opcode z) .zero) (drawOptions k (decode v) (grade z) (fst (fst (fst t)))
       (snd (fst (fst t)))
       (fst (snd (fst t)))
       (snd (snd (fst t)))
@@ -85,8 +95,17 @@ def generatedStep (eq : Proof Δ (.eq R (compute k a v z)))
       (snd (snd (snd (snd t)))) (grade z))
   refine orMap guard (.impIntro ?_) (.impIntro ?_)
   · have cur : Proof (draw :: Δ) draw := .logical (.premise .zero)
-    exact .conjIntro (.conjLeft (.conjRight cur)) (.conjIntro (.conjRight (.conjRight cur))
-      (decodeEq (first (PRA.under _ eq) (.conjLeft cur))))
+    refine orMap (.conjRight cur) (.impIntro ?_) (.impIntro ?_)
+    · have h := Proof.conjLeft cur
+      exact .conjIntro (.conjLeft (.conjRight (.logical (.premise .zero))))
+        (.conjIntro (.conjRight (.conjRight (.logical (.premise .zero))))
+          (decodeEq (first (PRA.under _ (PRA.under _ eq)) (PRA.under _ h)
+            (.conjLeft (.logical (.premise .zero))))))
+    · have h := Proof.conjLeft cur
+      exact .conjIntro (.conjLeft (.conjRight (.logical (.premise .zero))))
+        (.conjIntro (.conjRight (.conjRight (.logical (.premise .zero))))
+          (decodeEq (paired (PRA.under _ (PRA.under _ eq)) (PRA.under _ h)
+            (.conjLeft (.logical (.premise .zero))))))
   · let other := Formula.imp reset.neg trip
     have alt : Proof (other :: Δ) other := .logical (.premise .zero)
     refine orMap alt (.impIntro ?_) (.impIntro ?_)

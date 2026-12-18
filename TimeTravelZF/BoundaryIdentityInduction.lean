@@ -39,14 +39,6 @@ def atRow (k : Nat) (policy : Program 3) (g i : Term n) :=
   let row := decode (word k policy g i)
   state k row.log row.board
 
-def roofs (N i : Term n) (ok : Proof Δ (state k p b)) (len : Nat) :
-    Proof Δ (state k (Series.logAt k N p b i len) (Series.body k N p b i len)) := by
-  induction len with
-  | zero => exact ok
-  | succ j ih =>
-    exact Identity.append N (Series.flag j) i .one
-      (.binary (Machine.upperEdges k) (Series.body k N p b i j) i) ih
-
 def start (policy : Program 3) (ok : Proof Δ (state k (header g).archive (header g).base)) :
     Proof Δ (atRow k policy g .zero) := by
   have initialWords := (zeroEq (Δ := Δ) k policy g).eqTrans (seedEq _ _ _)

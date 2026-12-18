@@ -81,8 +81,13 @@ def tripChecked (guard : Proof Δ (travelGuard k cfg src x y s r a d v g w H))
     (.conjIntro (replaceBound (.refl _) (mapOne .succ eq.symmEq) (.conjLeft h10))
     (.conjIntro (replaceBound (.refl _) eq.symmEq (.conjRight h10)) rows)))))))))))
 
+def drawOptions (k : Nat) (src : Row n) (H d g m r s a i f x : Term n) :=
+  Formula.imp (Formula.conj (.eq H .zero) (drawGuard k src d g m r s a i f x)).neg
+    (.conj (.eq H .one) (.conj (.eq src.board (chargedBody d g m (.unary .succ r) s))
+      (Internal.lower (.numeral k) a)))
+
 def commandGuard (k : Nat) (cfg : Header n) (src : Row n) (t z : Term n) :=
-  let draw := drawGuard k src (fst (fst (fst t)))
+  let draw := drawOptions k src (grade z) (fst (fst (fst t)))
     (snd (fst (fst t)))
     (fst (snd (fst t)))
     (snd (snd (fst t)))

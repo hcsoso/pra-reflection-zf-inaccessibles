@@ -69,7 +69,7 @@ def pay (old : Proof Δ (current k (compile k driver) g i))
   have cost := (Proof.impElim (zeroCases _) pos).eqTrans (mapOne .succ (leftField ctl).symmEq)
   have out := (emitDraw k cmd).eqTrans (drawEq (Frame.paid pos) plan)
   have written := Generate.first
-    ((nextEq (Δ := Δ) k (compile k driver) g i).eqTrans (updateEq _ _ _ _)) (leftField out)
+    ((nextEq (Δ := Δ) k (compile k driver) g i).eqTrans (updateEq _ _ _ _)) (leftField out) (leftField (rightField out))
   have credit := rightField (rightField (rightField (leftField written)))
   exact .conjIntro (.conjLeft step) (.conjIntro (.conjLeft (.conjRight step))
     (.conjIntro (.conjIntro cost (rightField ctl)) credit))

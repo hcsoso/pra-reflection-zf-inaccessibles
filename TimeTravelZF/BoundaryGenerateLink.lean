@@ -32,7 +32,8 @@ set_option maxHeartbeats 1400000 in
 theorem relationSubst {m : Nat} (σ : Fin n → Term m) (k : Nat) (a v R t : Term n) :
     (relation k a v R t).subst σ =
       relation k (a.subst σ) (v.subst σ) (R.subst σ) (t.subst σ) := by
-  simp only [relation,History.transition,drawing,descending,resetRow,Target.board,Permanent.tag,returning,matchesRow,drawnRow,returned,
+  simp only [relation,History.transition,eitherDraw,pairing,numberSubst,pairRow,Series.logAt,Series.body,Series.stage,Series.flag,Series.tapeAt,Series.batchAt,roof,roofLabel,
+    drawing,descending,resetRow,Target.board,Permanent.tag,returning,matchesRow,drawnRow,returned,
     config,decode,chargedBody,Target.body,afterBirth,
     enlarged,Permanent.glue,Permanent.arrows,Target.savedPage,addMove,Action.tag,
     Source.cell,firstTape,addr,Travel.fields,Target.pair,Merge.cap,Merge.output,Merge.image,remaining,Merge.translated,

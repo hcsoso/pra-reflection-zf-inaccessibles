@@ -48,6 +48,36 @@ def drawStep (old : Proof Δ (ready k cfg src)) (ok : Proof Δ (drawing k cfg sr
   have data := changeControl (pair r s) (unpack (.conjRight pre))
   exact transfer (.conjRight (.conjRight ok)) (.conjIntro step (pack (birth .zero i f x data)))
 
+/-- The two roofs are born in a single draw. The second birth sees
+the first on its saved page and the machine marks their pair. -/
+def pairRow (k : Nat) (cfg : Header n) (src : Row n) (d g m r s a : Term n) : Row n :=
+  let b := chargedBody d g m r s
+  { src with
+    log := Series.logAt k cfg.budget src.log b a 2
+    board := Series.body k cfg.budget src.log b a 2
+    tape := Series.tapeAt k src.tape a 2 }
+
+def pairing (k : Nat) (cfg : Header n) (src dst : Row n) (d g m r s a : Term n) :=
+  Formula.conj (.eq src.board (chargedBody d g m (.unary .succ r) s))
+    (.conj (Internal.lower (.numeral k) a)
+      (matchesRow dst (pairRow k cfg src d g m r s a)))
+
+def eitherDraw (k : Nat) (cfg : Header n) (src dst : Row n) (d g m r s a i f x : Term n) :=
+  Formula.imp (drawing k cfg src dst d g m r s a i f x).neg
+    (pairing k cfg src dst d g m r s a)
+
+def pairStep (old : Proof Δ (ready k cfg src)) (ok : Proof Δ (pairing k cfg src dst d g m r s a)) :
+    Proof Δ (ready k cfg dst) := by
+  have pre := setBoard old (.conjLeft ok)
+  have done := Reserve.draw 1 (.conjLeft pre) (.conjLeft (.conjRight ok)) (.conjRight pre)
+  exact transfer (.conjRight (.conjRight ok)) (.conjRight done)
+
+def anyDraw (old : Proof Δ (ready k cfg src))
+    (ok : Proof Δ (eitherDraw k cfg src dst d g m r s a i f x)) :
+    Proof Δ (ready k cfg dst) :=
+  casesOf ok (drawStep (PRA.under _ old) (.logical (.premise .zero)))
+    (pairStep (PRA.under _ old) (.logical (.premise .zero)))
+
 def resetRow (k : Nat) (cfg : Header n) (src : Row n) (d g m x : Term n) : Row n :=
   { src with
     board := chargedBody d g m cfg.budget (.unary .succ x)
@@ -108,7 +138,7 @@ def returnStep (old : Proof Δ (ready k cfg src))
 /-- The same command word can be decoded in each branch. A passing
 branch checks the actual move and every resulting register. -/
 def transition (k : Nat) (cfg : Header n) (src dst : Row n) (t : Term n) :=
-  Formula.imp (drawing k cfg src dst (fst (fst (fst t)))
+  Formula.imp (eitherDraw k cfg src dst (fst (fst (fst t)))
       (snd (fst (fst t)))
       (fst (snd (fst t)))
       (snd (snd (fst t)))
@@ -137,7 +167,7 @@ def other (old : Proof Δ (ready k cfg src))
 
 def next (old : Proof Δ (ready k cfg src)) (ok : Proof Δ (transition k cfg src dst t)) :
     Proof Δ (ready k cfg dst) :=
-  casesOf ok (drawStep (PRA.under _ old) (.logical (.premise .zero)))
+  casesOf ok (anyDraw (PRA.under _ old) (.logical (.premise .zero)))
     (other (PRA.under _ old) (.logical (.premise .zero)))
 
 end History

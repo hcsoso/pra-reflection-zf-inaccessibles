@@ -66,10 +66,19 @@ def drawAppend
     (lastTape (dst := dst) (src := drawnRow k cfg src d g m r s a i f x)
       (.conjRight (.conjRight ok)))
 
+def pairAppend (ok : Proof Δ (pairing k cfg src dst d g m r s a)) :
+    Proof Δ (appended k src.tape dst.tape) :=
+  capture (k := k) (act := .draw) (a := Series.batchAt a 2)
+    (lastTape (dst := dst) (src := pairRow k cfg src d g m r s a) (.conjRight (.conjRight ok)))
+
+def anyAppend (ok : Proof Δ (eitherDraw k cfg src dst d g m r s a i f x)) :
+    Proof Δ (appended k src.tape dst.tape) :=
+  casesOf ok (drawAppend (.logical (.premise .zero))) (pairAppend (.logical (.premise .zero)))
+
 def captureStep
     (ok : Proof Δ (History.transition k cfg src dst x)) :
     Proof Δ (appended k src.tape dst.tape) :=
-  casesOf ok (drawAppend (.logical (.premise .zero)))
+  casesOf ok (anyAppend (.logical (.premise .zero)))
     (otherAppend (.logical (.premise .zero)))
 
 

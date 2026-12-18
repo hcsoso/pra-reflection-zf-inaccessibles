@@ -89,6 +89,27 @@ def drawStep (old : Proof Δ (state k src.log src.board))
   exact matched (.conjRight (.conjRight ok))
     (append cfg.budget .zero i f x (replaceControls (pair r s) pre))
 
+def roofs (N i : Term n) (ok : Proof Δ (state k p b)) (len : Nat) :
+    Proof Δ (state k (Series.logAt k N p b i len) (Series.body k N p b i len)) := by
+  induction len with
+  | zero => exact ok
+  | succ j ih =>
+    exact Identity.append N (Series.flag j) i .one
+      (.binary (Machine.upperEdges k) (Series.body k N p b i j) i) ih
+
+def pairStep (old : Proof Δ (state k src.log src.board))
+    (ok : Proof Δ (pairing k cfg src dst d g m r s a)) :
+    Proof Δ (state k dst.log dst.board) := by
+  have pre := rewriteState (.refl _) (Proof.conjLeft ok).symmEq old
+  exact matched (.conjRight (.conjRight ok))
+    (roofs cfg.budget a (replaceControls (pair r s) pre) 2)
+
+def anyDraw (old : Proof Δ (state k src.log src.board))
+    (ok : Proof Δ (eitherDraw k cfg src dst d g m r s a i f x)) :
+    Proof Δ (state k dst.log dst.board) :=
+  casesOf ok (drawStep (PRA.under _ old) (.logical (.premise .zero)))
+    (pairStep (PRA.under _ old) (.logical (.premise .zero)))
+
 def resetStep (old : Proof Δ (state k src.log src.board))
     (ok : Proof Δ (descending k cfg src dst d g m s x)) :
     Proof Δ (state k dst.log dst.board) := by
@@ -124,7 +145,7 @@ def other (old : Proof Δ (state k src.log src.board))
 
 def next (old : Proof Δ (state k src.log src.board)) (ok : Proof Δ (History.transition k cfg src dst t)) :
     Proof Δ (state k dst.log dst.board) :=
-  casesOf ok (drawStep (PRA.under _ old) (.logical (.premise .zero)))
+  casesOf ok (Identity.anyDraw (PRA.under _ old) (.logical (.premise .zero)))
     (other (PRA.under _ old) (.logical (.premise .zero)))
 
 end Identity

@@ -28,15 +28,14 @@ variable {policy : Program 3}
 def guardSchema (k : Nat) (policy : Program 3) : Formula 2 := permitted k policy (.var 1) (.var 0)
 def checkCode (k : Nat) (policy : Program 3) := Inputs.Test.code (guardSchema k policy)
 
-theorem guardFree (k : Nat) (policy : Program 3) : QuantifierFree (guardSchema k policy) :=
-  .imp (.imp (.conj (.eq _ _) (.conj (.eq _ _) (.eq _ _))) .falsum)
-    (.imp (.imp (.conj (.eq _ _) (.conj (.eq _ _) (.eq _ _))) .falsum)
-      (.conj (.imp (.eq _ _) .falsum) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.eq _ _))))))))))))))
+theorem guardFree (k : Nat) (policy : Program 3) : QuantifierFree (guardSchema k policy) := by
+  repeat first | apply QuantifierFree.imp | apply QuantifierFree.conj |
+    apply QuantifierFree.eq | apply QuantifierFree.falsum
 
 set_option maxHeartbeats 1400000 in
 theorem guardSubst (k : Nat) (policy : Program 3) (g i : Term n) :
     (guardSchema k policy).subst (args i g) = permitted k policy g i := by
-  simp only [guardSchema,permitted,commandGuard,drawGuard,resetGuard,travelGuard,opcode,grade,
+  simp only [guardSchema,permitted,commandGuard,drawOptions,numberSubst,drawGuard,resetGuard,travelGuard,opcode,grade,
     raw,choiceAt,word,header,decode,chargedBody,Target.body,Target.board,Target.pair,
     Permanent.tag,companions,mem,Return.ordinary,Return.tick,Return.history,Return.credit,
     Return.same,slot,Internal.lower,pair,fst,snd,nonzeroTerm,Formula.neg,Formula.subst,
@@ -66,12 +65,6 @@ def incoming (k : Nat) (a t : Term n) :=
       (.unary .succ (.unary .succ (fst (snd (snd (snd u)))))) (snd (snd (snd (snd u)))))))
     (.conj (Internal.lower (.numeral k) cfg.height)
       (.conj (inBoard k cfg.base cfg.domain) (inBoard k cfg.base cfg.graph)))
-
-theorem numberSubst {m : Nat} (σ : Fin m → Term n) (k : Nat) :
-    (Term.numeral k).subst σ = Term.numeral k := by
-  induction k with
-  | zero => exact Term.subst_zero _
-  | succ k ih => rw [Term.numeral,Term.subst_unary,ih]; rfl
 
 def initial (policy : Program 3) (J : Term n) (pre : Proof Δ (incoming k (fst g) (prior g))) :
     Proof Δ (starts k (table k policy g J) (prior g)) := by

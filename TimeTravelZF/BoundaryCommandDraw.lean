@@ -55,9 +55,9 @@ def drawOK (out : Proof Δ (.eq z (drawTicket d g m r s a i f x)))
     mapTwo .pairCode e0 (mapTwo .pairCode e1 (mapTwo .pairCode e2 (mapTwo .pairCode eq e4)))
   have act := mapTwo (Machine.plan k) (move e3) e5
   have label := mapTwo .pairCode e6 (mapTwo .pairCode e7 e8)
-  exact miss (.conjIntro (leftField out) (.conjIntro
+  exact miss (.conjIntro (leftField out) (miss (.conjIntro (leftField (rightField out)) (.conjIntro
     (board.eqTrans (move (mapOne .succ e3)).symmEq)
-    (act.eqTrans (plan.eqTrans (mapOne .succ label).symmEq))))
+    (act.eqTrans (plan.eqTrans (mapOne .succ label).symmEq))))))
 
 def resetTicket (d g m s x : Term n) := ticket .one .zero (five d g m s x)
 

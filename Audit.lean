@@ -4038,6 +4038,17 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.firstPlay
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.linked
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.splitInPRA
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.createInPRA
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.callInPRA
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.parameter
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.Link.copyRight
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.Link.stayLeft
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.keepPair
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.keepDraw
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.reserveLink
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.rootReturn
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.prepareInPRA
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.ChoiceBatch.extend
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

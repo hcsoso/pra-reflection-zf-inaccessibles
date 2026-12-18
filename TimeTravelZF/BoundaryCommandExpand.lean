@@ -32,6 +32,22 @@ variable {cfg : Header n} {src : Row n} {e : Term n}
 address and grade. The expansion fills the fields checked by replay. -/
 def drawCode (k : Nat) : Program 2 :=
   Inputs.Test.term (issueDraw k (decode (.var 0)).board (.var 1))
+def issuePair (b a : Term n) :=
+  ticket .zero .one (nine (fst b) (parts b) (companions b) (charge b) (pointer b) a .zero .zero .zero)
+
+def doubleCode : Program 2 :=
+  Inputs.Test.term (issuePair (decode (.var 0)).board (.var 1))
+
+def doubleCodeEq (v a : Term n) :
+    Proof Δ (.eq (.binary doubleCode v a) (issuePair (decode v).board a)) := by
+  have e : (issuePair (decode (.var 0)).board (.var 1)).subst (args v a) =
+      issuePair (decode v).board a := by
+    simp only [issuePair,decode,nine,ticket,parts,charge,pointer,companions,controls,pair,fst,snd,
+      Term.subst_binary,Term.subst_unary,Term.subst_zero,Term.subst_one,Term.subst]
+    all_goals rfl
+  rw [← e]
+  exact Inputs.Test.termEq (args v a) _
+
 def resetCode : Program 2 :=
   Inputs.Test.term (issueReset (decode (.var 0)).board (.var 1))
 def travelCode (k : Nat) : Program 3 :=
@@ -70,7 +86,8 @@ def travelCodeEq (k : Nat) (v t H : Term n) :
   exact Inputs.Test.termEq (triple v t H) _
 
 def expanded (k : Nat) (v z : Term n) :=
-  Term.ternary .ifZero (opcode z) (.binary (drawCode k) v (raw z))
+  Term.ternary .ifZero (opcode z)
+    (.ternary .ifZero (grade z) (.binary (drawCode k) v (raw z)) (.binary doubleCode v (raw z)))
     (.ternary .ifZero (.unary .pred (opcode z)) (.binary resetCode v (raw z))
       (.ternary (travelCode k) v (raw z) (grade z)))
 
@@ -101,8 +118,21 @@ def emitDraw (k : Nat) (cmd : Proof Δ (.eq (.ternary driver i v g) (askDraw a))
     Proof Δ (.eq (.ternary (compile k driver) i v g) (issueDraw k (decode v).board a)) := by
   have op : Proof Δ (.eq (opcode (askDraw a)) .zero) := pairFields.left _ _
   have arg : Proof Δ (.eq (raw (askDraw a)) a) := rightField (pairFields.right _ _)
-  exact (dispatch k cmd).eqTrans ((mapThree .ifZero op (mapTwo (drawCode k) (.refl v) arg)
-    (.refl _)).eqTrans ((zeroBranch _ _).eqTrans (drawCodeEq _ _ _)))
+  have mode : Proof Δ (.eq (grade (askDraw a)) .zero) := leftField (pairFields.right _ _)
+  exact (dispatch k cmd).eqTrans ((mapThree .ifZero op (.refl _) (.refl _)).eqTrans
+    ((zeroBranch _ _).eqTrans ((mapThree .ifZero mode (mapTwo (drawCode k) (.refl v) arg)
+      (.refl _)).eqTrans ((zeroBranch _ _).eqTrans (drawCodeEq _ _ _)))))
+
+def askPair (a : Term n) := ticket .zero .one a
+
+def emitPair (k : Nat) (cmd : Proof Δ (.eq (.ternary driver i v g) (askPair a))) :
+    Proof Δ (.eq (.ternary (compile k driver) i v g) (issuePair (decode v).board a)) := by
+  have op : Proof Δ (.eq (opcode (askPair a)) .zero) := pairFields.left _ _
+  have mode : Proof Δ (.eq (grade (askPair a)) .one) := leftField (pairFields.right _ _)
+  have arg : Proof Δ (.eq (raw (askPair a)) a) := rightField (pairFields.right _ _)
+  exact (dispatch k cmd).eqTrans ((mapThree .ifZero op (.refl _) (.refl _)).eqTrans
+    ((zeroBranch _ _).eqTrans ((mapThree .ifZero mode (.refl _)
+      (mapTwo doubleCode (.refl v) arg)).eqTrans ((succBranch _ _ _).eqTrans (doubleCodeEq _ _)))))
 
 def emitReset (k : Nat) (cmd : Proof Δ (.eq (.ternary driver i v g) (askReset x))) :
     Proof Δ (.eq (.ternary (compile k driver) i v g) (issueReset (decode v).board x)) := by

@@ -64,10 +64,22 @@ def drawLength (old : Proof Δ (extendsBy t src.tape q))
     (lastTape (dst := dst) (src := drawnRow k cfg src d g m r s a i f x)
       (.conjRight (.conjRight ok))) old
 
+def pairLength (old : Proof Δ (extendsBy t src.tape q))
+    (ok : Proof Δ (pairing k cfg src dst d g m r s a)) :
+    Proof Δ (extendsBy t dst.tape (.unary .succ q)) :=
+  extendTape (k := k) (act := .draw) (a := Series.batchAt a 2)
+    (lastTape (dst := dst) (src := pairRow k cfg src d g m r s a) (.conjRight (.conjRight ok))) old
+
+def anyLength (old : Proof Δ (extendsBy t src.tape q))
+    (ok : Proof Δ (eitherDraw k cfg src dst d g m r s a i f x)) :
+    Proof Δ (extendsBy t dst.tape (.unary .succ q)) :=
+  casesOf ok (drawLength (PRA.under _ old) (.logical (.premise .zero)))
+    (pairLength (PRA.under _ old) (.logical (.premise .zero)))
+
 def oneMore (old : Proof Δ (extendsBy t src.tape q))
     (ok : Proof Δ (transition k cfg src dst x)) :
     Proof Δ (extendsBy t dst.tape (.unary .succ q)) :=
-  casesOf ok (drawLength (PRA.under _ old) (.logical (.premise .zero)))
+  casesOf ok (anyLength (PRA.under _ old) (.logical (.premise .zero)))
     (otherLength (PRA.under _ old) (.logical (.premise .zero)))
 
 def tapeEq (g : Term n) (e : Proof Δ (.eq i j)) :

@@ -22,6 +22,12 @@ variable {A B C D E F L H J : Term n}
 namespace History
 variable {R S : Term n}
 
+theorem numberSubst {m : Nat} (σ : Fin m → Term n) (k : Nat) :
+    (Term.numeral k).subst σ = Term.numeral k := by
+  induction k with
+  | zero => exact Term.subst_zero _
+  | succ k ih => rw [Term.numeral,Term.subst_unary,ih]; rfl
+
 def localRule (k : Nat) (i g : Term n) :=
   transition k (header g) (row g i) (row g (.unary .succ i)) (command g i)
 
@@ -29,17 +35,17 @@ def schema (k : Nat) : Formula 2 := localRule k (.var 0) (.var 1)
 
 def test (k : Nat) := Inputs.Test.code (schema k)
 
-theorem free (k : Nat) : QuantifierFree (schema k) :=
-  .imp (.imp (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.eq _ _))))))))))))) .falsum)
-    (.imp (.imp (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.eq _ _))))))))))))) .falsum)
-      (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.eq _ _) (.eq _ _))))))))))))))))))))))))
+theorem free (k : Nat) : QuantifierFree (schema k) := by
+  repeat first | apply QuantifierFree.imp | apply QuantifierFree.conj |
+    apply QuantifierFree.eq | apply QuantifierFree.falsum
 
 def args (i g : Term n) : Fin 2 → Term n := Fin.cases i (Fin.cases g Fin.elim0)
 
 set_option maxHeartbeats 1600000 in
 theorem instantiate (k : Nat) (i g : Term n) :
     (schema k).subst (args i g) = localRule k i g := by
-  simp only [schema,localRule,transition,drawing,descending,resetRow,Target.board,Permanent.tag,returning,matchesRow,drawnRow,returned,
+  simp only [schema,localRule,transition,eitherDraw,pairing,numberSubst,pairRow,Series.logAt,Series.body,Series.stage,Series.flag,Series.tapeAt,Series.batchAt,roof,roofLabel,
+    drawing,descending,resetRow,Target.board,Permanent.tag,returning,matchesRow,drawnRow,returned,
     header,command,row,pageAt,Env.get,chargedBody,Target.body,afterBirth,
     enlarged,Permanent.glue,Permanent.arrows,Target.savedPage,addMove,Action.tag,
     Source.cell,firstTape,addr,Travel.fields,Target.pair,Merge.cap,Merge.output,Merge.image,remaining,Merge.translated,

@@ -60,7 +60,7 @@ def draw (old : Proof Δ (current k (compile k driver) g i))
   have eq := (nextEq (Δ := Δ) k (compile k driver) g i).eqTrans (updateEq _ _ _ _)
   have data := rightField (rightField out)
   have arg := rightField (leftField (rightField data))
-  have written := Generate.first eq (leftField out)
+  have written := Generate.first eq (leftField out) (leftField (rightField out))
   have tapeRead := rightField (rightField (rightField (rightField written)))
   have tape : Proof Δ (.eq later.tape (addMove k now.tape .draw (cell a .zero))) :=
     tapeRead.eqTrans (mapTwo (game k).snoc (.refl _) (mapTwo .nodeCode (.refl _)

@@ -351,6 +351,30 @@ This establishes syntax, geometry of the marked pair and resources.
 The logical interpretation of the boundary hypothesis on the saved
 page, the continuation and later command checks remain open.
 
+### How does a later cut save a callable pair?
+
+Two singleton draws do not mark the second roof as the companion of
+the first. The command compiler now accepts `askPair a` for a permitted
+level a. It emits a single physical draw containing both roofs.
+The draw selector uses zero for a singleton and one for a pair.
+`ChoiceBatch.createInPRA` proves that one unit of fuel pays for the
+batch. The marker records the page after the first birth. Its history
+points back to the key, and the saved pivot has full credit.
+
+`ChoiceBatch.prepareInPRA` handles a progress draw followed by a pair
+at level zero. Given the two commands and a funded cut, it proves
+the resource bounds for the positive child on the saved page and
+the negative child on the live board. Both commands pass the checker.
+The original reserve remains in place. A separate record tracks the
+new pair across draws and on either side of a paste.
+
+`ChoiceBatch.callInPRA` uses such a record to check a requested trip,
+restore the saved controls and bound the credit cap. The parameter
+lemma follows matching history slots through the paste. The caller
+still has to supply the command, the argument and sufficient credit,
+including the comparison with the reserve grade. The logical values
+and selection of commands throughout the proof remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

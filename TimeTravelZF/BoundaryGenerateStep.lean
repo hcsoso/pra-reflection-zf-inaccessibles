@@ -36,6 +36,11 @@ def drawWord (k : Nat) (a v t : Term n) :=
     (fst (snd (snd (snd t))))
     (snd (snd (snd (snd t)))))
 
+def pairWord (k : Nat) (a v t : Term n) :=
+  encode (pairRow k (config a) (decode v) (fst (fst (fst t)))
+    (snd (fst (fst t))) (fst (snd (fst t))) (snd (snd (fst t)))
+    (fst (fst (snd t))) (snd (fst (snd t))))
+
 def resetWord (k : Nat) (a v t : Term n) :=
   encode (resetRow k (config a) (decode v) (fst (fst t))
     (snd (fst t))
@@ -57,7 +62,8 @@ def grade (z : Term n) := fst (snd z)
 def raw (z : Term n) := snd (snd z)
 
 def compute (k : Nat) (a v z : Term n) :=
-  Term.ternary .ifZero (opcode z) (drawWord k a v (raw z))
+  Term.ternary .ifZero (opcode z)
+    (.ternary .ifZero (grade z) (drawWord k a v (raw z)) (pairWord k a v (raw z)))
     (.ternary .ifZero (.unary .pred (opcode z)) (resetWord k a v (raw z))
       (tripWord k v (raw z) (grade z)))
 
@@ -70,7 +76,8 @@ def triple (a v z : Term n) : Fin 3 → Term n :=
 set_option maxHeartbeats 1500000 in
 theorem updateSubst (k : Nat) (a v z : Term n) :
     (compute k (.var 0) (.var 1) (.var 2)).subst (triple a v z) = compute k a v z := by
-  simp only [compute,drawWord,resetWord,tripWord,opcode,raw,grade,encode,decode,config,
+  simp only [compute,pairWord,pairRow,Series.logAt,Series.body,Series.stage,Series.flag,Series.tapeAt,Series.batchAt,roof,roofLabel,
+    drawWord,resetWord,tripWord,opcode,raw,grade,encode,decode,config,
     drawnRow,resetRow,returned,chargedBody,Target.body,Target.pair,Permanent.tag,afterBirth,
     enlarged,Permanent.glue,Permanent.arrows,Target.savedPage,addMove,Action.tag,
     Source.cell,firstTape,addr,Travel.fields,Merge.cap,Merge.output,Merge.image,remaining,
