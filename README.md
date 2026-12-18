@@ -556,6 +556,17 @@ with ordinary endpoints can therefore disagree. Subsequent replay
 needs physical witnesses for the graph edges it uses, including the
 level conditions for bridges before closure.
 
+### Which edges survive a physical return?
+
+The saved and copied diagrams retain their internal edges. A bridge between
+them needs a level bound. The registered pivot and marker have the same
+level, so the pivot can reach the copied marker. The numeral row starts
+above the permanent slots and shifts by the number of ordinary saved dots.
+Its labels and consecutive strict edges give a fresh trace on the destination
+board. The strengthened `Physical.finishInPRA` reads the bank reply and
+each earlier numeral from this trace under the existing scheduling premises.
+Transferring the rest of the proof tree remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

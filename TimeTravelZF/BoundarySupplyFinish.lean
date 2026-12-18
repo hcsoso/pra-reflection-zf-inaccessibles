@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundarySupplyResume
+import TimeTravelZF.BoundarySupplyRead
 
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
@@ -91,7 +91,7 @@ def combine (h : Proof Δ (result k policy g i L w a b j z log))
     (Delivery.send (.conjLeft tree) last (.conjRight tree))
 
 def finish (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3)
-    (readTree gradeAt : Program 1) (p log cs u l A B c C D : Term n) :=
+    (readTree gradeAt : Program 1) (p log cs u l A B c C D index : Term n) :=
   let pol := run k term Γ env denial tail readTree gradeAt
   let g := SourceBudget.input k p
   let src := now k pol g .one
@@ -112,11 +112,13 @@ def finish (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 
           (.imp (Internal.lower (now k pol g two).grade H)
             (.conj (Inputs.passes (check k pol) three g)
               (.conj ((reduction k pol (SourceBudget.fuel k)).legalAt p (amount three))
-                (done k (header g) (now k pol g two) (now k pol g three))))))))
+                (.conj (done k (header g) (now k pol g two) (now k pol g three))
+                  (Paste.observed k pol g .one (pad labels 5) w .zero (Truth.value w term)
+                    u receiver l A B c C D index))))))))
 
 def prove (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3)
-    (readTree gradeAt : Program 1) (p log cs u l A B c C D : Term n) :
-    Proof Δ (finish k term Γ env denial tail readTree gradeAt p log cs u l A B c C D) := by
+    (readTree gradeAt : Program 1) (p log cs u l A B c C D index : Term n) :
+    Proof Δ (finish k term Γ env denial tail readTree gradeAt p log cs u l A B c C D index) := by
   let pol := run k term Γ env denial tail readTree gradeAt
   let g := SourceBudget.input k p
   let src := now k pol g .one
@@ -131,11 +133,14 @@ def prove (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3
   let Q := registered k N src.log src.board receiver u l A B c C D
   let R := Internal.lower (Funding.required (source receiver)) (.unary .succ (.unary gradeAt g))
   let S := Internal.lower (now k pol g two).grade (.unary gradeAt g)
-  have step := play (Δ := Q :: P :: Δ) log (ready k term Γ env denial tail readTree gradeAt p)
+  have init := ready (Δ := Q :: P :: Δ) k term Γ env denial tail readTree gradeAt p
+  have step := play log init
   have res := Proof.conjRight (Proof.conjRight step)
   have rows : Proof (Q :: P :: Δ) P := .logical (.premise (.succ .zero))
   have link : Proof (Q :: P :: Δ) Q := .logical (.premise .zero)
   have out := combine res rows (Delivery.denialSlot (opened term Γ v g)) link
+  have seen := Paste.atOpening index init step (Proof.conjLeft out)
+    (second k term Γ env denial tail readTree gradeAt g)
   have ticket := PRA.under S (PRA.under R (Proof.conjLeft out))
   have guard := permit ticket (second k term Γ env denial tail readTree gradeAt g)
     (.logical (.premise (.succ .zero))) (.logical (.premise .zero))
@@ -143,15 +148,16 @@ def prove (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3
   have active := Proof.conjLeft (Proof.conjLeft (Proof.conjRight res))
   have moved := advanceSafe (PRA.under S (PRA.under R active)) guard
   exact .impIntro (.impIntro (.conjIntro out (.impIntro (.impIntro
-    (.conjIntro tests (.conjIntro (legalFrom (atRoot tests)) moved))))))
+    (.conjIntro tests (.conjIntro (legalFrom (atRoot tests))
+      (.conjIntro moved (PRA.under S (PRA.under R seen)))))))))
 
 def finishInPRA (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3)
     (readTree gradeAt : Program 1) : Proof (n := 0) []
-    (.all ( .all (.all ( .all (.all ( .all (.all ( .all (.all ( .all (finish k term Γ env denial tail readTree gradeAt
-      (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0)))))))))))) :=
+    (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (finish k term Γ env denial tail readTree gradeAt
+      (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0))))))))))))) :=
   .allIntro (.allIntro (.allIntro (.allIntro (.allIntro (
-    .allIntro (.allIntro (.allIntro (.allIntro (.allIntro (prove k term Γ env denial tail readTree gradeAt
-    (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0)))))))))))
+    .allIntro (.allIntro (.allIntro (.allIntro (.allIntro (.allIntro (prove k term Γ env denial tail readTree gradeAt
+    (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0))))))))))))
 
 end Physical
 end Supply
