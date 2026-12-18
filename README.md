@@ -2792,6 +2792,24 @@ through step i + 2 for minimum and i + 3 for regularity. The conclusion
 concerns these prefixes. To continue beyond them the replay proof needs
 the successor state, including its archived dependencies.
 
+### How can the returned state be used for induction?
+
+The register in `ReplayRegister` stores the labels and the branch. The
+branch contains the program counter, instruction, environment, context,
+evidence and saved histories. The next command is recomputed. The
+predicate `Replay.state` on this register is quantifier-free. The
+packing and unpacking proofs use equality transport on all nine fields.
+
+`Replay.ordinaryInPRA` constructs the next register after a synthesized
+return to an ordinary caller. For an ordinary clash in the active
+register, the controller's return program computes the new branch.
+`Replay.Clash.chainInPRA` iterates this update by PRA induction from
+an arbitrary starting time. Its test checks the clash and nonzero
+destination at each step. Its conclusion gives both prefix legality
+and the complete register invariant. This is conditional on staying in
+that instruction class. The other branches still require their own
+transitions before induction can apply to a general derivation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
