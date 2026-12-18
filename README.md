@@ -1450,6 +1450,16 @@ registers both denials and restores synchronization after seven births
 and a return. It leaves the incoming label contents and the validity
 of the prior logical log to the recursive invariant.
 
+### Do older source checks still pass after recording both failures?
+
+Fixed.checkedInPRA preserves the origin and scope checks of the
+incoming log and proves both checks for the appended entries.
+Every old label remains at its former index. Each new frame uses
+the actual insertion point, with the receiver length giving the
+scope bound for the filter. The theorem assumes a synchronized
+label list and an incoming log passing these two checks. It leaves
+the saved-page and recursive dependency checks open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
