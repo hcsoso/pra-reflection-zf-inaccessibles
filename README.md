@@ -1003,6 +1003,19 @@ It reads the caller from the active pool, delivers its budget and keeps
 the smaller pool available. Recovering the unlifted rows from the saved
 page before travel is still required.
 
+### Restoring the receiver from before the draw
+
+`Higher.Control.replayInPRA` takes the five checks on the registered page
+before the draw. It derives the page's identity data from the checked
+history and its presence in the archive from the caller's registration.
+The draw appends one page and one label. The proof transports all five
+checks through the left injection into the return board, then opens the
+witness and rebuilds the continuation. Every premise refers to input
+data or the state before the two moves. The new label is arbitrary for
+this preservation result. The compiler still has to maintain the input
+rows, saved rows, packet availability, target slot and resource bounds
+throughout a run.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
