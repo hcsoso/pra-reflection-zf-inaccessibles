@@ -2621,6 +2621,16 @@ initial refill, the pair draw and the minimality call with the same
 controller extensions as renewal. Both indices can vary across the
 fixed quoted sites.
 
+### Removing the previous bound in a minimum reply
+
+A reply at bound j supplies both a smaller number i and evidence for A(i).
+The evidence still has j in its environment. `Service.Least.descendInPRA`
+extracts the strict inequality and rebuilds the evidence without that slot.
+The reconstruction preserves the nested table checks at the original
+pointers, physical conditions, ledger tests and arithmetic truth checks.
+This proves the local descent needed for the next minimum request. The
+controller still has to issue that request and retain its saved history.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
