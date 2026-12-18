@@ -1726,6 +1726,24 @@ theorem its payload is arbitrary and the output contains the two
 register snapshots. A further decoding step must construct the right
 branch state from them.
 
+### How is the right branch recovered from the queue?
+
+Fresh.Dispatch.Decode.enabledInPRA starts with an enabled cut at a
+checked source instruction and the corresponding pending request.
+The decoder reads the intermediate register word and the cut fields
+from the resulting queue. It constructs the two handles, reference,
+saved histories, proof tree and extended log. Its output is the same
+branch format used by a return. The program takes only the original
+game input and queue. It does not rerun the controller.
+
+The right child satisfies the same local running conditions, including
+source checking, placement at the address after the left subtree,
+width, environment, funding and the saved and active contexts. The
+left child has the expected placement, source judgement, width and
+demand bound. The request still has to be scheduled by the compiler.
+These local conditions alone do not supply the saved source judgement
+when a later clash returns to the left child.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
