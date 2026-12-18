@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundarySupplyRead
+import TimeTravelZF.BoundarySupplySend
 
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
@@ -113,8 +113,8 @@ def finish (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 
             (.conj (Inputs.passes (check k pol) three g)
               (.conj ((reduction k pol (SourceBudget.fuel k)).legalAt p (amount three))
                 (.conj (done k (header g) (now k pol g two) (now k pol g three))
-                  (Paste.observed k pol g .one (pad labels 5) w .zero (Truth.value w term)
-                    u receiver l A B c C D index))))))))
+                  (Paste.handoff k pol g .one (pad labels 5) w .zero bank log u index
+                    receiver l A B c C D term))))))))
 
 def prove (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3)
     (readTree gradeAt : Program 1) (p log cs u l A B c C D index : Term n) :
@@ -141,6 +141,7 @@ def prove (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3
   have out := combine res rows (Delivery.denialSlot (opened term Γ v g)) link
   have seen := Paste.atOpening index init step (Proof.conjLeft out)
     (second k term Γ env denial tail readTree gradeAt g)
+  have supplied := Paste.opening init step seen
   have ticket := PRA.under S (PRA.under R (Proof.conjLeft out))
   have guard := permit ticket (second k term Γ env denial tail readTree gradeAt g)
     (.logical (.premise (.succ .zero))) (.logical (.premise .zero))
@@ -149,7 +150,7 @@ def prove (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3
   have moved := advanceSafe (PRA.under S (PRA.under R active)) guard
   exact .impIntro (.impIntro (.conjIntro out (.impIntro (.impIntro
     (.conjIntro tests (.conjIntro (legalFrom (atRoot tests))
-      (.conjIntro moved (PRA.under S (PRA.under R seen)))))))))
+      (.conjIntro moved (PRA.under S (PRA.under R supplied)))))))))
 
 def finishInPRA (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx) (env denial tail : Program 3)
     (readTree gradeAt : Program 1) : Proof (n := 0) []

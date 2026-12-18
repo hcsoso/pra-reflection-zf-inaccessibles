@@ -567,6 +567,21 @@ board. The strengthened `Physical.finishInPRA` reads the bank reply and
 each earlier numeral from this trace under the existing scheduling premises.
 Transferring the rest of the proof tree remains open.
 
+### Does the rebuilt bank proof carry the right argument?
+
+For a bank leaf, `Paste.frame` maps the object slots and retains the numerical
+bindings. The copied bank token records the image of the supporting owner.
+The edge used for membership points to the image of the representative in
+the frame. These addresses can differ. The destination proof now passes
+the context, ledger, inspection and geometry checks on the physical board.
+`Paste.again` preserves the supporting data for a further paste.
+
+The opening owner is ordinary and stays ordinary. Consequently the rebuilt
+argument agrees with `sendCode` at the ordinary saved count, including both
+copies of the numeral trace. `Physical.finishInPRA` includes this equality.
+Using the argument at the receiver still requires relating this displacement
+and the copied environment to the receiver's actual continuation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
