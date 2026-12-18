@@ -2654,6 +2654,16 @@ values and trees, and verifies the computed reply with certificates for
 both sides of the resulting clash. The next controller action still has
 to pass those values to the clash handler.
 
+### Producing a new clash request
+
+For a fixed matching body A, `Service.Least.restartInPRA` takes the
+previous dispatch outcome and a zero counter on the selected note.
+It constructs the two rows required by `Synthesis.inputs` and proves
+the output equation for the primitive recursive program reading the
+tag-9 request. The program rebuilds the certificate recursively on A.
+Selection among matching bodies and the physical command that advances
+the controller are separate obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
