@@ -366,6 +366,7 @@ import TimeTravelZF.BoundaryTransportLaw
 import TimeTravelZF.BoundaryCollectionChallenge
 import TimeTravelZF.BoundaryReserveTravel
 import TimeTravelZF.BoundaryHistoryCertificate
+import TimeTravelZF.BoundaryGenerateInduction
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal

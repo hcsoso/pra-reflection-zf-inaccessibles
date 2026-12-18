@@ -198,6 +198,20 @@ local transition checks remain compiler obligations. This covers a
 segment with the indicated moves. It leaves arbitrary batches, changes
 of tracked side, formula transport and global replay open.
 
+`Merge.Reserve.History.Generate` constructs the table by primitive
+recursion from a packet and a policy. The policy reads the index,
+current registers and packet. It returns an opcode, a proposed grade
+for travel and the command data. The generator computes the destination
+registers and the tape. Its tape program is independent of the horizon.
+
+`runInPRA` proves prefix legality and exact agreement from the initial
+conditions and the policy guards. `closePairInPRA` also gives the
+response under the incoming challenge conditions. `replayInPRA` derives
+the guard checks by quantifier-free induction using a supplied local
+rule and its initial invariant. The rule only needs to act on reached
+states strictly before the horizon. A concrete compiler policy from
+proof codes and the proof of its rule remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
