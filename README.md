@@ -415,9 +415,27 @@ row label and the preceding board at the very same archive index.
 The label table grows by primitive recursion alongside the batch.
 
 The proof retains W < I, the original bank record, its label and its
-birth page. Graph closure then gives the edge from j to I. These facts
-supply the physical witnesses. Their use in the logical membership
-test and integration into the command selector remain open.
+birth page. Graph closure then gives the edge from j to I.
+
+### How does the ZF membership checker read the new board?
+
+`Check.view` keeps all slot numbers and the physical graph. It projects
+an ordinary record to the fields following its level and presents each
+permanent slot as a roof. The projection is used for the row and bank
+tests only. Level-sensitive moves still run on the original board.
+
+`Check.checkedInPRA` combines the legal batch with the original ZF tests
+for labels, consecutive edges, and membership payloads. It proves that
+the endpoint represents a member of the bank with the requested index j.
+For i < j, the selected suffix represents a member of row j with index i.
+The old extraction programs return the corresponding row witnesses,
+including the strict bound in the second case. The proof also preserves
+the board and archive identity checks through the variable-length batch.
+
+`Check.chooseLower` works for any accepted row on a physically closed
+board with a reflexive equality graph. The actual cut board satisfies
+these assumptions after the draw. The command selector and its general
+replay proof still need to use these witnesses.
 
 ## The game with permanent boundaries
 
