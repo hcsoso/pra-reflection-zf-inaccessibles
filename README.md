@@ -1145,6 +1145,27 @@ equations, incoming cut data, saved receiver and clock relation,
 slot bounds and restored tail. It does not yet construct the driver
 or connect the contraction to the full path.
 
+### An eight-command reduction
+
+`Direct.eightInPRA` connects these rules. Starting with the outer
+cut on an order atom paired with a denial, it checks three draws,
+three pair births and two returns. The redundant atomic cut takes
+no physical step. The proof obtains the intermediate receiver from
+the second birth pair and records the outer one on its saved page.
+The last return restores the original tail. To avoid assuming the
+tail in order to verify the prefix that preserves it, the proof first
+runs the return lemma with empty arrays. The resulting prefix carries
+the saved page through the interval. The same lemma then attaches
+the pair to the actual restored arrays. Both applications use the
+same commands and physical histories.
+
+The conclusion includes the checked prefix eight steps later, the
+exact final grade, and the selected live argument. The hypotheses
+include the local table shape, bounds, physical and logical input
+arrays, and eight command equations. Generating these commands at
+the appropriate compiled sites and continuing the service remain
+separate obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
