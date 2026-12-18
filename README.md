@@ -1180,6 +1180,22 @@ the encoded entry cell. It still takes the placement and funds at
 that entry, the logical and physical arrays, the environment and
 grade bounds, and the eight command equations as hypotheses.
 
+### Generating the eight commands
+
+The return addresses can be calculated before the first draw. If
+the initial board width is W, the first key and mark are W+1 and
+W+2. The next cut starts at W+3. Both returns use the same grade.
+`Direct.returnOffsets` proves that these calculations agree with the
+two full packet decodings, including the origin of each call.
+
+`Queue.blockCode` is a primitive recursive program taking the width,
+grade and continuation. `Queue.driverCode` consumes its commands in
+order. `Direct.executeInPRA` replaces the eight command hypotheses
+with a single equation specifying the initial queue. It verifies
+the final prefix, exact grade, restored certificate and continuation.
+The surrounding compiler must supply the initial queue at the
+appropriate site and continue from the resulting state.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
