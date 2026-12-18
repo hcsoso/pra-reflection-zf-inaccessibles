@@ -1700,6 +1700,20 @@ the longer log, assuming that tail has reached the destination board.
 The stronger copy theorem and mixed return now require the extra
 unit in their inputs. The game and the copying program are unchanged.
 
+### Which board does the cut save?
+
+Fresh.issueInPRA proves both sides of an ordinary cut from one checked
+prefix and the two commands. After the preliminary draw, the first
+member of the pair determines the board to save. The second member
+adds that board to the archive. Fresh.paired transports the same input
+context along both paths, keeping one copy on the intermediate board.
+Fresh.save identifies its archive address from the pivot time and
+registers the context at the old log length. The right branch receives
+the fresh denial followed by the transported context. Both subtrees
+inherit their budget bounds. The theorem takes the command equations,
+cut position, width, environment and initial invariants as premises.
+It does not yet derive those premises for every compiler state.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
