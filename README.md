@@ -2702,6 +2702,17 @@ arithmetic checks. At length one beyond the starting value,
 recovers both rows of the first clash. Constructing the fresh denials
 during the physical run is still required.
 
+### What suffices to add one physical denial?
+
+`Service.Least.Initial.produceInPRA` constructs a checked denial from two
+adjacent linked roofs. It uses the board saved at the marker, checks the
+free pointer and both times, and obtains the extra credit unit from the
+outer minimum formula. It appends the logical record and verifies the
+mode-two gate and all stack checks. The hypotheses still require a
+physical supply of the linked pairs and valid rows on the current board.
+For starting value j the intended draw supplies j+2 roofs, sharing one
+endpoint between successive pairs.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
