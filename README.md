@@ -2640,6 +2640,20 @@ derived from the reply. `Minimum.NestedAnswer.rejectZero` excludes a reply
 at zero, and `first` handles the initial numeral instance. Recovering the
 denial and receiver from the controller history remains separate.
 
+### Recovering the two saved rows
+
+`Service.Least.sendInPRA` discharges the denial premise from the saved
+context and also recovers the receiver at slot zero. At the smaller index
+it changes the literal comparison back to a comparison against the bound
+in the number environment. Both reconstructions retain the nested packet
+and its saved page evidence.
+
+`Service.Least.resolveInPRA` starts with the checked return and a matching
+minimum clause. It aligns the resumed environment, uses the actual stored
+values and trees, and verifies the computed reply with certificates for
+both sides of the resulting clash. The next controller action still has
+to pass those values to the clash handler.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
