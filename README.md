@@ -916,6 +916,21 @@ certificate second. Registration, source shape, scope, funding and
 the grade bound remain explicit. A compiler must select the correct
 permanent service and establish these premises on the dynamic path.
 
+### How is the caller retained across the draw?
+
+`Higher.Control.legalInPRA` uses a primitive recursive control stream.
+A scan event contains the frame, boundary index, proof array and
+continuation data. One recursion step changes only the phase, so the
+trip reads the same proof array even though the physical registers have
+changed. The next step calls the continuation on the retained data.
+Other phases dispatch to the ordinary driver.
+
+Quantifier-free induction recovers the current configuration from
+checked prefixes at the budgeted root. The draw preserves the grade.
+Both legal lengths and the new configuration follow from the single
+pre-draw event and its local hypotheses. The compiler still has to
+generate that event and establish its local hypotheses.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
