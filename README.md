@@ -1051,6 +1051,17 @@ copy and an append. `trackedInPRA` uses that invariant at the selected slot.
 The compiler must still select a live item matching the current leaf and
 supply the log extension, resources and current row checks.
 
+### How does a selected packet change during a return?
+
+`Waiting.selected` reads a pool slot and checks the source formula,
+log address and packet. Installation establishes this relation. An
+append preserves it. A return takes a selected item in the smaller
+pool to the same slot in the copied pool with its packet computed by
+`Copy.copyCode`. This follows from the actual pool map and the two armed
+calls. `dispatchInPRA` projects the fields it needs from the selected
+slot and proves replay together with this update for any smaller item.
+It assumes the current leaf carries the selected packet.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
