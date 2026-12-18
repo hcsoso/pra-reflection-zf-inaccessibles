@@ -2202,6 +2202,20 @@ transfers the earlier fuel, environment and grade proofs. The initial
 record book and both context checks are empty. The proof for a nonempty
 tower context still requires its initial witness.
 
+### Does the insertion need a separate height assumption?
+
+The local identity checks allow a roof above the last boundary. Legal
+histories exclude it. `Capped.limitInPRA` bounds every live dot by k
+for every checked mixed prefix from the specified root. Its arithmetic
+induction checks the current board and all pages. A roof reads its
+height guard, an insertion inherits the base level, and a copied dot
+retains its level. A separate induction handles the numeral batch.
+
+`Tail.Book.insertInPRA` now takes just the live invariant and the
+enabled insertion instruction. The order edge supplies a live base.
+For an ordinary continuation the theorem restores the same invariant
+four moves later. A zero continuation still needs a service handler.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
