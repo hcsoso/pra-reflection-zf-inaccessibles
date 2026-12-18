@@ -1081,6 +1081,16 @@ The earlier higher replay results still use the original context checks.
 Their positive-level applications require the corresponding direct
 transport and return proofs.
 
+### What does a return restore?
+
+`Higher.Direct.storeInPRA` also verifies the saved tail at the exact page
+between the two pair births. `Higher.Direct.resumeInPRA` uses the live
+selection after any checked intervening history and log extension. It
+proves delivery, identifies the original program counter, left premise
+and dependencies, and validates the saved tail on the actual landing
+board using the issuing table. Constructing the new head from the
+returned argument is a separate obligation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
