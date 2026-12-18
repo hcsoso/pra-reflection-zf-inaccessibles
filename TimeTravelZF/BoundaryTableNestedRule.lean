@@ -86,7 +86,8 @@ def evidence (k : Nat) (N p b bound t r u l A B c C D : Term n) :=
   Formula.conj (Internal.lower bound (.unary .succ (Links.number r)))
     (.conj (.eq B (.unary .succ A))
     (.conj (ChoiceBatch.linked k N p b (keyDot t) (markDot t) u (Annotation.origin t) l A B c C D)
-      (.eq (Command.pointer u) .zero)))
+      (.conj (.eq (Command.pointer u) .zero)
+        (Internal.lower c (.unary .succ (required (sourceF r)))))))
 
 def data (k : Nat) (N p b bound z : Term n) :=
   evidence k N p b bound (noteAt (fst z)) (refAt (fst z))
@@ -109,7 +110,7 @@ theorem free (k : Nat) : QuantifierFree (template k) := by
 
 theorem inst (k : Nat) (N table p b s log bound y q f x z : Term n) :
     (template k).subst (args N table p b s log bound y q f x z) = rule k N table p b s log bound y q f x z := by
-  simp only [template,args,rule,Inputs.row,baseAt,data,evidence,noteAt,refAt,Links.number,
+  simp only [template,args,rule,Inputs.row,baseAt,data,evidence,required,sourceF,noteAt,refAt,Links.number,
     keyDot,markDot,Annotation.origin,Internal.lower,ChoiceBatch.linked,companions,
     Return.ordinary,Return.same,mem,inBoard,dot,Command.pointer,Travel.slot,indices,
     width,controls,hd,fst,snd,pair,Formula.subst,

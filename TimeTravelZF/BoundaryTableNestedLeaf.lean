@@ -90,13 +90,13 @@ variable {ar : Term n}
 
 
 def moveCaller (v a d pivot h z : Term n)
-    (old : Proof Δ (ByTable.caller N table (snapshot k p b) log f x t r w m g y (Env.obj y)))
+    (old : Proof Δ (ByTable.caller N table (snapshot k p b) log (sourceF r) x t r w m g y (Env.obj y)))
     (info : Proof Δ (evidence k N p b bound t r u l A B c C D))
-    (room : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z)) (required f))) :
+    (room : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z)) (.unary .succ (required (sourceF r))))) :
     let q := Travel.fields a d pivot h z
     let dst := Merge.output k v b q
     let note := packetNote k v q t A B c C D
-    Proof Δ (.conj (ByTable.caller N table (snapshot k p dst) log f (payload k v t)
+    Proof Δ (.conj (ByTable.caller N table (snapshot k p dst) log (sourceF r) (payload k v t)
       note r w (translated k v m) g (moved k v y) (Env.obj (moved k v y)))
       (evidence k N p dst bound note r u l A B (remaining c q) (translated k v C)
         (translated k v D))) := by
@@ -106,12 +106,14 @@ def moveCaller (v a d pivot h z : Term n)
   have cmp := Proof.conjRight (Proof.conjRight old)
   have eq := Cert.Vault.Frozen.codeEq (Proof.conjRight (projections (Δ := Δ) k v y)).symmEq
     (Proof.refl g)
-  exact .conjIntro (.conjIntro (TableCopy.carry v link (.conjLeft old) room)
+  exact .conjIntro (.conjIntro (TableCopy.carry v link (.conjLeft old) (extendBound room (withinNext (withinSelf _))))
     (.conjIntro (.conjLeft (.conjRight old))
       (.conjIntro ((Proof.conjLeft cmp).eqTrans eq)
         (moveReceiver v a d pivot h z (.conjRight cmp)))))
     (.conjIntro (.conjLeft info) (.conjIntro (.conjLeft (.conjRight info))
-      (.conjIntro (encodedRegistration _ _ _ _ _ _ _ _ (link.copyRight v q)) (.conjRight tail))))
+      (.conjIntro (encodedRegistration _ _ _ _ _ _ _ _ (link.copyRight v q))
+        (.conjIntro (.conjLeft (.conjRight tail))
+          (Reserve.floor (.conjRight (.conjRight tail)) room)))))
 
 def renew (k : Nat) (v q t r m u l A B c C D : Term n) :=
   record (packet (packetNote k v q t A B c C D) r (translated k v m))
@@ -126,7 +128,7 @@ def update (k : Nat) (v q z : Term n) :=
 def copyDenialInPRA (v a d pivot h z : Term n)
     (old : Proof Δ (archived k N table p b log bound y (Exit.neg g) x c))
     (room : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z))
-      (required (sourceF (refAt (fst (Cert.pointer c))))))) :
+      (.unary .succ (required (sourceF (refAt (fst (Cert.pointer c)))))))) :
     let q := Travel.fields a d pivot h z
     let t := noteAt (fst (Cert.pointer c))
     let val := payload k v t
@@ -134,9 +136,8 @@ def copyDenialInPRA (v a d pivot h z : Term n)
       (TreeScan.node (Cert.header (Exit.neg g) val (moved k v y) (update k v q (Cert.pointer c)))
         .zero .zero)) := by
   have recov := denial old
-  have data := Proof.conjRight recov
-  have info := Proof.conjIntro (Proof.conjLeft data) (Proof.conjIntro
-    (Proof.conjLeft (Proof.conjRight data)) (Proof.conjRight (Proof.conjRight (Proof.conjRight data))))
+  have info := Proof.impElim (Proof.conjRight (Nested.take (Parametric.active old)))
+    (headEq (.numeral 8) g)
   have next := moveCaller v a d pivot h z (Proof.conjLeft recov) info room
   exact leaf (.conjLeft next) (.conjRight next)
 

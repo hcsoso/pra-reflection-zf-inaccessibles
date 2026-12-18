@@ -101,7 +101,7 @@ variable {src₀ dst₀ : Row n} {Y Z : Term n}
 def cross (pages : Proof Δ (.eq dst₀.log src₀.log))
     (board : Proof Δ (.eq dst₀.board (Merge.output k v src₀.board (Travel.fields a d pivot h z))))
     (old : Proof Δ (archived k N table src₀.log src₀.board log bound y f x c))
-    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z)) (rank f))) :
+    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z)) (required f))) :
     Proof Δ (ready k N table dst₀.log dst₀.board log bound v y f
       (Right.run k v (Travel.fields a d pivot h z) c)) :=
   Nested.change pages board (copyTreeInPRA v a d pivot h z old paid)
@@ -109,7 +109,7 @@ def cross (pages : Proof Δ (.eq dst₀.log src₀.log))
 def onReturn (step : Proof Δ (Regularity.afterTrip k driver g i X Y Z J a d v pivot H))
     (old : Proof Δ (archived k N table (here k driver g i).log (here k driver g i).board
       log bound y f x c))
-    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot J Y)) (rank f))) :
+    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot J Y)) (required f))) :
     let dst := here k driver g (.unary .succ i)
     Proof Δ (ready k N table dst.log dst.board log bound v y f
       (Right.run k v (Travel.fields a d pivot J Y) c)) := by
@@ -152,7 +152,7 @@ def onInsert (step : Proof Δ (matchesRow dst₀ (History.Insertion.issue k cfg 
 def onMixed (step : Proof Δ (Batch.Mixed.returned k policy g i p b))
     (old : Proof Δ (archived k (header g).budget table (Batch.Mixed.now k policy g i).log
       (Batch.Mixed.now k policy g i).board log bound y f x c))
-    (paid : Proof Δ (Internal.lower (header g).budget (required f))) :
+    (paid : Proof Δ (Internal.lower (header g).budget (.unary .succ (required f)))) :
     let N := (header g).budget
     let v := Batch.Mixed.callerPage k N p b
     let q := Batch.Mixed.callerFields k N p b

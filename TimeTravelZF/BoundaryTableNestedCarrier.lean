@@ -123,8 +123,8 @@ def check (old : Proof Δ (active k driver g i table log bound y ctx xs cs))
   have eq := Proof.conjRight (Proof.conjRight setup)
   have done := fireWith (Proof.conjLeft setup) checked now cmd price le
   have receipt := Proof.conjLeft (Proof.conjRight (Proof.conjLeft done))
-  have cap := replaceBound (.refl _) eq
-    (capAt (header g).budget _ (actualCredit (Proof.conjLeft setup)))
+  have cap := replaceBound (.refl _) (mapOne .succ eq)
+    (capAt (header g).budget _ (selectedSurplus old deny))
   exact .conjIntro done (.conjRight (liveFromContext (.conjLeft receipt) old hit cap))
 
 end Carrier

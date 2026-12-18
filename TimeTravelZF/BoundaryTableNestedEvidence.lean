@@ -86,7 +86,7 @@ theorem basic (k : Nat) : QuantifierFree (schema k) := by
 
 theorem substitution (k : Nat) (N p b bound t r u l A B c C D : Term n) :
     (schema k).subst (values N p b bound t r u l A B c C D) = evidence k N p b bound t r u l A B c C D := by
-  simp only [schema,values,evidence,Links.number,keyDot,markDot,Annotation.origin,Internal.lower,
+  simp only [schema,values,evidence,required,sourceF,Links.number,keyDot,markDot,Annotation.origin,Internal.lower,
     ChoiceBatch.linked,companions,Return.ordinary,Return.same,mem,inBoard,dot,Command.pointer,
     Travel.slot,indices,width,controls,fst,snd,pair,Formula.subst,Term.subst_unary,Term.subst_binary,
     Term.subst_zero,Term.subst_one,Term.subst,Fin.cases_zero]

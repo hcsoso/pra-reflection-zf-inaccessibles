@@ -129,6 +129,17 @@ def sufficient (e : Bool) (pay : Proof Δ (Internal.lower c (required f)))
     · exact fitOfGap (zeroAdd _)
     · exact .conjRight extra
 
+def gradeNeeded (e : Bool) (grade : Term n) : Formula n :=
+  if e then Internal.lower grade .one else .eq .zero .zero
+
+def fundFromTree (e : Bool)
+    (paid : Proof Δ (Internal.lower c (.unary .succ (required f))))
+    (grade : Proof Δ (gradeNeeded e H)) :
+    Proof Δ (funding e c H) := by
+  cases e
+  · exact .refl _
+  · exact .conjIntro (extendBound paid (incBound (incBound (fitOfGap (zeroAdd _))))) grade
+
 def before (e : Bool) (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (p i table log y ctx xs cs x shelf : Term n) :=
   let driver := machineAt e k init rest decide
@@ -140,7 +151,7 @@ def before (e : Bool) (k : Nat) (init : Program 1) (rest decide scanner : Progra
     (.conj (Inputs.passes (checkCode k (compile k driver)) i g)
     (.conj (.eq (queueAt e k init rest decide g i) (Control.callState ctx cs f log shelf))
     (.conj (nonzeroTerm (Annotation.left (note (selectedKey ctx cs f))))
-      (funding e (amountAt (selectedKey ctx cs f)) (here k driver g i).grade))))))
+      (gradeNeeded e (here k driver g i).grade))))))
 
 def after (e : Bool) (k : Nat) (init : Program 1) (rest decide : Program 3)
     (p i table log ctx cs x shelf : Term n) :=
@@ -163,7 +174,8 @@ def verify (old : Proof Δ (before one k init rest decide scanner p i table log 
   have args := Proof.conjRight queue
   have nz := Proof.conjLeft (Proof.conjRight args)
   have setup := book (Proof.conjLeft data) deny nz
-  have cost := sufficient one (actualCredit (Proof.conjLeft setup)) (Proof.conjRight (Proof.conjRight args))
+  have cost := sufficient one (actualCredit (Proof.conjLeft setup))
+    (fundFromTree one (selectedSurplus (Proof.conjLeft data) deny) (.conjRight (.conjRight args)))
   exact .conjIntro (Carrier.advance (.conjLeft data) deny (Links.memberBridge (.conjLeft hits))
     nz ok now (emit (.conjLeft args)) (.conjLeft cost) (.conjRight cost) (.conjLeft (.conjRight data)))
     (postMove (.conjLeft args))

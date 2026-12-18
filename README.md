@@ -1681,6 +1681,25 @@ atomic body illustrates why the current rank bound alone cannot ensure
 both conditions. Further services that require grade one need an invariant
 preserving the additional credit.
 
+### How does a denial retain the extra unit?
+
+The recursive checker now requires each registered denial of F to
+carry at least rank(F) + 2. The copy of an argument G needs a cap of
+rank(G) + 1. At a denial node the latter equals the strengthened
+requirement, since negation raises rank by one. Both the old credit
+and the cap meet this bound, so their minimum does too. At a pair
+or binder the bound passes to the children. The fixed-grade handler
+now derives its key payment directly from the selected tree. For
+grade one it still needs the register to cover one.
+
+Fresh.start bounds demand by the original fuel, leaving room in
+the physical budget. Fresh.cut, split and unary pass this bound to
+the children. Fresh.tower handles the extra initial cut. Fresh.right
+installs a newly registered denial and lifts the existing tail to
+the longer log, assuming that tail has reached the destination board.
+The stronger copy theorem and mixed return now require the extra
+unit in their inputs. The game and the copying program are unchanged.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

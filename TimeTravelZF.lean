@@ -472,6 +472,7 @@ import TimeTravelZF.BoundaryTableNestedRestore
 import TimeTravelZF.BoundaryTableNestedNext
 import TimeTravelZF.BoundaryTableNestedChecked
 import TimeTravelZF.BoundaryTableNestedFixedDriver
+import TimeTravelZF.BoundaryTableNestedFresh
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction

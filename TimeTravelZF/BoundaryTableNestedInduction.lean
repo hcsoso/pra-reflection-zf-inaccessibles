@@ -99,7 +99,7 @@ open Path.Copy (L R)
 
 def advanceTree (ih : Proof Δ (below k N table p b log bound v (Travel.fields a d pivot h z) c))
     (old : Proof Δ (archived k N table p b log bound y f x c))
-    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z)) (rank f))) :
+    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z)) (required f))) :
     let q := Travel.fields a d pivot h z
     Proof Δ (ready k N table p (Merge.output k v b q) log bound v y f (run k v q c)) := by
   have shape := Proof.conjLeft old
@@ -127,7 +127,7 @@ def advance (ih : Proof Δ (below k N table p b log bound v (Travel.fields a d p
     Proof Δ (below k N table p b log bound v (Travel.fields a d pivot h z) (.unary .succ i)) := by
   let q := Travel.fields a d pivot h z
   let P := archived k N table p b log bound (owner i) (form i) (proofAt i) i
-  let Q := Internal.lower (Merge.cap q) (rank (form i))
+  let Q := Internal.lower (Merge.cap q) (required (form i))
   have src : Proof (P :: Δ) P := .logical (.premise .zero)
   have lawAt : Proof Δ (law k N table p b log bound v q i) :=
     .impIntro (.impIntro (advanceTree (PRA.under Q (PRA.under P ih)) (PRA.under Q src) assumeEq))
@@ -156,7 +156,7 @@ def all (k : Nat) (N table p b log bound v a d pivot h z i : Term n) :
 
 def copyTreeInPRA (v a d pivot h z : Term n)
     (old : Proof Δ (archived k N table p b log bound y f x c))
-    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z)) (rank f))) :
+    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot h z)) (required f))) :
     let q := Travel.fields a d pivot h z
     Proof Δ (ready k N table p (Merge.output k v b q) log bound v y f (run k v q c)) :=
   earlier (all k N table p b log bound v a d pivot h z (.unary .succ c)) (withinSelf _) old paid

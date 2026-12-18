@@ -103,7 +103,7 @@ def across (pc w d : Term n)
       (History.Insertion.issue k (header g) src₀ a)))
     (post : Proof Δ (Batch.Mixed.post k policy g i p b))
     (old : Proof Δ (archived k (header g).budget table src₀.log src₀.board log bound y f x c))
-    (paid : Proof Δ (Internal.lower (header g).budget (required f))) :
+    (paid : Proof Δ (Internal.lower (header g).budget (.unary .succ (required f)))) :
     let N := (header g).budget
     let v := Batch.Mixed.callerPage k N p b
     let q := Batch.Mixed.callerFields k N p b
@@ -128,7 +128,7 @@ def together (k : Nat) (policy driver : Program 3)
     (.imp (Batch.Mixed.commandsAt k policy driver g i o p b)
       (.imp (archived k N table src.log v log bound y f x c)
         (.imp (archived k N table src.log src.board log bound Y F X C)
-          (.imp (Internal.lower N (required F))
+          (.imp (Internal.lower N (.unary .succ (required F)))
             (.conj (archived k N table dst.log dst.board log' bound y f x c)
               (ready k N table dst.log dst.board log' bound v Y F (Right.run k v q C)))))))
 

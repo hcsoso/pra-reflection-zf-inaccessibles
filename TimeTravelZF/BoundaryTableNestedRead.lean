@@ -101,7 +101,16 @@ def denial (old : Proof Δ (tree k N table p v (snapshot k p v) log bound y (Exi
   have caller := Proof.impElim (ByTable.transfer (.refl _) (.refl _) (tailEq (.numeral 8) f) base) tag
   exact .conjIntro caller (.conjIntro (.conjLeft info)
     (.conjIntro (.conjLeft (.conjRight info))
-      (.conjIntro (.conjLeft caller) (.conjRight (.conjRight info)))))
+      (.conjIntro (.conjLeft caller) (.conjIntro (.conjLeft (.conjRight (.conjRight info)))
+        (.conjLeft (.conjRight (.conjRight (.conjRight info))))))))
+
+def surplus (old : Proof Δ (tree k N table p v (snapshot k p v) log bound y (Exit.neg f) x c)) :
+    let z := Cert.pointer c
+    Proof Δ (Internal.lower (snd (fst (snd (snd z))))
+      (.unary .succ (required (sourceF (refAt (fst z)))))) := by
+  have row := take (Parametric.active old)
+  have info := Proof.impElim (Proof.conjRight row) (headEq (.numeral 8) f)
+  exact .conjRight (.conjRight (.conjRight (.conjRight info)))
 
 def leftChild (old : Proof Δ (tree k N table p v (snapshot k p v) log bound y
       (tagTerm 9 (pair (Exit.neg f) g)) x c)) :

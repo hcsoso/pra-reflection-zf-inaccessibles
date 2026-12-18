@@ -138,6 +138,18 @@ def copied (k : Nat) (driver : Program 3) (g i table log bound ctx cs f : Term n
   Right.ready k N table dst.log dst.board log bound (saved z) (owner arg) f
     (Right.run k (saved z) (trip N z) arg)
 
+def selectedSurplus (old : Proof Δ (active k driver g i table log bound y ctx xs cs))
+    (deny : Proof Δ (mem ctx (Exit.neg f))) :
+    let z := selectedKey ctx cs f
+    Proof Δ (Internal.lower (amountAt z) (.unary .succ (required (source z)))) :=
+  surplus (.conjLeft (select old deny))
+
+def strictCap (N z : Term n) (paid : Proof Δ (Internal.lower (amountAt z) (.unary .succ L))) :
+    Proof Δ (Internal.lower (Merge.cap (trip N z)) L) := by
+  have eq : Proof Δ (.eq (Merge.cap (trip N z)) (.unary .pred (amountAt z))) :=
+    mapOne .pred (paidFields _ _ _ _ (Reserve.amount _ _ _ _))
+  exact replaceBound eq.symmEq (.refl _) (prevAllowance paid)
+
 def clash (old : Proof Δ (active k driver g i table log bound y ctx xs cs))
     (deny : Proof Δ (mem ctx (Exit.neg f))) (hit : Proof Δ (mem ctx f))
     (nz : Proof Δ (nonzeroTerm (Annotation.left (note (selectedKey ctx cs f)))))
@@ -153,7 +165,8 @@ def clash (old : Proof Δ (active k driver g i table log bound y ctx xs cs))
   have eq := Proof.conjRight (Proof.conjRight setup)
   have done := fire (Proof.conjLeft setup) checked now cmd (replaceBound (.refl _) eq.symmEq le)
   have receipt := Proof.conjLeft (Proof.conjRight (Proof.conjLeft done))
-  have cap := replaceBound (.refl _) eq (Proof.conjRight (Proof.conjRight receipt))
+  have cap := replaceBound (.refl _) (mapOne .succ eq)
+    (strictCap (header g).budget _ (selectedSurplus old deny))
   exact .conjIntro done (.conjRight (liveFromContext (.conjLeft receipt) old hit cap))
 
 end Shelf

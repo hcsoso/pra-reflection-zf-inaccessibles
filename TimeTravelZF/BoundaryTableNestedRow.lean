@@ -96,7 +96,7 @@ open ProofTree.Path (pick gap useLeft useRight)
 
 def charge (q f c : Term n) :=
   Formula.imp (.eq (hd f) (.numeral 8))
-    (Internal.lower (Merge.cap q) (required (sourceF (refAt (fst (Cert.pointer c))))))
+    (Internal.lower (Merge.cap q) (.unary .succ (required (sourceF (refAt (fst (Cert.pointer c)))))))
 
 def activeRow (a d pivot h z v i j : Term n)
     (old : Proof Δ (archived k N table p b log bound y f x c))

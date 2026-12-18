@@ -118,7 +118,7 @@ def liveFromContext (step : Proof Δ (Regularity.afterTrip k driver g i X Y Z J 
     (old : Proof Δ (valid k N table (here k driver g i).log (here k driver g i).board
       log bound y ctx xs cs))
     (hit : Proof Δ (mem ctx f))
-    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot J Y)) (Denials.rank f))) :
+    (paid : Proof Δ (Internal.lower (Merge.cap (Travel.fields a d pivot J Y)) (required f))) :
     let dst := here k driver g (.unary .succ i)
     let c := Inputs.pick ctx cs f
     Proof Δ (.conj (equalEnv y (owner c))

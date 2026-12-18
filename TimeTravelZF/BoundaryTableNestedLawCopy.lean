@@ -99,7 +99,7 @@ open Path.Copy (L R)
 
 def law (k : Nat) (N table p b log bound v q c : Term n) :=
   Formula.imp (archived k N table p b log bound (owner c) (form c) (proofAt c) c)
-    (.imp (Internal.lower (Merge.cap q) (rank (form c)))
+    (.imp (Internal.lower (Merge.cap q) (required (form c)))
       (ready k N table p (Merge.output k v b q) log bound v (owner c) (form c) (run k v q c)))
 
 def schema (k : Nat) : Formula 9 :=
@@ -119,7 +119,7 @@ theorem inst (k : Nat) (N table p b log bound v q c : Term n) :
     Cert.header,Cert.pointer,details,TreeScan.node,Parametric.value,ProofTree.config,
     snapshot,archive,Prefix.Check.paged,Prefix.Check.body,Prefix.Check.entries,
     mapped,indices,width,parts,controls,owner,form,proofAt,run,moved,Env.packed,Env.obj,Env.nums,
-    translated,Merge.count,size,Merge.cap,Return.credit,rank,Internal.lower,Merge.output,
+    translated,Merge.count,size,Merge.cap,Return.credit,required,Internal.lower,Merge.output,
     lhs,rhs,hd,tl,pair,fst,snd,Formula.subst,Term.subst_ternary,Term.subst_binary,
     Term.subst_unary,Term.subst_one,Term.subst_zero,Term.subst]
   rfl
@@ -157,7 +157,7 @@ def checkEq (k : Nat) (N table p b log bound v q c : Term n) :
 def earlier (ih : Proof Δ (below k N table p b log bound v q i))
     (lt : Proof Δ (Internal.lower i (.unary .succ c)))
     (old : Proof Δ (archived k N table p b log bound y f x c))
-    (paid : Proof Δ (Internal.lower (Merge.cap q) (rank f))) :
+    (paid : Proof Δ (Internal.lower (Merge.cap q) (required f))) :
     Proof Δ (ready k N table p (Merge.output k v b q) log bound v y f (run k v q c)) := by
   have hit := (Test.correct _ (free k)).take
     ((checkEq k N table p b log bound v q c).symmEq.eqTrans (Inputs.read ih lt))
@@ -166,7 +166,7 @@ def earlier (ih : Proof Δ (below k N table p b log bound v q i))
   have fEq := Annotation.head head
   have yEq := Parametric.ownerEq old
   have copied := Proof.impElim (Proof.impElim hit (Parametric.canonical old))
-    (replaceBound (.refl _) (mapOne gradeCode fEq.symmEq) paid)
+    (replaceBound (.refl _) (mapOne .succ (mapOne gradeCode fEq.symmEq)) paid)
   have t := mapOne .rightCode yEq
   have u := mapOne .rightCode t
   have h := mapOne bindings yEq

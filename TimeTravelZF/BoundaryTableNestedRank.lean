@@ -97,7 +97,7 @@ open ProofTree.Path (pick gap useLeft useRight)
 open Denials (rank)
 
 def roomAt (old : Proof Δ (archived k N table p b log bound y f x c))
-    (paid : Proof Δ (Internal.lower (Merge.cap q) (rank f))) :
+    (paid : Proof Δ (Internal.lower (Merge.cap q) (required f))) :
     Proof Δ (charge q f c) := by
   let P := Formula.eq (hd f) (.numeral 8)
   have tag : Proof (P :: Δ) P := assumeEq
@@ -106,24 +106,24 @@ def roomAt (old : Proof Δ (archived k N table p b log bound y f x c))
   have compat := Proof.conjLeft (Proof.conjRight use)
   have eq := (mapOne gradeCode (Archive.tagShape tag)).eqTrans
     ((Denials.negRank _).eqTrans (mapOne .succ (Proof.conjRight compat).symmEq))
-  exact .impIntro (replaceBound (.refl _) eq (PRA.under P paid))
+  exact .impIntro (replaceBound (.refl _) (mapOne .succ eq) (PRA.under P paid))
 
 def rankBoth (tag : Proof Δ (.eq (hd f) (.numeral 9)))
-    (paid : Proof Δ (Internal.lower N (rank f))) :
-    Proof Δ (.conj (Internal.lower N (rank (lhs f))) (Internal.lower N (rank (rhs f)))) := by
-  have join := replaceBound (.refl _) (mapOne gradeCode (Cert.exposePair tag)) paid
+    (paid : Proof Δ (Internal.lower N (required f))) :
+    Proof Δ (.conj (Internal.lower N (required (lhs f))) (Internal.lower N (required (rhs f)))) := by
+  have join := replaceBound (.refl _) (mapOne .succ (mapOne gradeCode (Cert.exposePair tag))) paid
   have parts := Cert.componentBounds (Δ := Δ) (lhs f) (rhs f)
-  exact .conjIntro (extendBound join (.conjLeft parts)) (extendBound join (.conjRight parts))
+  exact .conjIntro (extendBound join (incBound (.conjLeft parts))) (extendBound join (incBound (.conjRight parts)))
 
 def rankUnder (j : Nat) (tag : Proof Δ (.eq (hd f) (.numeral (10+j))))
-    (paid : Proof Δ (Internal.lower N (rank f))) :
-    Proof Δ (Internal.lower N (rank (tl f))) := by
+    (paid : Proof Δ (Internal.lower N (required f))) :
+    Proof Δ (Internal.lower N (required (tl f))) := by
   have tag' : Proof Δ (.eq (hd f) (.numeral (9+j+1))) := by
     rw [show 9+j+1 = 10+j by omega]
     exact tag
   have e := Cert.Vault.Dynamic.reveal (j := 9+j) tag'
   rw [show 9+j+1 = 10+j by omega] at e
-  exact replaceBound (.refl _) ((mapOne gradeCode e).eqTrans (Denials.binderRank j _)) paid
+  exact replaceBound (.refl _) (mapOne .succ ((mapOne gradeCode e).eqTrans (Denials.binderRank j _))) paid
 
 end Right
 end Nested
