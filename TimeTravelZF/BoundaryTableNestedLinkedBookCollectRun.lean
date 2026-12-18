@@ -206,16 +206,19 @@ def run {next : Term n}
     (.conjLeft ops) credit
   exact .conjIntro (.conjRight step) (.conjIntro trace (.conjIntro (.conjRight ops) ok))
 
-def archivedAt (k : Nat) (init : Program 1) (rest decide : Program 3) (a i : Term n) :=
+def archivedAt (k : Nat) (init : Program 1) (rest decide : Program 3) (a i w x : Term n) :=
   let g := SourceBudget.input k a
   let pol := Block.policyAt k init rest decide
   let N := (header g).budget
   let src := Batch.Mixed.now k pol g i
   let mid := Batch.Mixed.now k pol g (.unary .succ i)
   let dst := Batch.Mixed.now k pol g (Ordinary.bump 2 i)
-  Support.stored N (fst (snapshot k dst.log dst.board)) (Pages.page k N dst)
+  Formula.conj (Support.stored N (fst (snapshot k dst.log dst.board)) (Pages.page k N dst)
     (Ordinary.bump 2 (width k (debit src.board))) (Ordinary.bump 2 (size src.log)) .one
-    (Prefix.Check.body k (Pages.Collect.firstPage k N mid))
+    (Prefix.Check.body k (Pages.Collect.firstPage k N mid)))
+    (Support.Check.read N (fst (snapshot k dst.log dst.board)) (Pages.page k N dst)
+      (Ordinary.bump 2 (width k (debit src.board)))
+      (Ordinary.bump 2 (size src.log)) .one (pt w (firstArg x)))
 
 def runLaw (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (a i table pc x log labels w shelf ctx xs cs next : Term n) :=
@@ -225,7 +228,7 @@ def runLaw (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (.conj (passedAt k init rest decide a (Ordinary.bump 2 i))
     (.conj (passedAt k init rest decide a (Ordinary.bump 3 i))
     (.conj (passedAt k init rest decide a (Ordinary.bump 4 i))
-    (.conj (archivedAt k init rest decide a i)
+    (.conj (archivedAt k init rest decide a i w x)
       (response k init rest decide a i pc x log w shelf ctx cs)))))))
 
 def runProof (a i table pc x log labels w shelf ctx xs cs next : Term n) :
@@ -240,8 +243,15 @@ def runProof (a i table pc x log labels w shelf ctx xs cs next : Term n) :
   have three := Inputs.previous four
   have two := Inputs.previous three
   have archived := Pages.Collect.stored (Proof.conjLeft trace) (Pages.Collect.draw (Proof.conjLeft out))
+  have ok := Proof.conjRight (Proof.conjRight (Proof.conjRight out))
+  have edge := Pages.Collect.extra (Proof.conjLeft out) (Proof.conjLeft (Proof.conjRight ok))
+  have site := Proof.conjLeft (Proof.conjRight (Proof.conjLeft h))
+  have room := Pages.Collect.room (Proof.conjLeft out) (Proof.conjLeft (Proof.conjRight site))
+  have fuel := replaceBound (pageFuel k _).symmEq (.refl _) room
+  have read := Support.Check.canonical (.conjIntro archived (.conjIntro fuel
+    (.impIntro (PRA.under _ edge))))
   exact .impIntro (.impIntro (.conjIntro (Inputs.previous two)
-    (.conjIntro two (.conjIntro three (.conjIntro four (.conjIntro archived out))))))
+    (.conjIntro two (.conjIntro three (.conjIntro four (.conjIntro (.conjIntro archived read) out))))))
 
 def runInPRA (k : Nat) (init : Program 1) (rest decide scanner : Program 3) :
     Proof (n := 0) [] (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (runLaw k init rest decide scanner (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0))))))))))))))) := by

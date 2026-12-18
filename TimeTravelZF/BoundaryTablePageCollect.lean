@@ -142,6 +142,80 @@ def stored (step : Proof Δ (Batch.Mixed.pairResult k policy g i))
     (.conjIntro (projected a₁) (.conjIntro (projected b₀)
       (.conjIntro (projected b₁) (projected b₂))))))
 
+open History.Insertion (base middle firstLog secondLog)
+
+def above (N p : Term n) (hx : Proof Δ (inBoard k b x)) :
+    let a := level k b x
+    Proof Δ (mem (down (History.Insertion.board k N p b x a)) (pair x (.unary .succ (width k b)))) := by
+  let a := level k b x
+  let u := History.Insertion.base k N p b x
+  let v := History.Insertion.middle k N p b x
+  have size₁ := History.Insertion.middleEq (Δ := Δ) k N p b x
+  have size₂ := History.Insertion.lastEq (Δ := Δ) k N p b x a
+  have old : Proof Δ (inBoard k u x) := replaceBound size₁.symmEq (.refl _) (withinNext hx)
+  have keep : Proof Δ (.eq (level k u x) a) :=
+    Frame.levelOfPrefix hx (fun hit => Frame.birthSlot N p .zero a .zero _ hit)
+  have edge := roofAbove N (firstLog p b) .one old (replaceBound (.refl _) keep.symmEq (withinSelf a))
+  have final := Permanent.preserve N (secondLog k N p b x) .one a .one
+    (.binary (Machine.upperEdges k) (History.Insertion.firstRoof k N p b x a) a)
+    (replaceBound size₂.symmEq (.refl _) (withinNext old))
+    (replaceBound size₂.symmEq (.refl _) (withinSelf (.unary .succ v))) edge
+  exact (mapTwo Lists.member (.refl _) (mapTwo .pairCode (.refl _) size₁.symmEq)).eqTrans final
+
+def extra (step : Proof Δ (matchesRow dst₀ (History.Insertion.issue k cfg src₀ x)))
+    (hx : Proof Δ (inBoard k (debit src₀.board) x)) :
+    let v := width k (debit src₀.board)
+    let h := size src₀.log
+    let past := firstPage k cfg.budget dst₀
+    Proof Δ (Support.Check.extra cfg.budget (Ordinary.bump 2 v) (Ordinary.bump 2 h) x
+      (Prefix.Check.body k past)) := by
+  let N := cfg.budget
+  let b := debit src₀.board
+  let v := width k b
+  let h := size src₀.log
+  let w := debit dst₀.board
+  let past := firstPage k N dst₀
+  have prep := draw step
+  have data := Proof.conjLeft (Proof.conjRight step)
+  have wide := (Frame.debitWidth k dst₀.board).eqTrans (Proof.conjLeft (Proof.conjRight prep))
+  have pos : Proof Δ (inBoard k w x) :=
+    replaceBound wide.symmEq (.refl _) (withinNext (withinNext (withinNext hx)))
+  have mid : Proof Δ (inBoard k w (.unary .succ v)) :=
+    replaceBound wide.symmEq (.refl _) (withinNext (withinSelf (Ordinary.bump 2 v)))
+  have eq : Proof Δ (.eq (parts w) (parts dst₀.board)) :=
+    (mapOne .leftCode (pairFields.right _ _)).eqTrans (pairFields.left _ _)
+  have edge : Proof Δ (mem (down w) (pair x (.unary .succ v))) :=
+    changeMem (mapOne .rightCode eq) (changeMem (mapOne .rightCode
+      (mapOne .leftCode (mapOne .rightCode data))) (above N src₀.log hx))
+  have keep := Permanent.preserve N dst₀.log .zero .zero .one
+    (.binary (Machine.upperEdges k) w .zero) pos mid edge
+  have graph : Proof Δ (.eq (Support.pageBelow (Prefix.Check.body k past)) (down past)) :=
+    mapOne .rightCode ((mapOne .leftCode (pairFields.right _ _)).eqTrans (pairFields.left _ _))
+  have dot₁ := projected (inSeries N dst₀.log 1 (Proof.conjLeft (Proof.conjRight (Proof.conjLeft prep))))
+  have pv := predSucc (Δ := Δ) (.unary .succ v)
+  have ph := predSucc (Δ := Δ) (.unary .succ h)
+  have point := mapTwo .pairCode (.refl (.one : Term n)) (mapTwo .pairCode ph
+    (mapTwo .pairCode (.refl N) (mapOne Lists.indices pv)))
+  exact .conjIntro (((mapTwo Lists.lookup (.refl _) pv).eqTrans dot₁).eqTrans (mapOne .succ point.symmEq))
+    (.conjIntro (replaceBound pv.symmEq (.refl _) (withinNext hx))
+      ((mapTwo Lists.member graph (mapTwo .pairCode (.refl _) pv)).eqTrans keep))
+
+def room (step : Proof Δ (matchesRow dst₀ (History.Insertion.issue k cfg src₀ x)))
+    (entry : Proof Δ (Ordinary.entry src₀.board h)) :
+    Proof Δ (Internal.lower (Frame.fuel (firstPage k cfg.budget dst₀)) (.numeral 2)) := by
+  let b := debit src₀.board
+  have initial : Proof Δ (Internal.lower (Frame.fuel src₀.board) (.numeral 4)) :=
+    extendBound (.conjRight entry) (Ordinary.liftBy 4
+      (fitOfGap (zeroAdd (Ordinary.bump 1 (Ordinary.twice (Ordinary.twice h))))))
+  have ctl := (mapOne .rightCode (mapOne .rightCode (mapOne .rightCode
+    (Proof.conjLeft (Proof.conjRight step))))).eqTrans
+    ((History.Insertion.control k cfg.budget src₀.log b x (level k b x)).eqTrans (controlEq (.refl b)))
+  have mid : Proof Δ (Internal.lower (Frame.fuel dst₀.board) (.numeral 3)) :=
+    replaceBound (leftField ctl).symmEq (.refl _) (prevAllowance initial)
+  have final := Frame.pastControls (Δ := Δ) k cfg.budget dst₀.log dst₀.board .zero .one
+    (.binary (Machine.upperEdges k) (debit dst₀.board) .zero)
+  exact replaceBound (leftField final).symmEq (.refl _) (prevAllowance mid)
+
 end Collect
 end Pages
 end TableCopy

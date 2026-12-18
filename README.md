@@ -2260,8 +2260,14 @@ the return. With initial width m and clock h, the representative
 is m+2. Page h+4 contains it and its successor. The later marker
 page also contains m+4. Collection.runInPRA proves Support.stored
 for these pages and checks all four prefixes from the live state
-and the instruction alone. The predecessor edge and the returned
-live invariant still require separate proofs.
+and the instruction alone.
+
+The first roof of the triple has the chosen object's level. Its
+edge from that object survives the next roof, the debit and the
+first birth of the first pair. Projecting the archived board gives
+the predecessor dot and edge. Two debits leave at least two units
+of fuel. Collection.runInPRA now also proves Support.Check.read at
+the actual archive index. Restoring the live invariant remains open.
 
 ## The game with permanent boundaries
 
