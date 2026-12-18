@@ -2780,6 +2780,18 @@ continuation from the old register and the queue. The result is the
 first clash outcome after the draw. Iteration across arbitrary compiler
 states and the reflection reductions remain open.
 
+### What if the scanner supplies no explicit path?
+
+`Drawing.Route.Unified.progressInPRA` now takes a successful numerical
+lookup in the original catalogue. It eliminates the address alternatives
+inside PRA. At a regularity site the denial's scope gives the object
+index bound, so both the minimum and regularity cases use the same live
+state and deep archive hypotheses. At other sites the instruction tag
+rules out these two cases. The same policy passes the prefix checker
+through step i + 2 for minimum and i + 3 for regularity. The conclusion
+concerns these prefixes. To continue beyond them the replay proof needs
+the successor state, including its archived dependencies.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
