@@ -1781,6 +1781,22 @@ children fields in a cut reference are zero, since the recursive store
 already retains the proof trees. Other instructions and zero-continuation
 services still require their own handlers.
 
+### How does replay begin, and how does it handle weakening?
+
+Seed.zfInPRA constructs the scheduled state at time zero from the
+actual ZF contradiction checker. The initial program reads the proof
+from the game input. The empty frame has live bindings, both stores
+are empty, and the reserve grade is positive. For positive boundary
+counts the source has an additional hypothesis. Seed.beginProof
+separates its realization from the other initialization conditions.
+
+Thin.keepInPRA, singleInPRA and freshInPRA handle the three weakening
+rules. The selector computes the restricted payloads and proof trees
+from the child context. One draw pays for the instruction, preserves
+the grade, and extends the physical archive. The log is unchanged.
+The resulting state is already scheduled. The same handlers for cuts
+and clashes apply with Thin.send and Thin.advance as the fallbacks.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
