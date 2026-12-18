@@ -458,6 +458,28 @@ the membership tests. This opening exercises the interpreter. A general
 deduction still needs a policy that recognizes when a bank request is
 required and establishes command success through all later moves.
 
+### Reading the bank supply instruction
+
+How does the machine choose a batch when a proof asks for a row?
+`BoundarySupplySite` reads the bank slot and numerical expression from the
+quoted instruction. It searches the source context for the bank, takes the
+corresponding token and evaluates the expression in the current environment.
+`BoundarySupplyTree` checks a single reply tree against the projected board,
+including the context, membership, slot and graph checks.
+`BoundarySupplyRun` proves the command step for any active state satisfying
+the physical and source premises.
+
+At the opening cut the board supplies the physical premises.
+`Supply.playedInPRA` isolates the address, token and object lookup required
+of the source. For the left premise used by `withRow` with bank variable
+zero, `Supply.Leaf.leafInPRA` proves the four-move prefix and reply in PRA
+for every input. Its readers install the leaf address and extend the supplied
+environment and entry list. The search skips the negated supply formula and
+takes the following bank even if another bank occurs later. The syntax check
+`Leaf.valid` requires the expression to fit the numerical scope.
+General traversal must still produce the appropriate readers at each reachable
+instruction and pass the reply to the continuation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
