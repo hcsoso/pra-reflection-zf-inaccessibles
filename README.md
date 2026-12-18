@@ -2599,6 +2599,16 @@ outcome, including the restored depth invariant and the conditional
 minimum bound. This handles renewal from a pending regularity call.
 The first offer from a source axiom needs its own initialization.
 
+### Initializing a regularity offer
+
+Service.Regular.Initial.performInPRA handles any fixed quoted set slot I
+and a variable candidate slot. It takes the two context hits and the
+range certificate for I, then rebinds the denial of minimality to slot
+zero. The original zero pointer allows the first refill. After that,
+Service.Regular.Offer.launchInPRA handles the draw and the minimality
+call from the new pair. These theorems still take the machine command
+equations as inputs.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
