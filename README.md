@@ -840,6 +840,17 @@ the stopping reduction checks the corresponding six moves. Its tail
 is still arbitrary. This prefix result does not require validity of the
 as yet unspecified positive body.
 
+### Drawing at a permanent boundary
+
+At a reachable higher-witness instruction, the selector reads the slot
+from the current object environment. With fuel and an input inside that
+slot, the draw produces a fresh roof above the input and below the slot.
+The saved calls, directory and active pool survive the draw. The child
+environment binds the new point at zero and retains both old arguments.
+`RoofStep.invokeInPRA` combines these facts for book k on the board with
+k+1 boundaries. Reachability of the instruction is a syntactic parameter.
+The caller still has to establish the cursor, environment and fuel premises.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
