@@ -1424,6 +1424,19 @@ and command equations. It does not require a prior ordinary run.
 These are physical links. Identifying their logical contents and
 deriving the entry facts at every recursive call remain open.
 
+### What do the surviving pairs represent?
+
+TableCopy.copyInPRA registers the two insertion failure formulas at
+their respective births. It checks both source records with the
+insertion label at the original clock. The second registration extends
+the log used by the first. The return preserves the saved frames and
+references and translates the live keys, markers, parameter images
+and histories. The proof takes the actual table as a parameter.
+It requires the local instructions and entry facts, a live environment,
+a synchronized label list and bounds for both formulas and the label.
+Closing these premises for the service and establishing the full
+recursive invariant remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
