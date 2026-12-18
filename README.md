@@ -437,6 +437,27 @@ board with a reflexive equality graph. The actual cut board satisfies
 these assumptions after the draw. The command selector and its general
 replay proof still need to use these witnesses.
 
+### Can the generated strategy play a whole numeral batch?
+
+`Numerals.Batch` adds a branch to the command interpreter. A zero
+tag delegates the ticket to the original interpreter. A positive tag
+specifies a base and a numeral index. The guard checks available fuel
+and the base position. The interpreter computes the batch and the next
+registers. Quantifier-free induction preserves the two reserve roofs,
+their credit, the remembered parameters, and the archive identity checks.
+
+`Batch.acceptedInPRA` proves legality from a passing command prefix.
+`Batch.reductionInPRA` gives the corresponding consistency implication
+conditional on command success and the stopping instance.
+
+`Batch.Opening.playedInPRA` verifies a concrete four-move prefix for
+every input and every primitive recursive choice of index from it.
+After the bank and reserve draws, the policy draws the leading roof
+and requests the row. Its tape and registers agree with those used for
+the membership tests. This opening exercises the interpreter. A general
+deduction still needs a policy that recognizes when a bank request is
+required and establishes command success through all later moves.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
