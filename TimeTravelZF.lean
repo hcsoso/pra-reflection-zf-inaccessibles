@@ -359,6 +359,7 @@ import TimeTravelZF.BoundaryTheoryCut
 import TimeTravelZF.BoundaryCutDispatch
 import TimeTravelZF.BoundaryBookSites
 import TimeTravelZF.BoundaryLocalRoof
+import TimeTravelZF.BoundaryCollectionBatch
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal

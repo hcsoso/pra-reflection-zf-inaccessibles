@@ -3914,6 +3914,12 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.boundariesInPRA
 #print axioms Inaccessible.Deduction.Permanent.bothBelow
 #print axioms Inaccessible.Deduction.Permanent.requestInPRA
+#print axioms Inaccessible.Deduction.Permanent.Series.archived
+#print axioms Inaccessible.Deduction.Permanent.Series.ordinaryAt
+#print axioms Inaccessible.Deduction.Permanent.Series.markedAt
+#print axioms Inaccessible.Deduction.Permanent.Return.execute
+#print axioms Inaccessible.Deduction.Permanent.Return.freshInPRA
+#print axioms Inaccessible.Deduction.Permanent.Series.collectionInPRA
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

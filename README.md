@@ -122,6 +122,15 @@ derives this move in PRA given the input bound and a positive counter.
 The replay invariant must still supply those premises, handle the bank
 and collection requests, and prove legality for all prefix lengths.
 
+[BoundaryCollectionBatch](TimeTravelZF/BoundaryCollectionBatch.lean)
+checks the four roofs of §5.4. One draw saves all four pages and creates
+both companion pairs. The first roof remembers the entire earlier board,
+so the graph parameter can have arbitrary level.
+[BoundaryFreshReturn](TimeTravelZF/BoundaryFreshReturn.lean) verifies
+the marker draw and the ensuing travel for a full-credit key. The
+guard proof uses the actual archived pivot and marker history. The
+resulting board is the output of the game's paste program.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
