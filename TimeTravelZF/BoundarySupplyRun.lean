@@ -69,7 +69,7 @@ def pre (k : Nat) (src : Row n) (L w a z W r h t c f U : Term n) :=
       (Prefix.link k src.log b L W (Ledger.Facts.pt w a)
         (dot h .zero t c f) t Ledger.bank U))))
 
-def result (k : Nat) (policy : Program 3) (g i L w a b j z : Term n) :=
+def result (k : Nat) (policy : Program 3) (g i L w a b j z log : Term n) :=
   let cfg := header g
   let src := now k policy g i
   let dst := write k cfg src (Bank.base z) j
@@ -79,14 +79,15 @@ def result (k : Nat) (policy : Program 3) (g i L w a b j z : Term n) :=
     (.conj (done k cfg src next)
     (.conj (matchesRow next dst)
     (.conj (aligned labels next.log)
+      (.conj (inBoard k src.board (Bank.base z))
       (.conj (Color.Checked.state (snapshot k dst.log dst.board))
-      (reply cfg.budget (snd (snd g)) (snapshot k dst.log dst.board) dst.log labels
-        w a b (width k (debit src.board)) j z)))))
+      (reply cfg.budget (snd (snd g)) (snapshot k dst.log dst.board) log labels
+        w a b (width k (debit src.board)) j z))))))
 
-def execute {term : Aux.Num} (old : Proof Δ (active k policy g i))
+def execute {term : Aux.Num} (log : Term n) (old : Proof Δ (active k policy g i))
     (cmd : Proof Δ (.eq (action k policy g i) (request (Bank.base z) (Truth.value w term))))
     (valid : Proof Δ (pre k (now k policy g i) L w a z W r h t c f U)) :
-    Proof Δ (result k policy g i L w a (val (num term)) (Truth.value w term) z) := by
+    Proof Δ (result k policy g i L w a (val (num term)) (Truth.value w term) z log) := by
   let src := now k policy g i
   let M := (header g).budget
   let j := Truth.value w term
@@ -98,11 +99,12 @@ def execute {term : Aux.Num} (old : Proof Δ (active k policy g i))
   have eq := (succEq k policy g i).eqTrans (rowEq cmd _ _ _)
   have rows := decodeEq eq
   have labels := Prefix.matchesAt M j hx al
-  have tree := issued (term := term) M (snd (snd g)) M hx al
+  have tree := issued (term := term) M (snd (snd g)) M log hx al
     (Proof.conjLeft data) (Proof.conjLeft (Proof.conjRight data)) (Proof.conjRight (Proof.conjRight data))
   have color := Projection.checked M j hx al (Prefix.Check.debitState (Proof.conjRight old))
   exact .conjIntro guard (.conjIntro (advanceSafe old guard) (.conjIntro rows
-    (.conjIntro (BankSeed.rewrite (.conjLeft rows) labels) (.conjIntro color tree))))
+    (.conjIntro (BankSeed.rewrite (.conjLeft rows) labels)
+      (.conjIntro (.conjRight ok) (.conjIntro color tree)))))
 
 def branch (k : Nat) (PC EnvCode Values fallback : Program 3) (g i : Term n) :=
   reg k (route PC EnvCode Values fallback) g i
@@ -110,7 +112,7 @@ def branch (k : Nat) (PC EnvCode Values fallback : Program 3) (g i : Term n) :=
 def bankToken (pc xs : Term n) (idx : Nat) :=
   Bank.tokenAt (TreeScan.ctx pc) xs (.numeral idx)
 
-def atSite {term : Aux.Num}
+def atSite {term : Aux.Num} (log : Term n)
     (atPC : Proof Δ (.eq (.ternary PC i (branch k PC EnvCode Values fallback g i) g)
       (code (site idx term depth nums Γ))))
     (old : Proof Δ (active k (route PC EnvCode Values fallback) g i))
@@ -122,8 +124,8 @@ def atSite {term : Aux.Num}
     let entry := bankToken (.ternary PC i v g) (.ternary Values i v g) idx
     let w := Term.ternary EnvCode i v g
     Proof Δ (result k (route PC EnvCode Values fallback) g i L w (.numeral idx)
-      (val (num term)) (Truth.value w term) entry) :=
-  execute old (dispatch atPC EnvCode Values fallback) valid
+      (val (num term)) (Truth.value w term) entry log) :=
+  execute log old (dispatch atPC EnvCode Values fallback) valid
 
 end Supply
 end Batch

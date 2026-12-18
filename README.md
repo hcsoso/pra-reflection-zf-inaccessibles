@@ -489,13 +489,13 @@ Each projected page uses the same dot and graph representation as the live
 board. The earlier row-only tests specialize the archive to zero.
 
 `Delivery.returnInPRA` locates the negated supply formula in the quoted
-leaf context. Given the post-draw context checks, it applies the receiver
+leaf context. Given the pre-draw context checks, it applies the receiver
 selected there to the issued proof tree. The receiver pointer determines
 the saved formula, environment and destination in the ZF checker. The
 copied tree passes the context, inspection, ledger and geometry checks.
 The supply step establishes `Color.Checked.state` and the projected return
-preserves it. General replay still needs to establish the post-draw
-source context checks and relate this projected return
+preserves it. General replay still needs to construct the incoming
+source context and relate this projected return
 to a legal physical trip with permanent boundaries.
 
 ### Why does the projected archive pass the board checks?
@@ -511,6 +511,20 @@ original birth time and checks every history entry there.
 `Projection.checked` applies the argument to the live board and every
 saved board, then uses reflexivity of the final saturated diagram.
 It works for any aligned numeral batch, including a request for zero.
+
+### Does the receiver remain available throughout the draw?
+
+The physical archive grows by one page per insertion. The source log
+indexes denials and stays fixed during these insertions. The supply and
+return statements quantify over that log independently of the page list.
+
+`Preserve.birth` keeps old dot slots, old page references and bounded
+equality edges through an insertion and its graph closure. These facts
+let the existing ZF proof-tree checker carry all source rows forward.
+`Preserve.pay` handles the credit deduction. `Preserve.all` uses
+quantifier-free induction in PRA on the batch index, starting with the
+first insertion. Thus `Delivery.returnInPRA` only needs the source
+context at entry to the command.
 
 ## The game with permanent boundaries
 

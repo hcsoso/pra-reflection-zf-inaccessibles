@@ -117,7 +117,7 @@ def pageSize (k : Nat) (p B : Term n) :
     Proof Δ (.eq (size (fst (snapshot k p B))) (size p)) :=
   (mapOne Lists.size (pairFields.left _ _)).eqTrans (View.mappedSize _ _ _)
 
-def issued (N q M : Term n) {term : Aux.Num}
+def issued (N q M log : Term n) {term : Aux.Num}
     (hx : Proof Δ (inBoard k b (Bank.base z))) (al : Proof Δ (aligned L p))
     (owner : Proof Δ (inBoard k b (Bank.owner z)))
     (roof : Proof Δ (ceiling k b (Bank.base z) W r))
@@ -125,7 +125,7 @@ def issued (N q M : Term n) {term : Aux.Num}
       (dot h .zero t c f) t Ledger.bank U)) :
     let j := Truth.value w term
     let B := boardAt k M p b (Bank.base z) j
-    Proof Δ (reply N q (snapshot k (pagesAt k M p b (Bank.base z) j) B) (pagesAt k M p b (Bank.base z) j)
+    Proof Δ (reply N q (snapshot k (pagesAt k M p b (Bank.base z) j) B) log
       (Prefix.tags L j) w a (val (num term)) (width k b) j z) := by
   let j := Truth.value w term
   have post := Prefix.fromStart M j hx bank
@@ -135,7 +135,7 @@ def issued (N q M : Term n) {term : Aux.Num}
   have edge := Prefix.composeAt hx live (Proof.conjLeft post) upper
     (Proof.conjRight (Proof.conjRight lower)) (Proof.conjLeft (Proof.conjRight (Proof.conjRight post)))
   let ar := archive k (pagesAt k M p b (Bank.base z) j)
-  exact makeReply N q _ (Prefix.Check.diagonal ar M p j hx) (Prefix.Check.rowAt ar M j hx al)
+  exact makeReply N q log (Prefix.Check.diagonal ar M p j hx) (Prefix.Check.rowAt ar M j hx al)
     (Prefix.Check.live ar (survives M p j hx owner))
     (Prefix.Check.linkTag ar post) (Prefix.Check.edge ar live upper edge)
 

@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundarySupplyLeaf
+import TimeTravelZF.BoundarySupplyContext
 
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
@@ -93,7 +93,7 @@ def send (board : Proof Δ (Color.Checked.state s))
   copyReply (f := Row.supply a b) board receiver (.conjLeft h) (.conjLeft (.conjRight h))
     (.conjLeft (.conjRight (.conjRight h))) (.conjRight (.conjRight (.conjRight h)))
 
-def continueAt (k : Nat) (policy : Program 3) (g i L w a b j z ctx xs cs : Term n) :=
+def continueAt (k : Nat) (policy : Program 3) (g i L w a b j z log ctx xs cs : Term n) :=
   let cfg := header g
   let src := now k policy g i
   let dst := write k cfg src (Bank.base z) j
@@ -101,17 +101,20 @@ def continueAt (k : Nat) (policy : Program 3) (g i L w a b j z ctx xs cs : Term 
   let d := width k (debit src.board)
   let p := snd (snd g)
   let f := denial a b
-  Formula.imp (Context.checks cfg.budget p s dst.log w ctx xs cs)
-    (.imp (mem ctx f) (returned cfg.budget p s dst.log (Prefix.tags L j) (pick ctx cs f)
+  Formula.imp (Context.checks cfg.budget p (snapshot k src.log src.board) log w ctx xs cs)
+    (.imp (mem ctx f) (returned cfg.budget p s log (Prefix.tags L j) (pick ctx cs f)
       (Bank.argument d j z) (Bank.bodyTree w a b d j z)))
 
-def invoke (ctx xs cs : Term n) (h : Proof Δ (result k policy g i L w a b j z)) :
-    Proof Δ (continueAt k policy g i L w a b j z ctx xs cs) := by
-  have tree := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight h)))
+def invoke (ctx xs cs : Term n) (h : Proof Δ (result k policy g i L w a b j z log)) :
+    Proof Δ (continueAt k policy g i L w a b j z log ctx xs cs) := by
+  have data := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight h)))
+  have tree := Proof.conjRight data
   refine .impIntro (.impIntro (send (q := pick ctx xs (denial a b))
     (PRA.under _ (PRA.under _ (Proof.conjLeft tree))) ?_
     (PRA.under _ (PRA.under _ (Proof.conjRight tree)))))
-  exact Context.select (.logical (.premise (.succ .zero))) (.logical (.premise .zero))
+  exact Context.select (Preserve.draw (header g).budget j
+    (PRA.under _ (PRA.under _ (Proof.conjLeft data))) (.logical (.premise (.succ .zero))))
+    (.logical (.premise .zero))
 
 def denialHit (atPC : Proof Δ (.eq pc (code (site 0 term depth nums (Leaf.context term Γ))))) :
     Proof Δ (mem (TreeScan.ctx pc) (denial .zero (val (num term)))) := by
@@ -128,7 +131,7 @@ def denialHit (atPC : Proof Δ (.eq pc (code (site 0 term depth nums (Leaf.conte
   exact changeMem ctxEq (Travel.memHead _ _)
 
 def atCutLeaf (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx)
-    (env denialValue tail fallback : Program 3) (p cs : Term n) :=
+    (env denialValue tail fallback : Program 3) (log p cs : Term n) :=
   let pc := Leaf.address term Γ
   let ec := Leaf.environment k env
   let vc := Leaf.entries k denialValue tail
@@ -147,28 +150,28 @@ def atCutLeaf (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx)
   let d := width k (debit src.board)
   let ctx := TreeScan.ctx current
   let f := val (num term)
-  Formula.conj (played k pc ec vc fallback p 0 term)
-    (.imp (Context.checks cfg.budget (snd (snd g)) s dst.log w ctx xs cs)
-      (returned cfg.budget (snd (snd g)) s dst.log (Prefix.tags (pad labels 5) j)
+  Formula.conj (played log k pc ec vc fallback p 0 term)
+    (.imp (Context.checks cfg.budget (snd (snd g)) (snapshot k src.log src.board) log w ctx xs cs)
+      (returned cfg.budget (snd (snd g)) s log (Prefix.tags (pad labels 5) j)
         (pick ctx cs (denial .zero f)) (Bank.argument d j token)
         (Bank.bodyTree w .zero f d j token)))
 
 def returnInPRA (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx)
     (env denialValue tail fallback : Program 3) : Proof (n := 0) []
-    (.all (.all (atCutLeaf k term Γ env denialValue tail fallback (.var 1) (.var 0)))) := by
-  have init := Leaf.ready (n := 2) (Δ := []) k 1 (Aux.width term) term Γ
+    (.all (.all (.all (atCutLeaf k term Γ env denialValue tail fallback (.var 2) (.var 1) (.var 0))))) := by
+  have init := Leaf.ready (n := 3) (Δ := []) k 1 (Aux.width term) term Γ
     env denialValue tail fallback (.var 1)
-  have step := play init
+  have step := play (.var 2) init
   have hit := denialHit (term := term) (Γ := Γ) (depth := 1) (nums := Aux.width term)
     (Proof.conjLeft init)
-  let g := SourceBudget.input k (.var 1 : Term 2)
+  let g := SourceBudget.input k (.var 1 : Term 3)
   let vc := Leaf.entries k denialValue tail
   let pc := Leaf.address term Γ
-  let v := cutReg k pc (Leaf.environment k env) vc fallback (.var 1 : Term 2)
+  let v := cutReg k pc (Leaf.environment k env) vc fallback (.var 1 : Term 3)
   have ret := invoke (TreeScan.ctx (.ternary pc .one v g)) (.ternary vc .one v g) (.var 0)
     (Proof.conjRight (Proof.conjRight step))
-  exact .allIntro (.allIntro (.conjIntro step (.impIntro
-    (.impElim (.impElim (PRA.under _ ret) (.logical (.premise .zero))) (PRA.under _ hit)))))
+  exact .allIntro (.allIntro (.allIntro (.conjIntro step (.impIntro
+    (.impElim (.impElim (PRA.under _ ret) (.logical (.premise .zero))) (PRA.under _ hit))))))
 
 end Delivery
 end Supply

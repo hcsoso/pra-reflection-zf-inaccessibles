@@ -125,9 +125,9 @@ def ready (k depth nums : Nat) (term : Aux.Num) (Γ : Aux.Ctx)
 
 def leafInPRA (k : Nat) (term : Aux.Num) (Γ : Aux.Ctx)
     (env denial tail fallback : Program 3) : Proof (n := 0) []
-    (.all (played k (address term Γ) (environment k env) (entries k denial tail)
-      fallback (.var 0) 0 term)) :=
-  .allIntro (play (ready k 1 (Aux.width term) term Γ env denial tail fallback (.var 0)))
+    (.all (.all (played (.var 1) k (address term Γ) (environment k env) (entries k denial tail)
+      fallback (.var 0) 0 term))) :=
+  .allIntro (.allIntro (play (.var 1) (ready k 1 (Aux.width term) term Γ env denial tail fallback (.var 0))))
 
 end Leaf
 end Supply
