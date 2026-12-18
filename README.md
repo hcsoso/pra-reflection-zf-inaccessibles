@@ -2726,7 +2726,19 @@ the page just after the second roof is born. The page saved immediately
 before that birth contains the first roof and serves as the pivot.
 `Roofs.accept` preserves the reserve and identity conditions and
 `Roofs.spent` accounts for one fuel unit. Combining these pairs into
-one stack of denials still requires transport of the earlier entries.
+one stack of denials requires transport of the earlier entries.
+
+### Building every denial in the minimum stack
+
+`Service.Least.Initial.Iterate.completeInPRA` takes a checked receiver
+on the charged board, a free pointer, a live environment, the scope check
+and the budget bound. For every index i it constructs the receiver and
+i + 1 denials on the board after i + 2 roofs. The primitive recursive
+program stores the log, values and proof trees. The induction transports
+each earlier certificate across a single birth before using the next pair.
+The last step gives the matching row and the synthesis checks for any
+label tape. The surrounding controller must still supply the seed,
+align the global archives and dispatch the resulting clash.
 
 ## The game with permanent boundaries
 
