@@ -117,12 +117,12 @@ def returnCheckInPRA (k : Nat) (driver : Program 3) : Proof (n := 0) []
   exact returnCheckProof _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 
-def encodedRegistration (v a d pc h w deps : Term n)
+def encodedRegistration (past v a d pc h w deps : Term n)
     (link : Link Δ k N p b x z u j l A B c C D) :
-    let t := Annotation.encode x z j a d (Prefix.Check.body k u) v pc h w deps
+    let t := Annotation.encode x z j a d past v pc h w deps
     Proof Δ (ChoiceBatch.linked k N p b (keyDot t) (markDot t) u (Annotation.origin t)
       l A B c C D) := by
-  let t := Annotation.encode x z j a d (Prefix.Check.body k u) v pc h w deps
+  let t := Annotation.encode x z j a d past v pc h w deps
   have eq := Proof.refl (Δ := Δ) t
   have keyEq := Annotation.head eq
   have markerEq := Annotation.head (Annotation.tail eq)

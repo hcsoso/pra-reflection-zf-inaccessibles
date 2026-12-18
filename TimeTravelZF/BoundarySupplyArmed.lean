@@ -146,7 +146,7 @@ def arm (log deps ctx ann kids : Term n)
   have link := ChoiceBatch.unpack (Proof.conjLeft (.conjRight reg))
   have paid := Proof.conjLeft (.conjRight (.conjRight (.conjRight done)))
   exact .conjIntro (issueAtCut log deps ctx ann kids now tick choose site funds env)
-    (.conjIntro (encodedRegistration _ _ _ _ _ _ _ link) (.conjLeft (.conjLeft paid)))
+    (.conjIntro (encodedRegistration _ _ _ _ _ _ _ _ link) (.conjLeft (.conjLeft paid)))
 
 end OrdinaryCall
 end Birth

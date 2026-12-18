@@ -697,6 +697,23 @@ Separate preservation lemmas cover intervening draws, pairs and log
 extensions. Selecting commands recursively, justifying the proof
 dependencies and maintaining calls through nested travel remain open.
 
+### Passing a lower-ranked call through a physical return
+
+`Copy.doubleCallInPRA` starts with two registered ordinary calls in a
+common log and a checked current prefix. The first rank must fit the
+current grade and strictly exceed the second rank. Given the two
+computed commands, both returns pass and recover their respective
+saved premises and object rows. The first return supplies the grade
+and credit bound for the second.
+
+`copyCode k` computes the second packet from the two original packets.
+It subtracts the permanent boundary count from the projected page
+width. It translates history values and object images while keeping
+the history positions, page, source and reference fixed. Exact object
+selection reduces the equality test on copied objects to reflexivity.
+This covers right-hand transport. Restoring recursive dependencies from
+the saved side and generating arbitrary command sequences remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
