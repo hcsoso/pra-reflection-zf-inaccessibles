@@ -826,6 +826,20 @@ The theorem holds for an arbitrary body. It does not establish its
 semantic validity. The node evidence and the two local services for
 roofs and collection still need to be constructed.
 
+### The first cut after the object witness
+
+The first child of the lowered witness is a cut. Lifting the two closed
+formulas fixes them, so the earlier staged context fits this actual cut.
+A progress draw followed by a marked pair checks all staged entries,
+including the original negative assumption in the second position.
+The lookup recovers the original payload, annotation and reference.
+The active list is also preserved on the live side.
+
+For k+1 boundaries the driver passes the first four commands and
+the stopping reduction checks the corresponding six moves. Its tail
+is still arbitrary. This prefix result does not require validity of the
+as yet unspecified positive body.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
