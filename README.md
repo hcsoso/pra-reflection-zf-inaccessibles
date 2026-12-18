@@ -898,6 +898,24 @@ no hypothesis that the two indices or their values are distinct.
 The runtime conditions include the source formula shape, the command
 and grade for the trip, and the pre-draw context and registration.
 
+### Which instruction actually supplies the pair?
+
+The witness and the negative caller lie on opposite sides of a cut.
+The witness context alone need not contain the caller. In the original
+lowering of `withHigher`, the left child of the outer cut is an
+instance instruction. Its head formula is the conjunction of the input
+order assertion and the negative higher formula. The checked second
+component therefore supplies the caller without searching the witness
+context. The relative paths to the instance, witness, sibling and
+continuation are verified directly on the erased derivation.
+
+`Higher.instanceInPRA` takes checked rows at that instance, extracts
+the right child and verifies both moves using a primitive recursive
+dispatcher. The reader must supply the boundary first and the pair
+certificate second. Registration, source shape, scope, funding and
+the grade bound remain explicit. A compiler must select the correct
+permanent service and establish these premises on the dynamic path.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
