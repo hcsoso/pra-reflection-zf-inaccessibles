@@ -2351,6 +2351,17 @@ check and the label check. Unary.witnessInPRA opens the selected
 certificate, adds the checked child to those lifted rows and
 returns a live deduction at the next mixed prefix.
 
+### Can a cut pay for both moves?
+
+Cutting.traceInPRA derives the two checked prefixes from the
+enabled cut and the live parent. A single roof consumes one unit,
+and the depth bound for the left premise supplies the fuel for
+the following pair. The queue at tag 6 contains the two resulting
+registers in reverse chronological order. Three new pages preserve
+the saved book, shelf and both input checks. Registering the new
+cut continuation and entering the right premise remain separate
+obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
