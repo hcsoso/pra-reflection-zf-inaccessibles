@@ -205,7 +205,7 @@ def tenLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entrySite
   let width₀ := width k (here k driver g i).board
   let tail := Queue.lastTwo k width₀ f (pt w b) z
   have start := pending.eqTrans (Queue.tenEq k width₀ f (pt w b) z)
-  have law := executeLawProof (Δ := Ξ) hi service below next path init step rest
+  have law := executeLawProof (k := k) (Δ := Ξ) hi service below next path init step rest
     p i pc log w xs cs ann kids ann₁ kids₁ d m X tail
   have law := Proof.impElim law ok
   have law := Proof.impElim law site

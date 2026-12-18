@@ -129,7 +129,7 @@ variable (hi : α < depth) (service : localRoofs υ ∈ Γ) (below : Aux.F.prec 
   (next : Aux.Der (depth+1) nums (nextContext α υ Γ))
 
 
-def stableLaw (bs : List Bool) (k : Nat) (init : Program 1) (step rest : Program 3) (p i pc log w xs cs ann kids ann₁ kids₁ d m z : Term n) :=
+def stableLaw (bs : List Bool) (bookIndex k : Nat) (init : Program 1) (step rest : Program 3) (p i pc log w xs cs ann kids ann₁ kids₁ d m z : Term n) :=
   let driver := Queue.driverCode init step rest
   let table := sourceTable k p
   let b := Term.numeral (n := n) υ
@@ -150,7 +150,7 @@ def stableLaw (bs : List Bool) (k : Nat) (init : Program 1) (step rest : Program
     (.imp (Internal.lower (size (Env.obj w)) (.numeral depth))
     (.imp (slotBound k (pt w b))
     (.imp (.eq (Queue.event init step g i)
-      (.ternary (Queue.loadCode k) (Theory.Compile.TowerReplay.point k bs)
+      (.ternary (Queue.loadCode k) (Theory.Compile.TowerReplay.point bookIndex bs)
         (width k (here k driver g i).board) (pair (Env.obj w) z)))
       (.conj (.eq (Queue.event init step g (two (two (two (two (two i)))))) z)
        (.conj (Inputs.passes (checkCode k (compile k driver)) (two (two (two (two (two i))))) g)
@@ -159,9 +159,9 @@ def stableLaw (bs : List Bool) (k : Nat) (init : Program 1) (step rest : Program
           (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m))))))))))))))
 
 set_option maxHeartbeats 1500000 in
-def stableLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entrySite hi service below next))
+def stableLawProof {bookIndex : Nat} (path : Reach (Theory.Compile.TowerReplay.start bookIndex) bs (entrySite hi service below next))
     (init : Program 1) (step rest : Program 3) (p i pc log w xs cs ann kids ann₁ kids₁ d m z : Term n) :
-    Proof Δ (stableLaw hi service below next bs k init step rest p i pc log w xs cs ann kids ann₁ kids₁ d m z) := by
+    Proof Δ (stableLaw hi service below next bs bookIndex k init step rest p i pc log w xs cs ann kids ann₁ kids₁ d m z) := by
   let driver := Queue.driverCode init step rest
   let table := sourceTable k p
   let b := Term.numeral (n := n) υ
@@ -173,7 +173,7 @@ def stableLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entryS
   let cell := code (n := n) (entrySite hi service below next)
   let g := SourceBudget.input k p
   let Ξ := (.eq (Queue.event init step g i)
-      (.ternary (Queue.loadCode k) (Theory.Compile.TowerReplay.point k bs)
+      (.ternary (Queue.loadCode k) (Theory.Compile.TowerReplay.point bookIndex bs)
         (width k (here k driver g i).board) (pair (Env.obj w) z))) ::
     (slotBound k (pt w b)) ::
     (Internal.lower (size (Env.obj w)) (.numeral depth)) ::
@@ -197,7 +197,7 @@ def stableLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entryS
   have room : Proof Ξ (Internal.lower (size (Env.obj w)) (.numeral depth)) := (.logical (.premise (.succ (.succ .zero))))
   have slot : Proof Ξ (slotBound k (pt w b)) := (.logical (.premise (.succ .zero)))
   have pending : Proof Ξ (.eq (Queue.event init step g i)
-      (.ternary (Queue.loadCode k) (Theory.Compile.TowerReplay.point k bs)
+      (.ternary (Queue.loadCode k) (Theory.Compile.TowerReplay.point bookIndex bs)
         (width k (here k driver g i).board) (pair (Env.obj w) z))) := (.logical (.premise .zero))
   let a := Term.numeral (n := n) α
   let Z := code (n := n) (receiverSite α υ depth nums Γ)
@@ -211,7 +211,7 @@ def stableLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entryS
   have script := Proof.conjLeft exec
   have pair₃ := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight script)))
   have rank := mapOne .succ (Graded.rankZero (Δ := Ξ) α υ)
-  have law := executeLawProof (Δ := Ξ) hi service below next path init step rest
+  have law := executeLawProof (k := k) (Δ := Ξ) hi service below next path init step rest
     p i pc log w xs cs ann kids ann₁ kids₁ d m .zero (Queue.lastTwo k width₀ (neg f) (pt w b) z)
   have law := Proof.impElim law ok
   have law := Proof.impElim law site
@@ -248,7 +248,7 @@ def stableLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entryS
 
 def stableInPRA (path : Reach (Theory.Compile.TowerReplay.start k) bs (entrySite hi service below next))
     (init : Program 1) (step rest : Program 3) : Proof (n := 0) []
-    (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (stableLaw hi service below next bs k init step rest
+    (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (stableLaw hi service below next bs k (k+1) init step rest
       (.var 13) (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7)
       (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0)))))))))))))))) := by
   repeat apply Proof.allIntro

@@ -129,7 +129,7 @@ variable (hi : α < depth) (service : localRoofs υ ∈ Γ) (below : Aux.F.prec 
   (next : Aux.Der (depth+1) nums (nextContext α υ Γ))
 
 set_option maxHeartbeats 1200000 in
-def executeLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entrySite hi service below next))
+def executeLawProof {bookIndex : Nat} (path : Reach (Theory.Compile.TowerReplay.start bookIndex) bs (entrySite hi service below next))
     (init : Program 1) (step rest : Program 3) (p i pc log w xs cs ann kids ann₁ kids₁ d m X z : Term n) :
     Proof Δ (executeLaw hi service below next k init step rest p i pc log w xs cs ann kids ann₁ kids₁ d m X z) := by
   let driver := Queue.driverCode init step rest
@@ -189,7 +189,7 @@ def executeLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entry
   have calls := returnOffsets (f := f) (l := l) (o := o) (h := h) (Z := Z) (U := U)
     (ctx := ctx) (a := a) (b := b) pc log w xs ann kids ann₁ kids₁
     (Proof.conjLeft (Control.recover ok)) cmd0 cmd1 cmd2 data
-  have law := siteLawProof (Δ := Ξ) hi service below next path driver p i pc log w xs cs ann kids ann₁ kids₁ d m X
+  have law := siteLawProof (k := k) (Δ := Ξ) hi service below next path driver p i pc log w xs cs ann kids ann₁ kids₁ d m X
   have law := Proof.impElim law ok
   have law := Proof.impElim law cmd0
   have law := Proof.impElim law cmd1

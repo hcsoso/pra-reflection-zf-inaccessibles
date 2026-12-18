@@ -1253,6 +1253,19 @@ with grade one available for the next higher call. Compiler dispatch,
 the permanent-slot invariant and credit for other calls remain separate
 obligations.
 
+### The actual power-set branch
+
+Book index k goes with k+1 permanent boundaries. The earlier path
+lemmas used a single index for two independent parameters. The proof
+now separates them and `Direct.stableInPRA` specializes to the actual
+positive boundary count. `Fixed.reachesService` follows the twelve
+edges from the lowered full-power deduction to its higher call.
+`Fixed.powerInContext` derives the permanent-slot premise there from
+a named boundary in the incoming frame and the two object extensions.
+Agreement with a permanent point forces literal equality, including
+after a copy. The compiler still needs to establish the frame hypotheses
+and issue the queue on every traversal of this path.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

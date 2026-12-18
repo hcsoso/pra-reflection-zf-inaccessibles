@@ -129,7 +129,7 @@ variable (hi : α < depth) (service : localRoofs υ ∈ Γ) (below : Aux.F.prec 
   (next : Aux.Der (depth+1) nums (nextContext α υ Γ))
 
 set_option maxHeartbeats 1200000 in
-def siteLawProof (path : Reach (Theory.Compile.TowerReplay.start k) bs (entrySite hi service below next))
+def siteLawProof {bookIndex : Nat} (path : Reach (Theory.Compile.TowerReplay.start bookIndex) bs (entrySite hi service below next))
     (driver : Program 3) (p i pc log w xs cs ann kids ann₁ kids₁ d m X : Term n) :
     Proof Δ (siteLaw hi service below next k driver p i pc log w xs cs ann kids ann₁ kids₁ d m X) := by
   let table := sourceTable k p
