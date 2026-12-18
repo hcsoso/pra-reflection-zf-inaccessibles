@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundarySupplyTree
+import TimeTravelZF.BoundarySupplyArchive
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -79,8 +79,9 @@ def result (k : Nat) (policy : Program 3) (g i L w a b j z : Term n) :=
     (.conj (done k cfg src next)
     (.conj (matchesRow next dst)
     (.conj (aligned labels next.log)
+      (.conj (Color.Checked.state (snapshot k dst.log dst.board))
       (reply cfg.budget (snd (snd g)) (snapshot k dst.log dst.board) dst.log labels
-        w a b (width k (debit src.board)) j z))))
+        w a b (width k (debit src.board)) j z)))))
 
 def execute {term : Aux.Num} (old : Proof Δ (active k policy g i))
     (cmd : Proof Δ (.eq (action k policy g i) (request (Bank.base z) (Truth.value w term))))
@@ -99,8 +100,9 @@ def execute {term : Aux.Num} (old : Proof Δ (active k policy g i))
   have labels := Prefix.matchesAt M j hx al
   have tree := issued (term := term) M (snd (snd g)) M hx al
     (Proof.conjLeft data) (Proof.conjLeft (Proof.conjRight data)) (Proof.conjRight (Proof.conjRight data))
+  have color := Projection.checked M j hx al (Prefix.Check.debitState (Proof.conjRight old))
   exact .conjIntro guard (.conjIntro (advanceSafe old guard) (.conjIntro rows
-    (.conjIntro (BankSeed.rewrite (.conjLeft rows) labels) tree)))
+    (.conjIntro (BankSeed.rewrite (.conjLeft rows) labels) (.conjIntro color tree))))
 
 def branch (k : Nat) (PC EnvCode Values fallback : Program 3) (g i : Term n) :=
   reg k (route PC EnvCode Values fallback) g i

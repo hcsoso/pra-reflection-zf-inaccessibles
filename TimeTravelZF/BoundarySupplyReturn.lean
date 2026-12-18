@@ -68,34 +68,29 @@ def returned (N p s log L c x t : Term n) :=
   Formula.conj (Context.usable N p next log (Context.resume dest)
     (sourceF (refAt ptr)) (sent (Annotation.origin dest) x) out)
     (.conj (Inspect.ok next out)
-      (.imp (Color.Checked.state s)
-        (.conj (Color.Checked.state next)
-          (.conj (Ledger.TreeCheck.ok L next out) (Ledger.Seal.Geometry.ok L next out)))))
+      (.conj (Color.Checked.state next)
+          (.conj (Ledger.TreeCheck.ok L next out) (Ledger.Seal.Geometry.ok L next out))))
 
-def copyReply (receiver : Proof Δ (Context.usable N p s log w (tagTerm 8 f) q c))
+def copyReply (board : Proof Δ (Color.Checked.state s))
+    (receiver : Proof Δ (Context.usable N p s log w (tagTerm 8 f) q c))
     (argument : Proof Δ (Context.usable N p s log w f x t))
     (seen : Proof Δ (Ledger.TreeCheck.ok L s t)) (safe : Proof Δ (Inspect.ok s t))
     (graph : Proof Δ (Ledger.Seal.Geometry.ok L s t)) :
     Proof Δ (returned N p s log L c x t) := by
   have used := Context.applyAt receiver argument
   have inspected := Inspect.applyAt receiver argument safe
-  let A := Color.Checked.state s
-  have board : Proof (A :: Δ) A := .logical (.premise .zero)
-  have recvr := PRA.under A receiver
-  have arg := PRA.under A argument
-  have dest := Path.LedgerCopy.nextBoard (Context.call recvr) board
-  have facts := Ledger.TreeCheck.applyAt recvr arg board (PRA.under A seen)
-  have geometry := Path.GeometryCopy.applyAt recvr arg board (PRA.under A seen)
-    (PRA.under A safe) (PRA.under A graph)
-  exact .conjIntro used (.conjIntro inspected (.impIntro (.conjIntro dest
-    (.conjIntro facts geometry))))
+  have dest := Path.LedgerCopy.nextBoard (Context.call receiver) board
+  have facts := Ledger.TreeCheck.applyAt receiver argument board seen
+  have geometry := Path.GeometryCopy.applyAt receiver argument board seen safe graph
+  exact .conjIntro used (.conjIntro inspected (.conjIntro dest (.conjIntro facts geometry)))
 
 def denial (a b : Term n) := tagTerm 8 (Row.supply a b)
 
-def send (receiver : Proof Δ (Context.usable N p s log w (denial a b) q c))
+def send (board : Proof Δ (Color.Checked.state s))
+    (receiver : Proof Δ (Context.usable N p s log w (denial a b) q c))
     (h : Proof Δ (reply N p s log L w a b d j z)) :
     Proof Δ (returned N p s log L c (Bank.argument d j z) (Bank.bodyTree w a b d j z)) :=
-  copyReply (f := Row.supply a b) receiver (.conjLeft h) (.conjLeft (.conjRight h))
+  copyReply (f := Row.supply a b) board receiver (.conjLeft h) (.conjLeft (.conjRight h))
     (.conjLeft (.conjRight (.conjRight h))) (.conjRight (.conjRight (.conjRight h)))
 
 def continueAt (k : Nat) (policy : Program 3) (g i L w a b j z ctx xs cs : Term n) :=
@@ -113,8 +108,9 @@ def continueAt (k : Nat) (policy : Program 3) (g i L w a b j z ctx xs cs : Term 
 def invoke (ctx xs cs : Term n) (h : Proof Δ (result k policy g i L w a b j z)) :
     Proof Δ (continueAt k policy g i L w a b j z ctx xs cs) := by
   have tree := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight h)))
-  refine .impIntro (.impIntro (send (q := pick ctx xs (denial a b)) ?_
-    (PRA.under _ (PRA.under _ tree))))
+  refine .impIntro (.impIntro (send (q := pick ctx xs (denial a b))
+    (PRA.under _ (PRA.under _ (Proof.conjLeft tree))) ?_
+    (PRA.under _ (PRA.under _ (Proof.conjRight tree)))))
   exact Context.select (.logical (.premise (.succ .zero))) (.logical (.premise .zero))
 
 def denialHit (atPC : Proof Δ (.eq pc (code (site 0 term depth nums (Leaf.context term Γ))))) :

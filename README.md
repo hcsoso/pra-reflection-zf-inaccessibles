@@ -492,11 +492,25 @@ board. The earlier row-only tests specialize the archive to zero.
 leaf context. Given the post-draw context checks, it applies the receiver
 selected there to the issued proof tree. The receiver pointer determines
 the saved formula, environment and destination in the ZF checker. The
-copied tree passes the context and inspection checks. Given the projected
-board invariant `Color.Checked.state`, the destination preserves it and
-the copied tree passes the ledger and geometry checks. General replay
-still needs to establish those premises and relate this projected return
+copied tree passes the context, inspection, ledger and geometry checks.
+The supply step establishes `Color.Checked.state` and the projected return
+preserves it. General replay still needs to establish the post-draw
+source context checks and relate this projected return
 to a legal physical trip with permanent boundaries.
+
+### Why does the projected archive pass the board checks?
+
+The boundary identity check compares level, flag and birth time for
+ordinary records. Projecting equal identities preserves the flag and
+time used by the ZF checker. A permanent slot projects to a roof with
+time zero and empty history. Its time points to a real page because
+the aligned bank label at slot two forces the archive to be nonempty.
+For ordinary slots, `Projection.fromRecord` looks up the page at the
+original birth time and checks every history entry there.
+
+`Projection.checked` applies the argument to the live board and every
+saved board, then uses reflexivity of the final saturated diagram.
+It works for any aligned numeral batch, including a request for zero.
 
 ## The game with permanent boundaries
 
