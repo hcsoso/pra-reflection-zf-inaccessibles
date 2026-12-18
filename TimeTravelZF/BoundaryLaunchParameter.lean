@@ -39,9 +39,10 @@ set_option maxHeartbeats 1600000 in
 theorem rootSubst (k : Nat) (fuel : Program 1) (p : Term n) :
     (root k (.unary fuel (.var 0)) (.var 0)).subst (Fin.cases p Fin.elim0) =
       root k (.unary fuel p) p := by
-  simp only [root,packInput,limit,amount,pages,Permanent.second,Permanent.first,opening,
+  simp only [root,packInput,limit,amount,BankSeed.log,BankSeed.board,BankSeed.before,BankSeed.priorPages,
+    BankSeed.tape,BankSeed.births,Permanent.insert,insertLabel,level,pages,Permanent.second,Permanent.first,opening,
     Permanent.table,afterBirth,enlarged,Permanent.glue,Permanent.arrows,roofLabel,
-    savedPage,chargedBody,Target.body,Target.pair,parts,companions,Permanent.tape,addMove,
+    savedPage,chargedBody,Target.body,Target.pair,parts,companions,addMove,
     Action.tag,Source.cell,roof,batch,pair,fst,snd,Term.subst_binary,Term.subst_unary,
     Term.subst_ternary,Term.subst_zero,Term.subst_one,numberSubst,Term.subst]
   all_goals rfl

@@ -95,9 +95,9 @@ def atNext (guard : Proof Δ (permitted k policy g i)) :
   exact (mapTwo (game k).snoc (direct _ _ _ _) (mapOne .leftCode (mapOne .pred eq))).eqTrans
     (step.eqTrans eq.symmEq)
 
-def firstMove (k : Nat) : Term n := cell Action.draw.tag (batch (.numeral k))
+def firstMove (k : Nat) : Term n := cell Action.draw.tag (BankSeed.births k)
 
-/-- At time zero emit the initial pair. At time one read the four-roof
+/-- At time zero emit the initial bank batch. At time one read the four-roof
 batch from the seed. Each later time reads one more generated move. -/
 def emit (k : Nat) (policy : Program 3) (g i : Term n) :=
   Term.ternary .ifZero i (firstMove k) (hd (Generate.tape k policy g (.unary .pred i)))
@@ -108,8 +108,8 @@ def schedule (k : Nat) (policy : Program 3) : Program 3 :=
 def emitEq (k : Nat) (policy : Program 3) (N g i : Term n) :
     Proof Δ (.eq (.ternary (schedule k policy) N g i) (emit k policy g i)) := by
   have e : (emit k policy (.var 1) (.var 2)).subst (triple N g i) = emit k policy g i := by
-    simp only [emit,firstMove,Source.cell,Action.tag,batch,roof,hd,Generate.tape,Term.subst_ternary,Term.subst_binary,
-      Term.subst_unary,Term.subst_zero,numberSubst,Term.subst]
+    simp only [emit,firstMove,Source.cell,Action.tag,BankSeed.births,Permanent.insert,batch,roof,hd,Generate.tape,Term.subst_ternary,Term.subst_binary,
+      Term.subst_unary,Term.subst_zero,Term.subst_one,numberSubst,Term.subst]
     all_goals rfl
   rw [← e]
   exact Inputs.Test.termEq (triple N g i) _
@@ -118,7 +118,7 @@ def trace (k : Nat) (policy : Program 3) (N g i : Term n) :=
   historyTerm i N g (game k).snoc (schedule k policy)
 
 def firstEq (k : Nat) (policy : Program 3) (N g : Term n) :
-    Proof Δ (.eq (trace k policy N g (.unary .succ .zero)) (Permanent.tape k (.numeral k))) := by
+    Proof Δ (.eq (trace k policy N g (.unary .succ .zero)) (BankSeed.tape k)) := by
   have move := (emitEq (Δ := Δ) k policy N g .zero).eqTrans (zeroBranch _ _)
   exact (historyNext _ _ _ _ _).eqTrans (mapTwo (game k).snoc (historyBase _ _ _ _) move)
 
@@ -130,7 +130,7 @@ def further (k : Nat) (policy : Program 3) (N g i : Term n) :
       (mapTwo (tapeCode k policy) (predSucc _) (.refl g)))))
   exact (historyNext _ _ _ _ _).eqTrans (mapTwo (game k).snoc (.refl _) move)
 
-def setup (policy : Program 3) (N : Term n) (prev : Proof Δ (.eq (prior g) (Permanent.tape k (.numeral k)))) :
+def setup (policy : Program 3) (N : Term n) (prev : Proof Δ (.eq (prior g) (BankSeed.tape k))) :
     Proof Δ (.eq (trace k policy N g (amount .zero)) (Generate.tape k policy g .zero)) := by
   have row := decodeEq ((zeroEq (Δ := Δ) k policy g).eqTrans (seedEq _ _ _))
   have eq := (direct (Δ := Δ) k policy g .zero).eqTrans

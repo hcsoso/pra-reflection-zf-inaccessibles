@@ -84,7 +84,7 @@ def atZero (k : Nat) (policy : Program 3) (c a : Term n) :
 def atOne (k : Nat) (policy : Program 3) (c a : Term n) :
     Proof Δ ((game k).accepts (schedule k policy) (amount c) (root k c a) (.unary .succ .zero)) :=
   (mapTwo (game k).legal (.refl _) (firstEq _ _ _ _)).eqTrans
-    (Permanent.legal (openingResult (amount c) (withinSelf (.numeral k))))
+    (Permanent.legal (BankSeed.result k (amount c)))
 
 def castTime (e : Proof Δ (.eq j i))
     (h : Proof Δ ((game k).accepts (schedule k policy) (amount c) (root k c a) i)) :

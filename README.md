@@ -311,9 +311,10 @@ the table and the seal.
 
 ### How do command checks give a stopping instance?
 
-For each boundary count, `Launch.root` packs the two opening roofs,
-using their positions as the domain and graph parameters, and retains
-the script code as data. The opening works also at zero boundaries.
+For each boundary count, `Launch.root` packs two opening roofs and a
+bank insertion in one draw. It uses the roof positions as the domain
+and graph parameters and retains the script code as data. The opening
+also works at zero boundaries.
 `incomingRoot` proves the replay equation and both bounds. `validRoot`
 supplies the identity invariant. Four further roofs form one draw.
 
@@ -374,6 +375,21 @@ lemma follows matching history slots through the paste. The caller
 still has to supply the command, the argument and sufficient credit,
 including the comparison with the reserve grade. The logical values
 and selection of commands throughout the proof remain open.
+
+### Where is the bank at the first cut?
+
+When k is positive, a roof at level k lies too high to put the bank
+above it and still below every permanent boundary. The opening draw
+therefore places X and W at level zero and inserts I above W. Their
+slots are k, k+1 and k+2. The later four reserve roofs stay at level k.
+
+`BankSeed.bothInPRA` proves X < W < I on both the saved page and the
+live board, with I inside every permanent boundary and the boundaries
+in order. It also checks the length of the label table against the archive
+and the bank label at birth index 2. At k = 0 the boundary conditions
+are vacuous. `BankSeed.cutInPRA` combines these facts with the source
+split for a checked refutation at k+1 boundaries. The logical realization
+of the bank's collection and roof obligations remains open.
 
 ## The game with permanent boundaries
 

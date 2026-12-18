@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryLaunchInput
+import TimeTravelZF.BoundaryBankSeed
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -36,30 +36,28 @@ def amount (c : Term n) := Term.unary .succ (.unary .succ c)
 def limit (c : Term n) := Term.unary .succ (amount c)
 
 def root (k : Nat) (c a : Term n) :=
-  packInput (limit c) (pages k (amount c) (.numeral k))
-    (Permanent.second k (amount c) (.numeral k)) c .zero (.numeral k)
-    (.numeral k) (.numeral (k+1)) (Permanent.tape k (.numeral k)) a
+  packInput (limit c) (BankSeed.log k (amount c))
+    (BankSeed.board k (amount c)) c .zero (.numeral k)
+    (.numeral k) (.numeral (k+1)) (BankSeed.tape k) a
 
 def readRoot (k : Nat) (c a : Term n) :
-    Fields Δ (root k c a) (limit c) (pages k (amount c) (.numeral k))
-      (Permanent.second k (amount c) (.numeral k)) c .zero (.numeral k)
-      (.numeral k) (.numeral (k+1)) (Permanent.tape k (.numeral k)) a :=
+    Fields Δ (root k c a) (limit c) (BankSeed.log k (amount c))
+      (BankSeed.board k (amount c)) c .zero (.numeral k)
+      (.numeral k) (.numeral (k+1)) (BankSeed.tape k) a :=
   fields _ _ _ _ _ _ _ _ _ _
 
 def incomingRoot (k : Nat) (c a : Term n) :
     Proof Δ (incoming k (fst (root k c a)) (prior (root k c a))) := by
   let N := amount c
   let i := Term.numeral (n := n) k
-  have w := secondWidth (Δ := Δ) k N i
-  have ctl : Proof Δ (.eq (controls (Permanent.second k N i)) (pair N .zero)) :=
-    batchPaid k (limit c) .zero .zero (Permanent.table k (limit c)) .zero N .zero i 2
-  exact (readRoot k c a).enter (openingResult N (withinSelf i)) ctl (withinSelf i)
-    (replaceBound w.symmEq (.refl _) (Raise.numeralLe (k+1) (k+2) (Nat.le_succ _)))
-    (replaceBound w.symmEq (.refl _) (withinSelf (.numeral (k+2))))
+  have w := BankSeed.sizeEq (Δ := Δ) k N
+  exact (readRoot k c a).enter (BankSeed.result k N) (BankSeed.controlsEq k N) (withinSelf i)
+    (replaceBound w.symmEq (.refl _) (Raise.numeralLe (k+1) (k+3) (by omega)))
+    (replaceBound w.symmEq (.refl _) (Raise.numeralLe (k+2) (k+3) (by omega)))
 
 def validRoot (k : Nat) (c a : Term n) :
     Proof Δ (Identity.state k (header (root k c a)).archive (header (root k c a)).base) :=
-  (readRoot k c a).preserve (Identity.twoRoofs _ _ _)
+  (readRoot k c a).preserve (BankSeed.valid _ _)
 
 def begin (k : Nat) (policy : Program 3) (c a : Term n) :
     Proof Δ (.conj (current k policy (root k c a) .zero)

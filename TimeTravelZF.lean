@@ -377,6 +377,7 @@ import TimeTravelZF.BoundaryIdentityRecover
 import TimeTravelZF.BoundaryLaunchSentence
 import TimeTravelZF.BoundarySourceChoice
 import TimeTravelZF.BoundaryChoiceCut
+import TimeTravelZF.BoundaryBankTower
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
