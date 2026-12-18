@@ -2341,6 +2341,16 @@ checks for each child. The five deductions end at a live state
 one move later under the same policy. Their hypotheses include
 the appropriate enabled rule and the live parent.
 
+### How does the witness rule retain older inputs?
+
+The witness becomes a new object parameter. Each remaining row
+must therefore lift its formula and rebuild its certificate in its
+own environment. Guarded.preserve adapts the path induction to
+a parametric leaf test. Its two applications preserve the physical
+check and the label check. Unary.witnessInPRA opens the selected
+certificate, adds the checked child to those lifted rows and
+returns a live deduction at the next mixed prefix.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

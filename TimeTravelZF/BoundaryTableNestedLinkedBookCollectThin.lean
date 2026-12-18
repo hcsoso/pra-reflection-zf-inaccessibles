@@ -157,13 +157,15 @@ def widthPair (k : Nat) (N p b : Term n) :
     (mapOne .succ ((widthAfter k N p (debit b) (Series.flag 0) .zero .one
       (.binary (Machine.upperEdges k) (debit b) .zero)).eqTrans (mapOne .succ (Frame.debitWidth _ _))))
 
-def descend {tag : Nat} {G : Term n}
+def descendWith {W : Term n} {tag : Nat} {G : Term n}
     (old : Proof Δ (localSite k scanner a table pc x w ctx (Batch.Mixed.now k policy g i)))
     (shape : Proof Δ (.eq x (unaryCell tag (TreeScan.argument x) ctx (lhs x))))
     (move : Proof Δ (Batch.Mixed.pairResult k policy g i))
-    (fit : Proof Δ (WidthScan.valid (lhs x) (size (Env.obj w))))
+    (extend : Proof Δ (Env.live (width k (Batch.Mixed.now k policy g (.unary .succ i)).board) (Env.obj w)) →
+      Proof Δ (Env.live (width k (Batch.Mixed.now k policy g (.unary .succ i)).board) (Env.obj W)))
+    (fit : Proof Δ (WidthScan.valid (lhs x) (size (Env.obj W))))
     (proof : Proof Δ (TreeScan.provesAt scanner (lhs x) G)) :
-    Proof Δ (localSite k scanner a table pc (lhs x) w G (Batch.Mixed.now k policy g (.unary .succ i))) := by
+    Proof Δ (localSite k scanner a table pc (lhs x) W G (Batch.Mixed.now k policy g (.unary .succ i))) := by
   let src := Batch.Mixed.now k policy g i
   have site := Placement.place (Placement.expand (Proof.conjLeft old) (mapOne tableCode shape))
   have amounts := Proof.conjRight old
@@ -179,8 +181,17 @@ def descend {tag : Nat} {G : Term n}
   have childEntry := Ordinary.childOne entry (.conjLeft smaller) (.conjLeft paid) (.conjRight paid)
   have level := Proof.conjLeft (Proof.conjRight (Proof.conjRight frame))
   exact .conjIntro (Placement.unary site) (.conjIntro childEntry (.conjIntro (.conjRight smaller)
-    (.conjIntro (replaceBound eq.symmEq (.refl _) (withinNext (withinNext (.conjLeft frame))))
+    (.conjIntro (extend (replaceBound eq.symmEq (.refl _) (withinNext (withinNext (.conjLeft frame)))))
     (.conjIntro fit (.conjIntro (replaceBound grade.symmEq (.refl _) level) proof)))))
+
+def descend {tag : Nat} {G : Term n}
+    (old : Proof Δ (localSite k scanner a table pc x w ctx (Batch.Mixed.now k policy g i)))
+    (shape : Proof Δ (.eq x (unaryCell tag (TreeScan.argument x) ctx (lhs x))))
+    (move : Proof Δ (Batch.Mixed.pairResult k policy g i))
+    (fit : Proof Δ (WidthScan.valid (lhs x) (size (Env.obj w))))
+    (proof : Proof Δ (TreeScan.provesAt scanner (lhs x) G)) :
+    Proof Δ (localSite k scanner a table pc (lhs x) w G (Batch.Mixed.now k policy g (.unary .succ i))) :=
+  descendWith old shape move (fun h => h) fit proof
 
 def child (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
     (a i table pc x log labels w shelf ctx xs cs : Term n) :=
