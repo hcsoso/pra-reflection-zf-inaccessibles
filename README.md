@@ -2689,6 +2689,19 @@ steps after the original clash and retains the selected body's verified
 inputs and dispatch outcome. Constructing the initial minimum stack
 remains a separate obligation.
 
+### Growing the saved minimum context
+
+`Service.Least.Initial.startInPRA` puts the receiver in the first slot.
+`advanceInPRA` takes a fresh checked denial at index j, changes the
+environment of every retained certificate and appends the denial with
+the comparison against j written literally. This keeps the receiver at
+zero and each old denial at its original index. Every stack formula is
+negative, so the checked rows also supply the physical, ledger and
+arithmetic checks. At length one beyond the starting value,
+`prepareInPRA` combines the final denial with the initial instance and
+recovers both rows of the first clash. Constructing the fresh denials
+during the physical run is still required.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
