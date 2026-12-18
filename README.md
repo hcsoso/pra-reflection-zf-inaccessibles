@@ -1478,6 +1478,16 @@ source label and formula, the scope check and the empty dependency
 fields. This statement concerns the two new packets. Handling arbitrary
 older proof captures still requires a recursive invariant.
 
+### Can an older call still reach its children?
+
+ArchiveRows.returnInPRA proves that a request at an older log entry
+still finds a strictly earlier child after both failures are appended.
+It retrieves the ledger reference, the directory slots for the three
+dependency lists, and the numerical and shadow checks. The incoming
+archive must pass these checks. Their preservation uses no assumption
+on the source table. Physical validity of the certificates indexed
+by those slots is a separate obligation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
