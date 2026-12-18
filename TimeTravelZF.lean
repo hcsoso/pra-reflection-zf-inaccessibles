@@ -430,6 +430,7 @@ import TimeTravelZF.BoundaryTablePathLaw
 import TimeTravelZF.BoundaryTableFlightLaw
 import TimeTravelZF.BoundaryTableSiteProof
 import TimeTravelZF.BoundaryTableExecuteProof
+import TimeTravelZF.BoundaryTableTenProof
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction

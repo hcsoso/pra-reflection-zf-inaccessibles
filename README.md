@@ -1196,6 +1196,17 @@ the final prefix, exact grade, restored certificate and continuation.
 The surrounding compiler must supply the initial queue at the
 appropriate site and continue from the resulting state.
 
+### Ten commands through the higher call
+
+`Direct.tenInPRA` adds the draw at the designated permanent slot and
+the return to the saved existential branch. The initial width determines
+the two saved counts and the original key and mark. Applying the two
+copy shifts to those addresses gives the return command, preserving the
+original key as its origin. The proof checks the ten moves, recovers the
+queue continuation and supplies the placement and funds of the resumed
+branch. It requires the upper object to be a permanent slot. Establishing
+that condition in the compiler and validating the returned witness remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
