@@ -2540,6 +2540,17 @@ and retains the request at tag 15. The first membership is available for
 renewal. Constructing the initial and renewed offers remains open.
 Service.Regular.bypassInPRA passes the four other modes to their handlers.
 
+### Regularity after the refill
+
+Service.Regular.Refill.renewInPRA carries the membership of the smaller
+candidate through the physical refill. Service.Regular.Refill.dependenciesInPRA
+rebuilds the two inputs of the next offer. The saved denial of minimality
+uses only object zero, so the proof changes its second binding while retaining
+the original set and the archived pointer data. The second input is the
+membership certificate extracted from the overlap reply. Both satisfy the
+archive, graph, label and depth checks in the new frame. This prepares
+the inputs and leaves the actual drawing of the next offer open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
