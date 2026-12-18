@@ -2216,6 +2216,19 @@ enabled insertion instruction. The order edge supplies a live base.
 For an ordinary continuation the theorem restores the same invariant
 four moves later. A zero continuation still needs a service handler.
 
+### Can the insertion answer reach a zero continuation?
+
+The selected formula starts with an object binder and a conjunction
+whose first child is an order edge. This excludes the number binder
+and the three services beginning with a membership test. In the
+remaining right insertion service the right child of the inner
+conjunction is a denial. Here it is another conjunction, regardless
+of the matrix. Thus every possible service disagrees with the key.
+
+Book.progressInPRA uses the checked source and the actual selected
+occurrence to exclude zero. From a live state and enabled insertion
+it proves all four successive prefix checks and the returned live state.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
