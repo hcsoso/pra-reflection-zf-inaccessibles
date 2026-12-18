@@ -1315,6 +1315,22 @@ fuel comparison to the child ten edges below the service site.
 exact cost and the entry comparison. This still requires the compiler
 to issue the service at the correct frame.
 
+### Reading the board when a request is dispatched
+
+The queue recurrence receives a clock, an event and the original input.
+To supply the missing registers, `Feedback.simulate` computes the
+registers and event together by primitive recursion. Quantifier-free
+induction in `Feedback.synchronizedInPRA` identifies both components
+with the actual execution for every input and clock. No legality
+assumption is needed for this identity.
+
+A controller can therefore read the board produced by its current
+command when it selects the next event. `Fixed.dispatchInPRA` takes a
+request containing the site, objects and continuation, computes the
+width after that command and runs the ten-command service. It assumes
+the request is present and the frame and legality conditions hold
+at entry. The compiler still has to produce those conditions.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

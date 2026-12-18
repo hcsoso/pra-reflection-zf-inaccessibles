@@ -440,6 +440,7 @@ import TimeTravelZF.BoundaryTableTowerLaw
 import TimeTravelZF.BoundaryTableLocatedLaw
 import TimeTravelZF.BoundaryTableFirstFuel
 import TimeTravelZF.BoundaryTableExitFuel
+import TimeTravelZF.BoundaryTableDispatchLaw
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction
