@@ -1657,6 +1657,17 @@ argument followed by the entire tail. The same store passes at the next
 step. The command, grade, context membership and ordinary branch premises
 still have to follow from the running compiler.
 
+### What does the controller actually emit at a checked clash?
+
+Shelf.Control.checkedInPRA reads both membership tests from the enabled
+clash instruction and recovers the current machine from its checked
+prefix. A primitive recursive handler reads the selected packet from
+the pending state and emits the return command. Its post-move handler
+writes the resumed instruction, frame, context and log data. Other
+tags go to the supplied fallback. The theorem assumes this pending
+state, the ordinary branch, the store and active context, and enough
+register grade for the selected rank.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
