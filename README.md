@@ -2631,6 +2631,15 @@ pointers, physical conditions, ledger tests and arithmetic truth checks.
 This proves the local descent needed for the next minimum request. The
 controller still has to issue that request and retain its saved history.
 
+### Which denial does the next offer use?
+
+`Service.Least.renewInPRA` computes the actual minimum reply and verifies
+its positive certificate, provided the saved stack supplies a checked
+denial at the successor of the smaller index. The strict inequality is
+derived from the reply. `Minimum.NestedAnswer.rejectZero` excludes a reply
+at zero, and `first` handles the initial numeral instance. Recovering the
+denial and receiver from the controller history remains separate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
