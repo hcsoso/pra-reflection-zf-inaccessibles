@@ -668,6 +668,17 @@ It survives log extension, projected draws and projected copies under
 the proved grade bound. These last two operations are on the abstract
 travel state. Physical replay and the recursive context check remain open.
 
+### Two calls on one physical board
+
+`OrdinaryCall.coexistInPRA` follows a progress draw and a marked pair
+through the actual registers. From a funded cut, the prescribed commands,
+a checked current prefix, bounded objects and a prior ordinary call,
+PRA proves the longer prefix passes. The new call and the old one both
+refer to the same extended log. The new marker's diagonal equality
+comes from the physical graph closure. The older call keeps its object
+images through the debits, draws and log extension. Verifying the supplied
+dependencies recursively and returning through a physical paste remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
