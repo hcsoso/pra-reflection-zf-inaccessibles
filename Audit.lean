@@ -3892,6 +3892,12 @@ open TimeTravelZF
 #print axioms Aux.Boundary.universeProof
 #print axioms Inaccessible.Theory.Compile.boundaryRefutation
 #print axioms Inaccessible.Theory.Compile.boundaryProof
+#print axioms Inaccessible.Theory.Compile.checkedInterior
+#print axioms Inaccessible.Theory.Compile.stockValid
+#print axioms Inaccessible.Theory.Compile.stockCovers
+#print axioms Inaccessible.Theory.Compile.refutationsInPRA
+#print axioms Inaccessible.Theory.Compile.proofsInPRA
+#print axioms Inaccessible.Theory.Compile.dispatch
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

@@ -88,8 +88,18 @@ original output. [BoundaryUniverseProof](TimeTravelZF/BoundaryUniverseProof.lean
 derives the interpreted tower from the raw tests, the banks and the
 roof relations. [BoundaryTheoryCut](TimeTravelZF/BoundaryTheoryCut.lean)
 combines this derivation with any checked script in the auxiliary calculus.
-Verifying the numerical cut inside PRA and realizing the raw tests by
-legal play at positive levels remain open.
+
+[BoundaryCutCheck](TimeTravelZF/BoundaryCutCheck.lean) verifies the two
+primitive recursive cut programs inside PRA. The left premise is a
+compiled script. The right premise is the fixed tower proof, checked
+at depth zero in [BoundaryBook](TimeTravelZF/BoundaryBook.lean).
+For a proof of a conclusion, the denial stays in the final context.
+[BoundaryCutDispatch](TimeTravelZF/BoundaryCutDispatch.lean) recovers
+the two checked children of each cut, checks the contexts of weakening
+steps and identifies the fixed proof by its exact lowered address.
+It also verifies coverage of its arithmetic leaves. Replay inside that
+proof and realization of the raw tests by legal play at positive levels
+remain open.
 
 ## The game with permanent boundaries
 
