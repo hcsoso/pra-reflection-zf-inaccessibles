@@ -2163,6 +2163,21 @@ nonzero.
 tail, along with the next instruction and level bound. Transport of
 the saved tail from its historical board is still required.
 
+### Which checks can be made before returning?
+
+`Tail.completeInPRA` derives both alignments on the entire returned
+context from the saved alignments at the selected historical board
+and the identity checks for archived pages. It uses the actual current
+label tape. The page slot gives a positive archive length, and the
+controller gives the tape length. These two facts synchronize the labels
+with the current archive even though the board is historical.
+
+Two inductions on certificate codes transport the checks for an arbitrary
+packet predicate. The caller's unchanged entries use the left side of
+the merge. The new first entry uses the separate witness argument above.
+The remaining obligation is to maintain the historical checks as records
+are created and the archive grows.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
