@@ -261,6 +261,23 @@ caller must still produce the challenge evidence and commands from
 the logical records, including the membership of the next candidate
 in the search domain.
 
+`Regularity.restart` allows history outputs to differ from the two
+parameter representatives. The proof follows three links in the closed
+equality graph, then transports the strict edge to the restored pin.
+The resulting board after descent preserves the pasted dots and graph.
+For a roof domain both the ordinary and permanent cases give the
+membership test. For a sealed member, `Restart.sealedMember` preserves
+the stored page check, transports both history reads and changes the
+domain representative. The supporting roof can have zero credit.
+Primitive recursive checks for agreement and the seal fields have
+both introduction and elimination proofs.
+
+The frozen formula checker is still a parameter. The seal check reads
+the insert label on the saved page. Relating that label to every live
+representative requires birth coherence along the history. The row
+and bank cases and the construction of the complete logical record
+from the source proof remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
