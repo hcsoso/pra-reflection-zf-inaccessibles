@@ -3906,6 +3906,14 @@ open TimeTravelZF
 #print axioms Inaccessible.Theory.Compile.TowerReplay.arithmeticEntry
 #print axioms Inaccessible.Theory.Compile.TowerReplay.refutationReady
 #print axioms Inaccessible.Theory.Compile.TowerReplay.conclusionReady
+#print axioms Inaccessible.Deduction.Permanent.pinned
+#print axioms Inaccessible.Deduction.Permanent.shifted
+#print axioms Inaccessible.Deduction.Permanent.permanentPair
+#print axioms Inaccessible.Deduction.Permanent.born
+#print axioms Inaccessible.Deduction.Permanent.openingInPRA
+#print axioms Inaccessible.Deduction.Permanent.boundariesInPRA
+#print axioms Inaccessible.Deduction.Permanent.bothBelow
+#print axioms Inaccessible.Deduction.Permanent.requestInPRA
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

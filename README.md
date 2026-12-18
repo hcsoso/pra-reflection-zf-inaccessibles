@@ -104,9 +104,23 @@ replay checker to the reachable instructions of the fixed tower proof.
 Each path determines a checked subtree, its exact context and both binder
 depths. [BoundaryBookSites](TimeTravelZF/BoundaryBookSites.lean) proves
 the width bound at each site and accounts for arithmetic leaves in that
-subtree. These certificates concern the proof tree. Implementing the
-game moves for the raw boundary tests and proving legality of the
-resulting prefixes remain open.
+subtree.
+
+## Opening the game with permanent boundaries
+
+[BoundaryPositiveOpening](TimeTravelZF/BoundaryPositiveOpening.lean)
+proves in PRA that the initial draw creates two roofs of any permitted
+level for one charge. Their slots are k and k+1 when there are k
+permanent boundaries. At level zero both lie below every boundary.
+[BoundaryPermanent](TimeTravelZF/BoundaryPermanent.lean) checks that
+the copying program fixes permanent slots and shifts ordinary ones.
+
+For a boundary in slot j, its level is j+1. A roof at level j can
+therefore cover a supplied input of level at most j while remaining
+below that boundary. [BoundaryLocalRoof](TimeTravelZF/BoundaryLocalRoof.lean)
+derives this move in PRA given the input bound and a positive counter.
+The replay invariant must still supply those premises, handle the bank
+and collection requests, and prove legality for all prefix lengths.
 
 ## The game with permanent boundaries
 
