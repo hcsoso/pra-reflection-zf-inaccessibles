@@ -977,6 +977,22 @@ the bound from the base's edge to that very roof. The automatic equal-level
 case checks that its target is ordinary. These arguments include k = 0.
 Transport through time travel and the archive induction remain open.
 
+### Level bounds for reachable histories
+
+A bridge may attain equality of levels. Its target must therefore be
+ordinary. The companion check supplies a marked pair, and every mark
+has an ordinary right endpoint. At a birth the target is the new point,
+even if the old width equals the number of boundaries. Both injections
+preserve ordinary targets during travel.
+
+`Region.Archive.reachedInPRA` combines these facts with identity coherence
+and proves the level bound on the current board and all saved pages by
+quantifier-free induction on the checked prefix from the concrete launch
+root. It works for every policy. `Higher.Control.reachedInPRA` now derives
+the region condition from that prefix, the physical input rows and the
+permanent target slot. The prefix itself, the active caller, fuel and
+the lifted context tail remain premises of this local compiler step.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
