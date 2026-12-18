@@ -871,6 +871,21 @@ destination preserves usability, inspection, board, ledger and geometry
 checks. The physical transition to that destination and production of
 the pre-draw premises by the full compiler remain separate obligations.
 
+### Where does the physical return put the witness?
+
+`RoofStep.executeInPRA` checks two commands from a reachable witness
+site given the runtime premises, including registration, the next trip
+command, its grade bound and the receiver's source shape. The draw
+makes the witness ordinary, so the physical shift adds the saved
+board's ordinary count to both the existential witness and the sole
+entry in the roof record. The receiver's credit follows from the checked
+context. The second command lands on the actual merged board. Its
+projected flag and diagonal yield a new admitted certificate in the
+resumed frame, with the exact argument emitted by the send program.
+The source and current variable indices may differ. The transferred
+order edges and the compiler's production of the premises still need
+separate verification.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
