@@ -714,6 +714,20 @@ selection reduces the equality test on copied objects to reflexivity.
 This covers right-hand transport. Restoring recursive dependencies from
 the saved side and generating arbitrary command sequences remain open.
 
+### Restoring an earlier ordinary dependency
+
+`Saved.capture` saves an older call on the intermediate board of a cut.
+The pivot stamp plus one gives the marker's archive index. This identifies
+the actual physical page, including its levels and companion relation.
+The dependency's reference is strictly earlier than the parent's.
+
+`Saved.Pages.keepInPRA` uses quantifier-free induction to preserve each
+archived slot through an arbitrary checked interval. `Saved.replayInPRA`
+recovers a saved call when its parent returns, provided the two relevant
+log entries persist and the parent's stamps are consecutive. The child
+keeps its credit and object positions. The recursive check on all log
+entries and arbitrary compiler traversal remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
