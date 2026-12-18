@@ -860,6 +860,17 @@ at the indices of the extended frame, assuming the object program reads
 the original frame. This handles the local witness. A general return to
 an archived receiver still needs the copy and ledger invariants.
 
+### Can the pre-draw caller receive the answer?
+
+`RoofStep.serviceInPRA` takes the checked context before the draw and
+a position shared by the negative formula and its saved certificate.
+The proof carries those rows through debit and birth, obtains the fresh
+flag from the projected ordinary record, and checks the singleton roof
+argument against the new width. The copy to the receiver's logical
+destination preserves usability, inspection, board, ledger and geometry
+checks. The physical transition to that destination and production of
+the pre-draw premises by the full compiler remain separate obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
