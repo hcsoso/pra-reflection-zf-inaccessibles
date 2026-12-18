@@ -309,6 +309,29 @@ while leaving credit and private history unconstrained. This transports
 a lookup in the supplied table. The compiler still has to provide
 the table and the seal.
 
+### How do command checks give a stopping instance?
+
+For each boundary count, `Launch.root` packs the two opening roofs,
+using their positions as the domain and graph parameters, and retains
+the script code as data. The opening works also at zero boundaries.
+`incomingRoot` proves the replay equation and both bounds. `validRoot`
+supplies the identity invariant. Four further roofs form one draw.
+
+The schedule emits the first draw directly. At time one it takes the
+newest move from the seed tape. At time i+2 it takes the newest move
+from command row i+1. Quantifier-free induction identifies the stopping
+history of length i+2 with the tape of row i whenever the first i
+commands pass. The proof covers all three move kinds. The actual budget
+for fuel c is c+3. The stopping interface takes its predecessor c+2.
+
+`Launch.reductionInPRA` proves the closed implication from one stopping
+instance and `commandSentence` to `Theory.consistency k`. The latter
+premise says every script accepted by `Theory.refute k` passes every
+finite command check. Its matrix is quantifier-free. The policy and
+fuel program are parameters. `Launch.certify` reduces this premise to
+a proof about certified lowered trees. Constructing the policy and
+proving those checks for the full source calculus remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
