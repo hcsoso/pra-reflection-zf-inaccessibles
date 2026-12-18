@@ -2826,6 +2826,21 @@ the checked finite alternatives selected by the saved body. The remaining
 alternative is exactly the two insertion cases or collection. Their
 continuations and uniform iteration across these cases are still open.
 
+### What evidence comes back from a set operation?
+
+`Replay.SetReply.answerInPRA` reads the selected caller and the mode of
+the actual queue. For the first insertion hole the existential witness
+comes with a membership certificate and a denial of the defining matrix.
+For the second it comes with a bounded edge, a proof of the matrix and
+a denial of membership. Collection yields a domain member, a second
+witness, the matrix at both witnesses and the denial for the proposed
+collection. The latter stays in the environment of the first witness.
+
+Each extracted matrix or denial retains the archive, physical, label
+and numerical checks at its own subtree. The numerical check comes
+from the restored head. These are the inputs to the replies. Their
+execution and general iteration remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
