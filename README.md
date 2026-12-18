@@ -64,6 +64,23 @@ verifies the meaning of the reflection formula for every finite tuple of
 parameters. The zero case specializes to the ZF results above. Translating
 the extra assumption into a strategy for positive n remains open.
 
+[BoundaryTheoryPrograms](TimeTravelZF/BoundaryTheoryPrograms.lean) checks
+the compiler output inside PRA for both kinds of script. The
+[root equations](TimeTravelZF/BoundaryTheoryQuote.lean) identify the
+surviving assumption with the translation of the universe chain.
+
+Why does a power set computed below a boundary include ambient subsets?
+For a roof U assume that each raw a below U has an intermediate roof
+b with a below b and b below U. [BoundaryScreen](TimeTravelZF/BoundaryScreen.lean)
+uses insertion below U to collect the raw subsets of a in b. For any
+interpreted subset X, separation on a gives a representative in b by
+keeping the raw members of a that belong to X under the interpretation.
+[BoundaryPower](TimeTravelZF/BoundaryPower.lean) applies this argument
+without restricting X. [BoundaryFullPower](TimeTravelZF/BoundaryFullPower.lean)
+transports the conclusion to arbitrary representatives of a. These
+are auxiliary derivations conditional on the roof hypotheses. Realizing
+those hypotheses in the game and proving the collection clause remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

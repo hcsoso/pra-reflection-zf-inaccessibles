@@ -3878,6 +3878,15 @@ open TimeTravelZF
 #print axioms Inaccessible.Theory.conclusionEnd
 #print axioms Inaccessible.Theory.zeroConsistency
 #print axioms Inaccessible.Theory.zeroPiOne
+#print axioms Inaccessible.Theory.Compile.checkRefutations
+#print axioms Inaccessible.Theory.Compile.checkProofs
+#print axioms Inaccessible.Theory.Compile.singletonTree
+#print axioms Inaccessible.Theory.Compile.pairTree
+#print axioms Inaccessible.Theory.Compile.fromRefutation
+#print axioms Inaccessible.Theory.Compile.fromProof
+#print axioms Aux.Boundary.transitive
+#print axioms Aux.Boundary.withScreen
+#print axioms Aux.Boundary.fullPower
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
