@@ -767,6 +767,20 @@ funded cut requires coverage of the tail at the new parent number.
 Constructing such tails from active calls and restoring the child's own
 coverage recursively remain open.
 
+### Preserving coverage on return
+
+A separate list stores the slot indices for every logged call. Each
+logical record supplies the context and all three arrays to be checked
+against those indices. Extending either list preserves prior records.
+The initial positive tower call satisfies this invariant. A permitted
+return now restores the invariant for the selected child, without
+a separate premise for the child's own dependencies.
+
+The earlier cut lemma alone cannot handle a negative tail. Checked
+entries in the old list have parent numbers strictly below the length
+of the log, whereas a new parent receives that length. Fresh captures
+for the tail must be checked against the extended log.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
