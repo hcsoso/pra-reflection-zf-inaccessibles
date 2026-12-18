@@ -2305,6 +2305,19 @@ checks the caller site, the restored proof context, its physical
 and tree checks, and all historical records. The last obligation
 for this branch is routing the output to that choice.
 
+### Can both set instructions share one controller?
+
+The label stored in the exit packet distinguishes the two replies.
+Collection stores zero. Insertion stores a nonempty tagged label.
+Shared.update reads this field, selects the matching caller, and
+routes the next instruction before the following move. The zero
+caller exclusions justify ordinary selection in both cases.
+
+Collection.progressInPRA proves both implications for this same
+policy. A live state with either enabled instruction passes each
+of the next four prefix checks and reaches a live state at time
+i + 4. No assumption is made about the next instruction.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
