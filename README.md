@@ -94,10 +94,18 @@ automatic edges are empty and every index belongs to the roof region.
 [BoundaryRoofGraph](TimeTravelZF/BoundaryRoofGraph.lean) identifies the
 graph after a roof birth with the source update for the same input graph
 and equal dot counts. [BoundaryOpeningGraph](TimeTravelZF/BoundaryOpeningGraph.lean)
-computes the two opening pages, credits, histories and mark. The remaining
-graph comparisons evaluate saturation at widths one and two.
-Constructing the simulation relation and proving its preservation in PRA
-remain open, as do positive boundary counts and the full reflection generator.
+computes the two opening pages, credits, histories and mark.
+[BoundarySaturation](TimeTravelZF/BoundarySaturation.lean) evaluates the
+actual saturation program at widths one and two inside PRA.
+
+[BoundaryViewCheck](TimeTravelZF/BoundaryViewCheck.lean) compares the
+current board and every saved page after adding level zero and one credit
+to each source dot and omitting the target marks. PRA proves the initial
+comparison and [BoundaryViewStep](TimeTravelZF/BoundaryViewStep.lean)
+proves preservation by a roof birth. Travel also requires a separate
+invariant relating companions to marks, together with the archive tick
+conditions. These and the complete move proofs, positive boundary counts
+and full reflection generator remain open.
 
 ## ZF reflection under primitive recursive stopping
 

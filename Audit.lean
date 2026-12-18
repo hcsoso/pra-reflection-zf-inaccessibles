@@ -3799,6 +3799,16 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Target.firstClosedEq
 #print axioms Inaccessible.Deduction.Target.secondClosedEq
 #print axioms Inaccessible.Deduction.Target.opening
+#print axioms Inaccessible.Deduction.Target.Small.saturation
+#print axioms Inaccessible.Deduction.Target.Small.oneVertex
+#print axioms Inaccessible.Deduction.Target.Small.twoVertices
+#print axioms Inaccessible.Deduction.View.save
+#print axioms Inaccessible.Deduction.View.read
+#print axioms Inaccessible.Deduction.View.initialLink
+#print axioms Inaccessible.Deduction.View.flatRaised
+#print axioms Inaccessible.Deduction.View.restore
+#print axioms Inaccessible.Deduction.View.roofPreserve
+#print axioms Inaccessible.Deduction.View.continuedRoof
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

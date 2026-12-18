@@ -346,6 +346,7 @@ import TimeTravelZF.InaccessibleInduction
 import TimeTravelZF.BoundaryBoards
 import TimeTravelZF.BoundaryInitial
 import TimeTravelZF.BoundaryOpeningGraph
+import TimeTravelZF.BoundaryViewStep
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
