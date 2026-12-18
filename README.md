@@ -1761,6 +1761,26 @@ theorems share the controller. Both assume that the enabled instruction
 has already been scheduled. The clash theorem requires a nonzero
 continuation and leaves service dispatch separate.
 
+### Who schedules a cut or an ordinary clash?
+
+Schedule.state now pairs the local conditions with a queue computed
+from the branch. A primitive recursive selector tests the full source
+cell and reads the continuation of the selected denial. A nonzero
+continuation at a clash schedules a return. A zero continuation passes
+the whole branch to the service handler. A cut produces a two-command
+request. The intermediate queue passes through unchanged. After the
+pair, the controller reconstructs the right branch before selecting
+its next command. After a return it selects directly from the resumed
+branch.
+
+Schedule.cutStepInPRA and Schedule.clashStepInPRA take this same state
+to another instance of it after two moves and one move respectively.
+Neither assumes a pending request equation specific to its instruction.
+The scanner must enable the relevant rule. The extra annotation and
+children fields in a cut reference are zero, since the recursive store
+already retains the proof trees. Other instructions and zero-continuation
+services still require their own handlers.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
