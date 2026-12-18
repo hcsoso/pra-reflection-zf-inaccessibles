@@ -2269,6 +2269,19 @@ the predecessor dot and edge. Two debits leave at least two units
 of fuel. Collection.runInPRA now also proves Support.Check.read at
 the actual archive index. Restoring the live invariant remains open.
 
+### Can the original caller still be found after registration?
+
+The new Collection frame saves the object at offset two and the
+clock at offset two. Its argument is the original object index paired
+with the matrix. Collection.serviceInPRA checks its support, scope
+and origin. Only the second pair creates a service entry.
+
+Collection.recordsInPRA checks the actual tape with seven zero labels
+and one new empty context. Collection.historyInPRA transports the
+historical context checks through the page extensions and recovers
+the nonzero caller at the same address in the enlarged log. The
+return still needs to supply the answer and restart the caller.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
