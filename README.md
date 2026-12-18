@@ -954,6 +954,18 @@ of the receiving context as a premise. It permits different source and
 receiver contexts and variable indices. Recovering the tail and proving
 the level bound at every reachable draw remain open.
 
+### Why closure preserves the level bound
+
+A permanent slot j has level j+1. An arrow into it requires source
+level at most j. For an ordinary target the bound is its level.
+`Region.closureInPRA` proves that checking this condition on generating
+arrows suffices on an identity-coherent saturated board. Equality preserves
+both bounds by the label fields, and composition uses the fact that the
+target bound never exceeds its level. The induction runs over the actual
+closure stages. `regionInPRA` reads the physical edge at the head of the
+input context and derives the draw region when its target is permanent.
+The generating arrows of all reachable boards still need verification.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
