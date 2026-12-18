@@ -2497,6 +2497,16 @@ This gives the arithmetic check on the returned proof. The saved tail comes
 from the same reference after one or two log extensions. These lemmas cover
 ordinary source transitions. Servicing a pending request is a separate step.
 
+### Building the two terminal certificates
+
+For a conjunction, the selected certificates can have different owners.
+FrameChecks proves by path induction that equality of the two environment
+components suffices to rebuild each certificate at the common environment.
+Synthesis.splitInPRA combines them and retains both the positive and negative
+membership facts. Synthesis.instanceInPRA first restores the chosen object
+slot and then builds the binder. Both constructions preserve the physical,
+ledger and arithmetic checks. Routing the resulting calls is a further step.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
