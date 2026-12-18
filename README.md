@@ -2318,6 +2318,19 @@ policy. A live state with either enabled instruction passes each
 of the next four prefix checks and reaches a live state at time
 i + 4. No assumption is made about the next instruction.
 
+### Preserving proof inputs during a unary move
+
+The mixed controller spends one unit of fuel on a pair of roofs
+when the selector returns tag 7. Can a proof input still be read
+after both pages have been appended? Clocked.reached first proves
+by quantifier-free induction that page zero remains available along
+every checked mixed prefix from a launch root. Together with the
+label count and board identity this gives the synchronization needed
+to transport the physical and proof-tree checks through the debit
+and each roof. Unary.motionInPRA preserves those checks, the saved
+records and the shelf, and gives the exact queue for the next step.
+The child deduction still needs its own local verification.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
