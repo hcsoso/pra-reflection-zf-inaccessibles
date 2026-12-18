@@ -1894,6 +1894,19 @@ an unchanged source log with the selected pointer, the returned proof,
 the relocated store and the next queue word. The destination handler
 still needs a check on the selected record before it can continue.
 
+### Which service did the return select?
+
+A zero continuation can name a minimum, a regular service or a set service.
+The new check reads the exact record selected by the receipt. For set
+services it also recovers the page and source evidence from the filtered
+log. Ordinary continuations need no service tag.
+
+The PRA proofs initialize these checks at the empty ZF root, preserve
+them through both commands of a cut, and classify a delivered record
+after the physical return. The classification assumes the checks held
+before that return. Constructing the checks at every service birth and
+executing the resulting branches remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
