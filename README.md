@@ -942,6 +942,18 @@ calls through both moves. It does not require the selected call to
 survive its own return. Finding the matching row remains a compiler
 obligation.
 
+### Opening a returned witness
+
+The receiver must use the point sent across the copy. `childInPRA` proves
+that the first field of the received value is the image of the new point.
+It opens the existential and both pairs under one extended environment,
+obtaining the upper edge, the roof and the lower edge in the quoted order
+of the continuation. All five checks, including the physical certificate
+check, hold on the destination board. The theorem takes the lifted tail
+of the receiving context as a premise. It permits different source and
+receiver contexts and variable indices. Recovering the tail and proving
+the level bound at every reachable draw remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
