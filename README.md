@@ -886,6 +886,18 @@ The source and current variable indices may differ. The transferred
 order edges and the compiler's production of the premises still need
 separate verification.
 
+### Do both order edges survive the trip?
+
+`RoofStep.replayInPRA` proves the two edges and the roof flag in the
+extended frame on the actual return board. It opens the two formulas
+under the same binder and reads the free endpoints from opposite sides
+of the two precedence atoms. The scope check supplies each history
+index. The proof follows the saved-to-live link and the equality in the
+incoming diagram in the appropriate direction for each edge. It uses
+no hypothesis that the two indices or their values are distinct.
+The runtime conditions include the source formula shape, the command
+and grade for the trip, and the pre-draw context and registration.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
