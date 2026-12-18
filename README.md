@@ -1668,6 +1668,19 @@ tags go to the supplied fallback. The theorem assumes this pending
 state, the ordinary branch, the store and active context, and enough
 register grade for the selected rank.
 
+### Must successive clash ranks decrease?
+
+The ordinary return can dispense with that premise. Shelf.Carrier.fixedInPRA
+uses an auxiliary grade of zero or one. It proves the copying bound from
+the actual key credit, separately from the grade written to the reserve
+register. At grade zero the auxiliary funding condition reduces to zero
+equals zero. This works for an ordinary return even if the selected
+formula has arbitrarily high rank. Grade one requires the old register
+to cover one and the paying key to cover two. A key of credit one at an
+atomic body illustrates why the current rank bound alone cannot ensure
+both conditions. Further services that require grade one need an invariant
+preserving the additional credit.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
