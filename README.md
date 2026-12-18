@@ -738,6 +738,20 @@ For a positive tower, a checked contradiction initializes this invariant
 with an empty dependency list. The initial reference still takes auxiliary
 metadata as inputs. Completeness of the list for logical requests remains open.
 
+### Relating a logical request to a physical return
+
+The logical ledger now preserves the original reference bound on lookup.
+The root initializes it for the actual singleton base context and supplies
+the negative assumption in the book context. The existential base hypothesis
+needs no negative link. Its zero entry serves only the link check.
+
+For a funded cut whose context starts with a saved denial, the registered
+physical row agrees with the first syntactic match in all three lists of
+values, annotations and references, even if the tail repeats that formula.
+Dispatch uses this same match and recovers the child's earlier context.
+An arbitrary request still requires a matching physical row. Preserving
+coverage through the other proof rules and validating positive data remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

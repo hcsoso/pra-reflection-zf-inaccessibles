@@ -397,6 +397,7 @@ import TimeTravelZF.BoundarySupplyRoundTrip
 import TimeTravelZF.BoundarySupplyDouble
 import TimeTravelZF.BoundarySupplyReopen
 import TimeTravelZF.BoundarySupplyDependencyRoot
+import TimeTravelZF.BoundarySupplyScopeRoot
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction
