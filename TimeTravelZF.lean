@@ -426,6 +426,7 @@ import TimeTravelZF.BoundaryTableCut
 import TimeTravelZF.BoundaryTableResume
 import TimeTravelZF.BoundaryTableFinish
 import TimeTravelZF.BoundaryTableCommandsLaw
+import TimeTravelZF.BoundaryTablePathLaw
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction

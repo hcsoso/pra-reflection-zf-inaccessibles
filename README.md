@@ -1126,6 +1126,25 @@ The theorem still assumes the receivers, the command equations, the
 initial grade and edge, the binding and width checks, and the final
 restored tail. These must be obtained from the compiled execution.
 
+### Avoiding a grade drop and recovering the older receiver
+
+An ordinary return through the order atom sets the grade to zero.
+The later denial needs positive grade. When the order assumption is
+already available, `Direct.contractInPRA` selects its proof and
+duplicates it at the head of both checked arrays. The left premise
+has the required table placement, funds, width and physical order
+edge on the unchanged game state. The compiler can therefore advance
+its private program counter without issuing the atomic cut.
+
+`Direct.pathInPRA` verifies an inner cut and two returns. It starts
+with the older receiver recorded on the intermediate receiver's
+page. The draw and pair preserve the grade and order edge. The first
+trip restores the older receiver from the page and the second trip
+selects the returned argument. The statement assumes the four command
+equations, incoming cut data, saved receiver and clock relation,
+slot bounds and restored tail. It does not yet construct the driver
+or connect the contraction to the full path.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
