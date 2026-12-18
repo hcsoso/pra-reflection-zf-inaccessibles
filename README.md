@@ -1640,6 +1640,23 @@ Using the legacy uniform shift here would move permanent witnesses.
 Attaching the restored argument to the historical tail and verifying the
 compiler invariant across all instruction cases remain separate steps.
 
+### How is the tail of the resumed context found?
+
+Shelf.Store.stepInPRA reads the selected denial's reference from the
+current context. Its log slot fixes the saved frame, formulas and payloads.
+The parallel list of certificates has the same length as the log. The
+checker verifies each list at its own historical board and bounds every
+nested reference strictly below the entry index. The clock equation
+identifies that board with the page used by this return.
+
+The saved tail moves to the new board. Shelf.raiseTree first allows the
+maximum of the two reference bounds, then uses the index inequality to
+reduce the maximum to the active bound. This leaves the new argument free
+to refer to later entries. The resulting context contains the restored
+argument followed by the entire tail. The same store passes at the next
+step. The command, grade, context membership and ordinary branch premises
+still have to follow from the running compiler.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
