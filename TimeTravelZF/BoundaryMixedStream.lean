@@ -48,7 +48,8 @@ set_option maxHeartbeats 3000000 in
 def machineEq (k : Nat) (a v z : Term n) :
     Proof Δ (.eq (.ternary (machine k) a v z) (update k a v z)) := by
   have eq : (update k (.var 0) (.var 1) (.var 2)).subst (triple a v z) = update k a v z := by
-    simp only [update,encode,Insertion.issue,Insertion.row,Insertion.log,Insertion.board,
+    simp only [update,Roofs.write,Series.Dynamic.pagesAt,Series.Dynamic.boardAt,Series.Dynamic.output,
+      Permanent.run,runBatch,Series.Dynamic.batchCode,tl,encode,Insertion.issue,Insertion.row,Insertion.log,Insertion.board,
       Insertion.firstLog,Insertion.secondLog,Insertion.firstRoof,Insertion.base,Insertion.batch,
       Permanent.roof,Permanent.insert,level,Target.savedPage,afterBirth,enlarged,glue,arrows,
       insertLabel,roofLabel,Term.subst_one,config,decode,debit,charge,pointer,parts,companions,controls,

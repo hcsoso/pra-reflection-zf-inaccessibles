@@ -78,6 +78,43 @@ def insertState (cfg : Header n) (ok : Proof Δ (Insertion.allowed k src x))
   have second := Heights.birth N .one .one (.binary (Machine.upperEdges k) t a) first le
   exact Heights.birth N .one .one (.binary (Machine.upperEdges k) v a) second le
 
+def roofLaw (k : Nat) (M p b i : Term n) :=
+  Formula.imp (Heights.state k p b)
+    (Heights.state k (Series.Dynamic.pagesAt k M p b i) (Series.Dynamic.boardAt k M p b i))
+
+theorem substRoof {m : Nat} (σ : Fin n → Term m) (k : Nat) (M p b i : Term n) :
+    (roofLaw k M p b i).subst σ =
+      roofLaw k (M.subst σ) (p.subst σ) (b.subst σ) (i.subst σ) := by
+  simp only [roofLaw,stateSubst,Series.Dynamic.pagesAt,Series.Dynamic.boardAt,Series.Dynamic.output,Permanent.run,
+    runBatch,Target.pair,Series.Dynamic.batchCode,pair,tl,fst,snd,Formula.subst,Term.subst_binary,
+    Term.subst_unary]
+
+def roofFirst (k : Nat) (M p b : Term n) :
+    Proof Δ (roofLaw k M p b .zero) :=
+  .impIntro (Heights.rewriteState (Series.Dynamic.initialPages _ _ _ _)
+    (Series.Dynamic.initialBoard _ _ _ _)
+    (Heights.birth _ _ _ _ (.logical (.premise .zero)) (fitOfGap (zeroAdd _))))
+
+def roofStep (ih : Proof Δ (roofLaw k M p b i)) :
+    Proof Δ (roofLaw k M p b (.unary .succ i)) :=
+  .impIntro (Heights.rewriteState (Series.Dynamic.nextPages _ _ _ _ _)
+    (Series.Dynamic.nextBoard _ _ _ _ _)
+    (Heights.birth _ _ _ _ (.impElim (PRA.under _ ih) (.logical (.premise .zero))) (fitOfGap (zeroAdd _))))
+
+def roofAll (k : Nat) (M p b i : Term n) :
+    Proof Δ (roofLaw k M p b i) := by
+  let A := roofLaw k (rise M) (rise p) (rise b) (.var 0)
+  have all : Proof Δ (.all A) := by
+    refine .induction A (.imp
+      (.conj (.eq _ _) (.eq _ _))
+      (.conj (.eq _ _) (.eq _ _))) ?_ ?_
+    · simp only [A,Formula.instantiate,substRoof,dropRise,Term.subst,Fin.cases_zero]
+      exact roofFirst _ _ _ _
+    · simp only [A,atSuccessor,substRoof,stepRise,Term.subst,Fin.cases_zero]
+      exact .impIntro (roofStep (.logical (.premise .zero)))
+  simpa only [A,Formula.instantiate,substRoof,dropRise,Term.subst,Fin.cases_zero] using
+    Proof.allElim i all
+
 def advanceWord (out : Proof Δ (.eq R (Batch.Mixed.update k a v z)))
     (ok : Proof Δ (Batch.Mixed.guard k a v z)) (old : Proof Δ (atBoard k (decode v))) :
     Proof Δ (atBoard k (decode R)) := by
@@ -89,10 +126,11 @@ def advanceWord (out : Proof Δ (.eq R (Batch.Mixed.update k a v z)))
       ((zeroBranch _ _).eqTrans (Batch.machineEq _ _ _ _)))
     exact batchStep eq (.impElim (.conjLeft (PRA.under A ok)) choice) (PRA.under A old)
   · have choice : Proof (B :: Δ) B := .logical (.premise .zero)
-    have eq := (PRA.under B out).eqTrans ((mapThree .ifZero
-      (.impElim (zeroCases _) choice) (.refl _) (.refl _)).eqTrans (succBranch _ _ _))
-    exact Heights.matched (src := Insertion.issue k (config a) (decode v) (snd z))
-      (decodeEq eq) (insertState _ (.impElim (.conjRight (PRA.under B ok)) choice) (PRA.under B old))
+    exact Batch.Mixed.splitPaid (PRA.under B out) (PRA.under B ok) choice
+      (fun h eq => Heights.matched (decodeEq eq)
+        (insertState _ h (PRA.under _ (PRA.under B old))))
+      (fun _ eq => Heights.matched (src := Batch.Roofs.write k (config a) (decode v) (.unary .succ (snd z)))
+        (decodeEq eq) (.impElim (roofAll _ _ _ _ _) (debitState (PRA.under _ (PRA.under B old)))))
 
 end Capped
 end Numerals

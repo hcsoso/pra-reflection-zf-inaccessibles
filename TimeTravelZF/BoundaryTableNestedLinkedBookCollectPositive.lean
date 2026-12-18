@@ -104,10 +104,13 @@ def advanceWord (out : Proof Δ (.eq R (Batch.Mixed.update k a v z)))
       ((zeroBranch _ _).eqTrans (Batch.machineEq _ _ _ _)))
     exact batchStep eq (.impElim (.conjLeft (PRA.under A ok)) choice) (PRA.under A old)
   · have choice : Proof (B :: Δ) B := .logical (.premise .zero)
-    have eq := (PRA.under B out).eqTrans ((mapThree .ifZero
-      (.impElim (zeroCases _) choice) (.refl _) (.refl _)).eqTrans (succBranch _ _ _))
-    exact matched (src := Insertion.issue k (config a) (decode v) (snd z))
-      (decodeEq eq) (appended _ _)
+    exact Batch.Mixed.splitPaid (PRA.under B out) (PRA.under B ok) choice
+      (fun _ eq => matched (src := Insertion.issue k (config a) (decode v) (snd z))
+        (decodeEq eq) (appended _ _))
+      (fun _ eq => matched (src := Batch.Roofs.write k (config a) (decode v) (.unary .succ (snd z)))
+        (decodeEq eq) (replaceBound (mapOne Lists.size
+          (Series.Dynamic.nextPages k (config a).budget (decode v).log (debit (decode v).board) (snd z))).symmEq
+          (.refl _) (appended _ _)))
 
 def atTime (k : Nat) (policy : Program 3) (g i : Term n) :=
   atBoard (Batch.Mixed.now k policy g i)

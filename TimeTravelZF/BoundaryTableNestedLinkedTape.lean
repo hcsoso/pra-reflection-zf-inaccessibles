@@ -152,7 +152,9 @@ def advanceInsert (e : Proof Δ (.eq (tape k init emit decide g i) labels))
     induction d with
     | zero => exact add
     | succ d ih => exact mapTwo Arithmetic.Program.Batch.extend (.refl _) ih
-  exact (advanceTape e).eqTrans ((selectLive _ _ live).eqTrans (pad 2))
+  have first := (mapOne .pred (leftField cmd)).eqTrans (predSucc .zero)
+  exact (advanceTape e).eqTrans ((selectLive _ _ live).eqTrans
+    ((Cert.Vault.Special.Mixed.selectZero _ _ first).eqTrans (pad 2)))
 
 def blockTape (e : Proof Δ (.eq (tape k init (Block.tickets k rest) (Block.updatesAt decide) g i) labels))
     (q : Proof Δ (.eq (Block.queued k init rest decide g i) (Block.beginLink x z (data w c y))))

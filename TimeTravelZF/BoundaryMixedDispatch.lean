@@ -74,8 +74,10 @@ def insertionOK (cmd : Proof Δ (.eq z (requestInsert x)))
   have board := replaceBound (.refl _) (mapOne .succ base.symmEq) (Proof.conjLeft pos)
   have lev := replaceBound (.refl _) (mapTwo (Machine.level k) (.refl _) base.symmEq)
     (Proof.conjRight pos)
+  have tag := (mapOne .pred (leftField cmd)).eqTrans (predSucc .zero)
   refine .conjIntro (.impIntro (.absurd ?_)) (Generate.skip
-    (.conjIntro (.conjLeft ok) (.conjIntro board lev)))
+    (.conjIntro (.impIntro (PRA.under _ (.conjIntro (.conjLeft ok) (.conjIntro board lev))))
+      (Generate.miss tag)))
   exact .impElim (.succNotZero .zero) ((PRA.under _ (leftField cmd).symmEq).eqTrans assumeEq)
 
 def insertionEq (cmd : Proof Δ (.eq z (requestInsert x))) (k : Nat) (a v : Term n) :
@@ -98,7 +100,9 @@ def insertionEq (cmd : Proof Δ (.eq z (requestInsert x))) (k : Nat) (a v : Term
   apply Proof.replace P (pairFields.right (.one : Term n) x)
   rw [inst]
   exact out.eqTrans ((mapThree .ifZero (pairFields.left _ _) (.refl _) (.refl _)).eqTrans
-    (succBranch _ _ _))
+    ((succBranch _ _ _).eqTrans ((mapThree .ifZero
+      ((mapOne .pred (pairFields.left _ _)).eqTrans (predSucc .zero)) (.refl _) (.refl _)).eqTrans
+      (zeroBranch _ _))))
 
 def insertStep (passedSoFar : Proof Δ (Inputs.passes (check k policy) i g))
     (cmd : Proof Δ (.eq (action k policy g i) (requestInsert x)))
@@ -108,6 +112,45 @@ def insertStep (passedSoFar : Proof Δ (Inputs.passes (check k policy) i g))
         (Insertion.issue k (header g) (now k policy g i) x))) :=
   .conjIntro ((Inputs.yes (give (policy := policy) (g := g) (i := i) (insertionOK cmd ok (fst g)))).eqTrans passedSoFar)
     (decodeEq ((succEq k policy g i).eqTrans (insertionEq cmd k (fst g) (reg k policy g i))))
+
+def roofsOK (cmd : Proof Δ (.eq z (requestRoofs x)))
+    (ok : Proof Δ (nonzeroTerm (Frame.fuel (decode v).board))) (k : Nat) (a : Term n) :
+    Proof Δ (guard k a v z) := by
+  have tag := (mapOne .pred (leftField cmd)).eqTrans (predSucc .one)
+  refine .conjIntro (.impIntro (.absurd ?_)) (Generate.skip
+    (.conjIntro (.impIntro (.absurd ?_)) (Generate.skip ok)))
+  · exact .impElim (.succNotZero .one) ((PRA.under _ (leftField cmd).symmEq).eqTrans assumeEq)
+  · exact .impElim (.succNotZero .zero) ((PRA.under _ tag.symmEq).eqTrans assumeEq)
+
+def roofsEq (cmd : Proof Δ (.eq z (requestRoofs x))) (k : Nat) (a v : Term n) :
+    Proof Δ (.eq (update k a v z) (encode (Roofs.write k (config a) (decode v) (.unary .succ x)))) := by
+  let P := Formula.eq (rise (update k a v z))
+    (encode (Roofs.write k (config (rise a)) (decode (rise v)) (.unary .succ (.var 0))))
+  have inst (y : Term n) : P.instantiate y = Formula.eq (update k a v z)
+      (encode (Roofs.write k (config a) (decode v) (.unary .succ y))) := by
+    simp only [P,Formula.instantiate,Formula.subst,dropRise,encode,Roofs.write,Series.Dynamic.pagesAt,
+      Series.Dynamic.boardAt,Series.Dynamic.output,Permanent.run,runBatch,Series.Dynamic.batchCode,
+      config,decode,debit,charge,pointer,parts,companions,controls,chargedBody,Target.body,Target.pair,
+      addMove,Source.cell,Action.tag,pair,tl,fst,snd,Term.subst_binary,Term.subst_unary,
+      Term.subst_zero,Term.subst,Fin.cases_zero]
+  rw [← inst]
+  apply Proof.replace P (rightField cmd)
+  rw [inst]
+  have tag := (mapOne .pred (leftField cmd)).eqTrans (predSucc .one)
+  exact (mapThree .ifZero (leftField cmd) (.refl _) (.refl _)).eqTrans
+    ((succBranch _ _ _).eqTrans ((mapThree .ifZero tag (.refl _) (.refl _)).eqTrans
+      (succBranch _ _ _)))
+
+def roofsStep (passedSoFar : Proof Δ (Inputs.passes (check k policy) i g))
+    (cmd : Proof Δ (.eq (action k policy g i) (requestRoofs x)))
+    (ok : Proof Δ (nonzeroTerm (Frame.fuel (now k policy g i).board))) :
+    Proof Δ (.conj (Inputs.passes (check k policy) (.unary .succ i) g)
+      (matchesRow (now k policy g (.unary .succ i))
+        (Roofs.write k (header g) (now k policy g i) (.unary .succ x)))) :=
+  .conjIntro ((Inputs.yes (give (policy := policy) (g := g) (i := i)
+    (roofsOK (v := reg k policy g i) cmd ok k (fst g)))).eqTrans passedSoFar)
+    (decodeEq ((succEq k policy g i).eqTrans (roofsEq cmd k (fst g) (reg k policy g i))))
+
 end Mixed
 end Batch
 end Numerals

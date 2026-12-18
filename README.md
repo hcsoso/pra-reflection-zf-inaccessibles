@@ -2740,6 +2740,26 @@ The last step gives the matching row and the synthesis checks for any
 label tape. The surrounding controller must still supply the seed,
 align the global archives and dispatch the resulting clash.
 
+### The first minimum clash on the controller board
+
+The mixed controller now takes a roof request carrying j. This issues
+the single draw of j + 2 roofs and appends one blank label per roof.
+The game and the two earlier command forms are unchanged.
+
+`Service.Least.Drawing.clashInPRA` starts from a checked receiver,
+a verified positive instance, the archive invariants, a free pointer,
+the scope and budget conditions, and the enabled roof request with
+j equal to the witness value. The minimum body must belong to the
+library catalog. At the actual next controller row, it proves the
+fuel and pointer equations, updates the log and saved proofs, and
+constructs the two sides of the first clash. The induction uses the
+board saved just before each marker. It carries the positive proof
+through the same journal updates.
+
+The remaining compiler work includes deriving the request from the
+calling instruction and dispatching the clash. This result alone does
+not establish uniform replay or reflection.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

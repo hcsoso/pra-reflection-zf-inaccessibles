@@ -128,12 +128,30 @@ def data (w c y : Term n) :=
 def labelAt (k : Nat) (init : Program 1) (emit decide : Program 3) (g i : Term n) :=
   fst (snd (snd (snd (saved k init emit decide g i))))
 
+def padStep : Program 3 :=
+  Arithmetic.Program.Batch.extend.apply₂ (nodeCode.apply₂ (.zero 3) (.zero 3)) (.proj 1)
+
+def blanks (labels i : Term n) := Term.binary (.recNat (.proj 0) padStep) i labels
+
+def noBlanks (labels : Term n) : Proof Δ (.eq (blanks labels .zero) labels) :=
+  (recBase labels _ _).eqTrans (.equation (.proj 0 _))
+
+def addBlank (labels i : Term n) :
+    Proof Δ (.eq (blanks labels (.unary .succ i)) (Travel.snoc (blanks labels i) .zero)) := by
+  let ys := Generate.triple i (blanks labels i) labels
+  have z : Proof Δ (.eq (.app (.zero 3) ys) .zero) := .equation (.zero ys)
+  exact (recStep i labels _ _).eqTrans (binaryComp Arithmetic.Program.Batch.extend _ (.proj 1) ys
+    (binaryComp .nodeCode _ _ ys z z) (.equation (.proj 1 ys)))
+
 def next (k : Nat) (init : Program 1) (emit decide : Program 3) (i labels g : Term n) :=
   let pol := strategy k init emit decide
   let p := (Batch.Mixed.now k pol g i).log
   let q := (Batch.Mixed.now k pol g (.unary .succ i)).log
-  Term.ternary .ifZero (fst (Batch.Mixed.action k pol g i))
-    (extend labels p q) (padLabels (Travel.snoc labels (labelAt k init emit decide g i)) 2)
+  let z := Batch.Mixed.action k pol g i
+  Term.ternary .ifZero (fst z) (extend labels p q)
+    (.ternary .ifZero (.unary .pred (fst z))
+      (padLabels (Travel.snoc labels (labelAt k init emit decide g i)) 2)
+      (blanks labels (.unary .succ (.unary .succ (snd z)))))
 
 def initial (k : Nat) (policy : Program 3) (g : Term n) :=
   (Batch.Mixed.now k policy g .zero).log
@@ -163,7 +181,7 @@ def advanceTape (e : Proof Δ (.eq (tape k init emit decide g i) labels)) :
   let ys := Generate.triple i labels g
   have eq : (next k init emit decide (.var 0) (.var 1) (.var 2)).subst ys =
       next k init emit decide i labels g := by
-    simp only [next,extend,padLabels,Travel.snoc,TreeScan.push,labelAt,saved,run,
+    simp only [next,blanks,extend,padLabels,Travel.snoc,TreeScan.push,labelAt,saved,run,
       Batch.Mixed.action,Batch.Mixed.now,Batch.Mixed.reg,Generate.decode,Travel.size,fst,snd,
       Term.subst_unary,Term.subst_binary,Term.subst_ternary,Term.subst_zero,Term.subst]
     all_goals rfl
@@ -193,7 +211,20 @@ def advanceInsert (e : Proof Δ (.eq (tape k init emit decide g i) labels))
     induction d with
     | zero => exact add
     | succ d ih => exact mapTwo Arithmetic.Program.Batch.extend (.refl _) ih
-  exact (advanceTape e).eqTrans ((selectLive _ _ live).eqTrans (pad 2))
+  have first := (mapOne .pred (leftField cmd)).eqTrans (predSucc .zero)
+  exact (advanceTape e).eqTrans ((selectLive _ _ live).eqTrans
+    ((selectZero _ _ first).eqTrans (pad 2)))
+
+def advanceRoofs (e : Proof Δ (.eq (tape k init emit decide g i) labels))
+    (cmd : Proof Δ (.eq (Batch.Mixed.action k (strategy k init emit decide) g i) (Batch.Mixed.requestRoofs x))) :
+    Proof Δ (.eq (tape k init emit decide g (.unary .succ i))
+      (blanks labels (.unary .succ (.unary .succ x)))) := by
+  have tag := leftField cmd
+  have nextTag := (mapOne .pred tag).eqTrans (predSucc .one)
+  have len := mapOne .succ (mapOne .succ (rightField cmd))
+  exact (advanceTape e).eqTrans ((mapThree .ifZero tag (.refl _) (.refl _)).eqTrans
+    ((succBranch _ _ _).eqTrans ((mapThree .ifZero nextTag (.refl _)
+      (mapTwo (.recNat (.proj 0) padStep) len (.refl labels))).eqTrans (succBranch _ _ _))))
 
 end Labels
 

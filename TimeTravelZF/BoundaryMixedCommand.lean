@@ -1,4 +1,5 @@
 import TimeTravelZF.BoundaryTableReturnLaw
+import TimeTravelZF.BoundaryTableRoofSafe
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -67,13 +68,43 @@ def acceptInsert (ok : Proof Δ (Insertion.allowed k src x))
 def delegate (z : Term n) := pair .zero z
 def requestInsert (x : Term n) := pair .one x
 
+def requestRoofs (i : Term n) := pair (.unary .succ .one) i
+
 def guard (k : Nat) (a v z : Term n) :=
   Formula.conj (.imp (.eq (fst z) .zero) (Batch.guard k a v (snd z)))
-    (.imp (nonzeroTerm (fst z)) (Insertion.allowed k (decode v) (snd z)))
+    (.imp (nonzeroTerm (fst z))
+      (.conj (.imp (.eq (.unary .pred (fst z)) .zero) (Insertion.allowed k (decode v) (snd z)))
+        (.imp (nonzeroTerm (.unary .pred (fst z))) (nonzeroTerm (Frame.fuel (decode v).board)))))
 
 def update (k : Nat) (a v z : Term n) :=
   Term.ternary .ifZero (fst z) (.ternary (Batch.machine k) a v (snd z))
-    (encode (Insertion.issue k (config a) (decode v) (snd z)))
+    (.ternary .ifZero (.unary .pred (fst z))
+      (encode (Insertion.issue k (config a) (decode v) (snd z)))
+      (encode (Roofs.write k (config a) (decode v) (.unary .succ (snd z)))))
+
+def splitPaid {G : Formula n}
+    (out : Proof Δ (.eq R (update k a v z))) (ok : Proof Δ (guard k a v z))
+    (choice : Proof Δ (nonzeroTerm (fst z)))
+    (insertCase : ∀ {H : Formula n},
+      Proof (H :: Δ) (Insertion.allowed k (decode v) (snd z)) →
+      Proof (H :: Δ) (.eq R (encode (Insertion.issue k (config a) (decode v) (snd z)))) →
+      Proof (H :: Δ) G)
+    (roofCase : ∀ {H : Formula n},
+      Proof (H :: Δ) (nonzeroTerm (Frame.fuel (decode v).board)) →
+      Proof (H :: Δ) (.eq R (encode (Roofs.write k (config a) (decode v) (.unary .succ (snd z))))) →
+      Proof (H :: Δ) G) : Proof Δ G := by
+  have eq := out.eqTrans ((mapThree .ifZero
+    (.impElim (zeroCases _) choice) (.refl _) (.refl _)).eqTrans (succBranch _ _ _))
+  have data := Proof.impElim (.conjRight ok) choice
+  let C := Formula.eq (.unary .pred (fst z)) .zero
+  refine Orient.split C ?_ ?_
+  · exact insertCase (.impElim (PRA.under C (.conjLeft data)) assumeEq)
+      ((PRA.under C eq).eqTrans ((mapThree .ifZero assumeEq (.refl _) (.refl _)).eqTrans
+        (zeroBranch _ _)))
+  · have nz : Proof (C.neg :: Δ) C.neg := .logical (.premise .zero)
+    exact roofCase (.impElim (PRA.under _ (.conjRight data)) nz)
+      ((PRA.under _ eq).eqTrans ((mapThree .ifZero (.impElim (zeroCases _) nz)
+        (.refl _) (.refl _)).eqTrans (succBranch _ _ _)))
 
 def advanceWord (out : Proof Δ (.eq R (update k a v z)))
     (ok : Proof Δ (guard k a v z)) (old : Proof Δ (safe k (config a) (decode v))) :
@@ -86,9 +117,9 @@ def advanceWord (out : Proof Δ (.eq R (update k a v z)))
       ((zeroBranch _ _).eqTrans (Batch.machineEq _ _ _ _)))
     exact Batch.advanceWord eq (.impElim (.conjLeft (PRA.under A ok)) choice) (PRA.under A old)
   · have choice : Proof (B :: Δ) B := .logical (.premise .zero)
-    have eq := (PRA.under B out).eqTrans ((mapThree .ifZero
-      (.impElim (zeroCases _) choice) (.refl _) (.refl _)).eqTrans (succBranch _ _ _))
-    exact acceptInsert (.impElim (.conjRight (PRA.under B ok)) choice) eq (PRA.under B old)
+    exact splitPaid (PRA.under B out) (PRA.under B ok) choice
+      (fun h eq => acceptInsert h eq (PRA.under _ (PRA.under B old)))
+      (fun h eq => Roofs.accept h eq (PRA.under _ (PRA.under B old)))
 
 end Mixed
 end Batch
