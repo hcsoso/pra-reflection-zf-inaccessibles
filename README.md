@@ -2488,6 +2488,15 @@ use the same sublist operation on values and proofs. Unpacking a
 conjunction uses the two child checks of the selected proof. All
 six deductions preserve the arithmetic checks on the saved archive.
 
+### Insertion and collection
+
+The two source rules resume a saved context after adding entries to the log.
+The exported formula can be different from the requested formula. The proof
+uses compatibility to inspect its outer constructors and stops at negations.
+This gives the arithmetic check on the returned proof. The saved tail comes
+from the same reference after one or two log extensions. These lemmas cover
+ordinary source transitions. Servicing a pending request is a separate step.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
