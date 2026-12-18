@@ -2560,6 +2560,14 @@ board after the first draw, with the log after both draws. It checks the
 physical archive, the labels and the saved depth certificates. Establishing
 that the new entry can be called still requires the regularity gate.
 
+### Checking the saved regularity key
+
+Service.Regular.Refill.registerInPRA checks the actual annotation and
+reference of the saved offer. The intermediate board retains the pointer
+to the new candidate and charges one unit against the pivot's credit.
+The gate reads the same candidate from the second slot of the saved frame.
+The remaining checks concern the whole extended log and the caller.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
