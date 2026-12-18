@@ -1567,6 +1567,17 @@ the saved side of the merge, including the links at every nested
 denial. The proof uses course induction on the certificate code.
 It does not yet cover the live argument on the moved side.
 
+### What changes when a live denial crosses the boundary?
+
+Right.copyDenialInPRA reconstructs its packet from the physical link
+read out of the old tree. It shifts the two dots, histories and argument
+bindings, caps the remaining credit and preserves the saved reference,
+clock and pointer. Right.joint checks agreement on the destination board.
+Right.moveExt proves that moving a frame commutes with binding an object
+at its shifted handle or a number at its original value. The denial case
+requires enough credit for its referenced source formula. Extending this
+to all descendants still requires a recursive program and a credit bound.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
