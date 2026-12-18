@@ -1062,6 +1062,25 @@ calls. `dispatchInPRA` projects the fields it needs from the selected
 slot and proves replay together with this update for any smaller item.
 It assumes the current leaf carries the selected packet.
 
+### Which table does the recursive certificate checker read?
+
+The original ZF checker compiles a ZF proof code to recover its table.
+For positive levels the issuing program contains an additional cut.
+`ByTable` reads the actual table argument at ordinary denials. It keeps
+the width and live-marker checks and the original nonzero-continuation
+guard. The recursive checker is parameterized by the packet test. A
+quantifier-free induction transports certificates through a change of
+test whenever the local rows and object edges are preserved.
+
+`ByTable.zeroAgreementInPRA` proves equivalence of the two complete
+context checks at zero boundaries. `Higher.Direct.issueInPRA` works with
+an arbitrary issuing table. It transports the old rows through the draw,
+pair and log append, uses the width check to construct the new denial
+certificate, and establishes the selected packet for the right premise.
+The earlier higher replay results still use the original context checks.
+Their positive-level applications require the corresponding direct
+transport and return proofs.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
