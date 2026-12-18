@@ -2282,6 +2282,20 @@ historical context checks through the page extensions and recovers
 the nonzero caller at the same address in the enlarged log. The
 return still needs to supply the answer and restart the caller.
 
+### Can the service answer use a representative from a different level?
+
+The representative is the last roof of the triple. The second pair
+supplies the service key and marker. They have their own level and
+archive checks. Collection.treeInPRA derives the representative's
+self-agreement from the transported frame and recovers the denial
+under the actual credit cap. The mask of the original denial gives
+the diagonal test after opening the object binder.
+
+Collection.answerInPRA moves that denial into the caller's extended
+environment and binds the transported representative. The result
+passes the formula, physical and tree checks. Reading the answer from
+the exit packet and restarting the caller remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
