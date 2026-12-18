@@ -2609,6 +2609,18 @@ Service.Regular.Offer.launchInPRA handles the draw and the minimality
 call from the new pair. These theorems still take the machine command
 equations as inputs.
 
+### Executing the quoted regularity rule
+
+Service.Regular.Initial.quotedInPRA starts from a live source site,
+the depth checks and the code of a checked regularity instruction.
+It extracts both hypotheses from the quoted context. The archived
+denial certifies the set slot through the masked comparison of the
+first membership atom under the binder. No extra range or command
+premise is needed. Service.Regular.Initial.fireInPRA executes the
+initial refill, the pair draw and the minimality call with the same
+controller extensions as renewal. Both indices can vary across the
+fixed quoted sites.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
