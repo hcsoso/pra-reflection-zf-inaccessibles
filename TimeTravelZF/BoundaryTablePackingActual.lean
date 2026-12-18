@@ -87,7 +87,6 @@ open Travel (snoc)
 variable {slots zs : Term n}
 
 open Cert.Vault
-variable {φ : Aux.F}
 
 def actual (k : Nat) (N P table log ledger book dir vault shelf F pc L W f x d z w m u l A B c C D : Term n)
     (src : Row n) :=
@@ -122,7 +121,6 @@ def registerChild (F pc L : Term n)
     (old : Proof Δ (state k N src.log table log ledger book dir vault shelf))
     (clock : Proof Δ (.eq B (.unary .succ A)))
     (child : Proof Δ (onPage k N src.log src.board table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D))
-    (quoted : Proof Δ (.eq (Exit.neg f) (val (Source.Quote.form φ))))
     (shape : Proof Δ (Cert.matchesAt (Exit.neg f) x d))
     (shadow : Proof Δ (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z)) :
     Proof Δ (actual k N P table log ledger book dir vault shelf F pc L W f x d z w m u l A B c C D src) := by
@@ -138,12 +136,12 @@ def registerChild (F pc L : Term n)
   let xs := TreeScan.push x .zero
   let ann := TreeScan.push (Cert.note d) .zero
   let kids := TreeScan.push (Cert.pointer d) .zero
-  have law := oneProof (Δ := Δ) k φ N P table log ledger book dir vault shelf F a z₁ a X Y U X
+  have law := oneProof (Δ := Δ) k N P table log ledger book dir vault shelf F a z₁ a X Y U X
     pc L W v f x d z w m u l A B c C D
   have law := Proof.impElim law (onPair pages old)
   have law := Proof.impElim law (pageOfPair fresh)
   have law := Proof.impElim (Proof.impElim law clock) (freeze (src := src) pages child)
-  have packed := Proof.impElim (Proof.impElim (Proof.impElim law quoted) shape) shadow
+  have packed := Proof.impElim (Proof.impElim law shape) shadow
   have eq := targetEq (Δ := Δ) log F a z₁ a X Y U X pc L W ctx xs ann kids
   have result := changeLog (mapTwo Arithmetic.Program.Batch.extend
     (mapTwo .nodeCode eq (.refl .zero)) (.refl log)) (Proof.conjLeft packed)

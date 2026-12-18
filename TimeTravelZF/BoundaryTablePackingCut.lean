@@ -87,9 +87,8 @@ open Travel (snoc)
 variable {slots zs : Term n}
 
 open Cert.Vault
-variable {φ : Aux.F}
 
-def cutLaw (k : Nat) (driver : Program 3) (φ : Aux.F) (p i table log ledger book dir vault shelf F pc L R W f x d z w m u l A B c C D : Term n) :=
+def cutLaw (k : Nat) (driver : Program 3) (p i table log ledger book dir vault shelf F pc L R W f x d z w m u l A B c C D : Term n) :=
   let g := SourceBudget.input k p
   let N := (header g).budget
   let src := here k driver g i
@@ -103,25 +102,23 @@ def cutLaw (k : Nat) (driver : Program 3) (φ : Aux.F) (p i table log ledger boo
     (.imp (state k N src.log table log ledger book dir vault shelf)
     (.imp (.eq B (.unary .succ A))
     (.imp (onPage k N src.log src.board table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D)
-    (.imp (.eq (Exit.neg f) (val (Source.Quote.form φ)))
     (.imp (Cert.matchesAt (Exit.neg f) x d)
     (.imp (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z)
       (.conj (Inputs.passes (checkCode k (compile k driver)) (.unary .succ (.unary .succ i)) g)
         (.conj (newCall k driver g i table pc F L log W (TreeScan.push x .zero) ctx
             (TreeScan.push (Cert.note d) .zero) (TreeScan.push (Cert.pointer d) .zero))
           (actual k N (here k driver g (.unary .succ (.unary .succ i))).log table log ledger book dir vault shelf
-            F pc L W f x d z w m u l A B c C D (here k driver g (.unary .succ i))))))))))))))))
+            F pc L W f x d z w m u l A B c C D (here k driver g (.unary .succ i)))))))))))))))
 
 set_option maxHeartbeats 900000 in
-def cutProof (k : Nat) (driver : Program 3) (φ : Aux.F) (p i table log ledger book dir vault shelf F pc L R W f x d z w m u l A B c C D : Term n) :
-    Proof Δ (cutLaw k driver φ p i table log ledger book dir vault shelf F pc L R W f x d z w m u l A B c C D) := by
+def cutProof (k : Nat) (driver : Program 3) (p i table log ledger book dir vault shelf F pc L R W f x d z w m u l A B c C D : Term n) :
+    Proof Δ (cutLaw k driver p i table log ledger book dir vault shelf F pc L R W f x d z w m u l A B c C D) := by
   let g := SourceBudget.input k p
   let N := (header g).budget
   let src := here k driver g i
   let ctx := TreeScan.push (Exit.neg f) .zero
   let Ξ : List (Formula n) := (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z) ::
     (Cert.matchesAt (Exit.neg f) x d) ::
-    (.eq (Exit.neg f) (val (Source.Quote.form φ))) ::
     (onPage k N src.log src.board table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D) ::
     (.eq B (.unary .succ A)) ::
     (state k N src.log table log ledger book dir vault shelf) ::
@@ -132,18 +129,17 @@ def cutProof (k : Nat) (driver : Program 3) (φ : Aux.F) (p i table log ledger b
     (.eq (inputAt k driver g i) (askDraw (Permanent.roof .zero))) ::
     (Inputs.passes (checkCode k (compile k driver)) i g) :: Δ
   repeat apply Proof.impIntro
-  have h0 : Proof Ξ (Inputs.passes (checkCode k (compile k driver)) i g) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero))))))))))))
-  have h1 : Proof Ξ (.eq (inputAt k driver g i) (askDraw (Permanent.roof .zero))) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero)))))))))))
-  have h2 : Proof Ξ (.eq (inputAt k driver g (.unary .succ i)) (askPair .zero)) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero))))))))))
-  have h3 : Proof Ξ (Placement.part table pc (cutCell F ctx L R)) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero)))))))))
-  have h4 : Proof Ξ (SourceBudget.funds N src.board (cutCell F ctx L R)) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero))))))))
-  have h5 : Proof Ξ (Env.live (width k src.board) (Env.obj W)) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ .zero)))))))
-  have h6 : Proof Ξ (state k N src.log table log ledger book dir vault shelf) := .logical (.premise (.succ (.succ (.succ (.succ (.succ .zero))))))
-  have h7 : Proof Ξ (.eq B (.unary .succ A)) := .logical (.premise (.succ (.succ (.succ (.succ .zero)))))
-  have h8 : Proof Ξ (onPage k N src.log src.board table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D) := .logical (.premise (.succ (.succ (.succ .zero))))
-  have h9 : Proof Ξ (.eq (Exit.neg f) (val (Source.Quote.form φ))) := .logical (.premise (.succ (.succ .zero)))
-  have h10 : Proof Ξ (Cert.matchesAt (Exit.neg f) x d) := .logical (.premise (.succ .zero))
-  have h11 : Proof Ξ (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z) := .logical (.premise .zero)
+  have h0 : Proof Ξ (Inputs.passes (checkCode k (compile k driver)) i g) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero)))))))))))
+  have h1 : Proof Ξ (.eq (inputAt k driver g i) (askDraw (Permanent.roof .zero))) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero))))))))))
+  have h2 : Proof Ξ (.eq (inputAt k driver g (.unary .succ i)) (askPair .zero)) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero)))))))))
+  have h3 : Proof Ξ (Placement.part table pc (cutCell F ctx L R)) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ (.succ .zero))))))))
+  have h4 : Proof Ξ (SourceBudget.funds N src.board (cutCell F ctx L R)) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ .zero)))))))
+  have h5 : Proof Ξ (Env.live (width k src.board) (Env.obj W)) := .logical (.premise (.succ (.succ (.succ (.succ (.succ .zero))))))
+  have h6 : Proof Ξ (state k N src.log table log ledger book dir vault shelf) := .logical (.premise (.succ (.succ (.succ (.succ .zero)))))
+  have h7 : Proof Ξ (.eq B (.unary .succ A)) := .logical (.premise (.succ (.succ (.succ .zero))))
+  have h8 : Proof Ξ (onPage k N src.log src.board table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D) := .logical (.premise (.succ (.succ .zero)))
+  have h9 : Proof Ξ (Cert.matchesAt (Exit.neg f) x d) := .logical (.premise (.succ .zero))
+  have h10 : Proof Ξ (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z) := .logical (.premise .zero)
   have now := Proof.conjLeft (Coverage.Directory.Stage.Mobile.RoofStep.Higher.Control.recover h0)
   have prep := ChoiceBatch.prepare now h1 h2 (.refl _) h4
   have first := (Inputs.yes (giveGuard (.conjLeft (.conjLeft prep)))).eqTrans h0
@@ -157,14 +153,14 @@ def cutProof (k : Nat) (driver : Program 3) (φ : Aux.F) (p i table log ledger b
   have child := tickChild now h1 (.conjLeft h4) h8
   exact .conjIntro second (.conjIntro parent
     (registerChild (src := here k driver g (.unary .succ i)) F pc L pages
-      (.conjLeft (.conjRight reg)) old h7 child h9 h10 h11))
+      (.conjLeft (.conjRight reg)) old h7 child h9 h10))
 
 set_option maxRecDepth 5000 in
-def cutInPRA (k : Nat) (driver : Program 3) (φ : Aux.F) : Proof (n := 0) []
-    (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (cutLaw k driver φ
+def cutInPRA (k : Nat) (driver : Program 3) : Proof (n := 0) []
+    (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (cutLaw k driver
       (.var 26) (.var 25) (.var 24) (.var 23) (.var 22) (.var 21) (.var 20) (.var 19) (.var 18) (.var 17) (.var 16) (.var 15) (.var 14) (.var 13) (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0))))))))))))))))))))))))))))) := by
   repeat apply Proof.allIntro
-  exact cutProof k driver φ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  exact cutProof k driver _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 end Packing
 end PhysicalBook

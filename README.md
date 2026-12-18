@@ -1507,7 +1507,7 @@ extend the frozen numerical and shadow checks. At the end the context
 must agree with the one in the proposed parent. The theorem oneInPRA
 starts with a checked book and one child, registers the parent and reads
 the child back. It assumes the saved page, the child's physical data
-and clock, its quoted formula and matching shadow certificate.
+and clock, its certificate shape and matching shadow certificate.
 
 ### Where does the saved page come from?
 
@@ -1536,6 +1536,16 @@ It derives all three commands and leaves the specified tail. The grade
 required at return follows from the incoming grade by preservation
 through the cut. This is a local queue segment with a given initial
 entry. Scheduling the whole proof still requires a compiler.
+
+### Must the compiler guess a numerical certificate for a denial?
+
+Resume.leafInPRA constructs both certificate trees directly from the
+incoming physical denial and agreement of the two numerical readings
+of its formula. It uses the dynamic negative-formula equation and
+works with a number variable for the formula code. The intermediate
+packing theorems also use dynamic insertion, so the compiler need
+not supply a quotation proof. Positive composite proofs still need
+their own recursive certificates.
 
 ## The game with permanent boundaries
 

@@ -87,7 +87,6 @@ open Travel (snoc)
 variable {slots zs : Term n}
 
 open Cert.Vault
-variable {φ : Aux.F}
 
 def collecting (k : Nat) (N p table log y ledger book dir vault shelf W ctx xs ann kids slots deps zs : Term n) :=
   Formula.conj (building k N p table log y ledger book dir vault shelf ctx xs ann kids slots)
@@ -103,7 +102,6 @@ def capture (old : Proof Δ (collecting k N p table log y ledger book dir vault 
     (slot : Proof Δ (position p log y v))
     (clock : Proof Δ (.eq B (.unary .succ A)))
     (child : Proof Δ (onPage k N p v table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D))
-    (quoted : Proof Δ (.eq (Exit.neg f) (val (Source.Quote.form φ))))
     (shape : Proof Δ (Cert.matchesAt (Exit.neg f) x d))
     (shadow : Proof Δ (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z)) :
     let row := datum (size log) f x (Cert.note d) (Cert.pointer d) w m u l A B c C D
@@ -112,13 +110,12 @@ def capture (old : Proof Δ (collecting k N p table log y ledger book dir vault 
       (TreeScan.push (Cert.pointer d) kids) (TreeScan.push (size book) slots)
       (TreeScan.push d deps) (TreeScan.push z zs)) :=
   .conjIntro (negative (.conjLeft old) slot clock child)
-    (.conjIntro (Frozen.Shadow.insert (.conjLeft (.conjRight old)) quoted shape shadow)
+    (.conjIntro (Dynamic.insert (.conjLeft (.conjRight old)) shape shadow)
       (Frozen.Shadow.add (.conjRight (.conjRight old)) shadow))
 
 def skip (old : Proof Δ (collecting k N p table log y ledger book dir vault shelf W
       ctx xs ann kids slots deps zs))
     (ne : Proof Δ (Formula.eq (hd f) (.numeral 8)).neg)
-    (quoted : Proof Δ (.eq f (val (Source.Quote.form φ))))
     (shape : Proof Δ (Cert.matchesAt f x d))
     (shadow : Proof Δ (Frozen.Shadow.valid (Library.Partial.Walk.code W f) d z)) :
     Proof Δ (collecting k N p table log y ledger book dir vault shelf W
@@ -126,7 +123,7 @@ def skip (old : Proof Δ (collecting k N p table log y ledger book dir vault she
       (TreeScan.push (Cert.pointer d) kids) (TreeScan.push .zero slots)
       (TreeScan.push d deps) (TreeScan.push z zs)) :=
   .conjIntro (positive _ _ _ _ (.conjLeft old) ne)
-    (.conjIntro (Frozen.Shadow.insert (.conjLeft (.conjRight old)) quoted shape shadow)
+    (.conjIntro (Dynamic.insert (.conjLeft (.conjRight old)) shape shadow)
       (Frozen.Shadow.add (.conjRight (.conjRight old)) shadow))
 
 def commitRows (old : Proof Δ (collecting k N p table log

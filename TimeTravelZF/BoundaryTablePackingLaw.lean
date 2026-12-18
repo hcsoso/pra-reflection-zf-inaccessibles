@@ -87,9 +87,8 @@ open Travel (snoc)
 variable {slots zs : Term n}
 
 open Cert.Vault
-variable {φ : Aux.F}
 
-def oneLaw (k : Nat) (φ : Aux.F) (N p table log ledger book dir vault shelf F a b j X Y U V pc L W v f x d z w m u l A B c C D : Term n) :=
+def oneLaw (k : Nat) (N p table log ledger book dir vault shelf F a b j X Y U V pc L W v f x d z w m u l A B c C D : Term n) :=
   let ctx := TreeScan.push (Exit.neg f) .zero
   let xs := TreeScan.push x .zero
   let ann := TreeScan.push (Cert.note d) .zero
@@ -107,16 +106,15 @@ def oneLaw (k : Nat) (φ : Aux.F) (N p table log ledger book dir vault shelf F a
     (.imp (Travel.slot p (.unary .succ (Travel.stamp V)) v)
     (.imp (.eq B (.unary .succ A))
     (.imp (onPage k N p v table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D)
-    (.imp (.eq (Exit.neg f) (val (Source.Quote.form φ)))
     (.imp (Cert.matchesAt (Exit.neg f) x d)
     (.imp (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z)
       (.conj (state k N p table out next (snoc book row) (snoc dir slots) (snoc vault deps) (snoc shelf zs))
         (.conj (pointsTo out (size out) F t r)
-          (child k N p table out next (snoc book row) (snoc dir slots) (snoc vault deps) (snoc shelf zs) t r f)))))))))
+          (child k N p table out next (snoc book row) (snoc dir slots) (snoc vault deps) (snoc shelf zs) t r f))))))))
 
 set_option maxHeartbeats 700000 in
-def oneProof (k : Nat) (φ : Aux.F) (N p table log ledger book dir vault shelf F a b j X Y U V pc L W v f x d z w m u l A B c C D : Term n) :
-    Proof Δ (oneLaw k φ N p table log ledger book dir vault shelf F a b j X Y U V pc L W v f x d z w m u l A B c C D) := by
+def oneProof (k : Nat) (N p table log ledger book dir vault shelf F a b j X Y U V pc L W v f x d z w m u l A B c C D : Term n) :
+    Proof Δ (oneLaw k N p table log ledger book dir vault shelf F a b j X Y U V pc L W v f x d z w m u l A B c C D) := by
   let ctx := TreeScan.push (Exit.neg f) .zero
   let xs := TreeScan.push x .zero
   let ann := TreeScan.push (Cert.note d) .zero
@@ -124,31 +122,29 @@ def oneProof (k : Nat) (φ : Aux.F) (N p table log ledger book dir vault shelf F
   let y := Mixed.item (size log) F j V pc L W U ctx xs ann kids
   let Ξ : List (Formula n) := (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z) ::
     (Cert.matchesAt (Exit.neg f) x d) ::
-    (.eq (Exit.neg f) (val (Source.Quote.form φ))) ::
     (onPage k N p v table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D) ::
     (.eq B (.unary .succ A)) ::
     (Travel.slot p (.unary .succ (Travel.stamp V)) v) ::
     (state k N p table log ledger book dir vault shelf) :: Δ
   repeat apply Proof.impIntro
-  have h0 : Proof Ξ (state k N p table log ledger book dir vault shelf) := .logical (.premise (.succ (.succ (.succ (.succ (.succ (.succ .zero)))))))
-  have h1 : Proof Ξ (Travel.slot p (.unary .succ (Travel.stamp V)) v) := .logical (.premise (.succ (.succ (.succ (.succ (.succ .zero))))))
-  have h2 : Proof Ξ (.eq B (.unary .succ A)) := .logical (.premise (.succ (.succ (.succ (.succ .zero)))))
-  have h3 : Proof Ξ (onPage k N p v table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D) := .logical (.premise (.succ (.succ (.succ .zero))))
-  have h4 : Proof Ξ (.eq (Exit.neg f) (val (Source.Quote.form φ))) := .logical (.premise (.succ (.succ .zero)))
-  have h5 : Proof Ξ (Cert.matchesAt (Exit.neg f) x d) := .logical (.premise (.succ .zero))
-  have h6 : Proof Ξ (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z) := .logical (.premise .zero)
+  have h0 : Proof Ξ (state k N p table log ledger book dir vault shelf) := .logical (.premise (.succ (.succ (.succ (.succ (.succ .zero))))))
+  have h1 : Proof Ξ (Travel.slot p (.unary .succ (Travel.stamp V)) v) := .logical (.premise (.succ (.succ (.succ (.succ .zero)))))
+  have h2 : Proof Ξ (.eq B (.unary .succ A)) := .logical (.premise (.succ (.succ (.succ .zero))))
+  have h3 : Proof Ξ (onPage k N p v table log f x (Cert.note d) (Cert.pointer d) w m u l A B c C D) := .logical (.premise (.succ (.succ .zero)))
+  have h4 : Proof Ξ (Cert.matchesAt (Exit.neg f) x d) := .logical (.premise (.succ .zero))
+  have h5 : Proof Ξ (Frozen.Shadow.valid (Library.Partial.Walk.code W (Exit.neg f)) d z) := .logical (.premise .zero)
   have pos := locate log F j pc L W U ctx xs ann kids h1
-  have pack := capture (beginRows y W h0) pos h2 h3 h4 h5 h6
+  have pack := capture (beginRows y W h0) pos h2 h3 h4 h5
   have result := finishAndRead a b X Y f pack
   exact .conjIntro (.conjLeft result) (.conjIntro (.conjLeft (.conjRight result))
     (.impElim (.conjRight (.conjRight result)) (memHead _ _)))
 
 set_option maxRecDepth 5000 in
-def oneInPRA (k : Nat) (φ : Aux.F) : Proof (n := 0) []
-    (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (oneLaw k φ
+def oneInPRA (k : Nat) : Proof (n := 0) []
+    (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (oneLaw k
       (.var 33) (.var 32) (.var 31) (.var 30) (.var 29) (.var 28) (.var 27) (.var 26) (.var 25) (.var 24) (.var 23) (.var 22) (.var 21) (.var 20) (.var 19) (.var 18) (.var 17) (.var 16) (.var 15) (.var 14) (.var 13) (.var 12) (.var 11) (.var 10) (.var 9) (.var 8) (.var 7) (.var 6) (.var 5) (.var 4) (.var 3) (.var 2) (.var 1) (.var 0)))))))))))))))))))))))))))))))))))) := by
   repeat apply Proof.allIntro
-  exact oneProof k φ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  exact oneProof k _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 end Packing
 end PhysicalBook
