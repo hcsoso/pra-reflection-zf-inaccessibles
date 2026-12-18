@@ -1907,6 +1907,13 @@ after the physical return. The classification assumes the checks held
 before that return. Constructing the checks at every service birth and
 executing the resulting branches remain open.
 
+For a delivered set record, the frame forces one of three cases.
+The two insertion cases recover the corresponding hole, live arguments
+and page demand at zero. The collection case recovers the two-argument
+scope check, collection hole, charge bound and page demand at one.
+`Safe.deliverInPRA` proves this disjunction alongside the minimum
+and regular alternatives, retaining the selected record throughout.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
