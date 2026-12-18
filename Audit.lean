@@ -3978,6 +3978,17 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.fundedStep
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.firstStep
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Selector.retry
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Regularity.crossed
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Regularity.eligible
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Regularity.arrive
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Regularity.beginSearch
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Regularity.resume
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Ordinary.margin
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Ordinary.startEntry
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Ordinary.childThree
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Ordinary.noCollision
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Ordinary.delegate
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Ordinary.execute
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

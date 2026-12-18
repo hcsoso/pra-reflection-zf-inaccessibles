@@ -242,6 +242,25 @@ budget, pin and preserved geometric condition. Later descents require an
 edge below the existing pin. The enclosing strategy must provide that
 edge and retain the pending instruction across a reset.
 
+Section 6 uses separate control arguments for ordinary instructions and
+regularity. The zero-counter branch above is an auxiliary construction.
+The ordinary interpreter uses an unset pointer and an allowance of
+`5 + 4h`. `Ordinary.execute` uses address zero for the progress draw,
+then a reachable roof witness. It verifies both moves and the child
+allowance given the cursor transitions, frame bound, geometric condition
+and a strict decrease of instruction height. The seed allowance follows
+when startup uses at most five units of the budget `10 + 4h + G`.
+
+`Regularity.beginSearch` descends to the supplied candidate.
+`Regularity.resume` handles a challenge with the archived and incoming
+representatives in corresponding history slots. The incoming strict edge
+crosses the parameter link in the merged graph, so the copied challenger
+is below the restored pin. The proof verifies the trip and descent on the
+generated history and recovers a full counter and the new pin. The
+caller must still produce the challenge evidence and commands from
+the logical records, including the membership of the next candidate
+in the search domain.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
