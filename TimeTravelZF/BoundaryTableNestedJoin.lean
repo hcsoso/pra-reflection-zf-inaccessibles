@@ -111,6 +111,10 @@ open Saved.Dependencies.Scope.Coverage.Directory.Stage.Mobile.RoofStep.Higher.Di
 
 namespace Schedule
 
+/-- Retain the precise call and the initiating branch while a service
+takes control. The payload alone need not determine the source site. -/
+def waiting (call origin : Term n) := tagged 8 (pair call origin)
+
 namespace Join
 
 /-- Rebuild the selected certificate at the common frame. Neither the
@@ -147,7 +151,7 @@ def joinKey (w ctx xs cs a b : Term n) :=
 
 def requestFor (pc x w ctx xs cs log shelf a b : Term n) :=
   Path.pick (Annotation.left (note (joinKey w ctx xs cs a b)))
-    (branch pc x w ctx xs cs log shelf)
+    (waiting (Control.callState (context ctx a b) (trees w ctx xs cs a b) (targetJoin a b) log shelf) (branch pc x w ctx xs cs log shelf))
     (Control.callState (context ctx a b) (trees w ctx xs cs a b) (targetJoin a b) log shelf)
 
 end Join

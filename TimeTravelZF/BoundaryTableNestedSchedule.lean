@@ -131,7 +131,7 @@ def choose (pc x w ctx xs cs log shelf : Term n) :=
     (requestAt x pc log w xs ctx .zero .zero cs shelf)
     (Path.pick (Commute.delta x (clashCell f ctx))
       (Path.pick (Annotation.left (note (selectedKey ctx cs f)))
-        (branch pc x w ctx xs cs log shelf) (Control.callState ctx cs f log shelf))
+        (waiting (Control.callState ctx cs f log shelf) (branch pc x w ctx xs cs log shelf)) (Control.callState ctx cs f log shelf))
       (Path.pick (Commute.delta x (unaryCell 1 f ctx (lhs x)))
         (tagged 7 (narrow pc x w ctx xs cs log shelf))
         (Path.pick (Commute.delta x (unaryCell 3 f ctx (lhs x)))
@@ -153,7 +153,7 @@ def params (pc x w ctx xs cs log shelf : Term n) : Fin 8 → Term n :=
 set_option maxHeartbeats 1200000 in
 theorem instantiate (pc x w ctx xs cs log shelf : Term n) :
     layout.subst (params pc x w ctx xs cs log shelf) = choose pc x w ctx xs cs log shelf := by
-  simp only [layout,params,choose,Path.pick,Commute.delta,TreeScan.argument,TreeScan.instr,
+  simp only [layout,params,choose,waiting,Path.pick,Commute.delta,TreeScan.argument,TreeScan.instr,
     TreeScan.fields,Thin.Raise.next,Thin.Raise.witness,Thin.Raise.tailTrees,Depth.Ledger.DynamicRows.cells,
     Travel.mapped,Grid.indices,size,Path.Retain.Rows.arg,Env.extended,imageOf,
     Thin.Instance.requestFor,Thin.Instance.keyAt,Thin.Instance.context,Thin.Instance.trees,
@@ -236,7 +236,7 @@ def clashCase (pc w xs cs log shelf : Term n)
     (enabled : Proof Δ (TreeScan.enabled clashRule scanner x ctx)) :
     Proof Δ (.eq (.unary selectCode (branch pc x w ctx xs cs log shelf))
       (Path.pick (Annotation.left (note (selectedKey ctx cs (TreeScan.argument x))))
-        (branch pc x w ctx xs cs log shelf) (Control.callState ctx cs (TreeScan.argument x) log shelf))) := by
+        (waiting (Control.callState ctx cs (TreeScan.argument x) log shelf) (branch pc x w ctx xs cs log shelf)) (Control.callState ctx cs (TreeScan.argument x) log shelf))) := by
   have eq := Proof.conjLeft (clashElim enabled)
   let f := TreeScan.argument x
   have miss : Proof Δ (Formula.eq x (cutCell f ctx (lhs x) (rhs x))).neg := by
@@ -260,7 +260,7 @@ def serviceCommand (pc w xs log shelf : Term n)
     (enabled : Proof Δ (TreeScan.enabled clashRule scanner x ctx))
     (zero : Proof Δ (.eq (Annotation.left (note (selectedKey ctx cs (TreeScan.argument x)))) .zero)) :
     Proof Δ (.eq (.unary selectCode (branch pc x w ctx xs cs log shelf))
-      (branch pc x w ctx xs cs log shelf)) :=
+      (waiting (Control.callState ctx cs (TreeScan.argument x) log shelf) (branch pc x w ctx xs cs log shelf))) :=
   (clashCase _ _ _ _ _ _ enabled).eqTrans
     ((mapThree .ifZero zero (.refl _) (.refl _)).eqTrans (zeroBranch _ _))
 

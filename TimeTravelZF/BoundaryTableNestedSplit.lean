@@ -143,7 +143,7 @@ def service (pc log shelf : Term n)
     (h : Proof Δ (TreeScan.enabled splitRule scanner x ctx))
     (zero : Proof Δ (.eq (leftAt x w xs ctx cs) .zero)) :
     Proof Δ (.eq (.unary selectCode (branch pc x w ctx xs cs log shelf))
-      (branch pc x w ctx xs cs log shelf)) :=
+      (waiting (Control.callState (context ctx (fst (TreeScan.argument x)) (snd (TreeScan.argument x))) (trees w ctx xs cs (fst (TreeScan.argument x)) (snd (TreeScan.argument x))) (targetJoin (fst (TreeScan.argument x)) (snd (TreeScan.argument x))) log shelf) (branch pc x w ctx xs cs log shelf))) :=
   (command _ _ _ _ _ _ h).eqTrans
     ((mapThree .ifZero zero (.refl _) (.refl _)).eqTrans (zeroBranch _ _))
 

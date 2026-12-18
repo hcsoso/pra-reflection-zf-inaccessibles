@@ -1878,6 +1878,22 @@ library. In particular the current nested tree test checks registrations
 at denials but does not constrain positive atomic payloads. Atomic
 checks and service-specific log validation must accompany global replay.
 
+### What happens at a zero continuation?
+
+The controller now saves both the precise call and its initiating branch.
+It issues a grade-one return and places the resulting registers beside
+that request. Service.cross derives permission without a placement
+certificate for a zero subtree. It uses the physical registration to
+recover the original key history and the saved page, transfers the
+binding comparisons, and rebuilds the copied argument at the receiver.
+
+Transfer.clashInPRA, splitInPRA and instantiateInPRA verify this move
+directly from the corresponding instruction, the running state and a
+zero continuation. Their conclusion includes the longer checked prefix,
+an unchanged source log with the selected pointer, the returned proof,
+the relocated store and the next queue word. The destination handler
+still needs a check on the selected record before it can continue.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

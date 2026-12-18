@@ -137,7 +137,7 @@ def service (pc log shelf : Term n)
     (h : Proof Δ (TreeScan.enabled Inst.rule Replace.scanner x ctx))
     (zero : Proof Δ (.eq (Annotation.left (note (keyAt x w ctx xs cs))) .zero)) :
     Proof Δ (.eq (.unary selectCode (branch pc x w ctx xs cs log shelf))
-      (branch pc x w ctx xs cs log shelf)) :=
+      (waiting (Control.callState (context ctx (fst (TreeScan.argument x))) (trees x w ctx xs cs) (tagTerm 10 (fst (TreeScan.argument x))) log shelf) (branch pc x w ctx xs cs log shelf))) :=
   (command _ _ _ _ _ _ h).eqTrans
     ((mapThree .ifZero zero (.refl _) (.refl _)).eqTrans (zeroBranch _ _))
 

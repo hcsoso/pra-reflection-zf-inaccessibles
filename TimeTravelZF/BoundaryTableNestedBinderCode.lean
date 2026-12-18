@@ -196,7 +196,7 @@ def keyAt (x w ctx xs cs : Term n) :=
 def requestFor (pc x w ctx xs cs log shelf : Term n) :=
   let f := fst (TreeScan.argument x)
   Path.pick (Annotation.left (note (keyAt x w ctx xs cs)))
-    (branch pc x w ctx xs cs log shelf)
+    (waiting (Control.callState (context ctx f) (trees x w ctx xs cs) (tagTerm 10 f) log shelf) (branch pc x w ctx xs cs log shelf))
     (Control.callState (context ctx f) (trees x w ctx xs cs) (tagTerm 10 f) log shelf)
 
 end Instance
