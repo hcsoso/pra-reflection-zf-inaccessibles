@@ -391,6 +391,22 @@ are vacuous. `BankSeed.cutInPRA` combines these facts with the source
 split for a checked refutation at k+1 boundaries. The logical realization
 of the bank's collection and roof obligations remains open.
 
+### Can an arbitrary numeral be drawn with one unit of fuel?
+
+`Numerals.supplyInPRA` quantifies over the input and the requested
+index i at the first live cut board. It reuses the primitive recursive
+insert program with the full board width, including permanent slots.
+The first base is X. Each later base is the last slot just created.
+The batch for index zero contains one insert.
+
+Quantifier-free induction proves that the fold succeeds and computes
+the new width. A second induction keeps W a roof above the current
+endpoint. The proof uses the game's filter of roofs above the base,
+so it works for every boundary count. The whole batch costs one draw.
+This proves legality and the endpoint bound. The simultaneous survival
+of earlier labelled points and their use as row witnesses, as well as
+integration into the command selector, remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
