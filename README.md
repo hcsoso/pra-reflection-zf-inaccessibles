@@ -1376,6 +1376,17 @@ service request and proves that the draw extends the legal history,
 spends one unit and preserves the caller's link. The last draw here is
 a physical history extension. Its scheduling remains open.
 
+### Can the insertion leaf return to the saved caller?
+
+Fixed.returnInPRA proves the physical return from the same service
+premises. After insertion, the remaining fuel pays for two roof pairs.
+Each pair preserves the previous links. The original caller has full
+credit from the launch budget, so the return can keep grade one.
+Dropping the last four moves gives precisely the tape at the leaf.
+The proof checks legality of the resulting tape and the reserve state.
+Scheduling these moves in the recursive driver and proving the logical
+payloads survive the return remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
