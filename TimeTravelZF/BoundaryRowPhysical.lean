@@ -44,12 +44,13 @@ namespace Check
 open Travel.Agreement Travel.Agreement.ProofTree.Depth
 open Travel.Birth (count boundedEdge diagram)
 open Ledger.Seal
+variable (ar : Term n)
 
 def closedAt (eq : Proof Δ (.eq B (put k M p b c x))) :
     let spec := insertLabel k b x
     let dst := enlarged k M p b c spec
-    Proof Δ (.eq (Travel.Birth.count (view k B)) (width k dst)) ×
-    Proof Δ (.eq (Travel.Birth.diagram (view k B))
+    Proof Δ (.eq (Travel.Birth.count (paged ar k B)) (width k dst)) ×
+    Proof Δ (.eq (Travel.Birth.diagram (paged ar k B))
       (sat (width k dst) (glue M p b c spec) (cat (arrows M p b c spec) (automatic k dst)))) := by
   let i := level k b x
   let e := Term.binary (Machine.insertEdges k) b x
@@ -58,7 +59,7 @@ def closedAt (eq : Proof Δ (.eq B (put k M p b c x))) :
   have board := eq.eqTrans (afterEq k M p b c i .zero e)
   have graph := (mapOne .leftCode ((mapOne .rightCode board).eqTrans
     (pairFields.right _ _))).eqTrans (pairFields.left _ _)
-  exact ⟨(countEq _ _).eqTrans w, (graphEq _ _).eqTrans (graph.eqTrans (Permanent.closeEq _ _ _ _))⟩
+  exact ⟨(countEq ar _ _).eqTrans w, (graphEq ar _ _).eqTrans (graph.eqTrans (Permanent.closeEq _ _ _ _))⟩
 
 def lastPut {R : Formula n} (M p i : Term n) (hx : Proof Δ (inBoard k b x))
     (both : ∀ {A : Formula n} {P B c y : Term n},
@@ -73,25 +74,25 @@ def lastPut {R : Formula n} (M p i : Term n) (hx : Proof Δ (inBoard k b x))
       (rightField (readBack (nextOutput (success M p (.unary .pred i) (PRA.under D hx))))))
 
 def physical (M p i : Term n) (hx : Proof Δ (inBoard k b x)) :
-    Proof Δ (Ledger.Floyd.physical (view k (boardAt k M p b x i))) :=
-  lastPut M p i hx fun eq => Ledger.Floyd.physicalAt (closedAt eq).1 (closedAt eq).2
+    Proof Δ (Ledger.Floyd.physical (paged ar k (boardAt k M p b x i))) :=
+  lastPut M p i hx fun eq => Ledger.Floyd.physicalAt (closedAt ar eq).1 (closedAt ar eq).2
 
 def diagonal (M p i : Term n) (hx : Proof Δ (inBoard k b x)) :
-    Travel.Agreement.ProofTree.Depth.Diagonal Δ (view k (boardAt k M p b x i)) := by
+    Travel.Agreement.ProofTree.Depth.Diagonal Δ (paged ar k (boardAt k M p b x i)) := by
   intro y hy
   refine lastPut M p i hx ?_
   intro A P B c z eq
-  have ok := closedAt eq
+  have ok := closedAt ar eq
   have pos := PRA.under A hy
   have diag := changeMem (mapOne .leftCode ok.2)
     (Grid.reflexive _ _ (replaceBound ok.1 (.refl _) pos))
   exact .conjIntro pos (.conjIntro pos (.conjIntro diag diag))
 
 def path (M j : Term n) (hx : Proof Δ (inBoard k b x)) (al : Proof Δ (aligned L p)) :
-    Proof Δ (TraceOrder.valid (view k (boardAt k M p b x j)) (point k b j)
+    Proof Δ (TraceOrder.valid (paged ar k (boardAt k M p b x j)) (point k b j)
       (trace (width k b) j)) :=
-  TraceOrder.pack (Script.Scan.tailEq _ _) (steps M j hx al)
-    (Ledger.Physical.forward (diagonal M p j hx (live (active (success M p j hx)))))
+  TraceOrder.pack (Script.Scan.tailEq _ _) (steps ar M j hx al)
+    (Ledger.Physical.forward (diagonal ar M p j hx (live ar (active (success M p j hx)))))
 
 end Check
 end Prefix

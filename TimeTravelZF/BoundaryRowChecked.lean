@@ -57,8 +57,8 @@ def answerLower (M j i : Term n) (hx : Proof Δ (inBoard k b x)) (al : Proof Δ 
     Proof Δ (lowerReply (tags L j) (view k (boardAt k M p b x j)) (width k b) j i) := by
   let lt := Internal.lower j (.unary .succ i)
   have hx' := PRA.under lt hx
-  have row := rowAt M j hx' (PRA.under lt al)
-  have reply := chooseLower (physical M p j hx') (diagonal M p j hx') row
+  have row := rowAt .zero M j hx' (PRA.under lt al)
+  have reply := chooseLower (physical .zero M p j hx') (diagonal .zero M p j hx') row
     (assumeEq : Proof (lt :: Δ) lt)
   have member := Proof.conjLeft reply
   exact .impIntro (.conjIntro (selected _ assumeEq) (.conjIntro member
@@ -77,9 +77,9 @@ def answerBank (M j : Term n) (old : Facts Δ k N b) (al : Proof Δ (aligned L p
     Proof Δ (bankReply (tags L j) (view k (boardAt k M p b (.numeral k) j))
       (width k b) j (.numeral (k+2))) := by
   have bank := bankAfter M j old al page
-  have tag := linkTag bank
-  have row := rowAt M j old.hx al
-  have less := edge (active (success M p j old.hx))
+  have tag := linkTag .zero bank
+  have row := rowAt .zero M j old.hx al
+  have less := edge .zero (active (success M p j old.hx))
     (.conjLeft (.conjRight bank)) (toBank M j old al page)
   have member := intoBank tag less row
   exact .conjIntro tag (.conjIntro row (.conjIntro member
@@ -110,7 +110,7 @@ def verify (k : Nat) (rest : Program 3) (p j i : Term n) :
   have state := Identity.checked (validRoot k _ _) (SourceBudget.firstCheck (Δ := Δ) k rest p)
   exact .conjIntro (atLive k rest p j i)
     (.conjIntro (afterDraw M j old.hx (debitState state))
-    (.conjIntro (physical M _ j old.hx)
+    (.conjIntro (physical .zero M _ j old.hx)
     (.conjIntro (answerBank M j old al page) (answerLower M j i old.hx al))))
 
 def checkedInPRA (k : Nat) (rest : Program 3) : Proof (n := 0) []

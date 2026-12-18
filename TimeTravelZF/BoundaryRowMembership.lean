@@ -44,6 +44,7 @@ namespace Check
 open Travel.Agreement Travel.Agreement.ProofTree.Depth
 open Travel.Birth (count boundedEdge diagram)
 open Ledger.Seal
+variable (ar : Term n)
 
 open Travel.Agreement.ProofTree.Depth
 
@@ -74,9 +75,9 @@ def rowRead (tag : Proof Δ (Ledger.tagged L s v (Ledger.row j)))
     (.conjRight read)
 
 def rowAt (M j : Term n) (hx : Proof Δ (inBoard k b x)) (al : Proof Δ (aligned L p)) :
-    Proof Δ (rowValue (tags L j) (view k (boardAt k M p b x j)) (point k b j)
+    Proof Δ (rowValue (tags L j) (paged ar k (boardAt k M p b x j)) (point k b j)
       (trace (width k b) j) j) :=
-  .conjIntro (subject (block M j hx al)) (path M j hx al)
+  .conjIntro (subject (block ar M j hx al)) (path ar M j hx al)
 
 def bankPayload (v a j : Term n) := tagTerm 1 (TreeScan.push v (Bank.trace a j))
 

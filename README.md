@@ -480,6 +480,24 @@ takes the following bank even if another bank occurs later. The syntax check
 General traversal must still produce the appropriate readers at each reachable
 instruction and pass the reply to the continuation.
 
+### Which saved page does the receiver use?
+
+A return can read an older board. The local row proofs now work for any
+archive, and the supply command uses the projected history of its actual
+destination. `pageSlot` and `pageSize` preserve page indices and length.
+Each projected page uses the same dot and graph representation as the live
+board. The earlier row-only tests specialize the archive to zero.
+
+`Delivery.returnInPRA` locates the negated supply formula in the quoted
+leaf context. Given the post-draw context checks, it applies the receiver
+selected there to the issued proof tree. The receiver pointer determines
+the saved formula, environment and destination in the ZF checker. The
+copied tree passes the context and inspection checks. Given the projected
+board invariant `Color.Checked.state`, the destination preserves it and
+the copied tree passes the ledger and geometry checks. General replay
+still needs to establish those premises and relate this projected return
+to a legal physical trip with permanent boundaries.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

@@ -79,7 +79,7 @@ def result (k : Nat) (policy : Program 3) (g i L w a b j z : Term n) :=
     (.conj (done k cfg src next)
     (.conj (matchesRow next dst)
     (.conj (aligned labels next.log)
-      (reply cfg.budget (snd (snd g)) (Prefix.Check.view k dst.board) dst.log labels
+      (reply cfg.budget (snd (snd g)) (snapshot k dst.log dst.board) dst.log labels
         w a b (width k (debit src.board)) j z))))
 
 def execute {term : Aux.Num} (old : Proof Δ (active k policy g i))

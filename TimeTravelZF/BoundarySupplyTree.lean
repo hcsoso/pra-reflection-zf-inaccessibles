@@ -95,6 +95,28 @@ def survives (M p j : Term n) (hx : Proof Δ (inBoard k b x)) (hy : Proof Δ (in
   replaceBound (Proof.conjRight (success M p j hx)).symmEq (.refl _)
     (withinNext (extendBound (fitOfGap (.refl (.binary .add (width k b) j))) hy))
 
+def pageReader (k : Nat) : Program 2 := Inputs.Test.term (Prefix.Check.body k (.var 0))
+
+def archive (k : Nat) (pages : Term n) := Travel.mapped (pageReader k) pages .zero
+
+def snapshot (k : Nat) (pages b : Term n) := Prefix.Check.paged (archive k pages) k b
+
+def pageEq (k : Nat) (b : Term n) :
+    Proof Δ (.eq (.binary (pageReader k) b .zero) (Prefix.Check.body k b)) := by
+  have h := Inputs.Test.termEq (Δ := Δ) (args b .zero) (Prefix.Check.body k (.var 0))
+  simp only [Prefix.Check.body,Prefix.Check.entries,mapped,indices,width,parts,pair,fst,snd,
+    Term.subst_binary,Term.subst_unary,Term.subst_zero,Term.subst] at h
+  exact h
+
+def pageSlot (k : Nat) (B : Term n) (hit : Proof Δ (Travel.slot p i b)) :
+    Proof Δ (Travel.slot (fst (snapshot k p B)) i (Prefix.Check.body k b)) :=
+  (mapTwo Lists.lookup (pairFields.left _ _) (.refl _)).eqTrans
+    ((mappedSlot (pageReader k) .zero hit).eqTrans (mapOne .succ (pageEq k b)))
+
+def pageSize (k : Nat) (p B : Term n) :
+    Proof Δ (.eq (size (fst (snapshot k p B))) (size p)) :=
+  (mapOne Lists.size (pairFields.left _ _)).eqTrans (View.mappedSize _ _ _)
+
 def issued (N q M : Term n) {term : Aux.Num}
     (hx : Proof Δ (inBoard k b (Bank.base z))) (al : Proof Δ (aligned L p))
     (owner : Proof Δ (inBoard k b (Bank.owner z)))
@@ -103,7 +125,7 @@ def issued (N q M : Term n) {term : Aux.Num}
       (dot h .zero t c f) t Ledger.bank U)) :
     let j := Truth.value w term
     let B := boardAt k M p b (Bank.base z) j
-    Proof Δ (reply N q (Prefix.Check.view k B) (pagesAt k M p b (Bank.base z) j)
+    Proof Δ (reply N q (snapshot k (pagesAt k M p b (Bank.base z) j) B) (pagesAt k M p b (Bank.base z) j)
       (Prefix.tags L j) w a (val (num term)) (width k b) j z) := by
   let j := Truth.value w term
   have post := Prefix.fromStart M j hx bank
@@ -112,9 +134,10 @@ def issued (N q M : Term n) {term : Aux.Num}
   have upper := Proof.conjLeft (Proof.conjRight post)
   have edge := Prefix.composeAt hx live (Proof.conjLeft post) upper
     (Proof.conjRight (Proof.conjRight lower)) (Proof.conjLeft (Proof.conjRight (Proof.conjRight post)))
-  exact makeReply N q _ (Prefix.Check.diagonal M p j hx) (Prefix.Check.rowAt M j hx al)
-    (Prefix.Check.live (survives M p j hx owner))
-    (Prefix.Check.linkTag post) (Prefix.Check.edge live upper edge)
+  let ar := archive k (pagesAt k M p b (Bank.base z) j)
+  exact makeReply N q _ (Prefix.Check.diagonal ar M p j hx) (Prefix.Check.rowAt ar M j hx al)
+    (Prefix.Check.live ar (survives M p j hx owner))
+    (Prefix.Check.linkTag ar post) (Prefix.Check.edge ar live upper edge)
 
 end Supply
 end Batch

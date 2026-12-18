@@ -45,8 +45,9 @@ namespace Check
 open Travel.Agreement Travel.Agreement.ProofTree.Depth
 open Travel.Birth (count boundedEdge diagram)
 open Ledger.Seal
+variable (ar : Term n)
 
-/-- The old checker reads flags and ticks at the front of an ordinary
+/-- The old checker reads flags and ticks at the front of an ordinary ar
 record. Retain every physical slot, including permanent roofs. -/
 def project (k : Nat) (x b : Term n) :=
   let raw := Term.binary (Machine.ordinary k) b x
@@ -55,7 +56,9 @@ def project (k : Nat) (x b : Term n) :=
 def reader (k : Nat) : Program 2 := Inputs.Test.term (project k (.var 0) (.var 1))
 
 def entries (k : Nat) (b : Term n) := mapped (reader k) (indices (width k b)) b
-def view (k : Nat) (b : Term n) := pair .zero (pair (entries k b) (pair (parts b) .zero))
+def body (k : Nat) (b : Term n) := pair (entries k b) (pair (parts b) .zero)
+def paged (ar : Term n) (k : Nat) (b : Term n) := pair ar (body k b)
+def view (k : Nat) (b : Term n) := paged .zero k b
 
 def readerEq (k : Nat) (x b : Term n) :
     Proof Δ (.eq (.binary (reader k) x b) (project k x b)) := by
@@ -67,61 +70,61 @@ def readerEq (k : Nat) (x b : Term n) :
   exact Inputs.Test.termEq (args x b) _
 
 def dotsEq (k : Nat) (b : Term n) :
-    Proof Δ (.eq (Travel.dots (view k b)) (entries k b)) :=
+    Proof Δ (.eq (Travel.dots (paged ar k b)) (entries k b)) :=
   (mapOne .leftCode (pairFields.right _ _)).eqTrans (pairFields.left _ _)
 
 def graphEq (k : Nat) (b : Term n) :
-    Proof Δ (.eq (Travel.Birth.diagram (view k b)) (parts b)) :=
+    Proof Δ (.eq (Travel.Birth.diagram (paged ar k b)) (parts b)) :=
   (mapOne .leftCode ((mapOne .rightCode (pairFields.right _ _)).eqTrans
     (pairFields.right _ _))).eqTrans (pairFields.left _ _)
 
 def countEq (k : Nat) (b : Term n) :
-    Proof Δ (.eq (Travel.Birth.count (view k b)) (width k b)) :=
-  (mapOne Lists.size (dotsEq k b)).eqTrans ((View.mappedSize _ _ _).eqTrans (Travel.Birth.rangeSize _))
+    Proof Δ (.eq (Travel.Birth.count (paged ar k b)) (width k b)) :=
+  (mapOne Lists.size (dotsEq ar k b)).eqTrans ((View.mappedSize _ _ _).eqTrans (Travel.Birth.rangeSize _))
 
 def live (hx : Proof Δ (inBoard k b x)) :
-    Proof Δ (Internal.lower (Travel.Birth.count (view k b)) (.unary .succ x)) :=
-  replaceBound (countEq _ _).symmEq (.refl _) hx
+    Proof Δ (Internal.lower (Travel.Birth.count (paged ar k b)) (.unary .succ x)) :=
+  replaceBound (countEq ar _ _).symmEq (.refl _) hx
 
 def edge (hx : Proof Δ (inBoard k b x)) (hy : Proof Δ (inBoard k b y))
     (h : Proof Δ (mem (down b) (pair x y))) :
-    Proof Δ (boundedEdge (view k b) x y) :=
-  .conjIntro (live hx) (.conjIntro (live hy) (changeMem (mapOne .rightCode (graphEq _ _)) h))
+    Proof Δ (boundedEdge (paged ar k b) x y) :=
+  .conjIntro (live ar hx) (.conjIntro (live ar hy) (changeMem (mapOne .rightCode (graphEq ar _ _)) h))
 
 def read (hx : Proof Δ (inBoard k b x)) :
-    Proof Δ (.eq (Ledger.point (view k b) x) (project k x b)) :=
-  Inputs.value ((mapTwo Lists.lookup (dotsEq k b) (.refl _)).eqTrans
+    Proof Δ (.eq (Ledger.point (paged ar k b) x) (project k x b)) :=
+  Inputs.value ((mapTwo Lists.lookup (dotsEq ar k b) (.refl _)).eqTrans
     ((mappedSlot (reader k) b (Travel.Agreement.rangeSlot hx)).eqTrans (mapOne .succ (readerEq _ _ _))))
 
 def permanent (b : Term n) (hx : Proof Δ (slotBound k x)) :
-    Proof Δ (.eq (Ledger.flagAt (view k b) x) .one) := by
+    Proof Δ (.eq (Ledger.flagAt (paged ar k b) x) .one) := by
   have eq := (mapThree .ifZero (ordinaryNone b hx) (.refl (pair .one .zero))
     (.refl (snd (.unary .pred (.binary (Machine.ordinary k) b x))))).eqTrans (zeroBranch _ _)
-  exact (mapOne .leftCode ((read (within b hx)).eqTrans eq)).eqTrans (pairFields.left _ _)
+  exact (mapOne .leftCode ((read ar (within b hx)).eqTrans eq)).eqTrans (pairFields.left _ _)
 
 def ordinary (hx : Proof Δ (inBoard k b x))
     (hit : Proof Δ (Return.ordinary k b x (dot i f t c h))) :
-    Proof Δ (.eq (Ledger.point (view k b) x) (pair f (pair t (pair c h)))) := by
+    Proof Δ (.eq (Ledger.point (paged ar k b) x) (pair f (pair t (pair c h)))) := by
   have raw := (mapOne .pred hit).eqTrans (predSucc _)
-  exact (read hx).eqTrans ((mapThree .ifZero hit (.refl _) (rightField raw)).eqTrans
+  exact (read ar hx).eqTrans ((mapThree .ifZero hit (.refl _) (rightField raw)).eqTrans
     (succBranch _ _ _))
 
 def tagged (hx : Proof Δ (inBoard k b x))
     (hit : Proof Δ (Return.ordinary k b x (dot i .zero t c h)))
     (slot : Proof Δ (Travel.slot L t r)) :
-    Proof Δ (Ledger.tagged L (view k b) x r) := by
-  have reading := ordinary hx hit
+    Proof Δ (Ledger.tagged L (paged ar k b) x r) := by
+  have reading := ordinary ar hx hit
   exact .conjIntro (leftField reading)
     ((mapTwo Lists.lookup (.refl _) (leftField (rightField reading))).eqTrans slot)
 
 def linkTag (ok : Proof Δ (link k P b L u v (dot i .zero t c h) t r q)) :
-    Proof Δ (Ledger.tagged L (view k b) v r) := by
+    Proof Δ (Ledger.tagged L (paged ar k b) v r) := by
   have records := Proof.conjRight (Proof.conjRight (Proof.conjRight ok))
-  exact tagged (.conjLeft (.conjRight ok)) (.conjLeft records) (.conjLeft (.conjRight records))
+  exact tagged ar (.conjLeft (.conjRight ok)) (.conjLeft records) (.conjLeft (.conjRight records))
 
 def linkEdge (ok : Proof Δ (link k P b L u v a t r q)) :
-    Proof Δ (boundedEdge (view k b) u v) :=
-  edge (.conjLeft ok) (.conjLeft (.conjRight ok)) (.conjLeft (.conjRight (.conjRight ok)))
+    Proof Δ (boundedEdge (paged ar k b) u v) :=
+  edge ar (.conjLeft ok) (.conjLeft (.conjRight ok)) (.conjLeft (.conjRight (.conjRight ok)))
 
 end Check
 end Prefix

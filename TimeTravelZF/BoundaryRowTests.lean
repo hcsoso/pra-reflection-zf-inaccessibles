@@ -44,10 +44,11 @@ namespace Check
 open Travel.Agreement Travel.Agreement.ProofTree.Depth
 open Travel.Birth (count boundedEdge diagram)
 open Ledger.Seal
+variable (ar : Term n)
 
 def entryOf (ok : Proof Δ (link k P B L u (point k b i) (dot d .zero t c h) t (label i) q)) :
-    Proof Δ (Ledger.Block.entry L (view k B) (width k b) i) :=
-  .conjIntro (live (.conjLeft (.conjRight ok))) (linkTag ok)
+    Proof Δ (Ledger.Block.entry L (paged ar k B) (width k b) i) :=
+  .conjIntro (live ar (.conjLeft (.conjRight ok))) (linkTag ar ok)
 
 def changeEntry (eq : Proof Δ (.eq i j))
     (entry : Proof Δ (Ledger.Block.entry L s a i)) :
@@ -61,26 +62,26 @@ def changeEntry (eq : Proof Δ (.eq i j))
 
 def readIndex (M : Term n) (hx : Proof Δ (inBoard k b x)) (al : Proof Δ (aligned L p))
     (le : Proof Δ (Internal.lower j i)) :
-    Proof Δ (Ledger.Block.entry (tags L j) (view k (boardAt k M p b x j)) (width k b) i) := by
+    Proof Δ (Ledger.Block.entry (tags L j) (paged ar k (boardAt k M p b x j)) (width k b) i) := by
   let A := Formula.eq i .zero
   let D := Formula.eq i (.unary .succ (.unary .pred i))
   refine casesOf (P := A) (Q := D) (zeroCases i) ?_ ?_
   · have eq : Proof (A :: Δ) A := assumeEq
-    exact changeEntry eq.symmEq (entryOf (retain (PRA.under A hx)
+    exact changeEntry eq.symmEq (entryOf ar (retain (PRA.under A hx)
       (fitOfGap (zeroAdd j)) (initialLink M (PRA.under A hx) (PRA.under A al))))
   · have eq : Proof (D :: Δ) D := assumeEq
-    exact changeEntry eq.symmEq (entryOf (retain (PRA.under D hx)
+    exact changeEntry eq.symmEq (entryOf ar (retain (PRA.under D hx)
       (replaceBound (.refl _) eq (PRA.under D le))
       (successorLink M _ (PRA.under D hx) (PRA.under D al))))
 
 def block (M j : Term n) (hx : Proof Δ (inBoard k b x)) (al : Proof Δ (aligned L p)) :
-    Proof Δ (Ledger.Block.valid (tags L j) (view k (boardAt k M p b x j)) (width k b) j) :=
+    Proof Δ (Ledger.Block.valid (tags L j) (paged ar k (boardAt k M p b x j)) (width k b) j) :=
   Inputs.certify (.impIntro (Ledger.Block.give
-    (readIndex M (PRA.under _ hx) (PRA.under _ al) (Ordinary.spend (.refl _) assumeEq))))
+    (readIndex ar M (PRA.under _ hx) (PRA.under _ al) (Ordinary.spend (.refl _) assumeEq))))
 
 def steps (M j : Term n) (hx : Proof Δ (inBoard k b x)) (al : Proof Δ (aligned L p)) :
-    Proof Δ (Steps.valid (view k (boardAt k M p b x j)) (width k b) j) :=
-  Inputs.certify (.impIntro (Steps.give (linkEdge
+    Proof Δ (Steps.valid (paged ar k (boardAt k M p b x j)) (width k b) j) :=
+  Inputs.certify (.impIntro (Steps.give (linkEdge ar
     (retain (PRA.under _ hx) assumeEq (successorLink M _ (PRA.under _ hx) (PRA.under _ al))))))
 
 def trace (a i : Term n) := tagTerm 1 (Bank.trace a i)
