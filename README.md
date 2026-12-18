@@ -2380,6 +2380,15 @@ last board retains enough for the right one. Decoding the tag 6
 packet yields the exact extended log and right premise used by
 the proof, so no further move is needed to select its command.
 
+### What does a clash recover before the answer is attached?
+
+Returning.clashInPRA handles a selected nonzero continuation.
+The live grade and the credit stored with the denial pay for
+the travel move. The destination retains the labels, source
+records and checked history. The saved context passes both
+input checks on the destination board. Attaching the selected
+positive proof still requires copying its evidence.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
