@@ -1460,6 +1460,14 @@ scope bound for the filter. The theorem assumes a synchronized
 label list and an incoming log passing these two checks. It leaves
 the saved-page and recursive dependency checks open.
 
+### Can each failure still retrieve the page it needs after the return?
+
+TableCopy.Pages.pagesInPRA proves the saved-page check for the extended
+log given the incoming check and the four mixed command premises.
+Both new entries use the page saved after the first roof. The proof
+checks its two dots, width and fuel, and carries the earlier entries
+through the draws and the return.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
