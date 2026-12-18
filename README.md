@@ -10,8 +10,10 @@ checks in PRA that histories refer to earlier dots and that each companion
 pair has a target mark. The [birth proofs](TimeTravelZF/BoundaryCoverageBirth.lean)
 establish this for the opening boards and preserve it under insertion and
 continued roof birth. A new roof remembers every earlier dot, so a companion
-key must be its immediate predecessor. Preservation across saved pages and
-travel remains open.
+key must be its immediate predecessor. The [archive check](TimeTravelZF/BoundaryCoveragePages.lean)
+recovers marks at any saved page. The [combined relation](TimeTravelZF/BoundaryCoverageRules.lean)
+handles initialization, payment and both birth rules. Its local simulation
+theorem still requires preservation under pasting.
 
 For ZF, [ZFReduction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackZF.lean)
 now supplies the PRA derivation `prefixes` for arbitrary proof codes and lengths.

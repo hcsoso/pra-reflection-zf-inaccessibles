@@ -3840,6 +3840,13 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Sequence.Coverage.second
 #print axioms Inaccessible.Deduction.Sequence.Coverage.roof
 #print axioms Inaccessible.Deduction.Sequence.Coverage.insert
+#print axioms Inaccessible.Deduction.Sequence.Coverage.readSaved
+#print axioms Inaccessible.Deduction.Sequence.Coverage.save
+#print axioms Inaccessible.Deduction.Sequence.Coverage.start
+#print axioms Inaccessible.Deduction.Sequence.Coverage.marked
+#print axioms Inaccessible.Deduction.Sequence.Coverage.payment
+#print axioms Inaccessible.Deduction.Sequence.Coverage.rules
+#print axioms Inaccessible.Deduction.Sequence.Coverage.localOfPaste
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
