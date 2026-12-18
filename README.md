@@ -851,6 +851,15 @@ environment binds the new point at zero and retains both old arguments.
 k+1 boundaries. Reachability of the instruction is a syntactic parameter.
 The caller still has to establish the cursor, environment and fuel premises.
 
+### What does the witness instruction return?
+
+The answer contains the fresh point, two path witnesses and the singleton
+roof record. Its tree is usable on the projected successor board.
+`RoofStep.serveInPRA` also checks the physical roof flag and both edges
+at the indices of the extended frame, assuming the object program reads
+the original frame. This handles the local witness. A general return to
+an archived receiver still needs the copy and ledger invariants.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
