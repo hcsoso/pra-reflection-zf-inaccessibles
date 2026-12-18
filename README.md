@@ -1996,6 +1996,22 @@ physical checker on the very same tree. The entry and endpoint
 premises still have to follow from the source branch. Resuming the
 caller with the computed proof remains open.
 
+### Reading the insertion premises from the source rule
+
+Which endpoints does the command use? `Source.runInPRA` reads the two
+indices and the matrix from the enabled instruction 18. The three
+membership tests select the roof, order edge and denied target in the
+same context. Physical and ledger checks on those occurrences give the
+edge and the roof flag. For a permanent endpoint the flag comes from
+its stored dot. Diagonal scope gives the two index bounds. Rank equality
+transfers the selected denial's spare credit to the requested target.
+
+The result includes the four checked moves and the output proof tree.
+The request still assumes diagonal scope for the edge, the level and
+credit bounds, both aligned checks, the fresh pair and the controller
+entry conditions. Preservation of these premises and resumption of
+the caller remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
