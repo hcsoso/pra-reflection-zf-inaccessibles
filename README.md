@@ -2178,6 +2178,21 @@ the merge. The new first entry uses the separate witness argument above.
 The remaining obligation is to maintain the historical checks as records
 are created and the archive grows.
 
+### Can an insertion preserve the checks needed for the next insertion?
+
+`Tail.Book.stepInPRA` checks all historical contexts at their own
+indexed boards with the current label tape. Every old page slot survives
+the seven births. The two new service records have empty contexts, and
+the previously checked mixed prefix supplies archive identity. Thus
+the final record lookup supplies the saved checks needed for return.
+
+For an ordinary continuation, the conclusion restores the same live
+state predicate at time i+4, including the new queue, current context
+checks and historical checks. The insertion premise still tests the
+instruction and bounds the level of its input. For a zero continuation
+the theorem supplies the service queue and records, leaving service
+execution to the next proof.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
