@@ -212,6 +212,16 @@ rule and its initial invariant. The rule only needs to act on reached
 states strictly before the horizon. A concrete compiler policy from
 proof codes and the proof of its rule remain open.
 
+The command compiler fills in the physical draw, reset and travel records
+from shorter requests. For a reachable higher-roof witness instruction,
+`Command.Located.step` follows the supplied path, reads both variable indices
+from its address and verifies the draw and child proof in PRA. The new roof
+lies between the input and the boundary on the generated board. The proof
+also checks all three variable lookups after extending the environment.
+This is a local rule. It assumes branch selection, available credit, the
+bindings and their board bounds. A global strategy must establish these
+conditions and cover the other instructions.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
