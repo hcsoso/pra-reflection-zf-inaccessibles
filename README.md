@@ -582,6 +582,26 @@ copies of the numeral trace. `Physical.finishInPRA` includes this equality.
 Using the argument at the receiver still requires relating this displacement
 and the copied environment to the receiver's actual continuation.
 
+### How can the receiver use a different representative?
+
+The saved parameter and its current instance occupy corresponding history
+slots. On each side the slot may name a different representative of the
+same point. The parameter path in the pasted diagram identifies the copied
+representative with the one in the saved frame. Identity coherence preserves
+the bank label along this path. Saturation transports the strict edge to
+the saved representative. The proof can therefore be rebuilt directly in
+the receiver's frame while keeping the copied owner in the evidence.
+
+`Physical.receptionInPRA` verifies this step for the scheduled opening.
+The primitive recursive program `Paste.sendAt` reads the receiver's marker,
+looks up its saved board and uses the ordinary count as displacement.
+The resulting argument passes the context check for the source formula,
+and the rebuilt tree passes the ledger, inspection and geometry checks.
+The theorem assumes the opening context, registration and grade bounds,
+the source formula shape and numerical agreement, and matching parameter
+reads in the two input histories. Deriving these conditions throughout
+source traversal and validating the remaining context are open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
