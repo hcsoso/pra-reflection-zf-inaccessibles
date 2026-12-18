@@ -1289,6 +1289,20 @@ subtable. Starting at the right child of the refutation cut gives
 without a supplied counter or placement hypothesis. This is a table
 identity. Execution must still produce the required state there.
 
+### Paying for a path
+
+Each edge of the compiled book reduces the depth by at least one.
+`Fixed.pathBudgetInPRA` derives the demand bound and four units of
+board fuel per edge, including the initial refutation cut.
+`Fixed.fundedInPRA` therefore needs only the pointer and cumulative
+fuel comparison for the path in place of a site-specific funding
+assumption. The comparison propagates across a draw, a restored
+page with unchanged controls, and both outcomes of a marked cut.
+`Fixed.firstCreditInPRA` checks the first four physical steps of the
+existing prelude and establishes the comparison on both the saved
+and live boards. Later returns and queue dispatch still require a
+dynamic invariant. Board fuel and return grade remain separate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
