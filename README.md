@@ -993,6 +993,16 @@ the region condition from that prefix, the physical input rows and the
 permanent target slot. The prefix itself, the active caller, fuel and
 the lifted context tail remain premises of this local compiler step.
 
+### Constructing the continuation tail
+
+`Higher.Control.continueInPRA` starts with the unlifted fork rows on the
+destination board. It drops both auxiliary hypotheses, leaves the values
+in order and rebuilds the certificates in the environment extended by
+the point actually received. The proof preserves all five row checks.
+It reads the caller from the active pool, delivers its budget and keeps
+the smaller pool available. Recovering the unlifted rows from the saved
+page before travel is still required.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
