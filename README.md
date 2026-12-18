@@ -278,6 +278,24 @@ representative requires birth coherence along the history. The row
 and bank cases and the construction of the complete logical record
 from the source proof remain open.
 
+### Why does an identified insert keep its original label?
+
+The equality graph can identify two copies whose credits and histories
+have changed. The PRA proof in `BoundaryIdentityOpening` and its imports
+tracks the level, flag and birth time of ordinary dots. A permanent
+boundary carries its own index. Each history must send every position
+on the saved page to a position of the same kind and data on the live
+board. This condition also applies on archived pages.
+
+`Identity.travel` preserves these checks through a trip, including both
+families of new identifications. `Identity.sameLabel` transports a label
+lookup between identified inserts. `Identity.initial` and `twoRoofs`
+establish the checks at the opening. `Identity.checkedInPRA` takes a
+coherent input board and archive, performs four setup births and proves
+the checks at the end of any accepted command prefix by quantifier-free
+induction. Establishing acceptance for the compiler and connecting its
+input to this opening still require separate proofs.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

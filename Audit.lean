@@ -4001,6 +4001,15 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Regularity.giveAgreement
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Regularity.readSeal
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Regularity.giveSeal
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.sameBirth
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.sameLabel
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.birth
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.travel
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.next
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.checkedInPRA
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.generated
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.initial
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Identity.twoRoofs
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
