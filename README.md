@@ -1091,6 +1091,24 @@ and dependencies, and validates the saved tail on the actual landing
 board using the issuing table. Constructing the new head from the
 returned argument is a separate obligation.
 
+### Copying the returned argument twice
+
+The first return invokes a denial of the inner formula. The receiving
+frame and the copied argument can have different object lists. The
+proof reverses the delivered agreement at each position, uses the
+packet's mask equation to recover scope, and attaches the resulting
+negative certificate to the restored tail. This is `Direct.firstInPRA`.
+
+For the next return, `Direct.edgeInPRA` carries the previous agreement
+through the right side of the merge and composes it with the reversed
+receiver agreement on the closed board. It also transports the order
+edge from the two source slots. The resulting pair has a common owner,
+passes both the table and physical checks, and exposes the copied packet
+at the right child of the new head. Both rules assume a delivered call
+and a checked tail. The second rule also requires the source edge,
+slot bounds and the agreement with the outer call's images at invocation.
+Connecting these premises to the compiled control path remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
