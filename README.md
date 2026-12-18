@@ -679,6 +679,24 @@ comes from the physical graph closure. The older call keeps its object
 images through the debits, draws and log extension. Verifying the supplied
 dependencies recursively and returning through a physical paste remain open.
 
+### Ordinary physical returns
+
+`OrdinaryCall.returnCheckInPRA` matches the live marker and archived
+page to the annotation by uniqueness of lookup. It derives the required
+credit, checks the travel command, and recovers both local and global
+fuel bounds. Each saved object is identified in both directions with its
+physical image. The image uses the boundary-sensitive shift. The board
+graph need only supply these edges.
+
+`roundTripInPRA` starts with a funded cut, a bounded object environment
+and a checked current prefix. Given the progress draw, pair and return
+commands and the grade inequality, it constructs the registration and
+proves that the prefix extends through the return to the left premise
+at the successor address. The saved zero pointer comes from the cut.
+Separate preservation lemmas cover intervening draws, pairs and log
+extensions. Selecting commands recursively, justifying the proof
+dependencies and maintaining calls through nested travel remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
