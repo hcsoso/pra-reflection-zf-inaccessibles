@@ -619,6 +619,25 @@ page. The numerical comparison closes the row formula under the binder
 and reads its value in the resumed frame. The same context, registration
 and grade premises as in the opening theorem remain.
 
+### Can the opening receiver choose its own address and grade?
+
+`Physical.Opening.checkedInPRA` now takes a single checked input context.
+It covers the bank leaf at the opening reserve. The recursive signature
+recovers the existential, conjunction, membership and row constructors.
+Reading the occurrence comparison at depth one fixes both uses of the
+bound object and identifies the free bank index by predecessor. This
+determines the receiver formula and its numerical expression.
+
+The denial program reads the current reserve key and marker. Its checked
+payload identifies the receiver's two dots. The length of the key history
+recovers the pivot. The scheduler invariant then supplies registration.
+The grade program reads the grade of the receiver's source formula.
+The initial grade equals the available credit, and the checked denial
+pays for the successor of the computed grade. The numeral batch leaves
+the grade unchanged. This proves legality through the return and checks
+the supplied argument in the resumed frame. Construction of the input
+context from a derivation and continued execution remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
