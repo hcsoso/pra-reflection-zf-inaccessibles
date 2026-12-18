@@ -1413,6 +1413,17 @@ remains to be proved. This local theorem uses a single switch from
 the ordinary stream. Recursive use requires a proof that later
 entries recover the required logical data and credits.
 
+### Can either of the two new pairs be called after the return?
+
+Fixed.rightsInPRA retains both copied links, including the saved page,
+pivot, translated histories and exact credit. Both have credit N − 1,
+at least twelve under the source budget. The grade-one travel guard
+holds separately for each choice. Mixed.repeatInPRA also checks the
+four moves after any passing mixed prefix given the local entry facts
+and command equations. It does not require a prior ordinary run.
+These are physical links. Identifying their logical contents and
+deriving the entry facts at every recursive call remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
