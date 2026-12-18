@@ -56,7 +56,7 @@ def project (k : Nat) (x b : Term n) :=
 def reader (k : Nat) : Program 2 := Inputs.Test.term (project k (.var 0) (.var 1))
 
 def entries (k : Nat) (b : Term n) := mapped (reader k) (indices (width k b)) b
-def body (k : Nat) (b : Term n) := pair (entries k b) (pair (parts b) .zero)
+def body (k : Nat) (b : Term n) := pair (entries k b) (pair (parts b) (controls b))
 def paged (ar : Term n) (k : Nat) (b : Term n) := pair ar (body k b)
 def view (k : Nat) (b : Term n) := paged .zero k b
 

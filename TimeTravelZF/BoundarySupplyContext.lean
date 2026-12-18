@@ -63,7 +63,7 @@ def transport (pages : Proof Δ (.eq P p)) (eq : Proof Δ (.eq B b))
   have ar := mapTwo (Lists.transform (pageReader k)) pages (.refl .zero)
   have graph := mapOne .leftCode (mapOne .rightCode eq)
   have st : Proof Δ (.eq (snapshot k P B) (snapshot k p b)) :=
-    mapTwo .pairCode ar (mapTwo .pairCode ds (mapTwo .pairCode graph (.refl _)))
+    mapTwo .pairCode ar (mapTwo .pairCode ds (mapTwo .pairCode graph (mapOne .rightCode (mapOne .rightCode (mapOne .rightCode eq)))))
   have base := mapTwo .pairCode (mapTwo .pairCode (.refl N) (mapTwo .pairCode (.refl q)
     (mapTwo .pairCode st (.refl log)))) (.refl w)
   exact .conjIntro (.conjLeft old) (.conjIntro (.conjLeft (.conjRight old))
@@ -82,7 +82,7 @@ theorem substLaw {m : Nat} (σ : Fin n → Term m) (k : Nat)
         (log.subst σ) (w.subst σ) (ctx.subst σ) (xs.subst σ) (cs.subst σ) (i.subst σ) := by
   simp only [law,Context.checks,Context.base,ProofTree.config,Inputs.aligned,Inputs.bundle,
     Inputs.passes,Inputs.bad,size,snapshot,Prefix.Check.paged,archive,Prefix.Check.body,
-    Prefix.Check.entries,mapped,indices,parts,inBoard,Internal.lower,pagesAt,boardAt,output,
+    Prefix.Check.entries,mapped,indices,parts,controls,inBoard,Internal.lower,pagesAt,boardAt,output,
     Permanent.run,runBatch,Target.pair,batchCode,width,pair,tl,fst,snd,Formula.subst,
     Term.subst_binary,Term.subst_ternary,Term.subst_unary,Term.subst_zero]
 

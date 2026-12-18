@@ -130,7 +130,7 @@ def keepLive (k : Nat) (N M p b c i f e : Term n) :
 theorem riseSnapshot (k : Nat) (p b : Term n) :
     rise (snapshot k p b) = snapshot k (rise p) (rise b) := by
   simp only [snapshot,archive,Prefix.Check.paged,Prefix.Check.body,Prefix.Check.entries,
-    mapped,indices,width,parts,pair,fst,snd,rise,Term.rename_binary,Term.rename_unary,Term.rename_zero]
+    mapped,indices,width,parts,controls,pair,fst,snd,rise,Term.rename_binary,Term.rename_unary,Term.rename_zero]
 
 theorem riseCurrent (k : Nat) (M p b c i f e : Term n) :
     rise (current k M p b c i f e) =

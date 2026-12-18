@@ -104,8 +104,8 @@ def snapshot (k : Nat) (pages b : Term n) := Prefix.Check.paged (archive k pages
 def pageEq (k : Nat) (b : Term n) :
     Proof Δ (.eq (.binary (pageReader k) b .zero) (Prefix.Check.body k b)) := by
   have h := Inputs.Test.termEq (Δ := Δ) (args b .zero) (Prefix.Check.body k (.var 0))
-  simp only [Prefix.Check.body,Prefix.Check.entries,mapped,indices,width,parts,pair,fst,snd,
-    Term.subst_binary,Term.subst_unary,Term.subst_zero,Term.subst] at h
+  simp only [Prefix.Check.body,Prefix.Check.entries,mapped,indices,width,parts,controls,pair,fst,snd,
+    Term.subst_binary,Term.subst_unary,Term.subst] at h
   exact h
 
 def pageSlot (k : Nat) (B : Term n) (hit : Proof Δ (Travel.slot p i b)) :

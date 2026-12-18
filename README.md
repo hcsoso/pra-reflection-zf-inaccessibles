@@ -638,6 +638,22 @@ the grade unchanged. This proves legality through the return and checks
 the supplied argument in the resumed frame. Construction of the input
 context from a derivation and continued execution remain open.
 
+### Ordinary cut records on physical pages
+
+The saved board now retains its controls. The local fuel test reads the
+actual remaining fuel, and PRA identifies the compiler's doubled height
+allowance with the return test's 5 + 4h. The record takes its table as
+an argument and specializes definitionally to the old ZF record there.
+
+`Birth.transitionInPRA` verifies the draw and pair instructions at a
+funded cut of the finite-boundary source table. It extends the checked
+prefix and supplies the saved left record, live marker, right address
+and right funding. For a positive number of boundaries,
+`Birth.initialInPRA` constructs the corresponding record and live marker
+for the initial reserve directly from the contradiction check. This uses
+the extra outer cut in the actual compiled program. The propagation of
+these records through the logical environment and subsequent calls is open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

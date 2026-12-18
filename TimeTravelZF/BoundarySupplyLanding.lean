@@ -71,7 +71,7 @@ def viewEq (k : Nat) (pages : Proof Δ (.eq P p)) (eq : Proof Δ (.eq B b)) :
     (mapOne Lists.indices (mapOne (Machine.width k) eq)) eq
   have ar := mapTwo (Lists.transform (pageReader k)) pages (.refl .zero)
   have graph := mapOne .leftCode (mapOne .rightCode eq)
-  exact mapTwo .pairCode ar (mapTwo .pairCode ds (mapTwo .pairCode graph (.refl _)))
+  exact mapTwo .pairCode ar (mapTwo .pairCode ds (mapTwo .pairCode graph (mapOne .rightCode (mapOne .rightCode (mapOne .rightCode eq)))))
 
 def move (eq : Proof Δ (.eq t s)) (old : Proof Δ (tracked k L s d j v)) :
     Proof Δ (tracked k L t d j v) := by
