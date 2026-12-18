@@ -1468,6 +1468,16 @@ Both new entries use the page saved after the first roof. The proof
 checks its two dots, width and fuel, and carries the earlier entries
 through the draws and the return.
 
+### What can a reader recover from the two copied failures?
+
+Fixed.pagedInPRA uses the fuel available at the actual filter cut.
+Given synchronized labels and passing origin, scope and page checks
+at that cut, the returned log passes all three checks. For each copied
+packet the reader retrieves its saved dots and fuel, the matching
+source label and formula, the scope check and the empty dependency
+fields. This statement concerns the two new packets. Handling arbitrary
+older proof captures still requires a recursive invariant.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

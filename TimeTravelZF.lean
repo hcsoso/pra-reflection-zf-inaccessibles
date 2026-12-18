@@ -453,6 +453,7 @@ import TimeTravelZF.BoundaryTableSpecialLaw
 import TimeTravelZF.BoundaryTableSynchronizedLaw
 import TimeTravelZF.BoundaryTableCheckedLaw
 import TimeTravelZF.BoundaryTablePageAdvance
+import TimeTravelZF.BoundaryTablePageLaw
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction
