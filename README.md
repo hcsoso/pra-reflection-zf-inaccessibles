@@ -2148,6 +2148,21 @@ indices j+1 and l+1. Removing the first mask entry shows that j and l
 are present in the old environment. `Prepare.scopeInPRA` proves this
 without requiring a separate scope assumption on the edge.
 
+### Does the returned evidence still pass both checks?
+
+The caller may use different object indices. The donor and rebuilt
+certificates nevertheless certify the same value, so opening the
+existential exposes the same witness on each side. Their formula
+comparison identifies the conjunctions and the two order atoms. On the
+final board, physical transfer supplies the order edges at the caller's
+indices. Both checks stop at the denials, even when their children are
+nonzero.
+
+`Head.checkInPRA` verifies both checks on the new first entry.
+`Head.repeatInPRA` now requires the two alignments only for the saved
+tail, along with the next instruction and level bound. Transport of
+the saved tail from its historical board is still required.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
