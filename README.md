@@ -1593,6 +1593,16 @@ of results for smaller codes. It establishes the nested certificate
 predicate for the output on the merged board. The compiler still has
 to furnish the initial certificate and root bound at each call.
 
+### Can the two sides still be used together after a return?
+
+Right.togetherInPRA checks both trees on the same final board and log
+after insertion, two pair draws and return. It retains the original
+certificate for the saved side. The live argument survives each debit
+and birth before Right.run copies it. The budget must cover the successor
+of the live formula rank, since the return consumes one unit. This is a
+closed PRA deduction conditional on the segment inputs, commands, both
+initial certificates and that single budget inequality.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
