@@ -810,6 +810,22 @@ book context. Its existential hypothesis still uses a dummy entry for
 the negative-link check. Producing positive witnesses, choosing which
 calls to carry at each rank and generating the traversal remain open.
 
+### Opening the boundary hypothesis
+
+For k+1 boundaries the selected object is slot k, including slot zero
+when k is zero. Both the saved singleton and the live book context
+now carry the same tagged existential value with a supplied body.
+The live lookup skips the denial of the translated assumption.
+The existing witness instruction binds the object and prepends its body.
+Reading slot zero of the extended frame recovers k.
+
+The proof identifies instruction 6 at the root of the actual lowered
+book. It checks the next progress draw, child placement and funding,
+and retains the initial call in the active and staged lists.
+The theorem holds for an arbitrary body. It does not establish its
+semantic validity. The node evidence and the two local services for
+roofs and collection still need to be constructed.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
