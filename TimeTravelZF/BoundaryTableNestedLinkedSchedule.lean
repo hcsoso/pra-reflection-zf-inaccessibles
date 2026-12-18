@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedOutput
+import TimeTravelZF.BoundaryTableNestedLinkedScope
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -150,10 +150,9 @@ def routed (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (.conj (TreeScan.enabled (Leaf.rule 18 Leaf.insertKeys) scanner x ctx)
     (.conj (Ledger.Physical.aligned s ctx xs cs)
     (.conj (TreeCheck.aligned labels s ctx xs cs)
-    (.conj (DiagonalRead.accepts (size (Env.obj w)) (joinCode 2 (firstArg x) (secondArg x)))
     (.conj (Internal.lower (.numeral k) (level k src.board (pt w (firstArg x))))
       (.eq (Block.queued k init rest decide g i)
-        (.ternary router g (Batch.Mixed.reg k pol g i) next)))))))
+        (.ternary router g (Batch.Mixed.reg k pol g i) next))))))
 
 def realize {next : Term n}
     (h : Proof Δ (routed k init rest decide scanner a i x table log pc labels w shelf ctx xs cs next)) :
@@ -166,12 +165,15 @@ def realize {next : Term n}
   have en := Proof.conjLeft instr
   have logs := Proof.conjRight instr
   have labelsOk := Proof.conjRight logs
-  have edge := Proof.conjRight labelsOk
-  have lev := Proof.conjRight edge
+  have lev := Proof.conjRight labelsOk
+  have site := Proof.conjLeft (Proof.conjRight ready)
+  have width := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight site))))
+  have tree := Proof.conjLeft (Proof.conjRight (Proof.conjRight ready))
+  have fit := recoverScope tree en width
   have queued := (Proof.conjRight lev).eqTrans ((mapThree router (.refl g) (.refl reg) choice).eqTrans
     ((lower g reg pc w xs cs log shelf en).eqTrans (mapThree program (.refl g) (.refl reg) choice.symmEq)))
   exact .conjIntro ready (.conjIntro en (.conjIntro (.conjLeft logs)
-    (.conjIntro (.conjLeft labelsOk) (.conjIntro (.conjLeft edge) (.conjIntro (.conjLeft lev) queued)))))
+    (.conjIntro (.conjLeft labelsOk) (.conjIntro fit (.conjIntro (.conjLeft lev) queued)))))
 
 def transition (k : Nat) (init : Program 1) (rest service fallback scanner : Program 3)
     (a i x table log pc labels w shelf ctx xs cs next : Term n) :=

@@ -151,8 +151,7 @@ def checks (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
   Formula.conj (TreeScan.enabled (Leaf.rule 18 Leaf.insertKeys) scanner x ctx)
     (.conj (Ledger.Physical.aligned s ctx xs cs)
     (.conj (TreeCheck.aligned labels s ctx xs cs)
-    (.conj (DiagonalRead.accepts (size (Env.obj w)) (joinCode 2 (firstArg x) (secondArg x)))
-      (Internal.lower (.numeral k) (level k src.board (pt w (firstArg x)))))))
+      (Internal.lower (.numeral k) (level k src.board (pt w (firstArg x))))))
 
 def combine {next : Term n}
     (live : Proof Δ (Restart.readyAt k init rest decide scanner a i table pc x log labels w shelf ctx xs cs next))
@@ -165,7 +164,7 @@ def combine {next : Term n}
   have r := Proof.conjRight h
   have b := Proof.conjRight r
   exact .conjIntro live (.conjIntro (.conjLeft ok) (.conjIntro (.conjLeft h)
-    (.conjIntro (.conjLeft r) (.conjIntro (.conjLeft b) (.conjIntro (.conjRight b) q)))))
+    (.conjIntro (.conjLeft r) (.conjIntro b q))))
 
 def again (k : Nat) (init : Program 1) (rest service fallback scanner : Program 3)
     (a i x table log pc labels w shelf ctx xs cs next : Term n) :=

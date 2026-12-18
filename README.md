@@ -2135,9 +2135,18 @@ passes the packet to a service program whose correctness is still required.
 An ordinary continuation selects the branch and prepares an insertion
 only on a raw branch with opcode 18. `Prepare.twiceInPRA` composes two
 four-move blocks on the same stream. The second block assumes the local
-instruction, physical and label checks, edge scope and level bound. Its
+instruction, physical and label checks and level bound. Its
 queue and source state follow from the first block. Preserving these local
 checks across every return remains open.
+
+### Why are the two edge indices in range?
+
+The denial selected by the insertion instruction compares its source
+with the actual target. Its mask comparison checks both endpoints under
+one new object binder. On the target side these endpoints occur at
+indices j+1 and l+1. Removing the first mask entry shows that j and l
+are present in the old environment. `Prepare.scopeInPRA` proves this
+without requiring a separate scope assumption on the edge.
 
 ## The game with permanent boundaries
 
