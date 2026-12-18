@@ -2719,7 +2719,14 @@ endpoint between successive pairs.
 fuel admits a single draw of j + 2 level-zero roofs for any input j.
 The induction computes the archive, board and width after each birth
 inside the draw. Only the first birth uses the initial flag. The remaining
-task is to use these intermediate pages to certify the overlapping pairs.
+issue is how the compiler can use each intermediate page.
+
+`Batch.Roofs.adjacentInPRA` certifies the pair at every offset i on
+the page just after the second roof is born. The page saved immediately
+before that birth contains the first roof and serves as the pivot.
+`Roofs.accept` preserves the reserve and identity conditions and
+`Roofs.spent` accounts for one fuel unit. Combining these pairs into
+one stack of denials still requires transport of the earlier entries.
 
 ## The game with permanent boundaries
 
