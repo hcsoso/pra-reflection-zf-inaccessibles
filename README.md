@@ -1612,6 +1612,18 @@ The two child projections commute with erasure, including below binders.
 This prevents an unrelated packet from being substituted at a descendant.
 Erase.base recovers the original ZF checker when the table is the ZF table.
 
+### Does the proof of a clash need a separate link for the selected denial?
+
+Shelf.clashInPRA obtains the link by selecting the denial in an aligned
+context. For an ordinary call it also selects the argument and uses the
+return receipt to pay for copying that argument. Compatibility identifies
+the two ranks, so the current grade need only cover the argument rank.
+The deduction assumes the checked prefix, current state, issued request,
+both membership tests and the ordinary branch condition. It proves the
+next prefix passes and validates the copied argument on its actual board.
+The copied formula and bindings still belong to the receiver. A further
+proof must restore the source formula and saved frame.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

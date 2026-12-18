@@ -467,6 +467,7 @@ import TimeTravelZF.BoundaryTableNestedLeaf
 import TimeTravelZF.BoundaryTableNestedInduction
 import TimeTravelZF.BoundaryTableNestedMixed
 import TimeTravelZF.BoundaryTableNestedEraseLaw
+import TimeTravelZF.BoundaryTableNestedFire
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction
