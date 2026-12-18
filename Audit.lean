@@ -3898,6 +3898,14 @@ open TimeTravelZF
 #print axioms Inaccessible.Theory.Compile.refutationsInPRA
 #print axioms Inaccessible.Theory.Compile.proofsInPRA
 #print axioms Inaccessible.Theory.Compile.dispatch
+#print axioms Inaccessible.Theory.Compile.TowerReplay.read
+#print axioms Inaccessible.Theory.Compile.TowerReplay.atSite
+#print axioms Inaccessible.Theory.Compile.TowerReplay.child
+#print axioms Inaccessible.Theory.Compile.TowerReplay.casesAt
+#print axioms Inaccessible.Theory.Compile.TowerReplay.siteReady
+#print axioms Inaccessible.Theory.Compile.TowerReplay.arithmeticEntry
+#print axioms Inaccessible.Theory.Compile.TowerReplay.refutationReady
+#print axioms Inaccessible.Theory.Compile.TowerReplay.conclusionReady
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

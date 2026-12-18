@@ -97,9 +97,16 @@ For a proof of a conclusion, the denial stays in the final context.
 [BoundaryCutDispatch](TimeTravelZF/BoundaryCutDispatch.lean) recovers
 the two checked children of each cut, checks the contexts of weakening
 steps and identifies the fixed proof by its exact lowered address.
-It also verifies coverage of its arithmetic leaves. Replay inside that
-proof and realization of the raw tests by legal play at positive levels
-remain open.
+It also verifies coverage of its arithmetic leaves.
+
+[BoundaryBookReplay](TimeTravelZF/BoundaryBookReplay.lean) extends the
+replay checker to the reachable instructions of the fixed tower proof.
+Each path determines a checked subtree, its exact context and both binder
+depths. [BoundaryBookSites](TimeTravelZF/BoundaryBookSites.lean) proves
+the width bound at each site and accounts for arithmetic leaves in that
+subtree. These certificates concern the proof tree. Implementing the
+game moves for the raw boundary tests and proving legality of the
+resulting prefixes remain open.
 
 ## The game with permanent boundaries
 
