@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedSource
+import TimeTravelZF.BoundaryTableNestedLinkedCost
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -199,7 +199,7 @@ def trees (k : Nat) (policy : Program 3) (g i z table log pc w c : Term n) :=
 
 def activate (pc : Term n)
     (pre : Proof Δ (start k init rest decide scanner a i x table log labels w y shelf ctx xs cs))
-    (limit : Proof Δ (Internal.lower (header (SourceBudget.input k a)).budget (amountAt (keyAt x ctx cs)))) :
+    :
     Proof Δ (trees k (Block.policyAt k init rest decide) (SourceBudget.input k a) i
       (keyAt x ctx cs) table log pc w (bodyArg x)) := by
   let g := SourceBudget.input k a
@@ -213,7 +213,7 @@ def activate (pc : Term n)
   have left := Proof.conjLeft run
   have legs := Proof.conjRight run
   have costs := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight done)))
-  have rates := Proof.conjLeft costs
+  have rates := Selected.costs pre
   have caps := Proof.conjRight costs
   have ctl := (History.Insertion.control (Δ := Δ) k (header g).budget src.log u o (level k u o)).eqTrans
     (Merge.controlEq (.refl u))
@@ -229,8 +229,7 @@ def activate (pc : Term n)
   exact land table log pc left (.conjLeft legs) (.conjRight legs)
     (.conjLeft early) (.conjRight early) (ptr.eqTrans (.conjLeft (.conjLeft h2)))
     (leftWidth _ fit) (rightWidth _ fit)
-    (extendBound limit (withinPrev (.conjLeft rates)))
-    (extendBound limit (withinPrev (.conjLeft (.conjRight rates))))
+    (.conjLeft rates) (.conjLeft (.conjRight rates))
     (.conjLeft caps) (.conjRight caps)
 
 end Selected

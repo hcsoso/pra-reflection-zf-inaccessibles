@@ -2090,6 +2090,22 @@ block theorem. It does not yet show that the controller enters this
 block with the required data or chooses the next legal command from
 every resulting state.
 
+### Where does the global credit bound come from?
+
+The selected return now needs no comparison between the global budget
+and the credit in a copied pair. For a nonzero continuation the original
+placement record pays for the requested formula. For a zero continuation
+the checked service record pays at the pivot, which has the global
+budget. The rank calculation gives the two global bounds directly.
+The stronger local bounds still come from the selected pair.
+
+For a nonzero continuation, `Restart.stepInPRA` now recovers the exact
+placement, fuel, live environment, scope and source judgement. It also
+computes the next branch selection from the exit queue. Zero continuations
+retain the classification proved above. The selected entry, the positive
+checks needed in the following step and the execution of service
+destinations still need integration.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

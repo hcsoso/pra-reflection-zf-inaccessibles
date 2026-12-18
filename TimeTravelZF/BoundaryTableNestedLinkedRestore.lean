@@ -173,13 +173,17 @@ def returned (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
   Formula.conj (resumed k init rest decide scanner a i x table log pc labels w y shelf ctx cs)
     (restored k (header g).budget table out (padLabels shelf 2) (keyAt x ctx cs) w (targetAt x) answer dst)
 
-def returnProof (pre : Proof Δ (entry k init rest decide scanner a i x table log pc labels w y shelf ctx xs cs)) :
-    Proof Δ (returned k init rest decide scanner a i x table log pc labels w y shelf ctx cs) := by
-  let g := SourceBudget.input k a
-  let pol := Block.policyAt k init rest decide
-  have done := resume pre
-  have top := Proof.conjLeft done
-  have path := Proof.conjLeft top
+def evidenceAt (pre : Proof Δ (entry k init rest decide scanner a i x table log pc labels w y shelf ctx xs cs))
+    (path : Proof Δ (post k init rest decide a i x w
+      (carry k (Block.policyAt k init rest decide) (SourceBudget.input k a) i x log pc w y ctx cs) ctx cs)) :
+    let g := SourceBudget.input k a
+    let pol := Block.policyAt k init rest decide
+    let src := Batch.Mixed.now k pol g (Ordinary.bump 3 i)
+    let f := targetAt x
+    let Y := owner (Inputs.pick ctx cs (Exit.neg f))
+    let X := Inputs.pick ctx xs (Exit.neg f)
+    Proof Δ (.conj (equalEnv w Y)
+      (Nested.recovered k (header g).budget table src.log src.board log (size log) Y f X (keyAt x ctx cs))) := by
   have step := Proof.conjLeft path
   have run := Proof.conjLeft (Proof.conjRight path)
   have h := Proof.conjLeft pre
@@ -192,9 +196,20 @@ def returnProof (pre : Proof Δ (entry k init rest decide scanner a i x table lo
   have inserted := Nested.Right.onInsert step (Proof.conjLeft neg)
   have first := Nested.Right.onPair (Proof.conjLeft run) inserted
   have second := Nested.Right.onPair (Proof.conjLeft (Proof.conjRight run)) first
+  exact .conjIntro (.conjRight neg) (Nested.denial second)
+
+def returnProof (pre : Proof Δ (entry k init rest decide scanner a i x table log pc labels w y shelf ctx xs cs)) :
+    Proof Δ (returned k init rest decide scanner a i x table log pc labels w y shelf ctx cs) := by
+  let g := SourceBudget.input k a
+  let pol := Block.policyAt k init rest decide
+  have done := resume pre
+  have top := Proof.conjLeft done
+  have path := Proof.conjLeft top
+  have run := Proof.conjLeft (Proof.conjRight path)
+  have neg := evidenceAt pre path
   have caller := Proof.conjRight (Proof.conjRight done)
-  have land := arrive (policy := pol) (g := g) (i := Ordinary.bump 3 i) (Nested.denial second)
-    (Proof.conjRight neg) (Proof.conjRight (Proof.conjRight run))
+  have land := arrive (policy := pol) (g := g) (i := Ordinary.bump 3 i) (Proof.conjRight neg)
+    (Proof.conjLeft neg) (Proof.conjRight (Proof.conjRight run))
     (Proof.conjLeft caller) (Proof.conjLeft (Proof.conjRight caller))
   exact .conjIntro done (restore (.conjLeft land) (.conjRight land) (.conjRight top))
 

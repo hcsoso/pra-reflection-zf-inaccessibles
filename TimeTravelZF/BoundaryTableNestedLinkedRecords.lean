@@ -188,7 +188,6 @@ def records (pre : Proof Δ (entry k init rest decide scanner a i x table log pc
       a (Ordinary.bump 4 i) table (finalLog k pol g i log pc w c src) (padLabels shelf 2)
       (labelsAfter labels w c)) := by
   have old := Proof.conjLeft pre
-  have limit := Proof.conjLeft (Proof.conjRight pre)
   have logOK := Proof.conjLeft old
   have clock := Proof.conjRight (Proof.conjLeft logOK)
   have sync := Proof.conjRight clock
@@ -200,11 +199,7 @@ def records (pre : Proof Δ (entry k init rest decide scanner a i x table log pc
   have path := Proof.conjLeft done
   have step := Proof.conjLeft path
   have run := Proof.conjLeft (Proof.conjRight path)
-  have budget := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight path))))
-  have pay := Active.pricesOf budget
-  have rates : Proof Δ (prices (header (SourceBudget.input k a)).budget (bodyArg x)) :=
-    .conjIntro (extendBound limit (.conjLeft pay))
-      (.conjIntro (extendBound limit (.conjLeft (.conjRight pay))) (extendBound limit (.conjRight (.conjRight pay))))
+  have rates := Selected.costs old
   have checked := insert pc step run (Pages.priced (.conjLeft h2))
     (.conjIntro (.conjLeft h4) (.conjLeft keys)) rates (.conjLeft sync) (.conjRight sync)
   have ret := Proof.conjRight (Proof.conjRight run)
