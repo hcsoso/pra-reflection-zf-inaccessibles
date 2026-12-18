@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundarySupplyRestore
+import TimeTravelZF.BoundarySupplyLevel
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -93,17 +93,71 @@ def matched (state₁ : Proof Δ (Identity.state k p b))
     Reserve.entry l A c (.conjLeft (.conjRight pair))⟩,
     .conjLeft (.conjRight left),.conjLeft (.conjRight right),.conjLeft eq,.conjRight eq⟩
 
-def received (k : Nat) (policy : Program 3) (g i L w z log u receiver r : Term n)
-    (term term₀ : Aux.Num) :=
+def receivedAt (k : Nat) (policy : Program 3) (g i L w z log u receiver r : Term n)
+    (term : Aux.Num) (e v : Term n) :=
   let src := now k policy g i
   let dst := now k policy g (.unary .succ (.unary .succ i))
   let d := width k (debit src.board)
   let j := Truth.value w term
   let w₀ := resumed receiver
   let x := Term.ternary (sendAt k) (reg k policy g (.unary .succ i)) receiver (Bank.argument d j z)
-  let tree := Bank.bodyTree w₀ r (val (num term₀)) (offset u d) (Truth.value w₀ term₀) (token k u z)
+  let tree := Bank.bodyTree w₀ r e (offset u d) v (token k u z)
   admitted (header g).budget (snd (snd g)) (snapshot k dst.log dst.board) log (Prefix.tags L j)
     w₀ (source receiver) x tree
+
+def concludeAt
+    (ticket : Proof Δ (receipt k policy g i receiver u l A B c C D))
+    (post : Proof Δ (done k (header g) (now k policy g (.unary .succ i))
+      (now k policy g (.unary .succ (.unary .succ i)))))
+    (sent : Proof Δ (handoff k policy g i L w a z log u index receiver l A B c C D term))
+    (shape : Proof Δ (.eq (source receiver) (Row.supply r e)))
+    (value : Proof Δ (.eq (Truth.value w term) v))
+    (level₁ : Proof Δ (.eq v (rowLevel (resumed receiver) e)))
+    (same : Proof Δ (Return.same (now k policy g (.unary .succ (.unary .succ i))).board
+      (image k u (Ledger.Facts.pt w a)) (Ledger.Facts.pt (resumed receiver) r))) :
+    Proof Δ (receivedAt k policy g i L w z log u receiver r term e v) := by
+  let src := now k policy g i
+  let mid := now k policy g (.unary .succ i)
+  let dst := now k policy g (.unary .succ (.unary .succ i))
+  let d := width k (debit src.board)
+  let j := Truth.value w term
+  have good := Proof.conjLeft (Proof.conjLeft (Proof.conjRight (Proof.conjLeft post)))
+  have link := Proof.conjLeft ticket
+  have delivered₁ := Proof.conjLeft sent
+  have seen := Proof.conjLeft delivered₁
+  have land := Proof.conjLeft seen
+  have row := Proof.conjLeft (Proof.conjRight (Proof.conjRight seen))
+  have kept := Proof.conjLeft (Proof.conjRight delivered₁)
+  have owner := Proof.conjLeft (Proof.conjRight kept)
+  have eq := viewEq k (Proof.conjLeft land) (Proof.conjRight land)
+  have proof := restoreAt (header g).budget (snd (snd g)) log eq good same value level₁ owner row
+  have delta := (numbers k u w term).symmEq.eqTrans value
+  have arg := (emitArgument (Bank.argument d j z) link).eqTrans
+    (Proof.conjRight (Proof.conjRight sent))
+  have path := Ledger.traceEq (offset u d) delta
+  have first := mapTwo .nodeCode (.refl (Term.numeral 1))
+    (mapTwo .nodeCode (.refl (Bank.owner (token k u z))) path)
+  have second := mapTwo .nodeCode (.refl (Term.numeral 1)) path
+  have inner := mapTwo .nodeCode (.refl (Term.numeral 2)) (mapTwo .pairCode first second)
+  exact admit shape (arg.eqTrans (mapTwo .nodeCode (.refl _)
+    (mapTwo .pairCode (mapTwo .add (.refl _) delta) inner))) proof
+
+def received (k : Nat) (policy : Program 3) (g i L w z log u receiver r : Term n)
+    (term term₀ : Aux.Num) :=
+  receivedAt k policy g i L w z log u receiver r term (val (num term₀))
+    (Truth.value (resumed receiver) term₀)
+
+def conclude
+    (ticket : Proof Δ (receipt k policy g i receiver u l A B c C D))
+    (post : Proof Δ (done k (header g) (now k policy g (.unary .succ i))
+      (now k policy g (.unary .succ (.unary .succ i)))))
+    (sent : Proof Δ (handoff k policy g i L w a z log u index receiver l A B c C D term))
+    (shape : Proof Δ (.eq (source receiver) (Row.supply r (val (num term₀)))))
+    (value : Proof Δ (.eq (Truth.value w term) (Truth.value (resumed receiver) term₀)))
+    (same : Proof Δ (Return.same (now k policy g (.unary .succ (.unary .succ i))).board
+      (image k u (Ledger.Facts.pt w a)) (Ledger.Facts.pt (resumed receiver) r))) :
+    Proof Δ (received k policy g i L w z log u receiver r term term₀) :=
+  concludeAt ticket post sent shape value (Ledger.Facts.closeRow _ .zero term₀).symmEq same
 
 def receive
     (old : Proof Δ (result k policy g i L w a b (Truth.value w term) z log))
@@ -113,35 +167,11 @@ def receive
     (sent : Proof Δ (handoff k policy g i L w a z log u index receiver l A B c C D term))
     (match₁ : Proof Δ (compatibleCall (now k policy g (.unary .succ i)).board u C receiver w a r I Y term term₀)) :
     Proof Δ (received k policy g i L w z log u receiver r term term₀) := by
-  let src := now k policy g i
-  let mid := now k policy g (.unary .succ i)
-  let dst := now k policy g (.unary .succ (.unary .succ i))
-  let d := width k (debit src.board)
-  let j := Truth.value w term
   have midState := Proof.conjRight (Proof.conjLeft (Proof.conjLeft (Proof.conjRight old)))
-  have good := Proof.conjLeft (Proof.conjLeft (Proof.conjRight (Proof.conjLeft post)))
-  have link := Proof.conjLeft ticket
-  have par := matched midState link match₁
-  have delivered₁ := Proof.conjLeft sent
-  have seen := Proof.conjLeft delivered₁
-  have land := Proof.conjLeft seen
-  have row := Proof.conjLeft (Proof.conjRight (Proof.conjRight seen))
-  have kept := Proof.conjLeft (Proof.conjRight delivered₁)
-  have owner := Proof.conjLeft (Proof.conjRight kept)
-  have eq := viewEq k (Proof.conjLeft land) (Proof.conjRight land)
-  have same := across (Proof.conjRight land) par
-  have value := Proof.conjLeft (Proof.conjRight match₁)
-  have proof := restore (header g).budget (snd (snd g)) log eq good same value owner row
-  have delta := (numbers k u w term).symmEq.eqTrans value
-  have arg := (emitArgument (Bank.argument d j z) link).eqTrans
-    (Proof.conjRight (Proof.conjRight sent))
-  have path := Ledger.traceEq (offset u d) delta
-  have first := mapTwo .nodeCode (.refl (Term.numeral 1))
-    (mapTwo .nodeCode (.refl (Bank.owner (token k u z))) path)
-  have second := mapTwo .nodeCode (.refl (Term.numeral 1)) path
-  have inner := mapTwo .nodeCode (.refl (Term.numeral 2)) (mapTwo .pairCode first second)
-  exact admit (.conjLeft match₁) (arg.eqTrans (mapTwo .nodeCode (.refl _)
-    (mapTwo .pairCode (mapTwo .add (.refl _) delta) inner))) proof
+  have par := matched midState (Proof.conjLeft ticket) match₁
+  have land := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft sent))
+  exact conclude ticket post sent (.conjLeft match₁) (.conjLeft (.conjRight match₁))
+    (across (Proof.conjRight land) par)
 
 end Paste
 end Physical

@@ -602,6 +602,23 @@ the source formula shape and numerical agreement, and matching parameter
 reads in the two input histories. Deriving these conditions throughout
 source traversal and validating the remaining context are open.
 
+### Which input matches follow from the proof certificate?
+
+`Physical.sourceCallInPRA` removes the separate numerical and history
+premises from this opening. It allows the receiver's numerical expression
+to be a variable code in PRA. The remaining shape hypothesis identifies
+the source as a supply formula with a specified object slot and expression.
+
+The comparison under the existential binder reads the bank one slot
+past the bound witness. The scope check shows that this slot exists.
+The receiver's saved history selects the image of the same parameter,
+and its recorded length bounds the parameter by the pivot. Both directions
+of point equality come from the object comparison. Thus the parameter
+link can be used directly without assuming a reflexive edge on the saved
+page. The numerical comparison closes the row formula under the binder
+and reads its value in the resumed frame. The same context, registration
+and grade premises as in the opening theorem remain.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
