@@ -1207,6 +1207,19 @@ queue continuation and supplies the placement and funds of the resumed
 branch. It requires the upper object to be a permanent slot. Establishing
 that condition in the compiler and validating the returned witness remain open.
 
+### The witness on the restored page
+
+`Direct.serviceInPRA` now validates the witness. The left child of the
+returned conjunction supplies the edge at the drawing site. The saved
+coordinates in the existential call are exact, and each live endpoint
+agrees with the corresponding argument. Transferring both edges gives
+a roof strictly between the required points on the resumed board.
+The proof restores the saved tail, puts the existential certificate at
+its head, and supplies the placement and funds of the witness instruction.
+It checks the head physically and the entire context against the actual
+source table. Physical alignment of the entire tail, continuation through
+the witness instruction and the global compiler remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
