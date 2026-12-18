@@ -2028,6 +2028,24 @@ ledger checks on the returned board. This uses the entry hypotheses
 above with the indicated data in the queue. The next task is to use
 the answer at the saved continuation.
 
+### Which page must receive the answer?
+
+The preceding decoder uses a fresh pair. After a copy the denied
+formula can refer to a different pair with less credit. Returning to
+a fresh pair alone does not identify the required continuation.
+
+`Selected.playInPRA` reads the pair, origin, page and credit from
+the very occurrence selected by the denied insertion key. It checks
+the four physical commands with this pair and identifies the actual
+exit queue and board. The proof uses grade at least one. The saved
+credit pays for the return, and its predecessor covers both new
+denials with a unit to spare. No assumption that the selected pair
+is fresh or has the full initial credit is needed here.
+
+This proves physical execution for the selected return. Transporting
+the two new proof trees and decoding them for this more general page,
+then resuming the selected continuation, remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
