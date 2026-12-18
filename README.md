@@ -1355,6 +1355,16 @@ and checks placement and funding of the cut, including the saved
 and live boards. It remains conditional on the service entry
 invariant. The proof does not yet execute the insertion leaf.
 
+### Reaching the insertion leaf
+
+The negative branch of the definition cut contains another cut on
+the two failure tests. `Fixed.leafPath` identifies the actual leaf
+with object arguments 0 and 3 and the specific subset test.
+`Fixed.insertInPRA` runs both cuts after the service, giving fourteen
+commands from the entry assumptions. It checks the saved and live
+budgets, the grade and the table location at the leaf. The subsequent
+insertion and return still require their own argument.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

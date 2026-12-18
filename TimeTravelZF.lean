@@ -443,6 +443,7 @@ import TimeTravelZF.BoundaryTableExitFuel
 import TimeTravelZF.BoundaryTableDispatchLaw
 import TimeTravelZF.BoundaryTableNextLaw
 import TimeTravelZF.BoundaryTableScreenLaw
+import TimeTravelZF.BoundaryTableInsertLaw
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction
