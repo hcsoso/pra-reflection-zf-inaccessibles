@@ -353,6 +353,7 @@ import TimeTravelZF.BoundaryCoverageBirth
 import TimeTravelZF.BoundaryCoverageRules
 import TimeTravelZF.BoundaryPasteCoverage
 import TimeTravelZF.BoundaryBase
+import TimeTravelZF.BoundaryTheoryStack
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal

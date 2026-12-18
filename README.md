@@ -43,6 +43,27 @@ constructs the PRA proof of each fixed Π₁ reflection instance from
 consistency, with arbitrary number parameters. Full arithmetic reflection
 and the uniform generator remain open.
 
+## The theory at a positive boundary count
+
+[BoundaryUniverse](TimeTravelZF/BoundaryUniverse.lean) expresses a chain
+of n sets ordered by membership in the language of pure ZF. Each U is
+transitive, contains an inductive set and is closed under ambient power
+sets. For any a in U and any ambient relation f, there is a transitive
+Q in U collecting a witness for every x in a having an f-witness in U.
+The same Q must work for all such x. The Lean theorems verify scope and
+the meaning of the formula. Its comparison with the usual inaccessible
+cardinal formulation under Choice has not been formalized.
+
+[BoundaryTheory](TimeTravelZF/BoundaryTheory.lean) adds the chain as a
+closed assumption in the initial script context. All script rules and ZF
+schemas are unchanged. [BoundaryTheoryStack](TimeTravelZF/BoundaryTheoryStack.lean)
+derives success of the corresponding stack run inside PRA for both a
+refutation and a proof of a specified conclusion.
+[BoundaryTheoryReflection](TimeTravelZF/BoundaryTheoryReflection.lean)
+verifies the meaning of the reflection formula for every finite tuple of
+parameters. The zero case specializes to the ZF results above. Translating
+the extra assumption into a strategy for positive n remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
