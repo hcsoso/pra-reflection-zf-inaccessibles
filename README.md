@@ -1547,6 +1547,18 @@ packing theorems also use dynamic insertion, so the compiler need
 not supply a quotation proof. Positive composite proofs still need
 their own recursive certificates.
 
+### What if a conjunction hides a denial?
+
+The shallow directory alone cannot recover a denial exposed by
+splitting a conjunction. Nested.tree checks each denial's packet
+and its physical link in the same recursive tree. The link carries
+a saved page, level, consecutive clocks, credit and histories.
+Each reference must precede the enclosing bound. The two projection
+theorems recover either conjunct's denial. Nested.underBindersInPRA
+also handles an intervening object binder and number binder. These
+are local constructors and elimination rules. Preservation during
+copying and integration into the compiler remain separate steps.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
