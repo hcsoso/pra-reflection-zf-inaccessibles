@@ -1241,6 +1241,18 @@ queue must still be supplied at the entry site. The grade after return
 is the rank of the existential formula, so further calls need a separate
 grade argument.
 
+### Keeping grade one for another higher call
+
+`Direct.stableInPRA` parses the existential formula and upper index
+from the actual book address. The primitive recursive queue loader reads
+the upper object from the current environment. The last return requests
+grade one. The two earlier calls each start at full credit, so both
+caps leave enough credit on the copied ticket. The checker still sees
+the original existential formula. This proves the same child conclusion
+with grade one available for the next higher call. Compiler dispatch,
+the permanent-slot invariant and credit for other calls remain separate
+obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

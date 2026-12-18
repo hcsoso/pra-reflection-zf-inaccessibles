@@ -160,7 +160,7 @@ def restoreCut (ann kids : Term n)
     (env : Proof Δ (Env.live (width k (here k driver (SourceBudget.input k p) i).board) (Env.obj w)))
     (fit : Proof Δ (WidthScan.valid (cutCell F ctx l R) (size (Env.obj w))))
     (old : Proof Δ (rows k driver (SourceBudget.input k p) i table log w ctx xs cs))
-    (done : Proof Δ (delivered k driver (SourceBudget.input k p) (.unary .succ (two (two i))) table F t w m
+    (done : Proof Δ (delivered k driver (SourceBudget.input k p) (.unary .succ (two (two i))) table f t w m
       (ChoiceBatch.savedAt k driver (SourceBudget.input k p) (.unary .succ i) .zero) l₁ A B c C D)) :
     let g := SourceBudget.input k p
     let next := extendedLog k driver g i pc F l log w xs ctx ann kids

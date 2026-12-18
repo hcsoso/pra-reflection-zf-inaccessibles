@@ -131,7 +131,7 @@ def thirdPage
     (paid : Proof Δ (SourceBudget.funds (header g).budget (here k driver g i).board
       (flightCell f l o h Z U ctx a b)))
     (old : Proof Δ (active k driver g i table log w ctx xs cs))
-    (done : Proof Δ (arrival k driver g i table pc f l o h w ctx xs a b)) :
+    (done : Proof Δ (arrivalAtGrade F k driver g i table pc f l o h w ctx xs a b)) :
     Proof Δ (active k driver g (two (two (two (two (two i))))) table log w ctx xs cs) := by
   unfold flightCell at paid
   dsimp only at paid

@@ -137,7 +137,7 @@ def finalDeps (k : Nat) (driver : Program 3) (g i pc f l o w ctx xs a b : Term n
   TreeScan.push (proofValue k driver g (two i) (middlePC pc l) o w deps)
     (middleDeps k driver g i pc l w xs)
 
-def arrival (k : Nat) (driver : Program 3) (g i table pc f l o h w ctx xs a b : Term n) :=
+def arrivalAtGrade (carrier : Term n) (k : Nat) (driver : Program 3) (g i table pc f l o h w ctx xs a b : Term n) :=
   let N := (header g).budget
   let T := newNote k driver g i pc l w xs
   let mid := here k driver g (.unary .succ i)
@@ -165,7 +165,10 @@ def arrival (k : Nat) (driver : Program 3) (g i table pc f l o h w ctx xs a b : 
   let B := time k N mid.log base .zero 1
   let C := indices (Series.handle k N mid.log base .zero 0)
   let D := indices (Series.handle k N mid.log base .zero 1)
-  served k driver g (two s) table f t w u .zero A B N C D t₁ u₁ .zero A₁ B₁ N C₁ D₁ T v .zero I J N P Q
+  served k driver g (two s) table carrier t w u .zero A B N C D t₁ u₁ .zero A₁ B₁ N C₁ D₁ T v .zero I J N P Q
+
+abbrev arrival (k : Nat) (driver : Program 3) (g i table pc f l o h w ctx xs a b : Term n) :=
+  arrivalAtGrade f k driver g i table pc f l o h w ctx xs a b
 
 set_option maxHeartbeats 900000 in
 def arrive {ann₁ kids₁ : Term n}

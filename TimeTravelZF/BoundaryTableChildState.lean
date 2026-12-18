@@ -142,11 +142,11 @@ def childState (k depth : Nat) (driver : Program 3) (g i f w : Term n) :=
 set_option maxHeartbeats 1000000 in
 def returnedState {ann₁ kids₁ : Term n}
     (state : Proof Δ (flightResult k driver p i table pc f l o h Z U log w ctx xs cs ann kids a b ann₁ kids₁ d m X))
-    (result : Proof Δ (arrival k driver (SourceBudget.input k p) i table pc f l o h w ctx xs a b))
+    (result : Proof Δ (arrivalAtGrade F k driver (SourceBudget.input k p) i table pc f l o h w ctx xs a b))
     (data : Proof Δ (obtained k driver (SourceBudget.input k p) i w a b))
     (room : Proof Δ (Internal.lower (size (Env.obj w)) (.numeral depth)))
     (tick : Proof Δ (.eq (inputAt k driver (SourceBudget.input k p) (two (two i))) (askDraw (Permanent.roof .zero)))) :
-    Proof Δ (childState k depth driver (SourceBudget.input k p) i f w) := by
+    Proof Δ (childState k depth driver (SourceBudget.input k p) i F w) := by
   let g := SourceBudget.input k p
   let j := two (two i)
   let mid := here k driver g (.unary .succ j)

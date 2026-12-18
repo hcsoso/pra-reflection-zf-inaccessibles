@@ -142,7 +142,7 @@ def imageSelf (eq : Proof Δ (.eq s (Paste.state k ar u b (Travel.fields a d v j
 def bracketOf (out : Proof Δ (effect k driver g i (pt w a) (pt w b)))
     (id₀ : Proof Δ (identityAt k driver g (.unary .succ i)))
     (old : Proof Δ (armed k driver g i table log f x t r w m u l A B c C D))
-    (done : Proof Δ (delivered k driver g (.unary .succ i) table f t w m u l A B c C D))
+    (done : Proof Δ (delivered k driver g (.unary .succ i) table F t w m u l A B c C D))
     (rel : Proof Δ (Rows.done (snapshot k (here k driver g i).log (here k driver g i).board)
       (Env.obj w) m (Env.obj w)))
     (left : Proof Δ (Inputs.inRange (Env.obj w) a))

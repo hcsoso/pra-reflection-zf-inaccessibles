@@ -130,7 +130,7 @@ def witnessFromReturns
     (first : Proof Δ (delivered k driver (SourceBudget.input k p) i table (neg f) t₁ w (Env.obj w) u₁ l₁ A₁ B₁ c₁ C₁ D₁))
     (state : Proof Δ (twiceResult k driver (SourceBudget.input k p) i table log a b f t r w u l A B c C D
       t₁ u₁ l₁ A₁ B₁ c₁ C₁ D₁ T v L I J E P Q y X ctx xs cs))
-    (result : Proof Δ (served k driver (SourceBudget.input k p) i table f t w u l A B c C D
+    (result : Proof Δ (served k driver (SourceBudget.input k p) i table F t w u l A B c C D
       t₁ u₁ l₁ A₁ B₁ c₁ C₁ D₁ T v L I J E P Q))
     (eq : Proof Δ (.eq (Env.obj y) (Env.obj w)))
     (left : Proof Δ (Inputs.inRange (Env.obj w) a))
@@ -159,7 +159,7 @@ def obtained (k : Nat) (driver : Program 3) (g i w a b : Term n) :=
 set_option maxHeartbeats 900000 in
 def witnessAtSite {ann₁ kids₁ : Term n}
     (state : Proof Δ (flightResult k driver p i table pc f l o h Z U log w ctx xs cs ann kids a b ann₁ kids₁ d m X))
-    (result : Proof Δ (arrival k driver (SourceBudget.input k p) i table pc f l o h w ctx xs a b))
+    (result : Proof Δ (arrivalAtGrade F k driver (SourceBudget.input k p) i table pc f l o h w ctx xs a b))
     (left : Proof Δ (Inputs.inRange (Env.obj w) a))
     (right : Proof Δ (Inputs.inRange (Env.obj w) b))
     (slot : Proof Δ (slotBound k (pt w b)))

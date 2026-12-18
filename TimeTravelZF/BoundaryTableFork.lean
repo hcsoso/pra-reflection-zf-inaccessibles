@@ -153,7 +153,7 @@ def restored (k : Nat) (driver : Program 3)
 set_option maxHeartbeats 1200000 in
 def restoreFork {ann₁ kids₁ : Term n}
     (state : Proof Δ (flightResult k driver p i table pc f l o h Z U log w ctx xs cs ann kids a b ann₁ kids₁ d m X))
-    (result : Proof Δ (arrival k driver (SourceBudget.input k p) i table pc f l o h w ctx xs a b))
+    (result : Proof Δ (arrivalAtGrade F k driver (SourceBudget.input k p) i table pc f l o h w ctx xs a b))
     (tick : Proof Δ (.eq (inputAt k driver (SourceBudget.input k p) (two (two i))) (askDraw (Permanent.roof .zero))))
     (choose : Proof Δ (.eq (inputAt k driver (SourceBudget.input k p) (.unary .succ (two (two i)))) (askPair .zero))) :
     Proof Δ (restored k driver p i table pc f l o h log w ctx xs cs ann kids a b ann₁ kids₁ d m) := by
