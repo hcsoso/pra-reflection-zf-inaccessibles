@@ -931,6 +931,17 @@ Both legal lengths and the new configuration follow from the single
 pre-draw event and its local hypotheses. The compiler still has to
 generate that event and establish its local hypotheses.
 
+### Which active call pays for the return?
+
+`Higher.Control.poolInPRA` uses an active row whose packet equals
+the pointer extracted from the pair's right child. The row determines
+the saved formula and registration. Its rank bound, together with the
+current grade bound, pays for the return. The proof also recovers the
+saved continuation's budget and carries a separate pool of lower ranked
+calls through both moves. It does not require the selected call to
+survive its own return. Finding the matching row remains a compiler
+obligation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
