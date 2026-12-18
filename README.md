@@ -1437,6 +1437,19 @@ a synchronized label list and bounds for both formulas and the label.
 Closing these premises for the service and establishing the full
 recursive invariant remain open.
 
+### Where do the two extra credit bounds come from?
+
+The insertion formula contains the negations of both failures.
+The grade bound for the cut therefore covers one unit beyond each
+failure's required credit. Fixed.filterPricesInPRA also derives the
+charge for the actual filter code from its scope and the matrix
+renaming lemma. Fixed.protectedInPRA recovers the live environment
+through both cuts and applies these bounds at the service leaf.
+For every incoming label list synchronized at that leaf, the proof
+registers both denials and restores synchronization after seven births
+and a return. It leaves the incoming label contents and the validity
+of the prior logical log to the recursive invariant.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

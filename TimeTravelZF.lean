@@ -450,6 +450,7 @@ import TimeTravelZF.BoundaryTableLeafPlay
 import TimeTravelZF.BoundaryTableSegmentLaw
 import TimeTravelZF.BoundaryTableRightsLaw
 import TimeTravelZF.BoundaryTableSpecialLaw
+import TimeTravelZF.BoundaryTableSynchronizedLaw
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction
