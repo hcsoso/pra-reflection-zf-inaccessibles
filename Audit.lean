@@ -4028,6 +4028,16 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.framesInPRA
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.reductionInPRA
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.conditional
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.fuelEq
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.startInPRA
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.cutBounds
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.towerBounds
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.pay
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.savedChild
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.liveChild
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.firstPlay
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.linked
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.SourceBudget.splitInPRA
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep

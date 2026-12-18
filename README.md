@@ -332,6 +332,25 @@ fuel program are parameters. `Launch.certify` reduces this premise to
 a proof about certified lowered trees. Constructing the policy and
 proving those checks for the full source calculus remain open.
 
+### What does the initial cut have available?
+
+`SourceBudget.startInPRA` reads a checked refutation. For zero boundaries
+it uses the lowered script directly. For k+1 boundaries it inserts the
+cut against the fixed tower proof and checks the resulting tree.
+The fuel program computes ten plus four times the scanned tree depth
+plus the scanned demand. These bounds concern the encoded tree.
+Additional instructions and special records can require further bounds.
+
+`SourceBudget.firstPlay` proves legality through the first three moves
+of the stopping schedule for any continuation. The third move is a
+progress draw. It leaves the marked seed pair in place.
+`SourceBudget.splitInPRA` checks the left weakening at its saved page
+and the right tower proof on the live board, with the required child
+fuel and a bound on the cut grade from the reserve credit.
+This establishes syntax, geometry of the marked pair and resources.
+The logical interpretation of the boundary hypothesis on the saved
+page, the continuation and later command checks remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

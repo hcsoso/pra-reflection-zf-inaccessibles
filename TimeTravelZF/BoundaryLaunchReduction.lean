@@ -59,7 +59,8 @@ def reduction (k : Nat) (policy : Program 3) (fuel : Program 1) : Stopping.Data 
   ⟨game k, Theory.refute k, predecessor fuel, adapt (schedule k policy) (parameter k fuel),
     prefixTest k policy fuel⟩
 
-def legal (ok : Proof Δ (Inputs.passes (checkCode k policy) i (root k (.unary fuel p) p))) :
+def legalFrom (ok : Proof Δ ((game k).accepts (schedule k policy) (amount (.unary fuel p))
+    (root k (.unary fuel p) p) i)) :
     Proof Δ ((reduction k policy fuel).legalAt p i) := by
   let f := schedule k policy
   let u := parameter k fuel
@@ -69,7 +70,11 @@ def legal (ok : Proof Δ (Inputs.passes (checkCode k policy) i (root k (.unary f
   have eq := (mapThree (Stopping.history snoc (adapt f u)) (.refl i) budget (.refl p)).eqTrans
     ((adaptHistory snoc f u N p i).eqTrans
       (mapThree (Stopping.history snoc f) (.refl i) (.refl N) (parameterEq k fuel p)))
-  exact (mapTwo (game k).legal budget eq).eqTrans (accepted ok)
+  exact (mapTwo (game k).legal budget eq).eqTrans ok
+
+def legal (ok : Proof Δ (Inputs.passes (checkCode k policy) i (root k (.unary fuel p) p))) :
+    Proof Δ ((reduction k policy fuel).legalAt p i) :=
+  legalFrom (accepted ok)
 
 open Theory.Compile
 
