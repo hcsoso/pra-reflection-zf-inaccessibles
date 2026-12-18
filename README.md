@@ -2046,6 +2046,22 @@ This proves physical execution for the selected return. Transporting
 the two new proof trees and decoding them for this more general page,
 then resuming the selected continuation, remain open.
 
+### Can the returned trees survive the smaller credit?
+
+`Selected.deliverInPRA` now verifies the computed answer for the selected
+page. The two new records each start with the global budget. Each
+copy gets the lesser of that budget and the actual return cap. The
+selected denial supplies the bound for the cap. The entry condition
+also bounds its credit by the global budget. These two bounds leave
+a spare unit at each new denial.
+
+The decoder reads the saved page and paste fields from the queue,
+reconstructs both certificates and combines them with the transported
+edges. Its single tree passes the nested, physical and ledger tests.
+The entry still requires the credit bound, an empty numerical
+environment and the source and queue invariants of the selected
+block. The new records must also be available to later calls.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

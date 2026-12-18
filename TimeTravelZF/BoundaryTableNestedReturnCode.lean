@@ -137,13 +137,11 @@ namespace Source
 open Support.Check.Origin (leftHole rightHole)
 namespace ReturnCode
 
-def build (k : Nat) (g src₀ first₀ second₀ p b log pc w c j l : Term n) :=
+def assembleAt (k : Nat) (g src₀ first₀ second₀ v q log pc w c j l : Term n) :=
   let N := (header g).budget
   let src := Generate.decode src₀
   let first := Generate.decode first₀
   let second := Generate.decode second₀
-  let v := Batch.Mixed.callerPage k N p b
-  let q := Batch.Mixed.callerFields k N p b
   let z := width k src.board
   let h := size src.log
   let u := triggerFrame 3 w z c h
@@ -158,6 +156,14 @@ def build (k : Nat) (g src₀ first₀ second₀ p b log pc w c j l : Term n) :=
   let arg := Merge.image k v z
   pair parent (pair (.unary TriggerKeys.insertKey (pair j (pair l c)))
     (pair (proofValue arg value) (proofCode parent arg j l c value tree)))
+
+def directTemplate (k : Nat) : Term 12 :=
+  assembleAt k (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7) (.var 8) (.var 9) (.var 10) (.var 11)
+
+def build (k : Nat) (g src₀ first₀ second₀ p b log pc w c j l : Term n) :=
+  let N := (header g).budget
+  assembleAt k g src₀ first₀ second₀ (Batch.Mixed.callerPage k N p b)
+    (Batch.Mixed.callerFields k N p b) log pc w c j l
 
 def template (k : Nat) : Term 12 :=
   build k (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7) (.var 8) (.var 9) (.var 10) (.var 11)
@@ -186,7 +192,37 @@ theorem inst (k : Nat) (g src₀ first₀ second₀ p b log pc w c j l : Term n)
     Nested.Right.renew,Copy.payload,Mixed.frameFor,keyDot,markDot,Merge.cap,
     Return.credit,Merge.image,Merge.count,size,noteAt,refAt,
     images,Env.packed,Env.nums,evidencePair,lhs,hd,
-    tl,Fin.cases_zero,build,Batch.Mixed.callerPage,Batch.Mixed.callerFields,ChoiceBatch.pasteData,
+    tl,Fin.cases_zero,build,assembleAt,Batch.Mixed.callerPage,Batch.Mixed.callerFields,ChoiceBatch.pasteData,
+    Travel.fields,dot,triggerFrame,Env.saved,nextLog,leftHole,
+    rightHole,Support.Check.Origin.insMatrix,specialNote,specialRef,commonFrame,Env.extended,
+    valAt,retarget,certAt,Active.cert,Path.Retain.rebuild,Path.run,
+    Path.runAt,Path.addr,Path.radius,Travel.plus,Path.limit,Path.pack,
+    inner,targetJoin,joinCode,Edges.proofValue,proofCode,joinTree,
+    Depth.atom,TriggerDraw.atom,Copy.packetNote,Copy.newKey,Reserve.remaining,Merge.translated]
+  all_goals rfl
+
+set_option pp.maxSteps 2400 in
+set_option maxHeartbeats 3200000 in
+set_option linter.unusedSimpArgs false in
+theorem directInst (k : Nat) (g src₀ first₀ second₀ v q log pc w c j l : Term n) :
+    (directTemplate k).subst (slots g src₀ first₀ second₀ v q log pc w c j l) = assembleAt k g src₀ first₀ second₀ v q log pc w c j l := by
+  simp only [directTemplate,slots,header,Generate.decode,debit,chargedBody,
+    Target.body,Target.pair,parts,companions,charge,Command.pointer,
+    controls,Series.handle,Series.body,Series.logAt,Series.stage,Series.flag,
+    roofLabel,time,Prefix.Check.body,Prefix.Check.entries,mapped,afterBirth,
+    enlarged,Permanent.glue,Permanent.arrows,Permanent.tag,Target.savedPage,width,
+    Grid.indices,Opening.Birth.roof,Annotation.encode,reference,Links.ref,record,
+    packet,Env.obj,Travel.denial,Env.frozen,dest,Exit.branch,
+    TreeScan.node,Cert.header,Exit.neg,TreeScan.push,append,Links.target,
+    Links.record,Links.number,sourceF,Links.fixedPart,Links.site,Annotation.origin,
+    Annotation.pivot,counter,Annotation.left,Annotation.frame,Ledger.entry,Annotation.page,
+    Links.context,Annotation.deps,Links.notes,Links.children,Travel.snoc,Travel.size,
+    tagTerm,pair,fst,snd,Term.subst_one,Term.subst_zero,
+    Term.numeral,Term.subst_ternary,Term.subst_binary,Term.subst_unary,Term.subst,Nested.Right.moved,
+    Nested.Right.renew,Copy.payload,Mixed.frameFor,keyDot,markDot,Merge.cap,
+    Return.credit,Merge.image,Merge.count,size,noteAt,refAt,
+    images,Env.packed,Env.nums,evidencePair,lhs,hd,
+    tl,Fin.cases_zero,assembleAt,Batch.Mixed.callerPage,Batch.Mixed.callerFields,ChoiceBatch.pasteData,
     Travel.fields,dot,triggerFrame,Env.saved,nextLog,leftHole,
     rightHole,Support.Check.Origin.insMatrix,specialNote,specialRef,commonFrame,Env.extended,
     valAt,retarget,certAt,Active.cert,Path.Retain.rebuild,Path.run,

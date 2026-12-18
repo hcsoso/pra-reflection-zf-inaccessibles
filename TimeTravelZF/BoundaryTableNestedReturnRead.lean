@@ -162,16 +162,13 @@ def packed (last third second₀ first₀ x call label src₀ p b log pc w c j l
   tagged 14 (pair last (pair third (pair second₀ (pair first₀ (pair x (pair call
     (pair label (carry src₀ p b log pc w c j l y))))))))
 
-def equation (k : Nat) (g src₀ first₀ second₀ p b log pc w c j l last third x call label y : Term n) :
-    Proof Δ (.eq (.binary (program k) g (packed last third second₀ first₀ x call label src₀ p b log pc w c j l y))
-      (build k g src₀ first₀ second₀ p b log pc w c j l)) := by
+def unpackAt (schema : Term 12) (g src₀ first₀ second₀ p b log pc w c j l last third x call label y : Term n) :
+    Proof Δ (.eq (.binary (.comp (Test.term schema) selectors) g (packed last third second₀ first₀ x call label src₀ p b log pc w c j l y))
+      (.app (Test.term schema) (slots g src₀ first₀ second₀ p b log pc w c j l))) := by
   let q := packed last third second₀ first₀ x call label src₀ p b log pc w c j l y
   let σ := Path.binaryArgs g q
   have q₀ : Proof Δ (.eq (.app (.proj 1) σ) q) := .equation (.proj 1 σ)
-  have e := Test.termEq (Δ := Δ) (slots g src₀ first₀ second₀ p b log pc w c j l) (template k)
-  rw [inst] at e
-  refine Proof.eqTrans ?_ e
-  refine Proof.replaceArgs (f := Test.term (template k)) (xs := argumentTerms σ selectors)
+  refine Proof.replaceArgs (f := Test.term schema) (xs := argumentTerms σ selectors)
     (.equation (.comp _ selectors σ)) ?_
   have r1 := Path.Copy.R q₀
   have r2 := Path.Copy.R r1
@@ -202,6 +199,22 @@ def equation (k : Nat) (g src₀ first₀ second₀ p b log pc w c j l last thir
     (consEq (Path.Copy.L r15)
     (consEq (Path.Copy.L r16)
     (fun i => Fin.elim0 i))))))))))))
+
+def equation (k : Nat) (g src₀ first₀ second₀ p b log pc w c j l last third x call label y : Term n) :
+    Proof Δ (.eq (.binary (program k) g (packed last third second₀ first₀ x call label src₀ p b log pc w c j l y))
+      (build k g src₀ first₀ second₀ p b log pc w c j l)) := by
+  have e := Test.termEq (Δ := Δ) (slots g src₀ first₀ second₀ p b log pc w c j l) (template k)
+  rw [inst] at e
+  exact (unpackAt (template k) g src₀ first₀ second₀ p b log pc w c j l last third x call label y).eqTrans e
+
+def direct (k : Nat) : Program 2 := .comp (Test.term (directTemplate k)) selectors
+
+def directEq (k : Nat) (g src₀ first₀ second₀ v q log pc w c j l last third x call label y : Term n) :
+    Proof Δ (.eq (.binary (direct k) g (packed last third second₀ first₀ x call label src₀ v q log pc w c j l y))
+      (assembleAt k g src₀ first₀ second₀ v q log pc w c j l)) := by
+  have e := Test.termEq (Δ := Δ) (slots g src₀ first₀ second₀ v q log pc w c j l) (directTemplate k)
+  rw [directInst] at e
+  exact (unpackAt (directTemplate k) g src₀ first₀ second₀ v q log pc w c j l last third x call label y).eqTrans e
 
 end ReturnCode
 
