@@ -1519,6 +1519,15 @@ child lookup at the parent's actual log entry. Packing.mixedInPRA
 gives the pair part for a mixed prefix. The one-child statements
 still require a live incoming child and matching numerical evidence.
 
+### Can the selected child run after travel?
+
+Resume.travelInPRA restores the selected child on the merged board.
+It requires an ordinary parent, a request in the saved context, the
+return command and sufficient grade. The restored child can itself
+be special. Resume.roundInPRA composes registration and return for
+one negative input. It proves the next passing prefix and preserves
+the checked book. The return command and grade remain hypotheses.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
