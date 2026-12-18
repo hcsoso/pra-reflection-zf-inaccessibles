@@ -2841,6 +2841,21 @@ and numerical checks at its own subtree. The numerical check comes
 from the restored head. These are the inputs to the replies. Their
 execution and general iteration remain open.
 
+### What justifies reopening a membership proof?
+
+An insertion label and a bounded edge admit even a zero payload.
+`Ticket.weakInPRA` proves this local implication and shows that the
+stronger record check rejects that payload. This leaves reachability
+of such a state undecided.
+
+`Ticket.reopenInPRA` assumes a checked record tape, agreement of the
+records with the labels, board coherence, the point and label lookups,
+and a certified left return with a checked seal tree. It recovers the
+denial at the current witness and the positive proof of the same matrix
+on the recorded board. The seal check retains the images of the recorded
+points. The saved proof has a strictly smaller cutoff. Transport to a
+common board and preservation of these hypotheses during replay remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
