@@ -2241,6 +2241,16 @@ credit decrement, the cap still covers the target, one extra unit over
 the inner denial's required credit, and the charge of the original
 matrix via the swap of its first two slots. The moves remain to be proved.
 
+### Which moves does a queued Collection request make?
+
+Collection omits the initial insertion. Its request starts at tag 11
+with the current register, so the two pair commands and the return
+use the existing controller. Block.traceCollect checks the three
+commands and the four register values at exit. Collection.playInPRA
+proves both pair results and the legal landing at the selected page
+from a live enabled instruction with that request queued. Constructing
+the request and restoring the live invariant are separate obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
