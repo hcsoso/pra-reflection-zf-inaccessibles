@@ -102,10 +102,20 @@ actual saturation program at widths one and two inside PRA.
 current board and every saved page after adding level zero and one credit
 to each source dot and omitting the target marks. PRA proves the initial
 comparison and [BoundaryViewStep](TimeTravelZF/BoundaryViewStep.lean)
-proves preservation by a roof birth. Travel also requires a separate
-invariant relating companions to marks, together with the archive tick
-conditions. These and the complete move proofs, positive boundary counts
-and full reflection generator remain open.
+proves preservation by a roof birth.
+[BoundaryCeilings](TimeTravelZF/BoundaryCeilings.lean) shows that insertion
+inherits exactly the same ordered list of ceilings in both games.
+[BoundaryBatchProof](TimeTravelZF/BoundaryBatchProof.lean) uses quantifier-free
+induction to verify the entire insertion sequence followed by the roofs.
+[BoundaryDrawProof](TimeTravelZF/BoundaryDrawProof.lean) gives both draw
+cases for the shared fields, including the intermediate descent. The
+proof works for a stronger relation given proofs of preservation by
+individual births and payment.
+
+Travel also requires a separate invariant relating companions to marks,
+together with the archive tick conditions. These invariants, their
+preservation, travel itself, positive boundary counts and the full
+reflection generator remain open.
 
 ## ZF reflection under primitive recursive stopping
 
