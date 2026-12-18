@@ -2674,6 +2674,21 @@ and the checked clash inputs. On failure the disjunction of possible
 matches reduces to the tail. This needs no uniqueness of matching bodies.
 Transferring the selected request to the physical controller remains open.
 
+### Executing the minimum return
+
+`Service.Least.Routing.runInPRA` starts with a dispatch outcome whose
+selected note has zero left counter and mode two. The checked routes
+supply a matching member of the actual minimum catalog. The controller
+computes the next call directly from the saved request. Its update uses
+the previous register to reconstruct the same choice as the physical
+move. This avoids spending a move just to change the queue.
+
+The proof checks the return at grade one, including the ordinary and
+service continuations of the new clash. It gives the passed prefix two
+steps after the original clash and retains the selected body's verified
+inputs and dispatch outcome. Constructing the initial minimum stack
+remains a separate obligation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
