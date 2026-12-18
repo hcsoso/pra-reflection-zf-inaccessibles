@@ -2075,6 +2075,21 @@ live arguments. A zero continuation has a checked service destination.
 Rebuilding the returned argument in the caller's environment and
 executing the continuation are separate outstanding steps.
 
+### What does the caller receive?
+
+`Selected.returnInPRA` identifies the saved page by its two consecutive
+birth times. Each saved parameter agrees with its translated copy by
+the corresponding history edge. This permits rebuilding the argument
+at the source formula and receiver environment. The proof also brings
+the saved tail forward from its historical board. The resulting context
+passes the nested checker, with the returned argument at its head.
+
+`Restart.restartInPRA` reads the caller's key and shelf from the actual
+exit queue and computes the resulting branch state. This is a conditional
+block theorem. It does not yet show that the controller enters this
+block with the required data or chooses the next legal command from
+every resulting state.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
