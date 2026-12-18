@@ -2362,6 +2362,15 @@ the saved book, shelf and both input checks. Registering the new
 cut continuation and entering the right premise remain separate
 obligations.
 
+### Which board does the cut continuation remember?
+
+The continuation points to the board after the first of the two
+paired roofs. Cutting.registrationInPRA computes that index from
+the saved pivot and proves that the final archive contains this
+board there. It registers the proof of the left premise, its
+environment and its input certificates. Both checks use the
+saved board with the final archive and the final label list.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
