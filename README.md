@@ -231,6 +231,17 @@ are defined and the extended frame satisfies the child width check.
 The current address, frame length, credit and geometric bounds still
 have to be maintained by the enclosing strategy.
 
+The local witness driver can now inspect the actual counter.
+`Selector.run` proves that a paid draw consumes one credit and preserves
+the eligibility of both the input and the fresh roof. The region condition
+uses a level bound, which survives a debit, an appended dot and both sides
+of a time-travel merge. `Selector.fundedStep` checks the draw or descent
+according to the counter. With no pin, `Selector.firstStep` uses the
+reserve key for a legal descent. `Selector.retry` verifies the resulting
+budget, pin and preserved geometric condition. Later descents require an
+edge below the existing pin. The enclosing strategy must provide that
+edge and retain the pending instruction across a reset.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

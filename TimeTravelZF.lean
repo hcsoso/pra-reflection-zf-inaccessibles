@@ -369,6 +369,7 @@ import TimeTravelZF.BoundaryHistoryCertificate
 import TimeTravelZF.BoundaryGenerateInduction
 import TimeTravelZF.BoundaryCommandWitness
 import TimeTravelZF.BoundaryCommandScope
+import TimeTravelZF.BoundaryCommandKey
 import TimeTravelZF.TripAgreementWidthBridge
 import TimeTravelZF.ReplaceCases
 import TimeTravelZF.ReplaySeal
