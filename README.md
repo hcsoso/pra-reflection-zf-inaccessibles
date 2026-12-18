@@ -1926,6 +1926,24 @@ and synchronized labels at the fourth step. The mixed stream has its
 own register recursion. The scheduled controller still needs a proof
 linking its commands to this construction.
 
+### Can the controller schedule insertion more than once?
+
+A three-birth draw cannot be split into three ordinary draws because
+the continuation flags would change. The controller therefore stores
+a mixed register and a queue together. At each step its continuation
+reads the old and new registers. Quantifier-free induction in
+`Controller.syncInPRA` identifies the simulated register with the
+physical one at every time, without a legality assumption.
+
+`Controller.ordinaryInPRA` verifies one ordinary ticket on these
+registers given its local guard and the preceding mixed prefix.
+`Controller.Block.playInPRA` takes the insertion queue, physical
+preconditions, scope, prices and synchronized log checks. It derives
+all four commands and checks the return and both new records. The
+queue at exit retains all four resulting registers and the original
+payload. No first-switch condition occurs. A complete driver still
+has to produce the entry queue and handle the exit.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
