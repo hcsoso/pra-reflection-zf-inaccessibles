@@ -2422,6 +2422,16 @@ credit for the positive entry. The proof recovers the caller's
 instruction, prepends the returned proof to the saved context and
 checks every input. The scheduler still has to select that instruction.
 
+### Which command runs after travel?
+
+Returning.advanceInPRA proves a live-to-live step for a clash with a
+nonzero continuation. The update reads the selected key from the
+incoming request, builds the resumed call and routes the caller's
+instruction using the destination register. The conclusion advances
+the clock by one, preserves the log of source instructions and uses
+the restored context with its new first proof. The zero continuation
+selects a service request and requires a different computation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
