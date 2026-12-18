@@ -1109,6 +1109,23 @@ and a checked tail. The second rule also requires the source edge,
 slot bounds and the agreement with the outer call's images at invocation.
 Connecting these premises to the compiled control path remains open.
 
+### Two consecutive return commands
+
+`Direct.liveInPRA` starts with a specified slot in a live pool.
+After the merge, the packet read from the returned pair selects that
+same slot in the image pool. The call is armed and affordable there.
+
+`Direct.commandsInPRA` starts immediately after issuing the inner cut.
+It uses two specified command equations and two armed receivers,
+one at each invocation. The order atom has rank zero, so the first
+return sets the grade to exactly the rank needed for the second.
+The first return provides the agreement and the copied source edge
+needed by the second. The proof records the surviving inner call in
+a singleton pool and selects its image by reading the new pair.
+The theorem still assumes the receivers, the command equations, the
+initial grade and edge, the binding and width checks, and the final
+restored tail. These must be obtained from the compiled execution.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
