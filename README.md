@@ -795,6 +795,21 @@ page. The resulting state satisfies the directory invariant used by
 the return theorem. Supplying the active calls and positive evidence
 from the source traversal, and generating the commands, remain open.
 
+### Carrying active calls across a cut or return
+
+An active list records calls on the current board separately from the
+archive. An in-range index suffices to collect a call for the next cut.
+The cut preserves every active entry. On an ordinary return whose rank
+covers the common bound, a primitive recursive map copies the entire
+list. The proof checks the copied note, payload, object images, credit
+and histories at each position. The same return restores a requested
+child and its directory when the request, grade and command checks hold.
+
+The positive tower root initializes this list and the denial in the
+book context. Its existential hypothesis still uses a dummy entry for
+the negative-link check. Producing positive witnesses, choosing which
+calls to carry at each rank and generating the traversal remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
