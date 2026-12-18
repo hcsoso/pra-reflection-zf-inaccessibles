@@ -1944,6 +1944,23 @@ queue at exit retains all four resulting registers and the original
 payload. No first-switch condition occurs. A complete driver still
 has to produce the entry queue and handle the exit.
 
+### How can a later insertion find the right page?
+
+A separate primitive recursive tape follows the mixed registers.
+Ordinary moves compare the two physical log lengths and add zero,
+one or two empty labels. An insertion writes its formula and object
+arguments on the first new page and pads the two roofs. Each subsequent
+pair adds two more empty labels. The return leaves the tape unchanged.
+
+`Controller.Labels.Records.blockInPRA` proves that these seven new
+positions agree with the source checks and that both new service
+records point into the archive. It adds two empty proof contexts to
+the saved contexts and retains all earlier entries. The corresponding
+`plainInPRA` preserves these checks for every locally permitted ordinary
+ticket. These laws cover the stored contexts. The active proof trees,
+the production of the entry queue and the exit handler remain separate
+obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
