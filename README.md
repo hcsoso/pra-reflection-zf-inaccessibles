@@ -2012,6 +2012,22 @@ credit bounds, both aligned checks, the fresh pair and the controller
 entry conditions. Preservation of these premises and resumption of
 the caller remain open.
 
+### Computing the returned proof from the exit queue
+
+How does the caller obtain the certificate after the return?
+`ReturnCode.program` takes the initial input and the tag 14 queue.
+The queue carries the entry register, the source data and the registers
+saved by the four moves. The program reads the first two intermediate
+registers and reconstructs the two denial certificates. It returns the
+parent frame, insertion formula, proof value and proof tree.
+
+`ReturnCode.deliverInPRA` proves that the actual queue at step i + 4
+produces the required frame and formula. Its computed value and tree
+pass the nested checker, and that same tree passes the physical and
+ledger checks on the returned board. This uses the entry hypotheses
+above with the indicated data in the queue. The next task is to use
+the answer at the saved continuation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
