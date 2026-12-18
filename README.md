@@ -1744,6 +1744,23 @@ demand bound. The request still has to be scheduled by the compiler.
 These local conditions alone do not supply the saved source judgement
 when a later clash returns to the left child.
 
+### Where does the left child's source judgement come from on return?
+
+SourceLog.holds checks each actual log row. For a nonzero continuation
+the row must supply the left child's proof in the extended context,
+its width check, its demand bound, and live object bindings below the
+original pivot. SourceLog.cutInPRA writes these facts at the cut and
+preserves grade one. A zero continuation has no left-child obligation.
+
+SourceLog.clashInPRA reads the row at the reference selected by the
+denial. The pivot survives on the restored side, so the saved bindings
+are still live. The branch frame has the same bindings. The theorem
+recovers the running conditions at the saved child, including its
+source judgement, and preserves the source log and grade one. The two
+theorems share the controller. Both assume that the enabled instruction
+has already been scheduled. The clash theorem requires a nonzero
+continuation and leaves service dispatch separate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
