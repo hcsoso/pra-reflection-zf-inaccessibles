@@ -781,6 +781,20 @@ entries in the old list have parent numbers strictly below the length
 of the log, whereas a new parent receives that length. Fresh captures
 for the tail must be checked against the extended log.
 
+### Capturing an entire context at one cut
+
+The staging test accepts either a previously checked row or a live call
+with the future parent number and consecutive timestamps. Starting from
+the directory invariant, collect each active negative entry, preserving
+the indices of earlier entries. Nonnegative entries require no denial
+row. Restriction reindexes the arrays and their common index list together.
+
+A single funded draw and pair now checks the whole staged list. Old rows
+keep their physical pages. Each active row acquires the same new parent
+page. The resulting state satisfies the directory invariant used by
+the return theorem. Supplying the active calls and positive evidence
+from the source traversal, and generating the commands, remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
