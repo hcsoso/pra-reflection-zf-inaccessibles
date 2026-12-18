@@ -2062,6 +2062,19 @@ The entry still requires the credit bound, an empty numerical
 environment and the source and queue invariants of the selected
 block. The new records must also be available to later calls.
 
+### Does the selected record still identify its caller?
+
+`Selected.resumeInPRA` preserves the selected log address through both
+registrations. The label tape advances by seven positions, the logical
+log by two, and the final return leaves the physical archive unchanged.
+The updated tables pass the source, saved-context and set-service checks.
+Reading the same address gives the saved context on its historical board.
+A nonzero continuation carries its source judgement, scope, funding and
+live arguments. A zero continuation has a checked service destination.
+
+Rebuilding the returned argument in the caller's environment and
+executing the continuation are separate outstanding steps.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

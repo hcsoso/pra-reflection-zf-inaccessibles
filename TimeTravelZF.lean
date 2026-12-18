@@ -497,6 +497,7 @@ import TimeTravelZF.BoundaryTableNestedSourceRun
 import TimeTravelZF.BoundaryTableNestedReturnDeliver
 import TimeTravelZF.BoundaryTableNestedLinkedSource
 import TimeTravelZF.BoundaryTableNestedLinkedDeliver
+import TimeTravelZF.BoundaryTableNestedLinkedLookup
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction
