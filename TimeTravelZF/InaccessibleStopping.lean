@@ -17,8 +17,8 @@ theorem stopping_iff (n : Nat) (f : Program 3) :
     ((history Zero.PR.snocCode f).eval (three i (b+1) a))) = 1) ↔ _
   simp only [Machine.legalityOK]
 
-/-- This is semantic transfer of a single stopping instance. The
-implication between the formulas still needs an internal PRA deduction. -/
+/-- Semantic transfer of a single stopping instance. BoundaryBase supplies
+the corresponding internal PRA deduction in Deduction.Base.stopTransfer. -/
 theorem transferStop (f : Program 3)
     (stops : (stop (game 0) (Zero.PR.translator f)).Holds Fin.elim0) :
     (stop (onHistories boardMoves.legal) f).Holds Fin.elim0 := by

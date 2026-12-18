@@ -5,6 +5,19 @@ number of inaccessible cardinals. The consistency reduction uses
 primitive recursive stopping. Full arithmetic reflection requires
 arithmetic induction on histories and a uniform proof generator.
 
+## ZF and the game with zero permanent boundaries
+
+[BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
+budget and schedule in `Inaccessible.Deduction.Base.data`. Its `prefixes`
+is a single PRA derivation universally quantified over proof codes and
+lengths. The translated game receives one more unit of budget.
+`consistencyInPRA` derives the implication from one primitive recursive
+stopping instance to ZF consistency. For every fixed universal prefix
+and bounded matrix, `piOneInPRA` uses the same stopping instance and
+allows arbitrary number parameters. Both implications are closed PRA
+proofs. Neither requires arithmetic induction on histories or a soundness
+assumption.
+
 For the zero-boundary simulation, [Coverage](TimeTravelZF/BoundaryCoverage.lean)
 checks in PRA that histories refer to earlier dots and that each companion
 pair has a target mark. The [birth proofs](TimeTravelZF/BoundaryCoverageBirth.lean)
@@ -14,8 +27,8 @@ key must be its immediate predecessor. The [archive check](TimeTravelZF/Boundary
 recovers marks at any saved page. The [combined relation](TimeTravelZF/BoundaryCoverageRules.lean)
 handles initialization, payment and both birth rules. [Copying](TimeTravelZF/BoundaryCopyMarks.lean)
 preserves companion coverage because a copied history only refers to copied
-dots. The [local simulation](TimeTravelZF/BoundaryPasteCoverage.lean) still
-requires the equation comparing the two concrete paste operations.
+dots. The [paste equation](TimeTravelZF/BoundaryPasteEquation.lean)
+compares the two concrete paste operations and finishes the local simulation.
 
 For ZF, [ZFReduction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackZF.lean)
 now supplies the PRA derivation `prefixes` for arbitrary proof codes and lengths.
@@ -62,7 +75,8 @@ and an index i, it replays i+1 source moves at N and reads position i
 from the accumulated output. The theorem `singlePrefix` requires only
 the success of the numerical source history of the requested length.
 It proves success for the corresponding numerical output history in Lean.
-Internalizing this derivation in PRA remains open.
+[BoundaryBase](TimeTravelZF/BoundaryBase.lean) gives the internal PRA
+deduction for every fixed source program in `Base.stopTransfer`.
 
 [InaccessibleDecode](TimeTravelZF/InaccessibleDecode.lean) verifies
 canonical codes for batches and histories. [InaccessibleReplay](TimeTravelZF/InaccessibleReplay.lean)
@@ -132,10 +146,13 @@ successful source lookups and the guards from an accepted travel move.
 [BoundaryTravelExecution](TimeTravelZF/BoundaryTravelExecution.lean)
 then executes the target move given the companion mark and returns
 the actual target paste program. [BoundaryTripProof](TimeTravelZF/BoundaryTripProof.lean)
-links this calculation to the replay theorem. The remaining zero-boundary
-work is to prove companion coverage and preservation of the strengthened
-relation through births, payment and the two paste programs. Positive
-boundary counts and the full reflection generator remain open.
+links this calculation to the replay theorem.
+[BoundaryCarry](TimeTravelZF/BoundaryCarry.lean) uses positive key credit to
+compare the two caps. [BoundaryPasteEdges](TimeTravelZF/BoundaryPasteEdges.lean)
+identifies the graph inputs, including the bridges into the copied region.
+[BoundaryPasteDots](TimeTravelZF/BoundaryPasteDots.lean) computes the copied
+list, marks and controls before closure. Positive boundary counts and the
+full reflection generator remain open.
 
 ## ZF reflection under primitive recursive stopping
 
