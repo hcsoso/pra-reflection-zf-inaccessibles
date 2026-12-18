@@ -966,6 +966,17 @@ closure stages. `regionInPRA` reads the physical edge at the head of the
 input context and derives the draw region when its target is permanent.
 The generating arrows of all reachable boards still need verification.
 
+### Initial boundaries and both draw instructions
+
+`Region.initialInPRA` verifies the literal starting table at each fixed k.
+`Region.planInPRA` decodes any successful machine plan and proves the
+directed bound after committing it to an identity-coherent board satisfying
+the bound. A roof receives arrows from the filtered region. An inserted
+point has the level of its base. Each outgoing edge to an old roof inherits
+the bound from the base's edge to that very roof. The automatic equal-level
+case checks that its target is ordinary. These arguments include k = 0.
+Transport through time travel and the archive induction remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

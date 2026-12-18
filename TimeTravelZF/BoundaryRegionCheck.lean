@@ -56,12 +56,8 @@ theorem inst (k : Nat) (b x : Term n) :
 def test (k : Nat) := Inputs.Test.code (schema k)
 def valid (k : Nat) (b g : Term n) := Entries.allAt (test k) g b
 
-def read (ok : Proof Δ (valid k b g)) (hit : Proof Δ (Ledger.Floyd.link g x y)) :
-    Proof Δ (ordered k b x y) := by
-  have row : Proof Δ ((schema k).subst (Travel.Agreement.ProofTree.Path.binaryArgs (pair x y) b)) := (Inputs.Test.correct _ (free k)).take (Entries.get ok (Reindex.search hit))
-  rw [inst] at row
-  have l : Proof Δ (.eq (fst (pair x y)) x) := pairFields.left x y
-  have r : Proof Δ (.eq (snd (pair x y)) y) := pairFields.right x y
+def cast (l : Proof Δ (.eq i x)) (r : Proof Δ (.eq j y))
+    (row : Proof Δ (ordered k b i j)) : Proof Δ (ordered k b x y) := by
   have raw := mapTwo (Machine.ordinary k) (.refl b) r
   have data := mapOne .pred raw
   have detail := mapOne .rightCode data
@@ -76,6 +72,12 @@ def read (ok : Proof Δ (valid k b g)) (hit : Proof Δ (Ledger.Floyd.link g x y)
   exact .conjIntro (replaceBound (.refl _) (mapOne .succ l) (.conjLeft row))
     (.conjIntro (replaceBound (.refl _) (mapOne .succ r) (.conjLeft (.conjRight row)))
       (replaceBound capEq (mapTwo (Machine.level k) (.refl _) l) (.conjRight (.conjRight row))))
+
+def read (ok : Proof Δ (valid k b g)) (hit : Proof Δ (Ledger.Floyd.link g x y)) :
+    Proof Δ (ordered k b x y) := by
+  have row : Proof Δ ((schema k).subst (Travel.Agreement.ProofTree.Path.binaryArgs (pair x y) b)) := (Inputs.Test.correct _ (free k)).take (Entries.get ok (Reindex.search hit))
+  rw [inst] at row
+  exact cast (pairFields.left _ _) (pairFields.right _ _) row
 
 def give (h : Proof Δ (ordered k b (fst x) (snd x))) : Proof Δ (Entries.valid (test k) b x) := by
   rw [← inst] at h
