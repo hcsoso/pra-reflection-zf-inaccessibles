@@ -3832,6 +3832,14 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Sequence.Journey.execute
 #print axioms Inaccessible.Deduction.Sequence.Journey.Laws.tripAt
 #print axioms Inaccessible.Deduction.Sequence.Journey.Laws.localProof
+#print axioms Inaccessible.Deduction.Sequence.Coverage.predecessor
+#print axioms Inaccessible.Deduction.Sequence.Coverage.readMark
+#print axioms Inaccessible.Deduction.Sequence.Coverage.build
+#print axioms Inaccessible.Deduction.Sequence.Coverage.extendBoard
+#print axioms Inaccessible.Deduction.Sequence.Coverage.first
+#print axioms Inaccessible.Deduction.Sequence.Coverage.second
+#print axioms Inaccessible.Deduction.Sequence.Coverage.roof
+#print axioms Inaccessible.Deduction.Sequence.Coverage.insert
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.coincides
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.exactZeroValue
 #print axioms Aux.Replay.Numeric.Internal.Script.Counter.Evaluation.Graph.Trace.looseStep
