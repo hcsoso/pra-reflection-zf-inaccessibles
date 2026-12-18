@@ -1400,6 +1400,19 @@ assumes the reached leaf facts. The scheduling proof currently ends
 at the insertion. Mixed.reductionInPRA still requires the uniform
 command sentence.
 
+### Can the scheduled play return and hand control to another policy?
+
+Fixed.segmentInPRA starts with the service request and its local
+preconditions. The service clock is a primitive recursive function of
+the input. The policy follows the ordinary stream for fourteen moves,
+issues the insertion draw and two roof pairs, then travels using the
+caller recorded before insertion. The proof checks the resulting
+eighteen-move extension through the return. At the next tick the
+given continuation receives the actual registers. Its own guard
+remains to be proved. This local theorem uses a single switch from
+the ordinary stream. Recursive use requires a proof that later
+entries recover the required logical data and credits.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

@@ -447,6 +447,7 @@ import TimeTravelZF.BoundaryTableInsertLaw
 import TimeTravelZF.BoundaryTableLeafLaw
 import TimeTravelZF.BoundaryTableReturnLaw
 import TimeTravelZF.BoundaryTableLeafPlay
+import TimeTravelZF.BoundaryTableSegmentLaw
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction
