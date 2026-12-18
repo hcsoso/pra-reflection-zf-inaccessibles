@@ -1220,6 +1220,15 @@ It checks the head physically and the entire context against the actual
 source table. Physical alignment of the entire tail, continuation through
 the witness instruction and the global compiler remain open.
 
+### Physical alignment of all restored rows
+
+`Direct.alignedInPRA` retains the physical checks for every original row
+through the three cuts, the saved page and its return. The induction on
+proof trees uses the checker for the actual source table. Both denial
+leaves and the existential proof are then added to the restored rows.
+This gives the complete logical and physical context for the witness
+instruction under the same entry hypotheses as `serviceInPRA`.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
