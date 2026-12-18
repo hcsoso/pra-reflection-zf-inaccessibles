@@ -1498,6 +1498,17 @@ for the payload, annotation and reference together. This proves
 preservation from an incoming checked book. Construction of that book
 through arbitrary calls remains open.
 
+### How can a new parent acquire a directory?
+
+PhysicalBook.Packing fixes the proposed parent entry while assembling
+its context. Each negative entry adds a physical certificate on the
+parent's saved page. Positive entries require no such slot. Both cases
+extend the frozen numerical and shadow checks. At the end the context
+must agree with the one in the proposed parent. The theorem oneInPRA
+starts with a checked book and one child, registers the parent and reads
+the child back. It assumes the saved page, the child's physical data
+and clock, its quoted formula and matching shadow certificate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
