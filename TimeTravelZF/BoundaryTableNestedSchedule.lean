@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedJoin
+import TimeTravelZF.BoundaryTableNestedBinderCode
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -138,7 +138,11 @@ def choose (pc x w ctx xs cs log shelf : Term n) :=
           (tagged 7 (unpackBranch pc x w ctx xs cs log shelf))
           (Path.pick (Commute.delta x (TreeScan.terminal (fst f) (snd f) ctx))
             (Join.requestFor pc x w ctx xs cs log shelf (fst f) (snd f))
-            (branch pc x w ctx xs cs log shelf)))))
+            (Path.pick (Commute.delta x (unaryCell 6 f ctx (lhs x)))
+              (tagged 7 (Thin.Raise.next pc x w ctx xs cs log shelf))
+              (Path.pick (Commute.delta x (unaryCell 7 f ctx (lhs x)))
+                (Thin.Instance.requestFor pc x w ctx xs cs log shelf)
+                (branch pc x w ctx xs cs log shelf)))))))
 
 def layout : Term 8 :=
   choose (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7)
@@ -150,7 +154,11 @@ set_option maxHeartbeats 1200000 in
 theorem instantiate (pc x w ctx xs cs log shelf : Term n) :
     layout.subst (params pc x w ctx xs cs log shelf) = choose pc x w ctx xs cs log shelf := by
   simp only [layout,params,choose,Path.pick,Commute.delta,TreeScan.argument,TreeScan.instr,
-    TreeScan.fields,TreeScan.terminal,deniedCtx,Join.requestFor,Join.joinKey,Join.context,Join.trees,
+    TreeScan.fields,Thin.Raise.next,Thin.Raise.witness,Thin.Raise.tailTrees,Depth.Ledger.DynamicRows.cells,
+    Travel.mapped,Grid.indices,size,Path.Retain.Rows.arg,Env.extended,imageOf,
+    Thin.Instance.requestFor,Thin.Instance.keyAt,Thin.Instance.context,Thin.Instance.trees,
+    Thin.Instance.cert,Thin.Instance.value,Exit.premise,Path.Retain.restoreTree,
+    TreeScan.terminal,deniedCtx,Join.requestFor,Join.joinKey,Join.context,Join.trees,
     Join.cert,Join.value,Join.aligned,Path.Retain.rebuild,Path.run,Path.runAt,Path.addr,Path.radius,
     Travel.plus,Path.limit,Path.pack,owner,Cert.header,TreeScan.node,evidencePair,targetJoin,joinCode,unaryCell,narrow,unpackBranch,splitRows,Reindex.subset,cutCell,clashCell,Stock.cellTerm,tagTerm,requestAt,payload,tagged,
     Control.callState,Saved.Dependencies.Scope.Coverage.Directory.Stage.Mobile.RoofStep.Higher.Direct.Feedback.control,

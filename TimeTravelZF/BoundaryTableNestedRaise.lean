@@ -120,55 +120,12 @@ open Cert.Retype (atPosition)
 open Path.Retain.Rows (arg)
 open Reindex
 
-/-- Each row retains its own proof occurrence even if several formulas coincide. -/
-def cell (j _w a ctx xs cs : Term n) :=
-  let c := Env.get cs j
-  Path.Retain.liftTree (Env.get ctx j) (owner c) a (Env.get xs j) c
-
-def body : Term 6 := cell (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5)
-
-def values (j y a ctx xs cs : Term n) : Fin 6 → Term n :=
-  Fin.cases j (Fin.cases y (Fin.cases a (Fin.cases ctx (Fin.cases xs (Fin.cases cs Fin.elim0)))))
-
-def selectors : Arguments 2 6 :=
-  let l := fun x : Program 2 => leftCode.apply₁ x
-  let r := fun x : Program 2 => rightCode.apply₁ x
-  let q : Program 2 := .proj 1
-  .cons (.proj 0) (.cons (l (l q)) (.cons (r (l q)) (.cons (l (r q))
-    (.cons (l (r (r q))) (.cons (r (r (r q))) .nil)))))
-
-def program : Program 2 := .comp (Test.term body) selectors
-
-set_option maxHeartbeats 1200000 in
-theorem inst (j y a ctx xs cs : Term n) :
-    body.subst (values j y a ctx xs cs) = cell j y a ctx xs cs := by
-  simp only [body,cell,Path.Retain.liftTree,Path.Retain.rebuild,Path.run,Path.runAt,Path.addr,Path.radius,Travel.plus,Path.limit,Path.pack,pair,
-    Env.extended,owner,Cert.details,fst,snd,hd,Env.get,Term.subst_binary,Term.subst_unary,Term.subst_zero,
-    Term.subst_one,Term.subst]
-  rfl
-
-def equation (j y a ctx xs cs : Term n) :
-    Proof Δ (.eq (.binary program j (arg y a ctx xs cs)) (cell j y a ctx xs cs)) := by
-  have p := Test.termEq (Δ := Δ) (values j y a ctx xs cs) body
-  rw [inst] at p
-  let ts := Path.binaryArgs j (arg y a ctx xs cs)
-  have q : Proof Δ (.eq (.app (.proj 1) ts) (arg y a ctx xs cs)) := .equation (.proj 1 ts)
-  refine Proof.eqTrans ?_ p
-  refine Proof.replaceArgs (f := Test.term body) (xs := argumentTerms ts selectors)
-    (.equation (.comp _ _ _)) ?_
-  exact consEq (.equation (.proj 0 ts)) (consEq (Path.Copy.L (Path.Copy.L q)) (consEq (Path.Copy.R (Path.Copy.L q))
-    (consEq (Path.Copy.L (Path.Copy.R q)) (consEq (Path.Copy.L (Path.Copy.R (Path.Copy.R q)))
-      (consEq (Path.Copy.R (Path.Copy.R (Path.Copy.R q))) (fun i => Fin.elim0 i))))))
-
-
 def row (a : Term n) (old : Proof Δ (Shelf.entry k N table p b log bound w
     (Env.get ctx j) (Env.get xs j) (Env.get cs j))) :
     Proof Δ (Shelf.entry k N table p b log bound (Env.extended false w a)
       (.unary Commute.targetLift (Env.get ctx j)) (Env.get xs j) (.binary program j (arg w a ctx xs cs))) :=
   attach (Path.Retain.PhysicalReturn.extendSame false a (.conjRight old))
     (Parametric.changeCert (equation _ _ _ _ _ _) (Path.Retain.Binding.liftValid a (.conjLeft old)))
-
-def tailTrees (w a ctx xs cs : Term n) := cells program (arg w a ctx xs cs) ctx
 
 def liftContext (a : Term n) (old : Proof Δ (valid k N table p b log bound w ctx xs cs)) :
     Proof Δ (valid k N table p b log bound (Env.extended false w a)
@@ -186,8 +143,6 @@ def liftContext (a : Term n) (old : Proof Δ (valid k N table p b log bound w ct
   exact Inputs.change (atPosition _ live).symmEq (.refl _)
     (Depth.Ledger.DynamicRows.read program (arg w a ctx xs cs) live).symmEq
     (Parametric.Checked.give (row a prior))
-
-def witness (ctx xs d : Term n) := Inputs.pick ctx xs (tagTerm 10 d)
 
 def opened (k : Nat) (N table p b log bound w ctx xs cs d : Term n) :=
   let x := witness ctx xs d

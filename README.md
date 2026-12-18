@@ -1842,6 +1842,17 @@ the existential proof and retains the matching denial. These two
 statements concern proof contexts. Scheduling the corresponding game
 instructions and supplying the diagonal invariant remain separate.
 
+### Executing the two binder instructions
+
+Raise.stepInPRA now carries the witness operation through a checked
+roof draw. The next source judgment uses the extended frame and its
+new width. Instance.stepInPRA selects the body at the requested slot,
+reconstructs the existential and executes the ordinary return when
+the continuation is nonzero and the current board is diagonal.
+Instance.service leaves the original branch available at zero.
+The diagonal premise and the zero continuation still require separate
+proofs in the global replay argument.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

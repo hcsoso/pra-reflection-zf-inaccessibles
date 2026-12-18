@@ -117,14 +117,6 @@ namespace Instance
 open Depth.Color.Checked (diagonal)
 open Path.Retain (restoreTree)
 
-def value (w ctx xs z j : Term n) :=
-  tagTerm 3 (pair (.binary objectAt w j) (Inputs.pick ctx xs z))
-
-def cert (w ctx xs cs z f j : Term n) :=
-  let old := Join.aligned w ctx xs cs z
-  let sub := restoreTree f j w z (Inputs.pick ctx xs z) old
-  TreeScan.node (Cert.header (tagTerm 10 f) (value w ctx xs z j) w .zero) sub .zero
-
 def pack (old : Proof Δ (valid k N table p b log bound w ctx xs cs))
     (env : Proof Δ (Env.live (width k b) (Env.obj w)))
     (diag : Proof Δ (diagonal (snapshot k p b)))
