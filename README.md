@@ -1863,6 +1863,21 @@ cases give quantifier-free induction on prefix length. The incoming
 board needs no diagonal assumption. Instance.stepInPRA now obtains
 self-agreement from the prefix already stored in the running state.
 
+### Entering the thirteen library proofs
+
+The original source scanner can recognize a call to a stored proof.
+The next instruction needs the stored proof itself. Books.enterRoot
+uses the exact child address and context from the calling cell and
+promotes that root to TowerReplay.rules. The ordinary weakening step
+then executes the draw and restricts the context. This covers the
+diagonal, symmetry, two congruences, two saved proofs and seven axiom
+entries. Books.beginInPRA initializes ZF with the enlarged scanner.
+
+These entry results do not yet evaluate each instruction inside the
+library. In particular the current nested tree test checks registrations
+at denials but does not constrain positive atomic payloads. Atomic
+checks and service-specific log validation must accompany global replay.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
