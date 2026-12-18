@@ -88,8 +88,15 @@ consistency and Π₁ reflection deductions.
 seed equation. [BoundaryPlanProof](TimeTravelZF/BoundaryPlanProof.lean)
 proves that the opening target draw succeeds at budget N+1 and returns
 the state obtained by saving two pages and closing the two roof boards.
-The remaining initial check compares these states under the simulation
-relation. Constructing this relation and proving its preservation in PRA
+For any board whose dots all have level zero,
+[BoundaryAutomatic](TimeTravelZF/BoundaryAutomatic.lean) proves that
+automatic edges are empty and every index belongs to the roof region.
+[BoundaryRoofGraph](TimeTravelZF/BoundaryRoofGraph.lean) identifies the
+graph after a roof birth with the source update for the same input graph
+and equal dot counts. [BoundaryOpeningGraph](TimeTravelZF/BoundaryOpeningGraph.lean)
+computes the two opening pages, credits, histories and mark. The remaining
+graph comparisons evaluate saturation at widths one and two.
+Constructing the simulation relation and proving its preservation in PRA
 remain open, as do positive boundary counts and the full reflection generator.
 
 ## ZF reflection under primitive recursive stopping
