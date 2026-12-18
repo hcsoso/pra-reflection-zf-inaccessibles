@@ -1624,6 +1624,22 @@ next prefix passes and validates the copied argument on its actual board.
 The copied formula and bindings still belong to the receiver. A further
 proof must restore the source formula and saved frame.
 
+### How does a copied argument acquire the saved source formula?
+
+Shelf.restoreInPRA derives the ordinary return from the same premises.
+The actual return rows relate the saved bindings to the translated
+history images. Restore.restoreRows composes that relation with the
+argument comparison on the post-return board. The resulting comparison
+only requires agreement at occurrences. The two frames can differ.
+
+The path induction in Retain.PhysicalReturn rebuilds the certificate at
+the source formula in the saved branch frame. It preserves the payload of
+Right.run and the active pointer. At nested denials Restore.row composes
+the inner comparison while retaining its own source, reference and link.
+Using the legacy uniform shift here would move permanent witnesses.
+Attaching the restored argument to the historical tail and verifying the
+compiler invariant across all instruction cases remain separate steps.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
