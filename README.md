@@ -1387,6 +1387,19 @@ The proof checks legality of the resulting tape and the reserve state.
 Scheduling these moves in the recursive driver and proving the logical
 payloads survive the return remain open.
 
+### How does a policy issue the three births as one move?
+
+Batch.Mixed accepts ordinary tickets, numerical rows and insertion draws.
+Its primitive recursive interpreter maintains the reserve and identity
+conditions. Mixed.sameProof uses quantifier-free induction to copy a
+checked ordinary prefix up to a primitive recursive switching time.
+Fixed.scheduleInPRA uses this construction at the leaf. It recomputes
+the returned point from the input and the service clock, issues one
+insertion, and checks the resulting scheduled prefix. This theorem
+assumes the reached leaf facts. The scheduling proof currently ends
+at the insertion. Mixed.reductionInPRA still requires the uniform
+command sentence.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
