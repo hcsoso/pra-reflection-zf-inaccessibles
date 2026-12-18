@@ -165,7 +165,7 @@ def born (call : Proof Δ (newCall k driver g i table pc F l log w xs ctx ann ki
   have pay := replaceBound (.refl _) (mapOne .succ (mapOne .succ (mapOne gradeCode src.symmEq))) credit
   exact Nested.leaf (ByTable.atBirth data fit) (.conjIntro (referenceBound _ _ _ _ _ _)
     (.conjIntro (Saved.nextTime _ _ _ _ _ 0)
-      (.conjIntro (.conjLeft reg) (.conjIntro (.conjRight reg) pay))))
+      (.conjIntro (.conjLeft reg) (.conjIntro (freePin _ (.conjRight reg)) pay))))
 
 def rightState (k : Nat) (driver : Program 3) (g i table pc F l log w xs ctx ann kids cs : Term n) :=
   let next := extendedLog k driver g i pc F l log w xs ctx ann kids

@@ -2518,6 +2518,28 @@ restore the arithmetic archive, and give the next live state for a nonzero
 continuation. At zero they give the pending request and strict descent
 when the selected record is a minimum request.
 
+### Why does a regularity challenge have a legal next move?
+
+The former nested certificate test required a zero pointer on every
+saved board. The regularity gate requires the saved pointer to equal
+the successor of the candidate. The page identification lemma equates
+these pointers, so the former test excluded the very case it had to admit.
+
+The revised pinRule requires zero unless both the continuation is zero
+and the frame tag is one. Ordinary returns recover zero from the nonzero
+continuation. Other services recover it from the mode. The regularity
+gate checks the exact saved candidate, and copying preserves the test.
+
+Service.Regular.stageInPRA starts with the checked source rows, a pending
+return and the regularity gate. It extracts both memberships of the same
+overlap witness, reads the candidate from the actual saved page and uses
+the second membership to justify the next descent. The executable selector
+recovers the witness from the returned certificate. The mixed machine
+appends the descent to its tape, refills the budget, preserves the records
+and retains the request at tag 15. The first membership is available for
+renewal. Constructing the initial and renewed offers remains open.
+Service.Regular.bypassInPRA passes the four other modes to their handlers.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

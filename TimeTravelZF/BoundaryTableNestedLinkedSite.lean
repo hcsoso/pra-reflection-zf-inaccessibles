@@ -164,7 +164,7 @@ def ordinary (old : Proof Δ (Nested.recovered k (header g).budget table
   have info := Proof.conjRight (Proof.conjRight (Proof.conjRight old))
   have hold := Proof.conjLeft info
   have reg := Proof.conjLeft (Proof.conjRight info)
-  have pin := Proof.conjRight (Proof.conjRight info)
+  have pin := ordinaryPin (Proof.conjRight (Proof.conjRight info)) nz
   have link := ChoiceBatch.unpack reg
   have id := identifyPage (src := src) hold reg
   have ticket := Proof.conjRight (Proof.conjLeft hold)

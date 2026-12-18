@@ -82,11 +82,24 @@ saved board, level, two birth times, credit and both histories. -/
 def record (pkt u l A B c C D : Term n) :=
   pair pkt (pair (pair u (pair l A)) (pair (pair B c) (pair C D)))
 
+/-- Only a zero continuation with the regularity frame may save a pinned
+board. Its gate separately checks the exact candidate. -/
+def pinRule (t u : Term n) :=
+  Formula.imp (Formula.conj (.eq (Annotation.left t) .zero)
+    (.eq (fst (Annotation.frame t)) .one)).neg (.eq (Command.pointer u) .zero)
+
+def freePin (t : Term n) (h : Proof Δ (.eq (Command.pointer u) .zero)) :
+    Proof Δ (pinRule t u) := .impIntro (PRA.under _ h)
+
+def ordinaryPin (h : Proof Δ (pinRule t u)) (nz : Proof Δ (nonzeroTerm (Annotation.left t))) :
+    Proof Δ (.eq (Command.pointer u) .zero) :=
+  .impElim h (.impIntro (.impElim (PRA.under _ nz) (.conjLeft (.logical (.premise .zero)))))
+
 def evidence (k : Nat) (N p b bound t r u l A B c C D : Term n) :=
   Formula.conj (Internal.lower bound (.unary .succ (Links.number r)))
     (.conj (.eq B (.unary .succ A))
     (.conj (ChoiceBatch.linked k N p b (keyDot t) (markDot t) u (Annotation.origin t) l A B c C D)
-      (.conj (.eq (Command.pointer u) .zero)
+      (.conj (pinRule t u)
         (Internal.lower c (.unary .succ (required (sourceF r)))))))
 
 def data (k : Nat) (N p b bound z : Term n) :=
@@ -110,7 +123,7 @@ theorem free (k : Nat) : QuantifierFree (template k) := by
 
 theorem inst (k : Nat) (N table p b s log bound y q f x z : Term n) :
     (template k).subst (args N table p b s log bound y q f x z) = rule k N table p b s log bound y q f x z := by
-  simp only [template,args,rule,Inputs.row,baseAt,data,evidence,required,sourceF,noteAt,refAt,Links.number,
+  simp only [template,args,rule,Inputs.row,baseAt,data,evidence,pinRule,Formula.neg,Annotation.left,Annotation.frame,required,sourceF,noteAt,refAt,Links.number,
     keyDot,markDot,Annotation.origin,Internal.lower,ChoiceBatch.linked,companions,
     Return.ordinary,Return.same,mem,inBoard,dot,Command.pointer,Travel.slot,indices,
     width,controls,hd,fst,snd,pair,Formula.subst,

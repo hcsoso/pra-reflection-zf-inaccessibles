@@ -211,7 +211,7 @@ def newborn (log xs : Term n)
   have pay := replaceBound (.refl _) (mapOne .succ (mapOne .succ (mapOne gradeCode eq.symmEq))) credit
   exact Nested.leaf (ByTable.atBirth data fit) (.conjIntro (Fresh.referenceBound _ _ _ _ _ _)
     (.conjIntro (Saved.nextTime _ _ _ _ _ 0)
-      (.conjIntro (encodedRegistration _ _ _ _ _ _ _ _ link) (.conjIntro (.conjLeft (.conjLeft saved)) pay))))
+      (.conjIntro (encodedRegistration _ _ _ _ _ _ _ _ link) (.conjIntro (freePin _ (.conjLeft (.conjLeft saved))) pay))))
 
 end Cutting
 

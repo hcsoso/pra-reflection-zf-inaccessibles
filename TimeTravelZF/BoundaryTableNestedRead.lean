@@ -77,6 +77,11 @@ open Track.Batch (baseAt packet images)
 open Annotation (consEq)
 variable {bound v₀ : Term n}
 
+def pageAt (k : Nat) (N p v table log f x t r w m u l A B c C D : Term n) :=
+  Formula.conj (ByTable.holds N table (snapshot k p v) log f x t r w m)
+    (.conj (ChoiceBatch.linked k N p v (keyDot t) (markDot t) u (Annotation.origin t) l A B c C D)
+      (pinRule t u))
+
 def recovered (k : Nat) (N table p v log bound y f x z : Term n) :=
   let pkt := fst z
   let t := noteAt pkt
@@ -87,7 +92,7 @@ def recovered (k : Nat) (N table p v log bound y f x z : Term n) :=
   Formula.conj (ByTable.caller N table (snapshot k p v) log src x t r w m f y (Env.obj y))
     (.conj (Internal.lower bound (.unary .succ (Links.number r)))
       (.conj (.eq (fst (fst (snd (snd z)))) (.unary .succ (snd (snd (fst (snd z))))))
-        (PhysicalBook.onPage k N p v table log src x t r w m
+        (pageAt k N p v table log src x t r w m
           (fst (fst (snd z))) (fst (snd (fst (snd z)))) (snd (snd (fst (snd z))))
           (fst (fst (snd (snd z)))) (snd (fst (snd (snd z))))
           (fst (snd (snd (snd z)))) (snd (snd (snd (snd z)))))))

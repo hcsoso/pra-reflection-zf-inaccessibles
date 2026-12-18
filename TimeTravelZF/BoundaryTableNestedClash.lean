@@ -127,7 +127,9 @@ def book (old : Proof Δ (active k driver g i table log bound y ctx xs cs))
   have ticket := Proof.conjRight (fromContext old deny)
   have tail := Proof.conjRight (Proof.conjRight ticket)
   have cmp := Proof.conjLeft (Proof.conjRight (Proof.conjLeft ticket))
-  exact .conjIntro (PhysicalBook.Resume.ordinary (.conjRight tail) nz)
+  have page := Proof.conjRight tail
+  exact .conjIntro (PhysicalBook.Resume.ordinary (.conjIntro (.conjLeft page)
+    (.conjIntro (.conjLeft (.conjRight page)) (ordinaryPin (.conjRight (.conjRight page)) nz))) nz)
     (.conjIntro (.conjLeft tail) (.conjRight cmp))
 
 def copied (k : Nat) (driver : Program 3) (g i table log bound ctx cs f : Term n) :=

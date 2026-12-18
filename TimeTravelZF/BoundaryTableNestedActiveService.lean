@@ -161,7 +161,7 @@ def recover (ok : Proof Δ (TableCopy.copied k N dst v q table log f t r w (Env.
   have src := Proof.conjLeft (Proof.conjRight ref)
   have pay := replaceBound (.refl _) (mapOne .succ (mapOne .succ (mapOne gradeCode src.symmEq))) paid
   exact Nested.leaf (caller data fit) (.conjIntro (.conjLeft (.conjLeft ref))
-    (.conjIntro clock (.conjIntro (.conjRight ok) (.conjIntro pin pay))))
+    (.conjIntro clock (.conjIntro (.conjRight ok) (.conjIntro (freePin _ pin) pay))))
 
 def pin (k : Nat) (N p : Term n) (h : Proof Δ (.eq (Command.pointer b) .zero)) :
     Proof Δ (.eq (Command.pointer (Series.body k N p (debit b) .zero 1)) .zero) :=

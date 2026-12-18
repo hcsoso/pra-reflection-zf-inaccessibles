@@ -89,6 +89,22 @@ open Travel.Agreement.Occurrence
 variable {ar : Term n}
 
 
+def copyPin (k : Nat) (v q A B c C D : Term n) (h : Proof Δ (pinRule t u)) :
+    Proof Δ (pinRule (packetNote k v q t A B c C D) u) := by
+  let T := packetNote k v q t A B c C D
+  have e := Proof.refl (Δ := Δ) T
+  have p := Annotation.tail (Annotation.tail (Annotation.tail (Annotation.tail e)))
+  have b := Annotation.tail (Annotation.tail (Annotation.tail (Annotation.tail p)))
+  have left := Annotation.head b
+  have frame := mapOne .leftCode (Annotation.head (Annotation.tail b))
+  let Q := Formula.conj (.eq (Annotation.left t) .zero) (.eq (fst (Annotation.frame t)) .one)
+  let R := Formula.conj (.eq (Annotation.left T) .zero) (.eq (fst (Annotation.frame T)) .one)
+  have prior : Proof (Q :: R.neg :: Δ) Q := .logical (.premise .zero)
+  have no : Proof (Q :: R.neg :: Δ) R.neg := .logical (.premise (.succ .zero))
+  exact .impIntro (.impElim (PRA.under _ h) (.impIntro (.impElim no (.conjIntro
+    ((PRA.under Q (PRA.under R.neg left)).eqTrans (.conjLeft prior))
+    ((PRA.under Q (PRA.under R.neg frame)).eqTrans (.conjRight prior))))))
+
 def moveCaller (v a d pivot h z : Term n)
     (old : Proof Δ (ByTable.caller N table (snapshot k p b) log (sourceF r) x t r w m g y (Env.obj y)))
     (info : Proof Δ (evidence k N p b bound t r u l A B c C D))
@@ -112,7 +128,7 @@ def moveCaller (v a d pivot h z : Term n)
         (moveReceiver v a d pivot h z (.conjRight cmp)))))
     (.conjIntro (.conjLeft info) (.conjIntro (.conjLeft (.conjRight info))
       (.conjIntro (encodedRegistration _ _ _ _ _ _ _ _ (link.copyRight v q))
-        (.conjIntro (.conjLeft (.conjRight tail))
+        (.conjIntro (copyPin k v q A B c C D (.conjLeft (.conjRight tail)))
           (Reserve.floor (.conjRight (.conjRight tail)) room)))))
 
 def renew (k : Nat) (v q t r m u l A B c C D : Term n) :=
