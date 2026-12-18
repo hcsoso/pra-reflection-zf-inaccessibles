@@ -1037,6 +1037,20 @@ requires the original item in the live pool and a matching packet at the
 later leaf, along with the current command, row and resource checks. This
 does not establish that a copied caller has the original packet.
 
+### What identifies the receiver after a copy?
+
+The log address suffices. Two armed calls referencing the same retained
+slot read equal records. Projecting the frame and saved page from that
+record gives the same environment bindings and the same projected board.
+The current handles may differ. `addressInPRA` uses these facts to replay
+a call against the saved rows from the issuing cut.
+
+`Waiting.startTrack` records the address of a fresh item in its pool slot.
+`Waiting.copyTrack` and `Waiting.addTrack` preserve this fact through a pool
+copy and an append. `trackedInPRA` uses that invariant at the selected slot.
+The compiler must still select a live item matching the current leaf and
+supply the log extension, resources and current row checks.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
