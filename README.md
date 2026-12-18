@@ -1016,6 +1016,14 @@ this preservation result. The compiler still has to maintain the input
 rows, saved rows, packet availability, target slot and resource bounds
 throughout a run.
 
+### Saving the receiver at a cut
+
+Given the checked prefix, cut placement, draw and pair commands, funds and
+input row checks, `launchInPRA` installs the new caller. It verifies the
+receiver on the intermediate board saved by the pair and the current rows
+on the final board. `forkAtCut` recovers the receiver for a matching packet
+at that cut. Later use still requires persistence through intervening moves.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
