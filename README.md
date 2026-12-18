@@ -2468,6 +2468,16 @@ denial at the successor of that number in the saved context.
 The arithmetic checks must still be established at initialization
 and preserved by the other instructions.
 
+### What keeps a saved comparison valid across a cut?
+
+The arithmetic check starts on the empty context and empty archive.
+ArithmeticReturn.cutInPRA writes the current checked proofs at the
+new source index. The added denial imposes no arithmetic comparison.
+ArithmeticReturn.progressInPRA reads the saved proofs at that same
+index and restores the arithmetic checks for both clash branches.
+This covers the cut and clash instructions. The other instructions
+still need preservation proofs.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
