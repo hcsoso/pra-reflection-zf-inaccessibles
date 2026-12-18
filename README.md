@@ -1603,6 +1603,15 @@ of the live formula rank, since the return consumes one unit. This is a
 closed PRA deduction conditional on the segment inputs, commands, both
 initial certificates and that single budget inequality.
 
+### Which packet does the original checker see?
+
+Erase.run projects the packet from each enhanced pointer and recurses
+on both children. Erase.eraseInPRA proves the resulting certificate
+passes the table checker with the same owner, formula and payload.
+The two child projections commute with erasure, including below binders.
+This prevents an unrelated packet from being substituted at a descendant.
+Erase.base recovers the original ZF checker when the table is the ZF table.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
