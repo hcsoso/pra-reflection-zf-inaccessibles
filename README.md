@@ -2443,6 +2443,18 @@ Service.clashInPRA supplies the classification of the saved entry
 and both checks on the returned proof. Processing that request is
 the next obligation.
 
+### How does the machine identify the requested service?
+
+Service.routeInPRA reads the queued call and computes a number from
+its selected frame. The five values identify regularity, minimum,
+left insertion, right insertion and collection, respectively. Each
+alternative includes the matching record and its admission conditions.
+
+A minimum reply needs a proof that the offered number is smaller
+than the saved bound. The physical and label checks leave arithmetic
+comparisons unconstrained. The next step is to preserve the arithmetic
+truth check on the nested certificates, including saved contexts.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
