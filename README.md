@@ -2331,6 +2331,16 @@ and each roof. Unary.motionInPRA preserves those checks, the saved
 records and the shelf, and gives the exact queue for the next step.
 The child deduction still needs its own local verification.
 
+### Which deductions now reach a live child?
+
+Unary.keepInPRA, singleInPRA, freshInPRA and insertedInPRA
+restrict the two proof-input lists by the same inclusion. For
+unpackInPRA the selected input supplies two children. Reading its
+physical and tree checks at the same certificate provides both
+checks for each child. The five deductions end at a live state
+one move later under the same policy. Their hypotheses include
+the appropriate enabled rule and the live parent.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
