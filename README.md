@@ -12,8 +12,10 @@ establish this for the opening boards and preserve it under insertion and
 continued roof birth. A new roof remembers every earlier dot, so a companion
 key must be its immediate predecessor. The [archive check](TimeTravelZF/BoundaryCoveragePages.lean)
 recovers marks at any saved page. The [combined relation](TimeTravelZF/BoundaryCoverageRules.lean)
-handles initialization, payment and both birth rules. Its local simulation
-theorem still requires preservation under pasting.
+handles initialization, payment and both birth rules. [Copying](TimeTravelZF/BoundaryCopyMarks.lean)
+preserves companion coverage because a copied history only refers to copied
+dots. The [local simulation](TimeTravelZF/BoundaryPasteCoverage.lean) still
+requires the equation comparing the two concrete paste operations.
 
 For ZF, [ZFReduction](TimeTravelZF/TripAgreementProofTreeDepthLedgerSealBackZF.lean)
 now supplies the PRA derivation `prefixes` for arbitrary proof codes and lengths.
