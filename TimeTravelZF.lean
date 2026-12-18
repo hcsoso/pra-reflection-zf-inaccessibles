@@ -433,6 +433,7 @@ import TimeTravelZF.BoundaryTableExecuteProof
 import TimeTravelZF.BoundaryTableTenProof
 import TimeTravelZF.BoundaryTableServiceProof
 import TimeTravelZF.BoundaryTableAlignedProof
+import TimeTravelZF.BoundaryTableChildProof
 import TimeTravelZF.BoundarySupplySend
 import TimeTravelZF.BoundarySupplyRead
 import TimeTravelZF.BoundarySupplyObstruction

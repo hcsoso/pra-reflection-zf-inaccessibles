@@ -1229,6 +1229,18 @@ leaves and the existential proof are then added to the restored rows.
 This gives the complete logical and physical context for the witness
 instruction under the same entry hypotheses as `serviceInPRA`.
 
+### Descent to the original subderivation
+
+`Direct.childInPRA` continues through the witness instruction, two
+conjunction decompositions and two context restrictions. The new
+environment is live and has room for the additional variable. The
+original context is lifted with its logical and physical certificates.
+The result includes the three new hypotheses, the exact grade after the
+return, and placement and funds for the lowered subderivation. The
+queue must still be supplied at the entry site. The grade after return
+is the rank of the existential formula, so further calls need a separate
+grade argument.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
