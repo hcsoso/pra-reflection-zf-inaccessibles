@@ -2664,6 +2664,16 @@ tag-9 request. The program rebuilds the certificate recursively on A.
 Selection among matching bodies and the physical command that advances
 the controller are separate obligations.
 
+### Selecting a minimum body
+
+`Service.Least.Search.searchInPRA` handles every fixed finite list,
+including `Minimum.Gate.catalog`. The program reads the selected note,
+source and context from the tag-9 request. It tests entries in order.
+On success the proof uses that very entry for both the output equation
+and the checked clash inputs. On failure the disjunction of possible
+matches reduces to the tail. This needs no uniqueness of matching bodies.
+Transferring the selected request to the physical controller remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
