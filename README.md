@@ -1331,6 +1331,19 @@ width after that command and runs the ten-command service. It assumes
 the request is present and the frame and legality conditions hold
 at entry. The compiler still has to produce those conditions.
 
+### Finding the returned witness without a saved prediction
+
+After a draw and return, the new point is the last point of the
+pasted board. `lastImageInPRA` proves this from the width equation
+and the copy map, including the case of an empty ordinary part.
+`readPoint` identifies that point with the service witness.
+The continuation saves the old environment and its remaining data.
+Both the next command and the next queue update use the same
+extended environment, even if that command changes the board.
+`Fixed.nextInPRA` verifies these equations along with the ten
+legal moves and child checks. The next command's legality and the
+production of the entry request remain obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

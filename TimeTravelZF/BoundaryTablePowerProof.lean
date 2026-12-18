@@ -164,7 +164,9 @@ def powerLaw (bs : List Bool) (k depth nums : Nat) (init : Program 1) (step rest
             (.eq (here k driver g (two (two (two (two (two i)))))).grade .one))
           (.conj (costBetween 6 (here k driver g i).board
             (here k driver g (two (two (two (two (two i)))))).board)
-            (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m)))))))))))))))))
+            (.conj (.eq (endpoint k (here k driver g (two (two (two (two (two i)))))).board)
+              (pointAtReturn k driver g i))
+              (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m))))))))))))))))))
 set_option maxHeartbeats 1200000 in
 def powerLawProof (bad : (Aux.Boundary.image ZF.Boundary.fullPower).neg ∈ Γ)
     (path : Reach (Theory.Compile.TowerReplay.start k) bs (powerBranch depth nums r₀ hr bad))

@@ -142,23 +142,24 @@ def resumeOutside (h : Proof Δ (.eq (pending k init plan rest g i) (control x y
   (Queue.resume h).eqTrans (callbackEq plan _ (.refl _))
 
 /-- The decision procedure sees the registers after the command and
-the queue before it. This also works for a command that restores a page. -/
+the queue before it. The first input pairs the clock with the old registers. This also works for a command that restores a page. -/
 def afterCode (k : Nat) (rest decide : Program 3) : Program 3 :=
-  decide.apply₃ (.proj 0) (Program.pairCode.apply₂ (physical k rest) queuePart) (.proj 2)
+  decide.apply₃ (Program.pairCode.apply₂ (.proj 0) regPart) (Program.pairCode.apply₂ (physical k rest) queuePart) (.proj 2)
 
 variable {decide : Program 3}
 
 def post (h : Proof Δ (.eq (pending k init (afterCode k rest decide) rest g i) (control x y))) :
     let plan := afterCode k rest decide
     Proof Δ (.eq (pending k init plan rest g (.unary .succ i))
-      (.ternary decide i (pair (machine k init plan rest g (.unary .succ i)) (control x y)) g)) := by
+      (.ternary decide (pair i (machine k init plan rest g i)) (pair (machine k init plan rest g (.unary .succ i)) (control x y)) g)) := by
   let plan := afterCode k rest decide
   let ys := triple i (stateAt k init plan rest g i) g
   have eq := synchronized (Δ := Δ) k init plan rest g i
   have state := binaryComp .pairCode (physical k rest) queuePart ys
     (physicalEq eq) ((queueEq i g eq).eqTrans h)
   exact (resumeOutside h).eqTrans
-    (ternaryComp decide (.proj 0) _ (.proj 2) ys (.equation (.proj 0 ys)) state (.equation (.proj 2 ys)))
+    (ternaryComp decide _ _ (.proj 2) ys
+      (binaryComp .pairCode (.proj 0) regPart ys (.equation (.proj 0 ys)) (regEq i g eq)) state (.equation (.proj 2 ys)))
 
 def postInPRA (k : Nat) (init : Program 1) (rest decide : Program 3) :
     let plan := afterCode k rest decide
@@ -168,7 +169,7 @@ def postInPRA (k : Nat) (init : Program 1) (rest decide : Program 3) :
         (.conj (.eq (inputAt k (driverFor k init plan rest) (.var 3) (.var 2))
           (.ternary rest (.var 2) (pair (machine k init plan rest (.var 3) (.var 2)) tag₀) (.var 3)))
           (.eq (pending k init plan rest (.var 3) (.unary .succ (.var 2)))
-            (.ternary decide (.var 2) (pair (machine k init plan rest (.var 3) (.unary .succ (.var 2))) tag₀)
+            (.ternary decide (pair (.var 2) (machine k init plan rest (.var 3) (.var 2))) (pair (machine k init plan rest (.var 3) (.unary .succ (.var 2))) tag₀)
               (.var 3))))))))) := by
   repeat apply Proof.allIntro
   apply Proof.impIntro

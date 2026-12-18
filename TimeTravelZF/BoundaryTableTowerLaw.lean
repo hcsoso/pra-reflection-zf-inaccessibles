@@ -167,7 +167,9 @@ def levelLaw {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Program 
             (.eq (here k driver g (two (two (two (two (two i)))))).grade .one))
           (.conj (costBetween 6 (here k driver g i).board
             (here k driver g (two (two (two (two (two i)))))).board)
-            (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m)))))))))))))
+            (.conj (.eq (endpoint k (here k driver g (two (two (two (two (two i)))))).board)
+              (pointAtReturn k driver g i))
+              (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m))))))))))))))
 
 set_option maxHeartbeats 1600000 in
 def levelLawProof {k j : Nat} (hj : j ≤ k) (init : Program 1) (step rest : Program 3) (p i pc log xs cs ann kids ann₁ kids₁ d m z x y : Term n) :

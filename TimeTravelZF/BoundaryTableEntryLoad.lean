@@ -145,7 +145,7 @@ def other (h : Proof Δ (.eq (cursor k init rest fallback g i) (control (.unary 
     let driver := active k init rest fallback
     let next := Term.unary .succ i
     Proof Δ (.eq (cursor k init rest fallback g next)
-      (.ternary fallback i (pair (regs k driver g next) (control (.unary .succ a) y)) g)) :=
+      (.ternary fallback (pair i (regs k driver g i)) (pair (regs k driver g next) (control (.unary .succ a) y)) g)) :=
   (post (decide := choose k fallback) h).eqTrans (fallbackEq _ _ _ _ _ _ _)
 
 def startLoadInPRA (k : Nat) (init : Program 1) (rest fallback : Program 3) :

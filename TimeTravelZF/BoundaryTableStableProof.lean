@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableSix
+import TimeTravelZF.BoundaryTableReadPoint
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -158,7 +158,9 @@ def stableLaw (bs : List Bool) (bookIndex k : Nat) (init : Program 1) (step rest
             (.eq (here k driver g (two (two (two (two (two i)))))).grade .one))
           (.conj (costBetween 6 (here k driver g i).board
             (here k driver g (two (two (two (two (two i)))))).board)
-            (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m)))))))))))))))
+            (.conj (.eq (endpoint k (here k driver g (two (two (two (two (two i)))))).board)
+              (pointAtReturn k driver g i))
+              (childResult k α υ depth nums Γ next.erase driver p i table pc l o log w xs cs ann kids ann₁ kids₁ d m))))))))))))))))
 
 set_option maxHeartbeats 1500000 in
 def stableLawProof {bookIndex : Nat} (path : Reach (Theory.Compile.TowerReplay.start bookIndex) bs (entrySite hi service below next))
@@ -235,6 +237,7 @@ def stableLawProof {bookIndex : Nat} (path : Reach (Theory.Compile.TowerReplay.s
     (finalDeps k driver g i pc f l o w ctx xs a b) (.conjLeft (Control.recover ok)) script funds
   have result := stableArrival (Graded.allowance k α υ p) state (.conjLeft facts) slot sizes
     (Queue.emit k rest queue) (Queue.emit k rest nextCmd)
+  have last := readPoint state result slot (Queue.emit k rest (.conjRight exec))
   have spent := sixCost (f := f) (l := l) (o := o) (h := h) (Z := Z) (U := U)
     (ctx := ctx) (a := a) (b := b) (.conjLeft (Control.recover ok)) script funds result
   have slots := entrySlots (Δ := Ξ) (w := w) hi service below next path room
@@ -248,7 +251,7 @@ def stableLawProof {bookIndex : Nat} (path : Reach (Theory.Compile.TowerReplay.s
   have live := returnedState state result data room (.conjLeft pair₃)
   have finalGrade := (Proof.conjRight (Proof.conjRight live)).eqTrans ((Denials.negRank f).eqTrans rank)
   exact .conjIntro (Queue.pop nextCmd) (.conjIntro (.conjLeft (.conjLeft result))
-    (.conjIntro (.conjIntro live finalGrade) (.conjIntro spent (descendService α υ depth nums Γ next.erase aligned))))
+    (.conjIntro (.conjIntro live finalGrade) (.conjIntro spent (.conjIntro last (descendService α υ depth nums Γ next.erase aligned)))))
 
 def stableInPRA (path : Reach (Theory.Compile.TowerReplay.start k) bs (entrySite hi service below next))
     (init : Program 1) (step rest : Program 3) : Proof (n := 0) []
