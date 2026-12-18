@@ -131,6 +131,12 @@ the marker draw and the ensuing travel for a full-credit key. The
 guard proof uses the actual archived pivot and marker history. The
 resulting board is the output of the game's paste program.
 
+`Merge.secondInPRA` adds the geometry of the second collection return.
+Given the companion mark, payment and local position hypotheses, the
+left witness lies below the copied roof. The lower input agrees with its
+copy by the lower link and the graph by its saved slot, at any height.
+This local statement still needs the first return to supply its premises.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
