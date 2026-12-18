@@ -2551,6 +2551,15 @@ membership certificate extracted from the overlap reply. Both satisfy the
 archive, graph, label and depth checks in the new frame. This prepares
 the inputs and leaves the actual drawing of the next offer open.
 
+### Drawing and saving the regularity offer
+
+Service.Regular.Refill.drawInPRA executes the queued pair draw. Its fuel
+comes from the refill and the positive budget of the compiled input.
+Service.Regular.Refill.saveInPRA saves both proofs at the intermediate
+board after the first draw, with the log after both draws. It checks the
+physical archive, the labels and the saved depth certificates. Establishing
+that the new entry can be called still requires the regularity gate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
