@@ -88,6 +88,14 @@ for negative leaves and a budget of at least the negation depth plus
 two. Constructing those records and preserving the other controller
 invariants through an actual move remain separate obligations.
 
+`Tower.buildArgument` removes the allocation premise. Given one
+fresh pair satisfying the game conditions, enough budget, a live frame,
+and the numerical witness, it appends an entry for every negative leaf
+and checks the argument in the resulting journal. Entries use separate
+references and retain their own numerical environments. The destination
+remains available after all the insertions. The proof does not yet
+supply the paid moves or the global controller invariants.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
