@@ -3040,6 +3040,17 @@ cutoff and the checked negative subtree on the current board.
 This lookup still needs a legal trip to bring the two proofs
 onto a common board.
 
+### Which physical points pay for the second trip?
+
+A permanent position projects to flag one. Thus a projected
+flag-zero point comes from a physical entry. `Left.payInPRA`
+recovers its exact timestamp and credit. `Left.readInPRA`
+also reads the marker's history and the pivot on its original
+physical page, using the same timestamp as the proof archive.
+`Left.guards` assembles the trip checks given the current
+paying point, its physical companion mark and positive budget.
+The projection alone does not retain this mark.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
