@@ -3940,6 +3940,11 @@ The common roof and fresh bank rules use the pair construction at
 level k. The former reads both endpoints from the incoming denial.
 The latter uses the bank point in the new board.
 
+For instruction 23, quantifier-free induction preserves the journal,
+store and book through a variable number of page writes. Preservation
+of the old page slots transfers the collection checks. The resulting
+row and its proof enter the shared controller together.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
