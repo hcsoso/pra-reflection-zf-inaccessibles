@@ -3334,6 +3334,19 @@ the transported matrix before introducing its object witness.
 The branch hypothesis applies to the current call only. A general
 finite-prefix proof still needs the other transitions and initialization.
 
+### Iterating set replies up to a requested prefix
+
+`Cross.Answer.Queue.segmentInPRA` starts from any live call. Its primitive
+recursive loop takes a requested prefix length and freezes at the first
+call outside the three set replies. Quantifier-free induction proves that
+the resulting register is live. If the requested physical prefix fails,
+the register gives an ordinary resumption, a regular return, or a minimum
+return. This conclusion uses the checked routes of the actual call.
+It requires no hypothesis about the modes of intermediate calls.
+
+The remaining replay argument must handle these exits and supply the
+initial register from the checked proof.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
