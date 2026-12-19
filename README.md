@@ -198,6 +198,12 @@ separate allowances for the tree, the arithmetic service and the tower.
 The generated controller declarations take these parameters explicitly.
 The saved denial still has to be installed and served through the journal.
 
+ArithmeticSeed.prepareInPRA installs the denial with mode 11, matching
+the first signed fact. It preserves the existing context rows and verifies
+the local instruction at the resulting context. With no boundaries it
+starts from empty rows. Its conclusion does not assert that the entire
+controller register has been initialized.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
