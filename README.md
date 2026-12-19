@@ -3967,6 +3967,13 @@ prefix deduction in `Catalogue.inPRA` requires minimum coverage and two
 handlers with specified gates for insertion and collection. These handler
 obligations refer to the same physical controller as the other instructions.
 
+For every positive boundary count, `Positive.start` checks the initial
+register directly from the contradiction checker. The controller uses
+the preceding tower index and the journal containing both services at
+each boundary. `Positive.allPrefixes`, `sound` and `piOne` discharge the
+lookup and startup premises. They still take `Positive.Handlers`, the two
+set instructions for this particular controller, as a Lean argument.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
