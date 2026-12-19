@@ -186,41 +186,47 @@ set_option linter.unusedSimpArgs false
 def identifies (r : Request) (f w : Term n) :=
   Formula.conj (.eq (fst w) (tagTerm (r.index+1) .zero)) (.eq f (form r.body))
 
-def accepts (k : Nat) (f pc w ctx xs ann refs : Term n) :=
+def accepts (k : Nat) (f pc w ctx xs ann refs u : Term n) :=
   let os := Env.obj w
   Formula.conj (.imp (identifies .roofs f w).neg (identifies .collection f w))
     (.conj (.eq os (TreeScan.push (hd os) (tl os))) (.conj (slotBound k (hd os))
       (.conj (.eq pc .zero) (.conj (.eq ctx .zero) (.conj (.eq xs .zero)
-        (.conj (.eq ann .zero) (.eq refs .zero)))))))
+        (.conj (.eq ann .zero) (.conj (.eq refs .zero) (nonzeroTerm (fst (snd (snd u)))))))))))
 
-def schema (k : Nat) : Formula 7 := accepts k (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6)
-def values (f pc w ctx xs ann refs : Term n) : Fin 7 → Term n :=
-  Fin.cases f (Fin.cases pc (Fin.cases w (Fin.cases ctx (Fin.cases xs (Fin.cases ann (Fin.cases refs (Fin.elim0)))))))
+def schema (k : Nat) : Formula 8 := accepts k (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7)
+def values (f pc w ctx xs ann refs u : Term n) : Fin 8 → Term n :=
+  Fin.cases f (Fin.cases pc (Fin.cases w (Fin.cases ctx (Fin.cases xs (Fin.cases ann (Fin.cases refs (Fin.cases u Fin.elim0)))))))
 
 theorem free (k : Nat) : QuantifierFree (schema k) := by
   repeat' first | apply QuantifierFree.conj | apply QuantifierFree.imp | exact .eq _ _ | exact .falsum
 
-theorem subst (k : Nat) (f pc w ctx xs ann refs : Term n) :
-    (schema k).subst (values f pc w ctx xs ann refs) = accepts k f pc w ctx xs ann refs := by
-  have num (m : Nat) : Term.subst (values f pc w ctx xs ann refs) (.numeral m) = .numeral m := by
+theorem subst (k : Nat) (f pc w ctx xs ann refs u : Term n) :
+    (schema k).subst (values f pc w ctx xs ann refs u) = accepts k f pc w ctx xs ann refs u := by
+  have num (m : Nat) : Term.subst (values f pc w ctx xs ann refs u) (.numeral m) = .numeral m := by
     induction m with
     | zero => simp only [Term.numeral,Term.subst_zero]
     | succ m ih => simp only [Term.numeral,Term.subst_unary,ih]
-  simp only [schema,values,accepts,identifies,Formula.neg,slotBound,Internal.lower,Env.obj,form,
+  simp only [schema,values,accepts,identifies,nonzeroTerm,snd,Formula.neg,slotBound,Internal.lower,Env.obj,form,
     fst,tagTerm,hd,tl,TreeScan.push,num,Formula.subst,Term.subst_binary,Term.subst_unary,
     Term.subst_zero,Term.subst,Fin.cases_zero]
   rfl
 
-def fields : Arguments 1 7 :=
+def fields : Arguments 1 8 :=
   let L := fun x : Program 1 => leftCode.apply₁ x
   let R := fun x : Program 1 => rightCode.apply₁ x
-  .cons (L (R ((.proj 0)))) (.cons (L (R (R (L (R (R ((.proj 0)))))))) (.cons (R (R (R (R (L (R (R ((.proj 0))))))))) (.cons (L (R (L (R (R (R ((.proj 0)))))))) (.cons (L (R (R (L (R (R (R ((.proj 0))))))))) (.cons (R (R (R (L (R (R (R ((.proj 0))))))))) (.cons (R (R (R (R ((.proj 0)))))) (.nil)))))))
+  let mid := R (R (.proj 0))
+  let info := L mid
+  let saved := L (R mid)
+  let ctx := R saved
+  .cons (L (R (.proj 0))) (.cons (L (R (R info))) (.cons (R (R (R (R info))))
+    (.cons (L ctx) (.cons (L (R ctx)) (.cons (R (R ctx))
+    (.cons (R (R mid)) (.cons (L saved) .nil)))))))
 
 def code (k : Nat) : Program 1 := .comp (Test.code (schema k)) fields
 
 def equation (k : Nat) (idx f j v pc l w u ctx xs ann refs : Term n) :
     let row := Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs
-    Proof Δ (.eq (.unary (code k) row) (.app (Test.code (schema k)) (values f pc w ctx xs ann refs))) := by
+    Proof Δ (.eq (.unary (code k) row) (.app (Test.code (schema k)) (values f pc w ctx xs ann refs u))) := by
   let row := Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs
   let ys : Fin 1 → Term n := Fin.cases row Fin.elim0
   have node : Proof Δ (.eq (.app (.proj 0) ys) row) := .equation (.proj 0 ys)
@@ -240,19 +246,20 @@ def equation (k : Nat) (idx f j v pc l w u ctx xs ann refs : Term n) :
   have nodeRRRLRR := (unaryComp .rightCode _ ys nodeRRRLR).eqTrans (pairFields.right _ _)
   have nodeRRRLRRL := (unaryComp .leftCode _ ys nodeRRRLRR).eqTrans (pairFields.left _ _)
   have nodeRRRLRRR := (unaryComp .rightCode _ ys nodeRRRLRR).eqTrans (pairFields.right _ _)
+  have page₀ := (unaryComp .leftCode _ ys nodeRRRL).eqTrans (pairFields.left _ _)
   have nodeRRRR := (unaryComp .rightCode _ ys nodeRRR).eqTrans (pairFields.right _ _)
   refine Proof.replaceArgs (f := Test.code (schema k)) (xs := argumentTerms ys fields)
-    (ys := values f pc w ctx xs ann refs) (.equation (.comp _ fields ys)) ?_
-  exact consEq nodeRL (consEq nodeRRLRRL (consEq nodeRRLRRRR (consEq nodeRRRLRL (consEq nodeRRRLRRL (consEq nodeRRRLRRR (consEq nodeRRRR (fun i => Fin.elim0 i)))))))
+    (ys := values f pc w ctx xs ann refs u) (.equation (.comp _ fields ys)) ?_
+  exact consEq nodeRL (consEq nodeRRLRRL (consEq nodeRRLRRRR (consEq nodeRRRLRL (consEq nodeRRRLRRL (consEq nodeRRRLRRR (consEq nodeRRRR (consEq page₀ (fun i => Fin.elim0 i))))))))
 
 variable {refs : Term n}
 
 def readRow (idx j : Term n) (h : Proof Δ (.eq (.unary (code k)
-    (Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs)) .one)) : Proof Δ (accepts k f pc w ctx xs ann refs) := by
+    (Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs)) .one)) : Proof Δ (accepts k f pc w ctx xs ann refs u) := by
   rw [← subst]
   exact (Test.correct _ (free k)).take ((equation k _ _ _ _ _ _ _ _ _ _ _ _).symmEq.eqTrans h)
 
-def grant (idx j v l u : Term n) (h : Proof Δ (accepts k f pc w ctx xs ann refs)) :
+def grant (idx j v l u : Term n) (h : Proof Δ (accepts k f pc w ctx xs ann refs u)) :
     Proof Δ (.eq (.unary (code k) (Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs)) .one) := by
   rw [← subst] at h
   exact (equation k _ _ _ _ _ _ _ _ _ _ _ _).eqTrans ((Test.correct _ (free k)).give h)

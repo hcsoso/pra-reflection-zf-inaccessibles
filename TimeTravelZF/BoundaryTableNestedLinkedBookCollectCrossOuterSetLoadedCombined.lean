@@ -223,6 +223,7 @@ def skip {m₀ : Nat} (big : 5 < m₀) (tag : Proof Δ (.eq (fst (Annotation.fra
 
 def install (q : Request) {i₀ : Nat} (lt : i₀ < k)
     (N x z u a d y : Term n)
+    (live : Proof Δ (nonzeroTerm (Frame.fuel u)))
     (price : Proof Δ (Internal.lower N (required (form q.body))))
     (prev : Proof Δ (valid k M s labels log)) :
     Proof Δ (valid k M s labels
@@ -239,8 +240,12 @@ def install (q : Request) {i₀ : Nat} (lt : i₀ < k)
   have src := sourceEq (Δ := Δ) log (form q.body) .zero .zero .zero
   have data := Annotation.tail (Annotation.tail (Proof.refl (Δ := Δ) r))
   have rest := Annotation.tail data
+  have page := Annotation.head (Annotation.tail (Annotation.tail (Annotation.tail
+    (Annotation.tail (Annotation.tail (Proof.refl (Δ := Δ) t))))))
+  have eq := (mapOne .leftCode (mapOne .rightCode (mapOne .rightCode page))).eqTrans
+    (Opening.Birth.pageFuel _ _)
   have pass := admissible q lt fr src (Annotation.head counter₀) (Annotation.head data)
-    (Annotation.tail env) (Annotation.head rest) (Annotation.tail rest)
+    (Annotation.tail env) (Annotation.head rest) (Annotation.tail rest) (liveEq eq.symmEq live)
   have cred := (mapOne .leftCode (mapOne .rightCode (mapOne .rightCode
     (Annotation.head pivot)))).eqTrans (Opening.Birth.creditEq _ _ _)
   have cost := replaceBound cred.symmEq (mapOne .succ (mapOne gradeCode src.symmEq)) price
@@ -252,10 +257,19 @@ def install (q : Request) {i₀ : Nat} (lt : i₀ < k)
         (Links.context r) (Annotation.deps t) (Links.notes r) (children r)).intro
         cost (grant _ _ _ _ _ pass))))
 
+def initialFuel (k : Nat) (g : Term n) :
+    Proof Δ (nonzeroTerm (Frame.fuel (priorBoard k g))) := by
+  let h := header g
+  have saved := batchControl (Δ := Δ) k h.budget h.archive h.base h.height 3
+  have base : Proof Δ (.eq (controls h.base) (pair (.unary .succ (fuel0 g)) (pin0 g))) :=
+    controlEq (.refl _)
+  exact liveEq (leftField (saved.eqTrans base)).symmEq (.succNotZero _)
+
 def installOne (q : Request) (j i : Nat) (a : Term n) (lt : i < j+1)
     (prev : Proof Δ (valid (j+1) M s labels log)) :
     Proof Δ (valid (j+1) M s labels (Journal.put j i q (SourceBudget.input (j+1) a) log)) :=
-  install q lt _ _ _ _ _ _ (older j Reindex.emptyFrame i) (withinPrev (q.price j a)) prev
+  install q lt _ _ _ _ _ _ (older j Reindex.emptyFrame i)
+    (initialFuel (j+1) (SourceBudget.input (j+1) a)) (withinPrev (q.price j a)) prev
 
 def installAll (j : Nat) (a : Term n) (h : Nat) (le : h ≤ j+1) :
     Proof Δ (valid (j+1) M s labels (Journal.book j (SourceBudget.input (j+1) a) h)) := by

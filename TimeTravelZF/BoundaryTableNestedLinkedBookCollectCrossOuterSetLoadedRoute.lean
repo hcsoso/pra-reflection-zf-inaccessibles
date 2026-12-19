@@ -183,7 +183,7 @@ set_option pp.maxSteps 180
 
 def boundary (k : Nat) (t r : Term n) :=
   accepts k (sourceF r) (counter t) (Annotation.frame t) (Links.context r)
-    (Annotation.deps t) (Links.notes r) (children r)
+    (Annotation.deps t) (Links.notes r) (children r) (Annotation.page t)
 
 def choice (k : Nat) (t r : Term n) :=
   Formula.conj (nonzeroTerm (fst (Annotation.frame t)))

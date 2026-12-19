@@ -196,8 +196,8 @@ def admissible (q : Request) {i₀ : Nat} (lt : i₀ < k)
     (src : Proof Δ (.eq f (form q.body)))
     (z : Proof Δ (.eq pc .zero)) (c₀ : Proof Δ (.eq ctx .zero))
     (d₀ : Proof Δ (.eq xs .zero)) (a₀ : Proof Δ (.eq ann .zero))
-    (r₀ : Proof Δ (.eq kids .zero)) :
-    Proof Δ (accepts k f pc w ctx xs ann kids) := by
+    (r₀ : Proof Δ (.eq kids .zero)) (fuel : Proof Δ (nonzeroTerm (fst (snd (snd u))))) :
+    Proof Δ (accepts k f pc w ctx xs ann kids u) := by
   have e := (mapOne .leftCode frameEq).eqTrans (pairFields.left _ _)
   have info := Proof.conjLeft (fieldEq (Δ := Δ) (q.index+1) (extend y i₀))
   have obj := (mapOne .leftCode (mapOne bindings frameEq)).eqTrans info.symmEq
@@ -209,7 +209,7 @@ def admissible (q : Request) {i₀ : Nat} (lt : i₀ < k)
     replaceBound (.refl _) (mapOne .succ first.symmEq) (Raise.numeralLe (i₀+1) k lt)
   exact .conjIntro (identify q e src) (.conjIntro
     (cells.eqTrans (mapTwo .nodeCode first rest).symmEq) (.conjIntro room
-      (.conjIntro z (.conjIntro c₀ (.conjIntro d₀ (.conjIntro a₀ r₀))))))
+      (.conjIntro z (.conjIntro c₀ (.conjIntro d₀ (.conjIntro a₀ (.conjIntro r₀ fuel)))))))
 
 end Permit
 end Loaded

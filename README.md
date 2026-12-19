@@ -3760,6 +3760,15 @@ the draw. The queued argument list can differ from the transported
 context. Its hypotheses still require a funded request with the
 incoming edge and a live draw counter.
 
+The extended test also checks positive fuel on the saved page.
+`Permit.activateInPRA` recovers that fuel after time travel, opens the
+returned existential proof and extracts both its edge to the permanent
+slot and its certified denial. It covers modes 6 and 7. For mode 6,
+`Permit.twoMovesInPRA` proves that a queued call with checked proof
+data returns and then draws the local roof. The edge, restored fuel
+and second command are now conclusions of this proof. The next step
+is to deliver the resulting witness to the denial.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
