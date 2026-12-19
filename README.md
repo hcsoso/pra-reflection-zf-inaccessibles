@@ -3588,6 +3588,13 @@ the context of each reachable calculation, row equality or nonzero
 test. The resolver excludes all three constructors and passes the
 original path to the remaining terminal cases.
 
+The graph table covers the seven quoted rules for order, equality and
+membership. The last birth of the pair draw supplies a saturated board
+and its diagonal. Equality transport moves the physical endpoints of
+a membership certificate and preserves its saved ticket. The proof
+checks both the subject and container replacements. The separate
+source rules for transitivity and edges still require dispatch.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
