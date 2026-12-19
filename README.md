@@ -3437,6 +3437,13 @@ register program and the physical controller select the same first
 matching formula in the catalog. The proof splits on each test in order.
 The empty catalog contradicts the existence of a match.
 
+`Cross.Vault.Lower.runInPRA` proves that the selected minimum
+request advances the clock by one and restores the full register.
+In the returned proof the left child certifies the strict decrease.
+The right child supplies evidence after the old numerical bound is
+removed. Membership tickets retain their endpoints. The two denial
+pointers come from slots zero and one past the returned number.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
