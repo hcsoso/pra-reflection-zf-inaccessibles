@@ -3826,6 +3826,12 @@ registered denial and proves that its roof and strict edge survive both
 draws. The resulting two-entry context contains the original negative
 proof and the new positive proof in the same object environment.
 
+LocalPair.resumeInPRA discharges both instruction equations. The controller
+reads the saved level, draws the local pair and computes a tagged continuation
+from the old and new registers. The level-zero registration draw then returns
+the exact synthesis request with the extended journal. This local handler
+still needs integration with the other service cases and the mode-nine return.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
