@@ -3769,6 +3769,12 @@ data returns and then draws the local roof. The edge, restored fuel
 and second command are now conclusions of this proof. The next step
 is to deliver the resulting witness to the denial.
 
+`Permit.restartInPRA` constructs the higher-roof witness from the two
+edges and the roof flag, transports the returned denial across the draw,
+and certifies the two rows together. The denial has a nonzero address.
+The remaining execution step is to queue that ordinary call and
+preserve the complete loop invariant.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
