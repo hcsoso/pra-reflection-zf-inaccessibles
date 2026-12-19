@@ -198,11 +198,18 @@ open Saved.Dependencies.Scope.Coverage.Directory.Stage.Mobile.RoofStep.Higher.Co
   (projectEdge unpackEdge chargeEdge)
 
 
-def execute (j : Nat)
-    (h : Proof Δ (awaiting .counter j init (LocalPair.sendLocal j (Driver.tailAt j rest))
-      (LocalPair.respondLocal j fallback) scanner a i table log labels tape w shelf args vals certs f origin)) :
-    Proof Δ (returned j init (LocalPair.sendLocal j (Driver.tailAt j rest)) (LocalPair.respondLocal j fallback)
-      scanner a i table log labels tape w shelf args certs f origin) := by
+def dispatched (j : Nat)
+    (at₀ : Proof Δ (counterAt j init (LocalPair.sendLocal j (Driver.tailAt j rest))
+      (LocalPair.respondLocal j fallback) scanner a i table log labels tape w shelf args certs f origin)) :
+    let g := SourceBudget.input j a
+    let em := Service.emitAt j (LocalPair.sendLocal j (Driver.tailAt j rest))
+    let back := Service.update j (LocalPair.respondLocal j fallback)
+    let pol := Block.policyAt j init em back
+    let v := Batch.Mixed.reg j pol g (.unary .succ i)
+    Proof Δ (.conj (instructions j init (LocalPair.sendLocal j (Driver.tailAt j rest))
+      (LocalPair.respondLocal j fallback) a i args certs f)
+      (.eq (Block.queued j init em back g (Ordinary.bump 2 i))
+        (tagged 18 (pair (pair v .zero) (Service.request v args certs f log shelf origin))))) := by
   let k := j
   let g := SourceBudget.input k a
   let send₀ := LocalPair.sendLocal k (Driver.tailAt k rest)
@@ -210,7 +217,6 @@ def execute (j : Nat)
   let m := Term.unary .succ i
   let v := Batch.Mixed.reg k pol g m
   let u := Batch.Mixed.reg k pol g (.unary .succ m)
-  have at₀ := takeCounter h
   have info := Proof.conjLeft at₀
   have ret := Proof.conjLeft info
   have kind := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight info)))
@@ -252,8 +258,23 @@ def execute (j : Nat)
     (d := 8) (d' := 9) (by decide) mode)
   have held := (r₈.eqTrans (hit _ _ _ _ _ mode)).eqTrans (Driver.holdEq _ _ _ _ _)
   have second := Proof.conjLeft (Controller.output held)
-  exact run at₀ (.conjIntro cmd (second.eqTrans ((tripCommand k rest _ _ _ _).eqTrans
-    (tripEq k _ u g v args certs f log shelf origin))))
+  exact .conjIntro (.conjIntro cmd (second.eqTrans ((tripCommand k rest _ _ _ _).eqTrans
+    (tripEq k _ u g v args certs f log shelf origin)))) held
+
+def commandsFor (j : Nat)
+    (at₀ : Proof Δ (counterAt j init (LocalPair.sendLocal j (Driver.tailAt j rest))
+      (LocalPair.respondLocal j fallback) scanner a i table log labels tape w shelf args certs f origin)) :
+    Proof Δ (instructions j init (LocalPair.sendLocal j (Driver.tailAt j rest)) (LocalPair.respondLocal j fallback)
+      a i args certs f) := by
+  exact .conjLeft (dispatched j at₀)
+
+def execute (j : Nat)
+    (h : Proof Δ (awaiting .counter j init (LocalPair.sendLocal j (Driver.tailAt j rest))
+      (LocalPair.respondLocal j fallback) scanner a i table log labels tape w shelf args vals certs f origin)) :
+    Proof Δ (returned j init (LocalPair.sendLocal j (Driver.tailAt j rest)) (LocalPair.respondLocal j fallback)
+      scanner a i table log labels tape w shelf args certs f origin) := by
+  have at₀ := takeCounter h
+  exact run at₀ (commandsFor j at₀)
 
 def executeInPRA (k : Nat) (init : Program 1) (rest fallback scanner : Program 3) :
     Proof (n := 0) [] (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (.all (

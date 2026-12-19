@@ -3844,6 +3844,11 @@ preserves it. The denial uses agreement of the copied input, roof and
 parameters. Both certificates satisfy all five checks in Loaded.valid.
 The pending work is to reconnect the resulting call to the replay loop.
 
+CounterReturn.resumeInPRA constructs the next request, validates both rows,
+restores the records and page tests, and verifies its grade. The update
+distinguishes the mode-nine and legacy mode-five packets by the saved request.
+Global iteration over all the services remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
