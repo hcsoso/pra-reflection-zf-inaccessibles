@@ -3945,6 +3945,10 @@ store and book through a variable number of page writes. Preservation
 of the old page slots transfers the collection checks. The resulting
 row and its proof enter the shared controller together.
 
+Instruction 20 checks the reset and the following pair draw. It
+transports the old page checks across the reset, verifies the new
+regularity record and returns to the shared controller after two moves.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
