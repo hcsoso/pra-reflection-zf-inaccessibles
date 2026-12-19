@@ -256,6 +256,13 @@ predicate has a coded state accepted at the prior gate. This statement
 does not assert reachability from the supplied state. The predicate
 must still incorporate the ordinary controller obligations.
 
+The initial arithmetic controller now has a closed PRA derivation for
+every boundary count, including zero. It registers the service pages and
+the denial in the same order as their shelf cells, verifies both page
+filters and supplies all seven blank reserve rows. The reply lemmas extend
+the register and filters at fixed pages. Transport across a change of
+pages and the ordinary continuation still require verification.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
