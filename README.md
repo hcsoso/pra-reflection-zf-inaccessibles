@@ -2922,6 +2922,21 @@ new tag-four obligation. Together with ordinary nonzero entries
 and the insertion calculation this supplies the local credit
 checks. Their use in the replay induction remains open.
 
+### What does the controller queue after the pair?
+
+The returned proof supplies the witness and the negative subtree.
+The register before the draw supplies the two handles for the
+positive membership proof. `LaunchPair.execute` reconstructs
+these arguments from the controller inputs and builds the
+two-entry call through `Synthesis.request`. Its zero-address
+test chooses between service and ordinary return. No seal tape
+is an input to the program.
+
+`LaunchPair.runInPRA` proves the charged draw and the equality
+of the actual successor queue to that call under the mode-four
+and archive hypotheses. Establishing the new call's entry
+conditions and iterating all cases remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
