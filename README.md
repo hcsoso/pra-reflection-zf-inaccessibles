@@ -3464,6 +3464,16 @@ induction counts outer calls, each of which strictly advances the clock
 or supplies the prefix. The separate `prefixProof` construction still
 requires a dispatcher and proofs of progress for the non-clash rules.
 
+### Restricting the active context
+
+The three deductions `Outer.keepInPRA`, `Outer.singleInPRA` and
+`Outer.freshInPRA` use the same primitive recursive program `reduceCode`.
+It adds two blank tape entries, keeps the log and shelf intact and
+selects matching values and certificates for the smaller context. The
+proof transports the archived rows across both new pages before it
+restricts the active rows. Each accepted restriction advances the clock
+by one under the installed service policy.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
