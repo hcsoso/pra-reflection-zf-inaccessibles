@@ -3678,6 +3678,18 @@ these two premises together and starts the regularity service. The
 leaves insertion failures, collection and least number as quoted cases.
 Source insertion and collection remain open.
 
+For least number the [journal induction](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterMinInduction.lean)
+checks each denial twice. The current snapshot supports its use now.
+The page saved by the next marker supports its later recovery.
+The [landing proof](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterMinLanding.lean)
+recovers the original positive instance after the draws. The
+[handler](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterMinHandler.lean)
+then combines it with the last trial denial and the receiver.
+The [resolver](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterMinResolve.lean)
+covers the thirteen fixed books. Its extension to all tower paths
+still requires `TowerCovered k`, a syntactic membership proof for both
+least-number tables.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
