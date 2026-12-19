@@ -203,9 +203,10 @@ namespace Pin
 open Service.Regular
 open Service.Regular.Refill
 open Path.Retain
-def restoreHere
+def restoreAt
     (old : Proof Δ (ready k init rest fallback scanner a i table log labels tape w shelf args vals certs f origin))
-    (h : Proof Δ (arrived k init rest fallback scanner a i table log labels tape w shelf args certs f origin)) :
+    (done : Proof Δ (Selected.linked k (policyAt k init rest fallback) (SourceBudget.input k a) i
+      (selectedKey args certs f))) :
     Proof Δ (Vault.restoredTail k (policyAt k init rest fallback)
       a i labels tape log shelf args certs f) := by
   let g := SourceBudget.input k a
@@ -218,7 +219,6 @@ def restoreHere
   have guards := Proof.conjRight packed
   have tests := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight guards)))
   have cells := Proof.conjLeft (Proof.conjRight (Proof.conjRight tests))
-  have done := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft h))
   have pages := Proof.conjLeft (Proof.conjRight (Proof.conjRight done))
   have records := Proof.conjLeft data
   have cur := Proof.conjLeft records
@@ -243,6 +243,13 @@ def restoreHere
   have id := Proof.conjRight (Proof.conjRight (Proof.conjLeft (Batch.Mixed.reached (Proof.conjLeft done))))
   have rest₀ := Vault.thawAt raw done hit tail len id (Book.lookup kept slot) (Scan.lookup more slot)
   exact .conjIntro more rest₀
+
+def restoreHere
+    (old : Proof Δ (ready k init rest fallback scanner a i table log labels tape w shelf args vals certs f origin))
+    (h : Proof Δ (arrived k init rest fallback scanner a i table log labels tape w shelf args certs f origin)) :
+    Proof Δ (Vault.restoredTail k (policyAt k init rest fallback)
+      a i labels tape log shelf args certs f) :=
+  restoreAt old (.conjLeft (.conjLeft (.conjLeft h)))
 
 def recoverHere
     (old : Proof Δ (ready k init rest fallback scanner a i table log labels tape w shelf args vals certs f origin))

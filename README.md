@@ -3884,6 +3884,12 @@ that both lead to the same pending service after one trip.
 the existing search program. The joint segment induction covers modes
 one, two and six through nine. Modes three through five remain open.
 
+After the segment, `Collect.Shared.Reentry.runInPRA` proves that if
+the requested prefix check fails and none of modes three through five
+is waiting, a trip restores a checked source branch. This includes its
+local proof site, the restored vault and pages, and the physical router
+command, for both direct and redirected requests.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
