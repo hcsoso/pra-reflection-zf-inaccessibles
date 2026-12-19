@@ -210,7 +210,7 @@ theorem subst {m : Nat} (σ : Fin n → Term m) (k : Nat) (init : Program 1) (re
     (a i table log labels tape w shelf args vals certs f origin : Term n) :
     (ready k init rest fallback scanner a i table log labels tape w shelf args vals certs f origin).subst σ =
       ready k init rest fallback scanner (a.subst σ) (i.subst σ) (table.subst σ) (log.subst σ) (labels.subst σ) (tape.subst σ) (w.subst σ) (shelf.subst σ) (args.subst σ) (vals.subst σ) (certs.subst σ) (f.subst σ) (origin.subst σ) := by
-  simp only [ready,packedRows,cargo,records,pagesAt,PageTest.holds,Branch.subst,
+  simp only [ready,supplied,Redirect.outputs,Batch.Mixed.action,Formula.neg,Term.subst_ternary,packedRows,cargo,records,pagesAt,PageTest.holds,Branch.subst,
     ArithmeticReturn.checks,Service.Least.Output.substRequest,
     Records.holds,Labels.tape,Book.current,Book.holds,SourceLog.holds,Store.holds,Store.params,
     Transfer.Dest.sites,SetLog.valid,Internal.lower,mem,Exit.neg,TreeScan.push,Shelf.valid,

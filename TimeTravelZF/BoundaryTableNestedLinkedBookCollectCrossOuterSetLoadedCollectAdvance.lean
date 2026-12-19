@@ -221,7 +221,7 @@ def advance (d₀ : Case) (j : Nat)
   have pos := Proof.conjRight neg
   have zero := Proof.conjLeft test₀
   have mode := Proof.conjRight test₀
-  have queue := (Proof.conjRight pos).eqTrans
+  have queue := suppliedChange (Proof.conjRight pos)
     ((mapThree .ifZero zero (.refl _) (.refl _)).eqTrans (zeroBranch _ _))
   have base := Proof.conjIntro (Proof.conjLeft data)
     (Proof.conjIntro (Proof.conjLeft neg) (Proof.conjIntro (Proof.conjLeft pos)

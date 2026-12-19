@@ -216,7 +216,7 @@ def ready (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
     (.conj (pagesAt k init (emitCode k rest) (updateCode k fallback) a i log)
     (.conj (Internal.lower (Batch.Mixed.now k pol g i).grade .one)
     (.conj (mem args (Exit.neg f)) (.conj (mem args f)
-      (.eq (Block.queued k init run back g i) (Synthesis.request args certs f log shelf origin))))))
+      (supplied k init (emitCode k rest) (updateCode k fallback) g i (Synthesis.request args certs f log shelf origin))))))
 
 inductive Case
   | roof
@@ -298,7 +298,7 @@ def finish {r : Output n}
       (Synthesis.request (Service.Least.two r.target (Exit.neg r.target)) r.proofs r.target r.journal r.shelf origin))) :
     Proof Δ (r.valid k init rest fallback scanner a table origin) :=
   .conjIntro rows (.conjIntro pages (.conjIntro grade
-    (.conjIntro (memTail _ (memHead _ _)) (.conjIntro (memHead _ _) queue))))
+    (.conjIntro (memTail _ (memHead _ _)) (.conjIntro (memHead _ _) (queuedDirect queue)))))
 
 end Shared
 end Collect

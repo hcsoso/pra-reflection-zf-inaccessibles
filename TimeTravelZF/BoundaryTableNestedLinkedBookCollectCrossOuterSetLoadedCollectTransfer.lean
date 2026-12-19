@@ -239,7 +239,7 @@ def awaiting (d₀ : Callback) (k : Nat) (init : Program 1) (rest fallback scann
     (.conj (mem args (Exit.neg f)) (.conj (mem args f)
     (.conj (.eq (Annotation.left t) .zero)
     (.conj (.eq (Service.mode t) (.numeral (d₀.index+1)))
-      (.eq (Block.queued k init run reply g i) (waiting (Control.callState args certs f log shelf) origin))))))))
+      (supplied k init rest fallback g i (waiting (Control.callState args certs f log shelf) origin))))))))
 
 def submitted (d₀ : Callback) (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
     (a i table log labels tape w shelf args certs f origin : Term n) :=
@@ -272,7 +272,7 @@ def submit (d₀ : Callback)
   have pos := Proof.conjRight neg
   have zero := Proof.conjRight pos
   have mode := Proof.conjRight zero
-  have ret := dispatchFrom (.conjLeft data) (.conjLeft tail) (.conjLeft pre)
+  have ret := dispatchEither (.conjLeft data) (.conjLeft tail) (.conjLeft pre)
     (.conjLeft rows) (.conjLeft checks) (.conjLeft neg) (.conjLeft pos) (.conjLeft zero) (.conjRight mode)
   have land := Proof.conjRight (Proof.conjLeft ret)
   have labels₀ := Proof.conjLeft (Proof.conjLeft land)

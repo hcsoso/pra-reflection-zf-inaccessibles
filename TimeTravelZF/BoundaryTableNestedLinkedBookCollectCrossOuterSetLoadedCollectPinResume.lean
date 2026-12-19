@@ -251,7 +251,7 @@ def resumeHere
     (withinPrev (withinPrev (withinSelf _)))) (write eq₀ ?_)
   refine .conjIntro (.conjIntro ?_ ?_)
     (.conjIntro (.conjRight registered) (.conjIntro grade
-      (.conjIntro (.conjLeft mem) (.conjIntro (.conjRight mem) q))))
+      (.conjIntro (.conjLeft mem) (.conjIntro (.conjRight mem) (queuedDirect q)))))
   · exact .conjIntro (.conjLeft hist) (.conjIntro (.conjLeft pack)
       (.conjIntro (.conjLeft (.conjRight hist)) (.conjIntro (.conjLeft more)
         (.conjIntro (.conjLeft rest₀) (.conjRight more)))))

@@ -227,9 +227,9 @@ def arrive (old : Proof Δ (ready k init rest fallback scanner a i table log lab
   have pre := Proof.conjRight extra
   have neg := Proof.conjRight pre
   have pos := Proof.conjRight neg
-  have queue := (Proof.conjRight pos).eqTrans
+  have queue := suppliedChange (Proof.conjRight pos)
     ((mapThree .ifZero zero (.refl _) (.refl _)).eqTrans (zeroBranch _ _))
-  have ret := dispatchFrom (.conjLeft data) (.conjLeft tail) (.conjLeft pre)
+  have ret := dispatchEither (.conjLeft data) (.conjLeft tail) (.conjLeft pre)
     (.conjLeft rows) (.conjLeft (.conjRight tail)) (.conjLeft neg) (.conjLeft pos) zero queue
   have saved := PageTest.afterTrip (op := program k) (.conjLeft extra) data ret (.conjLeft neg)
   exact .conjIntro ret (.conjIntro (.conjRight saved) (.conjIntro (.conjLeft saved)

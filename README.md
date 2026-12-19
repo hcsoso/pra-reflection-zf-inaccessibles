@@ -3870,17 +3870,19 @@ For a waiting ordinary request, `Collect.Shared.landInPRA` verifies the
 first trip, saved page and transferred proof tree. In mode one,
 `Collect.Shared.Pin.regularInPRA` also verifies the refill and pair draw
 under the same policy, with the dependency proofs and actual queue.
-The new journal entry and reassembly of the next request remain open.
-
-The subsequent proof `Collect.Shared.Pin.runInPRA` closes both steps.
+`Collect.Shared.Pin.runInPRA` verifies the next request.
 It checks the new ordinary entry against the combined gate and page test,
 restores the saved proofs and credit information, and verifies that the
 existing regularity program advances the clock and restores the shared
-register invariant. Modes two through five still need integration.
+register invariant.
 
-The segment induction now uses the joint program for modes one and six
-through nine. If the prefix check fails and the final register is waiting,
-its ordinary classification excludes regularity.
+Minimum can send its reply directly to the next controller. The register
+therefore accepts either an actual queue equality or the two controller
+equations together with the computed request. `dispatchEither` proves
+that both lead to the same pending service after one trip.
+`Collect.Shared.MinimumStep.runInPRA` verifies the minimum step using
+the existing search program. The joint segment induction covers modes
+one, two and six through nine. Modes three through five remain open.
 
 ## The game with permanent boundaries
 

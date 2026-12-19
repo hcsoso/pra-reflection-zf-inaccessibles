@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectPinRun
+import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectMinimumRun
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -204,7 +204,22 @@ namespace Joint
 def regular (t : Term n) :=
   Formula.conj (waitingAt t) (.eq (Service.mode (note (keyAt t))) .one)
 
-def remaining (t : Term n) := Formula.conj (skipped t) (regular t).neg
+def minimum (t : Term n) :=
+  Formula.conj (waitingAt t) (.eq (Service.mode (note (keyAt t))) (.numeral 2))
+
+
+theorem minimumFree (t : Term n) : QuantifierFree (minimum t) := .conj (.eq _ _) (.eq _ _)
+
+
+set_option linter.unusedSimpArgs false in
+theorem minimumSubst {m : Nat} (σ : Fin n → Term m) (t : Term n) :
+    (minimum t).subst σ = minimum (t.subst σ) := by
+  simp only [minimum,waitingAt,keyAt,Formula.subst,Service.mode,clauses,selectedKey,note,noteAt,Cert.pointer,
+    Cert.details,Inputs.pick,Exit.neg,Annotation.left,Annotation.frame,Support.Check.which,
+    Env.get,TreeScan.push,History.numberSubst,Exit.pos,Exit.branch,Term.subst_zero,
+    Term.subst_one,tl,hd,pair,fst,snd,tagTerm,Term.subst_unary,Term.subst_binary,Term.subst_ternary]
+
+def remaining (t : Term n) := Formula.conj (skipped t) (.conj (regular t).neg (minimum t).neg)
 
 theorem regularFree (t : Term n) : QuantifierFree (regular t) := .conj (.eq _ _) (.eq _ _)
 
@@ -217,8 +232,28 @@ theorem regularSubst {m : Nat} (σ : Fin n → Term m) (t : Term n) :
     Env.get,TreeScan.push,History.numberSubst,Exit.pos,Exit.branch,Term.subst_zero,
     Term.subst_one,tl,hd,pair,fst,snd,tagTerm,Term.subst_unary,Term.subst_binary,Term.subst_ternary]
 
+def afterRegular (k : Nat) (nextStep : Program 2) :=
+  Program.ifOne (Inputs.Test.code (minimum (.var 1))) (Vault.Lower.program k Ledger.Minimum.Gate.catalog) nextStep
+
+def handleMinimum (nextStep : Program 2)
+    (current : Proof Δ (state k init rest fallback scanner a table t))
+    (skipped₀ : Proof Δ (skipped t)) (hit : Proof Δ (remaining t).neg)
+    (no : Proof Δ (regular t).neg)
+    (eq : Proof Δ (.eq u (.binary (afterRegular k nextStep) a t))) :
+    Proof Δ (advanced k init rest fallback scanner a table t u) := by
+  let M := Vault.Lower.program k Ledger.Minimum.Gate.catalog
+  have chk := Inputs.Test.correct (Path.binaryArgs a t) (minimumFree (.var 1))
+  rw [minimumSubst] at chk
+  refine TreeScan.Orient.split (minimum t) ?_ ?_
+  · have tag : Proof (minimum t :: Δ) (minimum t) := .logical (.premise .zero)
+    exact MinimumStep.step (PRA.under _ current) (.conjLeft tag) (PRA.under _ skipped₀) (.conjRight tag)
+      ((PRA.under _ eq).eqTrans (TreeScan.Orient.selectYes (u := M) (v := nextStep)
+        (chk.give tag) (.refl _)))
+  · exact .absurd (.impElim (PRA.under _ hit) (.conjIntro (PRA.under _ skipped₀)
+      (.conjIntro (PRA.under _ no) (.logical (.premise .zero)))))
+
 def otherwise (k : Nat) (init : Program 1) (rest fallback : Program 3) (nextStep : Program 2) :=
-  Program.ifOne (Inputs.Test.code (regular (.var 1))) (Pin.machineAt k init rest fallback) nextStep
+  Program.ifOne (Inputs.Test.code (regular (.var 1))) (Pin.machineAt k init rest fallback) (afterRegular k nextStep)
 
 def update (k : Nat) (init : Program 1) (rest fallback : Program 3) (nextStep : Program 2) :=
   dispatch k init rest fallback (otherwise k init rest fallback nextStep)
@@ -241,10 +276,14 @@ def forward (j₀ : Nat) (nextStep : Program 2)
   · have tag := show Proof (regular t :: (active .counter t).neg :: (active .graph t).neg ::
         (active .collection t).neg :: (active .roof t).neg :: Δ) (regular t) from .logical (.premise .zero)
     exact Pin.step (PRA.under _ current) (.conjLeft tag) (PRA.under _ skipped₀) (.conjRight tag)
-      ((PRA.under _ eq).eqTrans (TreeScan.Orient.selectYes (u := R) (v := nextStep)
+      ((PRA.under _ eq).eqTrans (TreeScan.Orient.selectYes (u := R) (v := afterRegular k nextStep)
         (chk.give tag) (.refl _)))
-  · exact .absurd (.impElim (PRA.under _ hit)
-      (.conjIntro (PRA.under _ skipped₀) (.logical (.premise .zero))))
+  · have no : Proof ((regular t).neg :: Γ) (regular t).neg := .logical (.premise .zero)
+    have fail : Proof ((regular t).neg :: Γ) (Formula.eq (.app (Inputs.Test.code (regular (.var 1))) σ) .one).neg :=
+      .impIntro (.impElim (PRA.under _ no) (chk.take assumeEq))
+    exact handleMinimum nextStep (PRA.under _ current) (PRA.under _ skipped₀) (PRA.under _ hit) no
+      ((PRA.under _ eq).eqTrans (TreeScan.Orient.selectNo (u := R) (v := afterRegular k nextStep)
+        fail (.refl _)))
 
 def forwardInPRA (j₀ : Nat) (init : Program 1) (rest fallback scanner : Program 3) (nextStep : Program 2) :
     Proof (n := 0) [] (.all (.all (.all (.imp

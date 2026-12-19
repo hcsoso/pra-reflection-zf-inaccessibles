@@ -207,7 +207,7 @@ theorem enabledFree (t : Term n) : QuantifierFree (enabled t) := by
 
 theorem enabledSubst {m : Nat} (σ : Fin n → Term m) (t : Term n) :
     (enabled t).subst σ = enabled (t.subst σ) := by
-  simp only [enabled,Joint.remaining,Joint.regularSubst,skipped,Formula.neg,Formula.subst,activeSubst]
+  simp only [enabled,Joint.remaining,Joint.regularSubst,Joint.minimumSubst,skipped,Formula.neg,Formula.subst,activeSubst]
 
 def relocate (eq : Proof Δ (.eq t u)) (old : Proof Δ (state k init rest fallback scanner a table t)) :
     Proof Δ (state k init rest fallback scanner a table u) := by

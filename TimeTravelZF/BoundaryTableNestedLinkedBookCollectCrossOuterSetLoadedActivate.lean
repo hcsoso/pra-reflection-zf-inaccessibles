@@ -212,7 +212,7 @@ def waitingFor (d₀ : Request) (k : Nat) (init : Program 1) (rest fallback scan
     (.conj (mem args (Exit.neg f)) (.conj (mem args f)
     (.conj (.eq (Annotation.left t) .zero)
     (.conj (.eq (Service.mode t) (.numeral (d₀.index+1)))
-      (.eq (Block.queued k init run reply g i) (waiting (Control.callState args certs f log shelf) origin)))))))
+      (supplied k init rest fallback g i (waiting (Control.callState args certs f log shelf) origin)))))))
 
 def opened (d₀ : Request) (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
     (a i table log labels w shelf args certs f origin : Term n) :=
@@ -240,7 +240,7 @@ def activate {d₀ : Request}
   have pos := Proof.conjRight neg
   have zero := Proof.conjRight pos
   have mode := Proof.conjRight zero
-  have ret := dispatchFrom (.conjLeft data) (.conjLeft tail) (.conjLeft pre)
+  have ret := dispatchEither (.conjLeft data) (.conjLeft tail) (.conjLeft pre)
     (.conjLeft rows) (.conjLeft checks) (.conjLeft neg) (.conjLeft pos) (.conjLeft zero) (.conjRight mode)
   have approval := accepted d₀ ret (.conjLeft mode)
   have out := recover d₀ ret (.conjLeft rows) (.conjRight checks) (.conjLeft neg) (.conjLeft pos)
