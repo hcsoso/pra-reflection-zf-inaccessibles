@@ -250,6 +250,12 @@ the header has sufficient budget, the same state predicate holds at a
 strictly longer legal history. The prior gate is still an exit to
 the ordinary controller.
 
+Provenance.boundaryInU uses one history maximality instance. Given
+a legal coded state and sufficient budget, a maximal history for this
+predicate has a coded state accepted at the prior gate. This statement
+does not assert reachability from the supplied state. The predicate
+must still incorporate the ordinary controller obligations.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
