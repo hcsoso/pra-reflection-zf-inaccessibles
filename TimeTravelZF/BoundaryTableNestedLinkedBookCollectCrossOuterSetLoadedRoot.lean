@@ -196,9 +196,9 @@ def records (test : Program 1) (k : Nat) (init : Program 1) (emit decide scanner
           (SetLog.valid (header g).budget (snapshot k src.log src.board) labels log)))))
     (Records.holds k scanner a table src.log log shelf)
 
-def checks (test : Program 1) (k : Nat) (im : Image) (a tape : Term n) :=
+def checksFor (run reply : Program 3) (test : Program 1) (k : Nat) (im : Image) (a tape : Term n) :=
   let g := SourceBudget.input k a
-  let pol := strategy k im
+  let pol := Block.policyAt k (initAt k im) run reply
   let labels := Labels.initial k pol g
   let src := Batch.Mixed.now k pol g .zero
   let table := sourceTable k a
@@ -208,41 +208,51 @@ def checks (test : Program 1) (k : Nat) (im : Image) (a tape : Term n) :=
   let xs := read g im.xs
   let cs := read g im.cs
   Formula.conj (.eq ctx (contextAt k))
-    (.conj (records test k (initAt k im) (Block.tickets k (emitter k)) (Block.updatesAt (respond k im))
+    (.conj (records test k (initAt k im) (Block.tickets k run) (Block.updatesAt reply)
       (rules k.pred) a .zero table log shelf labels)
     (.conj (Shelf.valid k (header g).budget table src.log src.board log (size log) Reindex.emptyFrame ctx xs cs)
-    (.conj (Book.current k (initAt k im) (emitter k) (respond k im) a .zero labels log shelf)
+    (.conj (Book.current k (initAt k im) run reply a .zero labels log shelf)
     (.conj (Tail.checks labels (snapshot k src.log src.board) ctx xs cs)
     (.conj (ArithmeticReturn.checks log shelf ctx xs cs)
       (Branch.guards k pol a .zero table log labels tape Reindex.emptyFrame shelf ctx xs cs))))))
 
 
-def archive (test : Program 1) (j : Nat) (d : SourceData) (a tape : Term n) :=
+def archiveFor (run reply : Program 3) (test : Program 1) (j : Nat) (d : SourceData) (a tape : Term n) :=
   let k := j+1
   let g := SourceBudget.input k a
   let im := image j d
-  let pol := strategy k im
+  let pol := Block.policyAt k (initAt k im) run reply
   let src := Batch.Mixed.now k pol g .zero
   let labels := Labels.initial k pol g
   let log := read g d.log
   let shelf := read g d.shelf
   let table := sourceTable k a
-  Formula.conj (records test k (initAt k im) (Block.tickets k (emitter k))
-      (Block.updatesAt (respond k im)) (rules j) a .zero table log shelf labels)
-    (.conj (Book.current k (initAt k im) (emitter k) (respond k im) a .zero labels log shelf)
+  Formula.conj (records test k (initAt k im) (Block.tickets k run)
+      (Block.updatesAt reply) (rules j) a .zero table log shelf labels)
+    (.conj (Book.current k (initAt k im) run reply a .zero labels log shelf)
     (.conj (Deep.Saved.valid log shelf)
     (.conj (funds k labels tape (header g).budget src.log table log)
       (Vault.current k pol a .zero labels tape log shelf))))
 
 
+def levelsFor (run reply : Program 3) (j : Nat) (d : SourceData) (a tape : Term n) :=
+  let g := SourceBudget.input (j+1) a
+  let pol := Block.policyAt (j+1) (initAt (j+1) (image j d)) run reply
+  let src := Batch.Mixed.now (j+1) pol g .zero
+  rootChecks j (header g).budget (sourceTable (j+1) a) src.log src.board
+    (read g d.log) (Labels.initial (j+1) pol g) tape (fun i => (d.parts i).readAt g)
+
+def checks (test : Program 1) (k : Nat) (im : Image) (a tape : Term n) :=
+  checksFor (emitter k) (respond k im) test k im a tape
+
 theorem original (k : Nat) (im : Image) (a tape : Term n) :
     checks Seal.Back.replayGate k im a tape = Loaded.checks k im a tape := rfl
 
-variable {j₀ : Nat} {d₀ : SourceData} {test : Program 1}
+variable {run reply : Program 3} {j₀ : Nat} {d₀ : SourceData} {test : Program 1}
 
-def preparePositive (past : Proof Δ (archive test j₀ d₀ a tape))
-    (slots : Proof Δ (levels j₀ d₀ a tape)) :
-    Proof Δ (checks test (j₀+1) (image j₀ d₀) a tape) := by
+def preparePositive (past : Proof Δ (archiveFor run reply test j₀ d₀ a tape))
+    (slots : Proof Δ (levelsFor run reply j₀ d₀ a tape)) :
+    Proof Δ (checksFor run reply test (j₀+1) (image j₀ d₀) a tape) := by
   let g := SourceBudget.input (j₀+1) a
   have val := congrArg Item.value (readRootItem g j₀ d₀.parts)
   have cert := congrArg Item.cert (readRootItem g j₀ d₀.parts)
@@ -256,7 +266,7 @@ def preparePositive (past : Proof Δ (archive test j₀ d₀ a tape))
   have money := Proof.conjLeft guards
   have reserve := Proof.conjLeft (Proof.conjRight money)
   have tests := Proof.conjRight (Proof.conjRight money)
-  unfold checks
+  unfold checksFor
   dsimp only [image]
   rw [readBase,readSingle,readSingle,val,cert]
   exact .conjIntro (.refl _) (.conjIntro (.conjLeft past)
@@ -268,10 +278,10 @@ def preparePositive (past : Proof Δ (archive test j₀ d₀ a tape))
     (.conjIntro (.conjRight guards) (.conjRight evidence)))))))))))))
 
 
-def admitArchive (j : Nat) (a : Term n) :
-    Proof Δ (archive (combined (j+1)) j (Journal.blueprint j) a Journal.blanks) := by
+def admitArchive (run reply : Program 3) (j : Nat) (a : Term n) :
+    Proof Δ (archiveFor run reply (combined (j+1)) j (Journal.blueprint j) a Journal.blanks) := by
   let k := j+1
-  let pol := Journal.rootPolicy j
+  let pol := Block.policyAt k (initAt k (Journal.startImage j)) run reply
   let g := SourceBudget.input k a
   let src := Batch.Mixed.now k pol g .zero
   have permit : Proof Δ (valid k (header g).budget (snapshot k src.log src.board)
@@ -289,10 +299,23 @@ def admitArchive (j : Nat) (a : Term n) :
     (.conjIntro (.conjLeft files) (.conjIntro (.conjRight files)
     (.conjIntro (Journal.paid j pol a) (.conjLeft (.conjRight more)))))
 
+def rootFor (run reply : Program 3) (j : Nat) (a : Term n) :
+    Proof Δ (checksFor run reply (combined (j+1)) (j+1) (Journal.startImage j) a Journal.blanks) := by
+  let g := SourceBudget.input (j+1) a
+  refine preparePositive (admitArchive run reply j a) ?_
+  refine geometryRoot (r₀ := fun i => ((Journal.plan j).entries i).readAt g)
+    (fun i _ => atSlot g j (Journal.plan j) i)
+    (fun _ h => atStart _ _ (Nat.lt_succ_of_le h))
+    (fun _ h => adjacentAtStart _ _ (Nat.succ_lt_succ h)) ?_
+  intro i hi
+  change Proof Δ (callbacks _ _ _ _ _ (read g (Journal.plan j).log) _ _
+    _ (((Journal.plan j).entries i).readAt g))
+  rw [Journal.logEq,Journal.responsesEq]
+  exact Journal.installed _ _ _ _ _ _ (by omega) (Nat.le_refl _)
+
 def root (j : Nat) (a : Term n) :
     Proof Δ (checks (combined (j+1)) (j+1) (Journal.startImage j) a Journal.blanks) :=
-  preparePositive (admitArchive j a)
-    (.conjRight (.conjRight (Journal.physical j a)))
+  rootFor _ _ j a
 
 def rootInPRA (j : Nat) :
     Proof (n := 0) [] (.all (checks (combined (j+1)) (j+1) (Journal.startImage j) (.var 0) Journal.blanks)) :=

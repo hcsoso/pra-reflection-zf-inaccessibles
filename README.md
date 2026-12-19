@@ -3752,6 +3752,14 @@ this ticket, the next move passes the verifier and places a fresh roof
 strictly between the challenger and the saved boundary. Returning
 that witness to the proof and preserving the service loop remain open.
 
+`Permit.initialInPRA` now allows arbitrary emission and response programs.
+`Permit.driveInPRA` derives the level-specific command from the actual
+queued request under the extended driver. It preserves the archive,
+current proof rows, arithmetic checks and both reserve tapes across
+the draw. The queued argument list can differ from the transported
+context. Its hypotheses still require a funded request with the
+incoming edge and a live draw counter.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
