@@ -3935,6 +3935,11 @@ transitivity and edge tests, and leaf instructions 22, 24, 27, 29 and
 30–32. The graph handlers recover physical validity and the diagonal
 condition from the same two-column move that extends the proof records.
 
+The upward row rule obtains row access from the post-move tape.
+The common roof and fresh bank rules use the pair construction at
+level k. The former reads both endpoints from the incoming denial.
+The latter uses the bank point in the new board.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
