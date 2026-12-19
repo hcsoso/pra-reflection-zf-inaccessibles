@@ -119,6 +119,14 @@ invariant and deduction. Lean checks the transformed declarations and
 the resulting closed PRA proof. Connecting the expanded controller to
 the arithmetic continuation and all remaining moves is still required.
 
+[Runtime numerals](TimeTravelZF/BoundaryTILiteralReturn.lean) give a
+closed PRA deduction for opening matching numerical binders at any
+input value. Quantifier-free induction verifies the numeral evaluator
+and protected projection. The formula proof tracks the removed slot
+under further number binders. At each fixed input the generated syntax
+agrees with the auxiliary calculus substitution, including object indices.
+This addresses the numerical label comparison for the return step.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
