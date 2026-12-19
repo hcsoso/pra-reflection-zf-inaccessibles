@@ -3890,6 +3890,13 @@ is waiting, a trip restores a checked source branch. This includes its
 local proof site, the restored vault and pages, and the physical router
 command, for both direct and redirected requests.
 
+The shared controller now issues the three remaining service commands.
+The left insertion proof follows the physical return, reconstructs the
+contradictory pair and verifies both reserve checks. The right insertion
+proof recovers its ticket after the pair draw. Collection recovers its
+answer and routes the held request past the counter test. These are local
+steps toward the three outstanding replay cases.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
