@@ -3859,6 +3859,13 @@ primitive recursive update. `Collect.Shared.dispatchInPRA` proves strict
 clock growth and preservation whenever one of the four tests succeeds.
 The fallback for ordinary requests remains to be proved.
 
+The classification part of that fallback is now verified.
+`Collect.Shared.Stretch.segmentInPRA` iterates the four boundary services
+by quantifier-free induction. For each requested length the resulting
+register is valid. If the prefix check fails, all four boundary tests
+have failed and a waiting request satisfies the original five-mode
+classification. Resuming the ordinary services on mixed journals remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
