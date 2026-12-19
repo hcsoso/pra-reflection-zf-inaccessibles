@@ -3743,6 +3743,15 @@ serve as an ordinary insertion or collection key. This proves admission
 only. Execution still needs local roof and collection handlers, including
 the two nested denials produced while answering collection.
 
+`Zone.orderedInPRA` proves the region invariant along every checked
+mixed history by quantifier-free induction, including numerical batches
+and variable-length roof batches. For mode 6, `Permit.emitInPRA` reads
+the slot from the selected record, even when the incoming edge refers
+to a copied environment. Given a live draw counter and dispatch to
+this ticket, the next move passes the verifier and places a fresh roof
+strictly between the challenger and the saved boundary. Returning
+that witness to the proof and preserving the service loop remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
