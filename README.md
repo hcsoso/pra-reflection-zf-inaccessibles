@@ -79,6 +79,15 @@ leaves of the positive argument. `sendDirect` discharges it for
 arguments made of atoms, conjunctions and existential quantifiers.
 Journal allocation and the other controller invariants remain open.
 
+The boundary version now uses the nested table checker. Given a saved
+negative fact, `NumericBridge.Tower.dispatch` selects the caller and
+recovers its page and credit information. `Tower.argument` verifies
+the emitted argument against that checker, the board and label tests,
+and the recursive numerical checks. It requires allocated records
+for negative leaves and a budget of at least the negation depth plus
+two. Constructing those records and preserving the other controller
+invariants through an actual move remain separate obligations.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
