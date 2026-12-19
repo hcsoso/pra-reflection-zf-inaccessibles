@@ -3556,6 +3556,16 @@ keeps the object depth fixed, and a row renames only its object field.
 These are Lean constructions of PRA deductions at each fixed site.
 Numerical quantifier and terminal sites still require separate handlers.
 
+### Numerical branch dispatch
+
+The numerical witness and instance addresses now yield their exact
+membership and child facts in PRA. For both opcodes the scheduler leaves
+the original branch queued. The installed policy passes the old register
+to the remaining action program and supplies both registers to its reply
+program. The forwarding theorem excludes regularity and least search.
+The two passed programs still need their numerical implementations and
+invariant preservation proofs.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
