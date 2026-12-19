@@ -3916,6 +3916,13 @@ the waiting loop, proves its clock never decreases, and repacks the
 returned branch. Under failure of the requested prefix check, the new
 branch has a strictly larger clock.
 
+The mixed branch dispatcher now composes partial handlers and iterates
+their union by quantifier-free induction. For an ordinary branch request,
+the new controller computes the same action and next queue as the old
+instruction tables on the current physical registers. The Minimum lookup
+is installed in the ordinary tails. The comparison is local to that
+request and does not identify the two histories.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
