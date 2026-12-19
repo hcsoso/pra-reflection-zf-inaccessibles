@@ -3546,6 +3546,16 @@ cases at its final branch. These are arithmetic stock, six terminal
 rules, the library catalogue and the paths in the finite tower proof.
 The case proofs are still required.
 
+### Quoted logical and object rules
+
+Both books now supply the same checked site interface. Every reachable
+ordinary logical or object rule forces one of the scanner gates, including
+instantiation with a normalized clash child. Object renaming commutes with
+quotation for all twelve formula constructors. A numerical quantifier
+keeps the object depth fixed, and a row renames only its object field.
+These are Lean constructions of PRA deductions at each fixed site.
+Numerical quantifier and terminal sites still require separate handlers.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
