@@ -3574,8 +3574,13 @@ certificates at the extended numeric environment. Its row proof uses an
 inverse substitution cancelling the variable shift. The proof handles
 different owner codes with equal projections and preserves both packet
 checks, mobile seals, physical checks, tree checks and arithmetic checks.
-The width test still needs to follow the numerical witness child before
-the new branch can be installed in the replay loop.
+
+The revised width checker follows the numerical witness at unchanged
+object depth. The replay loop now handles numerical witnesses and
+instances throughout the ordinary books and the tower. A second table
+handles the source arithmetic stock. Each successful arithmetic lookup
+either launches the requested service or rules out the current state
+by the checked equations. Quoted arithmetic leaves still need coverage.
 
 ## The game with permanent boundaries
 

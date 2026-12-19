@@ -25,7 +25,7 @@ def cut (ok : Proof Δ (accepts d f)) (l : Proof Δ (valid a d)) (r : Proof Δ (
   have op := tag (Δ := Δ) (.numeral 3) 2 f g a b
   have arg := cellArgument (Δ := Δ) (.numeral 3) 2 f g a b
   have pass := (mapTwo widthTest (.refl d) arg).eqTrans ok
-  exact closeCell (plain op) (.conjIntro (other op (by decide))
+  exact closeCell (plain op) (.conjIntro (.conjIntro (other op (by decide)) (other op (by decide)))
     (.conjIntro (.impIntro (PRA.under _ (.conjIntro pass (.conjIntro l r))))
       (.conjIntro (other op (by decide)) (.conjIntro (other op (by decide)) (other op (by decide))))))
 

@@ -214,10 +214,16 @@ def result (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
           (pair (Batch.Mixed.reg k pol g j) (Decode.branch pc x w ctx xs cs log shelf)) g))))
 
 
-def play {d : Nat} (h : d = 8 ∨ d = 9)
+/-- Once the forwarded action has been identified as a pair draw,
+the history proof does not depend on the branch opcode. -/
+def playWith
     (oldBranch : Proof Δ (Replay.active k init (issuing k (tickets rest)) (respond k fallback)
       scanner a i table pc x log labels w shelf ctx xs cs))
-    (shape : Proof Δ (.eq x (unaryCell d b ctx l))) :
+    (output : Proof Δ (outputs k init (tickets rest) fallback
+      (SourceBudget.input k a) i pc x w ctx xs cs log shelf))
+    (draw : ∀ (i v g : Term n), Proof Δ
+      (.eq (.ternary (tickets rest) i (pair v (Decode.branch pc x w ctx xs cs log shelf)) g)
+        (Batch.Mixed.original (Command.issuePair (Generate.decode v).board .zero)))) :
     Proof Δ (result k init rest fallback scanner a i table log labels shelf pc x w ctx xs cs) := by
   have pre := Proof.conjLeft (Replay.recover oldBranch)
   let g := SourceBudget.input k a
@@ -232,8 +238,7 @@ def play {d : Nat} (h : d = 8 ∨ d = 9)
   have clock := Proof.conjRight cur
   have sync := Proof.conjRight clock
   have entry := Proof.conjLeft (Proof.conjRight (Proof.conjLeft (Proof.conjRight r)))
-  have output := numeric h oldBranch shape
-  have cmd := (Proof.conjLeft output).eqTrans (issue rest _ _ _ pc w xs cs log shelf h (opcode shape))
+  have cmd := (Proof.conjLeft output).eqTrans (draw _ _ _)
   have state := Batch.Mixed.reached passed
   have step := Batch.Mixed.pairRun passed (Proof.conjLeft state) cmd (Ordinary.live entry)
   have records := skipPair step (Proof.conjRight old)
@@ -255,6 +260,14 @@ def play {d : Nat} (h : d = 8 ∨ d = 9)
     (.conjIntro (Labels.pairTape (.conjLeft clock) cmd step) (.conjIntro eq (Safe.pairStep step extended)))) records)
     (.conjIntro book (.conjRight output)))
 
+
+def play {d : Nat} (h : d = 8 ∨ d = 9)
+    (oldBranch : Proof Δ (Replay.active k init (issuing k (tickets rest)) (respond k fallback)
+      scanner a i table pc x log labels w shelf ctx xs cs))
+    (shape : Proof Δ (.eq x (unaryCell d b ctx l))) :
+    Proof Δ (result k init rest fallback scanner a i table log labels shelf pc x w ctx xs cs) :=
+  playWith oldBranch (numeric h oldBranch shape)
+    (fun i v g => issue rest i v g pc w xs cs log shelf h (opcode shape))
 
 def playLaw (k d : Nat) (init : Program 1) (rest fallback scanner : Program 3)
     (a i table pc x log labels w shelf ctx xs cs b l : Term n) :=

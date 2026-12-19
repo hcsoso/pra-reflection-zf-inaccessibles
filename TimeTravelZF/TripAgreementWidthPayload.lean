@@ -17,7 +17,7 @@ open Inputs Lowering
 def scopedLeaf {j : Nat} (h : Proof Δ (payload (Separate.Leaf.cell j f g) d))
     (kind : j = 18 ∨ j = 19) : Proof Δ (valid (Separate.Leaf.cell j f g) d) := by
   have op := tag (Δ := Δ) .zero j f g .zero .zero
-  exact closeCell h (.conjIntro (other op (by omega)) (.conjIntro (other op (by omega))
+  exact closeCell h (.conjIntro (.conjIntro (other op (by omega)) (other op (by omega))) (.conjIntro (other op (by omega))
     (.conjIntro (other op (by omega)) (.conjIntro (other op (by omega)) (other op (by omega))))))
 
 def insertEq (a b c g : Term n) :

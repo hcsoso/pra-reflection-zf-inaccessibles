@@ -18,10 +18,10 @@ open Source.Quote Library.Encode Lowering
 
 def closedOpcode (k j : Nat) (p γ l r : Program 2) (d : Term n)
     (h1 : j ≠ 1) (h2 : j ≠ 2) (h3 : j ≠ 3) (h6 : j ≠ 6) (h7 : j ≠ 7)
-    (h18 : j ≠ 18 := by decide) (h19 : j ≠ 19 := by decide) :
+    (h18 : j ≠ 18 := by decide) (h19 : j ≠ 19 := by decide) (h8 : j ≠ 8 := by decide) :
     Proof Δ (valid (val (cellP k (fixed j p) γ l r)) d) :=
   change (Library.Encode.cell k (Library.Encode.tag j (ident p)) (ident γ)
-    (ident l) (ident r)).symmEq (.refl _) (terminal _ _ _ _ _ _ h1 h2 h3 h6 h7 h18 h19)
+    (ident l) (ident r)).symmEq (.refl _) (terminal _ _ _ _ _ _ h1 h2 h3 h6 h7 h18 h19 h8)
 
 def quotedScope {o : Nat} (A : ZF.Formula) (sc : A.Scoped o)
     (le : Proof Δ (Internal.lower d (.numeral o))) :
@@ -29,8 +29,7 @@ def quotedScope {o : Nat} (A : ZF.Formula) (sc : A.Scoped o)
   Clauses.scope A sc (fun i hi => extendBound le (Raise.numeralLe (i+1) _ hi))
 
 set_option maxHeartbeats 1800000 in
-/-- Only instructions entered by ordinary replay need recursive width
-proofs. Quoted numerical instructions use the catalogue on entry. -/
+/-- A numerical witness transfers the unchanged object bound to its child. -/
 def book {d : Term n} {o m : Nat} (t : Tree) (Γ : Ctx) (ok : t.check o m Γ = true)
     (bound : Proof Δ (Internal.lower d (.numeral o))) :
     Proof Δ (valid (Library.Encode.raw t Γ) d) := by
@@ -53,6 +52,10 @@ def book {d : Term n} {o m : Nat} (t : Tree) (Γ : Ctx) (ok : t.check o m Γ = t
     simp only [Tree.check,Bool.and_eq_true] at ok
     exact change (Library.Encode.one 6 (ident (form A)) (ident (env Γ))
       (ident (addr l (A :: Γ.map F.lift)))).symmEq (.refl _) (witness (book l _ ok.2 (incBound bound)))
+  case witnessN A l =>
+    simp only [Tree.check,Bool.and_eq_true] at ok
+    exact change (Library.Encode.one 8 (ident (form A)) (ident (env Γ))
+      (ident (addr l (A :: Γ.map F.liftN)))).symmEq (.refl _) (numberWitness (book l _ ok.2 bound))
   case instanceAt A i l =>
     simp only [Tree.check,Bool.and_eq_true] at ok
     have lt := extendBound bound (Raise.numeralLe (i+1) o (of_decide_eq_true ok.1.1))

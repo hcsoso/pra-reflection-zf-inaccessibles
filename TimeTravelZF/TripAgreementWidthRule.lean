@@ -18,9 +18,9 @@ def opcode (x : Term n) := hd (instr x)
 def atom (j : Nat) (x : Term n) := Formula.eq (opcode x) (.numeral j)
 
 /-- The instance instruction uses its supplied argument immediately.
-Only weakening, cut, unpack and witness enter a subtree. -/
+Both witnesses enter a subtree. Only the object witness raises its width. -/
 def localCheck (x d l b r : Term n) :=
-  Formula.conj (.imp (atom 1 x) (.eq l .one))
+  Formula.conj (.conj (.imp (atom 1 x) (.eq l .one)) (.imp (atom 8 x) (.eq l .one)))
     (.conj (.imp (atom 2 x) (.conj (accepts d (argument x)) (.conj (.eq l .one) (.eq r .one))))
     (.conj (.imp (atom 3 x) (.eq l .one))
     (.conj (.imp (atom 6 x) (.eq b .one))
