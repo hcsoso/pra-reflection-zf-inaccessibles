@@ -3487,6 +3487,20 @@ loop. Set the depth parameter to 32 to cover all Keep indices in
 branch that admits none of those indices, Single, Fresh.keep, unpack
 or clash. This leaves the other source rules to handle.
 
+### Opening a witness under a binder
+
+The witness step changes the environment of every retained row. The
+PRA path induction in `TagBinding.rebuildValid` transports each packet
+check by equality of outer tags. The mobile checks also require equality
+of the two object values at membership atoms. `Outer.entryLift` uses
+the direction of the reindexing to obtain both equalities.
+
+`Outer.Handler.unaryInPRA` adds witness opening and deletion of the
+second context entry to the loop at depth 32. For the Replace scanner,
+`Handler.casesAt` reduces a proof at the resulting branch to arithmetic
+stock cases and the remaining alternatives in `Handler.pending`.
+These include cut, splitting, instantiation and terminal rules.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
