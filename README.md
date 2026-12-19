@@ -3014,6 +3014,21 @@ active call in the right insertion case from the earlier
 board. The hypothesis on the incoming archive and selected
 tree still has to be propagated through the replay induction.
 
+### Can the next right insertion use the same hypothesis?
+
+`MobilePair.Bind.sustainInPRA` proves this for a mode-four
+transition. The first draw appends a blank row. The second
+stores the positive matrix proof at the intermediate page,
+with its original strict cutoff. Both new handles are ordinary.
+The new positive membership proof is the first proof in the
+two-entry context, so the selector retrieves exactly the
+checked leaf. The next call is active and satisfies the same
+incoming archive predicate two steps later, with its updated
+labels and tape. Its mode is unrestricted.
+
+The other branches still need their own preservation arguments
+before a uniform replay induction is available.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
