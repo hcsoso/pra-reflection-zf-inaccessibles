@@ -165,6 +165,11 @@ representatives, including unused parameters. Assemble.reduce groups the
 opened hypotheses into its conjunction by checked cuts. It still requires
 a checked refutation with that conjunction present.
 
+Specialize.returnBody opens matching numerical binders at the same
+runtime value, even after different earlier substitutions. Specialize.refute
+checks the entire sequence of object instantiations down to the clash with
+the grouped facts. Its numerical premises still need to be opened.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
