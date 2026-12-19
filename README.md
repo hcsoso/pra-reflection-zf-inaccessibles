@@ -3347,6 +3347,19 @@ It requires no hypothesis about the modes of intermediate calls.
 The remaining replay argument must handle these exits and supply the
 initial register from the checked proof.
 
+### Returning the selected proof at every exit
+
+`Cross.Answer.Queue.frontInPRA` covers calls with either value of the
+zero test on the left instruction. In the ordinary case it recovers the
+actual link and environment comparison from the armed queue. It uses
+these to return the selected proof with the mobile witness check, both
+row checks and both tape checks.
+
+`handoffInPRA` combines this with bounded iteration. At the final
+register the physical play passes through the next step, even if the
+requested prefix is longer. The checks on the returned head still need
+to be combined with those on the saved context when execution resumes.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
