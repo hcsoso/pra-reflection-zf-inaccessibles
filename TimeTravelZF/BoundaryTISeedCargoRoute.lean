@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTISeedCargoReply
+import TimeTravelZF.BoundaryTISeedPhysical
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -41,7 +41,7 @@ variable {cfg : Header n} {src : Row n} {g v : Term n}
 
 def carriedAt (M : Funded.Model) (scanner : Program 3) (a : Term n) (k : Nat)
     (cfg : Header n) (src : Row n) (table labels tape log shelf : Term n) :=
-  Formula.conj (Identity.state k src.log src.board)
+  Formula.conj (physical k src.log src.board labels)
     (cargo M scanner a k cfg.budget table src.log src.board labels tape log shelf)
 
 def carryCycle (args : Proof Δ (moving k cfg.budget table src.log src.board g u f x c v l))
@@ -55,9 +55,11 @@ def carryCycle (args : Proof Δ (moving k cfg.budget table src.log src.board g u
   have credit := extendBound (Proof.conjRight call)
     (incBound (incBound (fitOfGap (zeroAdd _))))
   have pos := positiveOf (extendBound credit (incBound (fitOfGap (zeroAdd .one))))
-  have state := Identity.travel (link.guards pos) (Proof.conjLeft old)
+  have extras := Proof.conjRight (Proof.conjRight (Proof.conjLeft old))
+  have anchor := Proof.conjRight (Proof.conjRight (Proof.conjRight extras))
+  have state := Identity.travel (link.guards pos) (Proof.conjLeft anchor)
   have start := extendBound (Grid.inside link.past) (incBound (fitOfGap (zeroAdd _)))
-  exact .conjIntro (.impElim (Roofs.identityAll _ _ _ _ _) (Prefix.Check.debitState state))
+  exact .conjIntro (physicalCycle args (.conjLeft old))
     (cargoCycle cfg src c state start (.conjRight old))
 
 def carryReply (i : Nat) (w z : Term n) (A : Signed.Formula)

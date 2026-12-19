@@ -66,7 +66,7 @@ theorem subCarried (σ : Fin n → Term m) (M : Transfer.Funded.Model) (scanner 
       carriedAt M scanner (input.subst σ) k (subHeader σ cfg) (subRow σ src)
         (tab.subst σ) (labels.subst σ) (tape.subst σ) (g.subst σ) (shelf.subst σ) := by
   simp only [carriedAt,subHeader,subRow,cargo,filesAt,siteAt]
-  subst_formulas Identity.state TimeTravelZF.ReflectionEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Journal.filed filtered fundedPages
+  subst_formulas TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.physical TimeTravelZF.ReflectionEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Journal.filed filtered fundedPages
 
 def complete (M : Transfer.Funded.Model) (scanner : Program 3) (input : Term n)
     (test : Program 1) (T : Signed.Formula) (k : Nat) (cfg : Header n) (tab : Term n)
@@ -82,8 +82,9 @@ theorem subComplete (σ : Fin n → Term m) (M : Transfer.Funded.Model) (scanner
         (subState σ s) (labels.subst σ) (tape.subst σ) (shelf.subst σ) := by
   unfold complete
   unfold equipped
-  rw [Formula.subst,subValid,Formula.subst,subCarried,subChecks]
-  rfl
+  rw [Formula.subst,subValid,Formula.subst,subCarried,Formula.subst,subChecks]
+  simp only [subState]
+  subst_formulas TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Numerical.numerical
 
 def assignAll (cfg : Header n) (tab t input : Term n) (xs : List (Term n)) (i : Fin 29) :=
   if i.val < 20 then xs.getD i.val .zero

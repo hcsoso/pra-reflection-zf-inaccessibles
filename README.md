@@ -283,6 +283,17 @@ reserve rules. Conjunction splits the directory range and numerical
 existence extends the environment before descending. The ordinary
 continuation and the full reflection scheme remain open.
 
+A numerical receiver may have a zero left field. Its source cannot
+start with an object existential, since the numerical constructors have
+tags 6, 7, 8, 9 and 11. The classification proof eliminates the set,
+regular and boundary cases and retains the minimum catalogue in this
+branch. The other branch has an ordinary continuation. In both cases
+`Full.returnInU` rebuilds the checked two-entry context with the denial
+first and its argument second. The history predicate also retains the
+height, diagonal and bank invariants. The initial ordinary site is
+checked in PRA by `ArithmeticSeed.ordinaryInPRA`. Restarting the
+ordinary program and verifying the uniform generator are still open.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive

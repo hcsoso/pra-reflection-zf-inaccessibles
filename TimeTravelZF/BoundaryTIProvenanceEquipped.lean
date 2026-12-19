@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTISeedProtectReply
+import TimeTravelZF.BoundaryTIProvenanceExitMode
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Induction.Provenance
 open Arithmetic Arithmetic.Program PRLogic PRA PRA.Specialize
@@ -64,8 +64,8 @@ open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generat
 def equipped (M : Transfer.Funded.Model) (scanner : Program 3) (input : Term n)
     (k : Nat) (cfg : Header n) (tab : Term n) (s : State n) (labels tape shelf : Term n) :=
   Formula.conj (carriedAt M scanner input k cfg s.current tab labels tape s.log shelf)
-    (argumentChecks k cfg.budget tab s.current.log s.current.board s.log labels tape
-      s.frame s.body s.argument s.argumentTree)
+    (.conj (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Numerical.numerical s.body) (argumentChecks k cfg.budget tab s.current.log s.current.board s.log labels tape
+      s.frame s.body s.argument s.argumentTree))
 
 def equipReply {xs : List (Term n)}
     (h : Proof Δ (backed test T (siteAt k cfg.budget tab src.log src.board g)
@@ -78,7 +78,8 @@ def equipReply {xs : List (Term n)}
   have files := cargoReply G D i w z A (Proof.conjRight stock) (log := g) (Proof.conjRight saved)
   have cert := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight h)))
   exact .conjIntro (.conjIntro (.conjLeft saved) files)
-    (.conjIntro (.conjLeft cert) (.conjIntro (.conjRight cert) (protectReply G D g w z i A)))
+    (.conjIntro (arithmeticHead A) (.conjIntro (.conjLeft cert)
+      (.conjIntro (.conjRight cert) (protectReply G D g w z i A))))
 
 set_option maxHeartbeats 1300000 in
 theorem subChecks (σ : Fin n → Term m) (k : Nat) (cfg : Header n)

@@ -65,7 +65,7 @@ theorem liftCarried (M : Transfer.Funded.Model) (scanner : Program 3) (input : T
       carriedAt M scanner (rise input) k (liftHeader cfg) (liftRow src)
         (rise tab) (rise labels) (rise tape) (rise g) (rise shelf) := by
   simp only [carriedAt,liftHeader,liftRow,cargo,filesAt,siteAt]
-  lift_formulas Identity.state TimeTravelZF.ReflectionEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Journal.filed filtered fundedPages rise
+  lift_formulas TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.physical TimeTravelZF.ReflectionEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Journal.filed filtered fundedPages rise
 
 def provision (M : Transfer.Funded.Model) (scanner : Program 3) (input : Term n)
     (k : Nat) (cfg : Header n) (src : Row n) (tab labels tape g shelf : Term n) (D : Tower.PairData n) :=
