@@ -160,6 +160,11 @@ matrix, the least inductive set, each representative at the original
 index and an object-invariant denial. Its remaining premise is a
 checked deduction in this matrix context.
 
+The closed matrix theorem quantifies over all the numbers and object
+representatives, including unused parameters. Assemble.reduce groups the
+opened hypotheses into its conjunction by checked cuts. It still requires
+a checked refutation with that conjunction present.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
