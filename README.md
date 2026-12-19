@@ -112,6 +112,13 @@ minimum request. The minimum instruction proof stops at the input to the
 drawing rule. Incorporating the enlarged gate into that rule and proving
 global replay remain open.
 
+[Minimum draw](TimeTravelZF/BoundaryTITransferLaunch.lean) discharges
+the drawing step for every reachable minimum request in a transfer book.
+The expanded controller uses the same predicate list in its gate, archive
+invariant and deduction. Lean checks the transformed declarations and
+the resulting closed PRA proof. Connecting the expanded controller to
+the arithmetic continuation and all remaining moves is still required.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
