@@ -303,6 +303,13 @@ moves from the supplied tape. It does not assume a canonical earlier run.
 Proving that the ordinary dispatcher supplies passing prefixes and
 transports the source records requires additional arguments.
 
+`Restart.seedInPRA` and `Restart.returnInPRA` apply this result to the
+initial arithmetic denial and to a decoded numerical return respectively.
+The packed program reads the tree in its first field. PRA proves that
+the recomputed fuel and the entire public header agree with the original
+ones, independently of the row, labels and auxiliary controller data.
+Both laws retain the premise that the proposed segment passes the checks.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive

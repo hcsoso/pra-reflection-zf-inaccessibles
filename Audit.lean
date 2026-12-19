@@ -5616,6 +5616,11 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.Restart.reached
 #print axioms Inaccessible.Induction.Provenance.Restart.retained
 #print axioms Inaccessible.Induction.Provenance.Restart.segmentInPRA
+#print axioms Inaccessible.Induction.Transfer.Funded.Packed.readFuel
+#print axioms Inaccessible.Induction.Provenance.Restart.headerEq
+#print axioms Inaccessible.Induction.Provenance.Restart.replay
+#print axioms Inaccessible.Induction.Provenance.Restart.returnInPRA
+#print axioms Inaccessible.Induction.Provenance.Restart.seedInPRA
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.physicalCycle
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.receiverKey
