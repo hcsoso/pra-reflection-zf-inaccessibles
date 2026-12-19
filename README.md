@@ -3910,6 +3910,12 @@ state, a failed length-j prefix check forces the loop to reach an ordinary
 proof branch by iteration j. No assumption on the remaining mode is needed.
 The ordinary branch continuation remains a separate obligation.
 
+For the clash rule the branch continuation is now verified. The branch
+register retains the mixed journal and page checks. The proof launches
+the waiting loop, proves its clock never decreases, and repacks the
+returned branch. Under failure of the requested prefix check, the new
+branch has a strictly larger clock.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
