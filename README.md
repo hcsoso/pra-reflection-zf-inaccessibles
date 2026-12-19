@@ -3382,6 +3382,17 @@ when the loop has already stopped on another kind of call.
 The remaining tasks include extending this invariant through ordinary
 deductions, regular and minimum service, and deriving it at initialization.
 
+### Connecting ordinary deductions to set replies
+
+`Cross.Vault.Branch.routeInPRA` takes a packed deduction state at an
+enabled clash. The actual queued command determines the call, and the
+bounded set-reply loop retains the saved context. When the final call
+returns to a nonzero instruction, a primitive recursive program supplies
+the next packed deduction state, including the witness tape and the full
+context checks. Its physical clock has advanced at least one step.
+For a zero instruction the theorem retains the service alternatives of
+`handoffInPRA`. It does not assert that every clash returns ordinarily.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
