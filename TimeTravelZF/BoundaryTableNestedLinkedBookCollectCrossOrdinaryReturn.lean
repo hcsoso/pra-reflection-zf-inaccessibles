@@ -205,12 +205,10 @@ def ordinary
       (Service.update k (Call.responseAt k alternate fallback)) scanner a (.unary .succ i) table tape
       (Replay.resume k a log labels shelf args certs f)) := by
   have base := Proof.conjLeft old
-  have arm := Proof.conjLeft base
-  have ins := Proof.conjLeft (Proof.conjRight base)
-  have cmd : Proof Δ (.eq (Synthesis.request args certs f log shelf origin)
-      (Control.callState args certs f log shelf)) :=
-    (mapThree .ifZero (.impElim (zeroCases _) nz) (.refl _) (.refl _)).eqTrans (succBranch _ _ _)
-  have back := Synthesis.ordinaryArmed arm ins cmd nz
+  have out := Proof.conjRight (Left.Register.enter base)
+  have data₀ := Proof.conjRight out
+  have back := Proof.conjIntro (Proof.impElim (Proof.conjRight (Proof.conjRight data₀)) nz)
+    (Proof.conjLeft data₀)
   have recd := Answer.Queue.receive old
   have mobile := Proof.conjLeft recd
   have data := Proof.conjRight mobile

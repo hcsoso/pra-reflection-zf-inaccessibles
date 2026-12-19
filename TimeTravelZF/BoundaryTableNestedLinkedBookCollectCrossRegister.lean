@@ -178,7 +178,7 @@ def valid (k : Nat) (init : Program 1) (other rest alternate fallback scanner : 
 theorem free (k : Nat) (init : Program 1) (other rest alternate fallback scanner : Program 3)
     (a i table log labels tape w shelf args vals certs f origin : Term n) :
     QuantifierFree (valid k init other rest alternate fallback scanner a i table log labels tape w shelf args vals certs f origin) := by
-  repeat first | apply QuantifierFree.conj | exact .eq _ _
+  repeat first | apply QuantifierFree.conj | apply QuantifierFree.imp | apply QuantifierFree.falsum | exact .eq _ _
 
 set_option maxHeartbeats 3500000 in
 theorem subst {m : Nat} (σ : Fin n → Term m) (k : Nat) (init : Program 1) (other rest alternate fallback scanner : Program 3)

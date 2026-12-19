@@ -3424,6 +3424,19 @@ archived contexts are available to the next call.
 program on a packed register. At mode one with zero left count it
 advances the clock by three and preserves the entire register invariant.
 
+### Minimum requests
+
+At a minimum return the physical queue stores the previous request.
+The controller selects the next request while computing its action.
+The register therefore accepts either the literal queued request or
+the checked action and update equations for the redirected request.
+Both alternatives yield the same arrival and ordinary return laws.
+
+`Cross.Vault.Lower.Select.prepareInPRA` proves that the auxiliary
+register program and the physical controller select the same first
+matching formula in the catalog. The proof splits on each test in order.
+The empty catalog contradicts the existence of a match.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

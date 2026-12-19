@@ -169,7 +169,7 @@ def arrival (k : Nat) (pol : Program 3) (a i w args certs f : Term n) :=
   Formula.conj (Selected.linked k pol g i z)
     (matchAt k w f z (Batch.Mixed.now k pol g (.unary .succ i)))
 
-def reachCall
+def directArrival
     (pre : Proof Δ (Service.armed k init rest fallback scanner a i table log labels shelf
       (Synthesis.request args certs f log shelf origin)))
     (ins : Proof Δ (Synthesis.inputs k init rest fallback a i table log labels w shelf args vals certs f)) :
@@ -198,6 +198,69 @@ def reachCall
     have step := Returning.rebuild q (.conjLeft arm) (.conjLeft (.conjRight arm)) grade
       (PRA.under Z.neg rows) (PRA.under Z.neg neg)
     exact .conjIntro (.conjLeft step) (.conjLeft (.conjRight (.conjRight (.conjRight (.conjRight step)))))
+
+def redirectNonzero {T : Program 3} {next : Term n}
+    (pre : Proof Δ (Service.Redirected.armed k init rest fallback scanner T a i table log labels shelf next))
+    (ins : Proof Δ (Synthesis.inputs k init rest fallback a i table log labels w shelf args vals certs f))
+    (nxt : Proof Δ (.eq next (Control.callState args certs f log shelf)))
+    :
+    Proof Δ (arrival k (Block.policyAt k init (Service.emitAt k rest) (Service.update k fallback))
+      a i w args certs f) := by
+  let g := SourceBudget.input k a
+  let pol := Block.policyAt k init (Service.emitAt k rest) (Service.update k fallback)
+  have ready₀ := Proof.conjLeft ins
+  have rows := Proof.conjLeft ready₀
+  have neg := Proof.conjLeft (Proof.conjRight (Proof.conjRight ins))
+  have grade := Proof.conjLeft (Proof.conjRight (Proof.conjRight pre))
+  have q := Redirect.change (Proof.conjRight (Proof.conjRight (Proof.conjRight pre))) nxt
+  let v := Batch.Mixed.reg k pol g i
+  have passed := Proof.conjLeft (Proof.conjLeft (Proof.conjLeft pre))
+  have cmd := Redirect.arrive (g := g) (i := i) (f := f) (ctx := args) (cs := certs)
+    (cmd := Carrier.issue true k) q (Returning.emitEq k (switchAt 9 (Controller.liftCommand k (Schedule.Transfer.issue k)) (.zero 3)) _ _ _ _)
+    ((Carrier.issueEq true k i v g args certs f log shelf).eqTrans
+      (mapTwo .pairCode (.refl _) (mapTwo .pairCode (Carrier.valueEq true) (.refl _))))
+    passed (.conjLeft (Batch.Mixed.reached passed)) grade rows neg
+  have step := Returning.fromLinked (.conjLeft cmd) (.conjRight cmd) (.conjLeft pre)
+    (.conjLeft (.conjRight pre)) rows neg
+  exact .conjIntro (.conjLeft step) (.conjLeft (.conjRight (.conjRight (.conjRight (.conjRight step)))))
+
+def redirectArrival {T : Program 3}
+    (pre : Proof Δ (Service.Redirected.armed k init rest fallback scanner T a i table log labels shelf
+      (Synthesis.request args certs f log shelf origin)))
+    (ins : Proof Δ (Synthesis.inputs k init rest fallback a i table log labels w shelf args vals certs f)) :
+    Proof Δ (arrival k (Block.policyAt k init (Service.emitAt k rest) (Service.update k fallback))
+      a i w args certs f) := by
+  let Z := Formula.eq (Annotation.left (note (selectedKey args certs f))) .zero
+  have ready := Proof.conjLeft ins
+  have rows := Proof.conjLeft ready
+  have chk := Proof.conjLeft (Proof.conjRight ready)
+  have neg := Proof.conjLeft (Proof.conjRight (Proof.conjRight ins))
+  have pos := Proof.conjRight (Proof.conjRight (Proof.conjRight ins))
+  refine TreeScan.Orient.split Z ?_ ?_
+  · have zero : Proof (Z :: Δ) Z := assumeEq
+    have cmd : Proof (Z :: Δ) (.eq (Synthesis.request args certs f log shelf origin)
+        (Term.ternary .ifZero .zero _ _)) :=
+      mapThree .ifZero zero (.refl _) (.refl _)
+    have h := Service.Redirected.runArmed (PRA.under Z pre) (PRA.under Z rows) (PRA.under Z chk)
+      (PRA.under Z neg) (PRA.under Z pos) zero (cmd.eqTrans (zeroBranch _ _))
+    have landed := Proof.conjLeft h
+    exact .conjIntro (.conjLeft landed) (.conjLeft (.conjRight (.conjRight (.conjRight (.conjRight landed)))))
+  · have nz : Proof (Z.neg :: Δ) Z.neg := .logical (.premise .zero)
+    have arm := PRA.under Z.neg pre
+    exact redirectNonzero arm (PRA.under Z.neg ins)
+      ((mapThree .ifZero (.impElim (zeroCases _) nz) (.refl _) (.refl _)).eqTrans (succBranch _ _ _))
+
+def reachCall
+    (pre : Proof Δ (Left.Register.armed k init rest fallback scanner a i table log labels shelf
+      (Synthesis.request args certs f log shelf origin)))
+    (ins : Proof Δ (Synthesis.inputs k init rest fallback a i table log labels w shelf args vals certs f)) :
+    Proof Δ (arrival k (Block.policyAt k init (Service.emitAt k rest) (Service.update k fallback))
+      a i w args certs f) := by
+  apply Left.Register.resolve pre
+  · intro P h
+    exact directArrival h (PRA.under P ins)
+  · intro P h
+    exact redirectArrival h (PRA.under P ins)
 
 end Queue
 end Answer

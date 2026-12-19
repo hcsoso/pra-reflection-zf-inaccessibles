@@ -218,7 +218,7 @@ def activate
   have history := Proof.conjIntro (Proof.conjLeft extra) (Proof.conjIntro (Proof.conjLeft data)
     (Proof.conjIntro (Proof.conjLeft bank) (Proof.conjIntro (Proof.conjLeft match₀) mobile)))
   exact .conjIntro (Left.Dual.write (.refl _) (.conjIntro
-    (.conjIntro ready (.conjIntro ins (.conjIntro history
+    (.conjIntro (Left.Register.direct ready) (.conjIntro ins (.conjIntro history
       (.conjIntro (.conjLeft (.conjRight rows)) (.conjLeft tapes)))))
     (.conjIntro (.conjRight (.conjRight rows)) (.conjLeft later))))
     (Vault.write (.refl _) (.conjLeft scan))

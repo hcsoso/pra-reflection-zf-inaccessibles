@@ -251,7 +251,7 @@ def resume
   have l := Left.ReserveCheck.Tape.blank (Left.ReserveCheck.Tape.blank (Proof.conjRight guards))
   have r := Check.Cells.blank (Check.Cells.blank (Proof.conjRight (Proof.conjRight old)))
   exact reload (init := init) (other := other) (rest := rest) (alternate := alternate) (fallback := fallback)
-    (.conjIntro (.conjLeft hist) (.conjIntro (.conjLeft (.conjRight hist)) (.conjIntro grade (.conjRight data))))
+    (Left.Register.direct (.conjIntro (.conjLeft hist) (.conjIntro (.conjLeft (.conjRight hist)) (.conjIntro grade (.conjRight data)))))
     (.conjLeft data) (.conjLeft done) (.conjLeft (.conjRight done)) (.conjRight (.conjRight done)) l r
 
 def resumeLaw (k : Nat) (init : Program 1) (other rest alternate fallback scanner : Program 3)

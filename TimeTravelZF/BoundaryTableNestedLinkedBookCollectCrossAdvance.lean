@@ -218,7 +218,7 @@ def advance
   have armed := Proof.conjIntro (Proof.conjLeft archive) (Proof.conjIntro (Proof.conjRight archive)
     (Proof.conjIntro grade (install call zero five)))
   exact .conjIntro (Left.Register.stamp _ _ _ _ _ _ _ _ _ _ _)
-    (Left.Dual.write (.refl _) (.conjIntro (.conjIntro armed (.conjIntro (.conjLeft (.conjLeft next))
+    (Left.Dual.write (.refl _) (.conjIntro (.conjIntro (Left.Register.direct armed) (.conjIntro (.conjLeft (.conjLeft next))
       (.conjIntro (.conjRight next) (.conjLeft guardNext)))) (.conjRight guardNext)))
 
 end Queue

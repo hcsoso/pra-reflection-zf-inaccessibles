@@ -178,7 +178,7 @@ def renewedFunds (old : Proof Δ (MobilePair.Bind.after k policy a i table log l
       (.conjIntro (MobilePair.Bank.rebase pages (.conjLeft bank)) (.conjLeft (.conjRight bank))))
 
 def reload
-    (ready : Proof Δ (Service.armed k init (Call.requestAt k other rest) (Call.responseAt k alternate fallback)
+    (ready : Proof Δ (Left.Register.armed k init (Call.requestAt k other rest) (Call.responseAt k alternate fallback)
       scanner a i table log labels shelf (Synthesis.request args certs f log shelf origin)))
     (ins : Proof Δ (Synthesis.inputs k init (Call.requestAt k other rest) (Call.responseAt k alternate fallback)
       a i table log labels w shelf args vals certs f))

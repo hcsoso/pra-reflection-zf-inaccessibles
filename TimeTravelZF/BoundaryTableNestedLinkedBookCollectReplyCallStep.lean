@@ -258,7 +258,7 @@ def advanceLeft
     (Proof.conjLeft records) (Proof.conjLeft (Proof.conjRight records))
     (Proof.conjLeft done) cmd (Proof.conjLeft eqs)
   refine .conjIntro (stamp _ _ _ _ _ _ _ _ _ _ _) (write (.refl _) ?_)
-  exact .conjIntro (.conjIntro (.conjLeft archive) (.conjIntro (.conjRight archive) (.conjIntro grade queue)))
+  exact .conjIntro (.conjIntro (.conjLeft archive) (.conjIntro (.conjRight archive) (.conjIntro grade (.impIntro (.absurd (.impElim (.logical (.premise .zero)) (PRA.under _ queue)))))))
     (.conjIntro (.conjLeft (.conjLeft ready)) (.conjIntro (.conjRight ready) tail))
 
 def advanceRight
@@ -289,7 +289,7 @@ def advanceRight
   have grade := replaceBound (eq.eqTrans one).symmEq (.refl _) (withinSelf .one)
   have archive := Proof.conjRight draw
   refine .conjIntro (stamp _ _ _ _ _ _ _ _ _ _ _) (write (.refl _) ?_)
-  exact .conjIntro (.conjIntro (.conjLeft archive) (.conjIntro (.conjRight archive) (.conjIntro grade q)))
+  exact .conjIntro (.conjIntro (.conjLeft archive) (.conjIntro (.conjRight archive) (.conjIntro grade (.impIntro (.absurd (.impElim (.logical (.premise .zero)) (PRA.under _ q)))))))
     (.conjIntro (.conjLeft (.conjLeft ready)) (.conjIntro (.conjRight ready) tail))
 
 end Register

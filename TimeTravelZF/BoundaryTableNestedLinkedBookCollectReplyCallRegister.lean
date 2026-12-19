@@ -169,6 +169,60 @@ namespace Register
 open ReserveCheck
 open Annotation (consEq)
 
+def redirector (k : Nat) (init : Program 1) (rest fallback : Program 3) :=
+  Service.Least.Routing.via k init rest fallback
+    (Service.Least.Search.program k Ledger.Minimum.Gate.catalog)
+
+def command (k : Nat) (init : Program 1) (rest fallback : Program 3) (g i q : Term n) :=
+  Formula.eq (Block.queued k init (Service.emitAt k rest) (Service.update k fallback) g i) q
+
+/-- Minimum dispatch can compute the next request from the current queue.
+Keep the actual action and update equations in that case. -/
+def armed (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
+    (a i table log labels shelf q : Term n) :=
+  let g := SourceBudget.input k a
+  let emit := Service.emitAt k rest
+  let decide := Service.update k fallback
+  let pol := Block.policyAt k init emit decide
+  Formula.conj (Records.ready k init (Block.tickets k emit) (Block.updatesAt decide) scanner
+    a i table log shelf labels)
+    (.conj (Book.current k init emit decide a i labels log shelf)
+    (.conj (Internal.lower (Batch.Mixed.now k pol g i).grade .one)
+      (.imp (command k init rest fallback g i q).neg
+        (Redirect.outputs k init rest fallback (redirector k init rest fallback) g i q))))
+
+def direct (h : Proof Δ (Service.armed k init rest fallback scanner a i table log labels shelf q)) :
+    Proof Δ (armed k init rest fallback scanner a i table log labels shelf q) := by
+  have b := Proof.conjRight h
+  have c := Proof.conjRight b
+  exact .conjIntro (.conjLeft h) (.conjIntro (.conjLeft b) (.conjIntro (.conjLeft c)
+    (.impIntro (.absurd (.impElim (.logical (.premise .zero)) (PRA.under _ (.conjRight c)))))))
+
+def indirect (h : Proof Δ (Service.Redirected.armed k init rest fallback scanner
+      (redirector k init rest fallback) a i table log labels shelf q)) :
+    Proof Δ (armed k init rest fallback scanner a i table log labels shelf q) := by
+  have b := Proof.conjRight h
+  have c := Proof.conjRight b
+  exact .conjIntro (.conjLeft h) (.conjIntro (.conjLeft b) (.conjIntro (.conjLeft c)
+    (.impIntro (PRA.under _ (.conjRight c)))))
+
+def resolve {F : Formula n}
+    (h : Proof Δ (armed k init rest fallback scanner a i table log labels shelf q))
+    (yes : ∀ {P : Formula n}, Proof (P :: Δ) (Service.armed k init rest fallback scanner a i table log labels shelf q) →
+      Proof (P :: Δ) F)
+    (no : ∀ {P : Formula n}, Proof (P :: Δ) (Service.Redirected.armed k init rest fallback scanner
+      (redirector k init rest fallback) a i table log labels shelf q) → Proof (P :: Δ) F) :
+    Proof Δ F := by
+  let E := command k init rest fallback (SourceBudget.input k a) i q
+  have b := Proof.conjRight h
+  have c := Proof.conjRight b
+  refine TreeScan.Orient.split E (yes ?_) (no ?_)
+  · exact .conjIntro (PRA.under _ (.conjLeft h)) (.conjIntro (PRA.under _ (.conjLeft b))
+      (.conjIntro (PRA.under _ (.conjLeft c)) (.logical (.premise .zero))))
+  · exact .conjIntro (PRA.under _ (.conjLeft h)) (.conjIntro (PRA.under _ (.conjLeft b))
+      (.conjIntro (PRA.under _ (.conjLeft c))
+        (.impElim (PRA.under _ (.conjRight c)) (.logical (.premise .zero)))))
+
 /-- The branch register is auxiliary data for the finite-prefix induction.
 The physical driver reads only its queue. -/
 def valid (k : Nat) (init : Program 1) (other rest alternate fallback scanner : Program 3)
@@ -176,7 +230,7 @@ def valid (k : Nat) (init : Program 1) (other rest alternate fallback scanner : 
   let pol := policyAt k init other rest alternate fallback
   let emit := Call.requestAt k other rest
   let reply := Call.responseAt k alternate fallback
-  Formula.conj (Service.armed k init emit reply scanner a i table log labels shelf
+  Formula.conj (armed k init emit reply scanner a i table log labels shelf
     (Synthesis.request args certs f log shelf origin))
     (.conj (Synthesis.inputs k init emit reply a i table log labels w shelf args vals certs f)
       (.conj (Bind.before k pol a i table log labels tape args certs f)
@@ -185,7 +239,11 @@ def valid (k : Nat) (init : Program 1) (other rest alternate fallback scanner : 
 def enter (h : Proof Δ (valid k init other rest alternate fallback scanner a i table log labels tape w shelf args vals certs f origin)) :
     Proof Δ (Call.activeCall k init other rest alternate fallback scanner a i table log labels w shelf args vals certs f origin) := by
   have ins := Proof.conjLeft (Proof.conjRight h)
-  exact .conjIntro ins (Synthesis.dispatchArmed (.conjLeft h) ins (.refl _))
+  refine .conjIntro ins (resolve (Proof.conjLeft h) ?_ ?_)
+  · intro P pre
+    exact Synthesis.dispatchArmed pre (PRA.under P ins) (.refl _)
+  · intro P pre
+    exact Synthesis.Redirected.dispatchArmed pre (PRA.under P ins) (.refl _)
 
 def passed (h : Proof Δ (valid k init other rest alternate fallback scanner a i table log labels tape w shelf args vals certs f origin)) :
     Proof Δ (Inputs.passes (Batch.Mixed.check k (policyAt k init other rest alternate fallback))
@@ -196,14 +254,14 @@ set_option maxHeartbeats 3000000 in
 theorem free (k : Nat) (init : Program 1) (other rest alternate fallback scanner : Program 3)
     (a i table log labels tape w shelf args vals certs f origin : Term n) :
     QuantifierFree (valid k init other rest alternate fallback scanner a i table log labels tape w shelf args vals certs f origin) := by
-  repeat first | apply QuantifierFree.conj | exact .eq _ _
+  repeat first | apply QuantifierFree.conj | apply QuantifierFree.imp | apply QuantifierFree.falsum | exact .eq _ _
 
 set_option maxHeartbeats 3500000 in
 theorem subst {m : Nat} (σ : Fin n → Term m) (k : Nat) (init : Program 1) (other rest alternate fallback scanner : Program 3)
     (a i table log labels tape w shelf args vals certs f origin : Term n) :
     (valid k init other rest alternate fallback scanner a i table log labels tape w shelf args vals certs f origin).subst σ =
       valid k init other rest alternate fallback scanner (a.subst σ) (i.subst σ) (table.subst σ) (log.subst σ) (labels.subst σ) (tape.subst σ) (w.subst σ) (shelf.subst σ) (args.subst σ) (vals.subst σ) (certs.subst σ) (f.subst σ) (origin.subst σ) := by
-  simp only [valid,Service.armed,Synthesis.inputs,Service.Least.Output.substRequest,Synthesis.ready,
+  simp only [valid,armed,command,Redirect.outputs,Batch.Mixed.action,Formula.neg,Term.subst_ternary,Synthesis.inputs,Service.Least.Output.substRequest,Synthesis.ready,
     Records.ready,Records.holds,Labels.current,Labels.aligned,Labels.tape,
     Book.current,Book.holds,SourceLog.holds,Store.holds,Store.params,Safe.valid,Transfer.Dest.sites,
     SetLog.valid,Internal.lower,mem,Exit.neg,TreeScan.push,Shelf.valid,Parametric.Checked.checks,
