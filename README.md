@@ -243,6 +243,13 @@ invariants reduce to a legacy handler or a continuation on a proper
 legal extension with both invariants restored. The grade bound descends
 through the actual occurrence chosen by the arithmetic branch.
 
+Provenance.localInPRA closes the numerical step as an object-language
+PRA derivation with nine universally bound inputs. A single number
+codes the private state. If the target is outside the prior gate and
+the header has sufficient budget, the same state predicate holds at a
+strictly longer legal history. The prior gate is still an exit to
+the ordinary controller.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
