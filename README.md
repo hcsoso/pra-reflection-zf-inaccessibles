@@ -3241,6 +3241,20 @@ edge, a live witness and an earlier parameter. The proof still
 needs the controller to maintain these premises and the logical
 argument that combines the matrix with the copied denial.
 
+### Which credit does a copied denial remember?
+
+Copying can reduce the current credit. The pivot on the saved
+page retains the original budget. The row check reads that pivot
+and tests the two positions against its credit. This makes the
+test independent of later changes to the current endpoints.
+
+`Cross.Check.birthInPRA` proves the check for the mode-five note.
+`Cross.Check.copyInPRA` and `Cross.Check.Transport.copyTreeInPRA`
+carry it through pointer and certificate copying. At an active
+call, `Cross.Check.callInPRA` recovers the saved record and board
+closure from checked rows and the existing link. Executing the
+two moves still requires the controller to emit their commands.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
