@@ -2999,6 +2999,21 @@ a strictly earlier cutoff and retains the stronger check on
 the negative subtree at the current cutoff. Transport to a
 common frame and integration with the controller remain open.
 
+### Must the caller assume the returned tree is checked?
+
+`MobilePair.Bind.arriveInPRA` starts with the selected positive
+tree and archive on the board before a zero-address return.
+It checks the physical copy, then rebuilds the tree in the
+receiver's frame. Agreement transports the two membership
+arguments. The frozen pair itself is unchanged by rebuilding,
+so its handle bounds remain valid. The return preserves the
+page log, which keeps the archive at the same cutoff.
+
+`MobilePair.Bind.landInPRA` uses this result to reach the next
+active call in the right insertion case from the earlier
+board. The hypothesis on the incoming archive and selected
+tree still has to be propagated through the replay induction.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
