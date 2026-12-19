@@ -3393,6 +3393,14 @@ context checks. Its physical clock has advanced at least one step.
 For a zero instruction the theorem retains the service alternatives of
 `handoffInPRA`. It does not assert that every clash returns ordinarily.
 
+### Regularity and the two draws
+
+`Cross.Vault.Refill.saveInPRA` carries the two capture checks and the
+mobile tree through both draws. The first board supplies the new saved
+entry. The second supplies the live context. Both use the enlarged tapes.
+The separate construction of these rows retains the inherited denial's
+pointer and extracts the membership ticket from the returned proof.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
