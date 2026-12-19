@@ -3959,6 +3959,14 @@ structural scan has failed, Catalogue.resolve reduces coverage to
 the two set instructions, both at source sites and inside quoted
 trees. Its minimum lookup hypothesis is explicit.
 
+The positive-boundary controller now checks the structural instructions,
+including the roof and pair moves of Cut. Both moves preserve the checks
+on previously saved pages. The new left proof has a nonzero address,
+so appending it preserves the conditions for saved services. The combined
+prefix deduction in `Catalogue.inPRA` requires minimum coverage and two
+handlers with specified gates for insertion and collection. These handler
+obligations refer to the same physical controller as the other instructions.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
