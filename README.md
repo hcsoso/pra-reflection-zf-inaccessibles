@@ -192,6 +192,12 @@ ordinary, numerical and closed proof cases. The minimum draw now
 uses a catalogue parameter shared across the two collections.
 Volume.reflect still requires the initial annotation and progress deductions.
 
+Funded.opening proves nonemptiness at the actual bank draw. Funded.beginInPRA
+establishes the local instruction invariant at the compiled root, with
+separate allowances for the tree, the arithmetic service and the tower.
+The generated controller declarations take these parameters explicitly.
+The saved denial still has to be installed and served through the journal.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
