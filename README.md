@@ -3903,6 +3903,13 @@ is mobile because its outer formula is negative. On the right, the
 two new pages carry the saved tape and the proof of the literal through
 the draw. The updated state checks both entries of the conflicting pair.
 
+The shared waiting loop covers all nine modes. Collection draws a roof
+and returns to the saved branch, preserving the two conflicting proofs
+and their guards. Quantifier-free induction proves that, from any ready
+state, a failed length-j prefix check forces the loop to reach an ordinary
+proof branch by iteration j. No assumption on the remaining mode is needed.
+The ordinary branch continuation remains a separate obligation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
