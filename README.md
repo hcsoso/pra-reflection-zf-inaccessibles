@@ -3949,6 +3949,11 @@ Instruction 20 checks the reset and the following pair draw. It
 transports the old page checks across the reset, verifies the new
 regularity record and returns to the shared controller after two moves.
 
+For instruction 26 a single quantifier-free induction carries the
+minimum journal, its page checks and the evidence for the stored
+formulas. The handler reads the original budget from the chosen
+denial and uses the same journal for the command and the reply.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
