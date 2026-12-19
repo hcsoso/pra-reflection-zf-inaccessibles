@@ -3178,6 +3178,24 @@ and the right child of its conjunction give the denial.
 board in the frame of the restored positive proof.
 The restored positive proof needs its own reserve check.
 
+### Where is the reserve check for an older proof kept?
+
+Each nonempty tape entry checks the frozen certificate on the
+page body stored in that entry. Reflexive object edges use only
+the dots and graph. Replacing the archive component by zero
+therefore gives a test independent of later page appends.
+At lookup, the bank supplies the certificate header and identifies
+the original page. The left inclusion into the merge transports
+the checked tree.
+
+Under one controller, `ReserveCheck.issueInPRA` (mode four)
+and `ReserveCheck.continueInPRA` (mode three) each derive an
+active call, its archive, and both reserve checks at the second
+successor. The mode-four proof adds a blank and a checked entry.
+The mode-three proof keeps the tape and checks both clash rows.
+These are conditional transition theorems. The initial state
+and the other transitions still need the common invariants.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
