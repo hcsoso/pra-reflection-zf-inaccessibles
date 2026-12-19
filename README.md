@@ -3872,6 +3872,12 @@ first trip, saved page and transferred proof tree. In mode one,
 under the same policy, with the dependency proofs and actual queue.
 The new journal entry and reassembly of the next request remain open.
 
+The subsequent proof `Collect.Shared.Pin.runInPRA` closes both steps.
+It checks the new ordinary entry against the combined gate and page test,
+restores the saved proofs and credit information, and verifies that the
+existing regularity program advances the clock and restores the shared
+register invariant. Modes two through five still need integration.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
