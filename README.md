@@ -3878,6 +3878,10 @@ restores the saved proofs and credit information, and verifies that the
 existing regularity program advances the clock and restores the shared
 register invariant. Modes two through five still need integration.
 
+The segment induction now uses the joint program for modes one and six
+through nine. If the prefix check fails and the final register is waiting,
+its ordinary classification excludes regularity.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

@@ -209,7 +209,7 @@ def outcome (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
   let u := loop k init rest fallback a t j
   Formula.conj (state k init rest fallback scanner a table u)
     (.imp (legal k init rest fallback a j).neg
-      (.conj (skipped u) (.imp (waitingAt u) (ordinaryAt k init rest fallback a u))))
+      (.conj (Joint.remaining u) (.imp (waitingAt u) (ordinaryAt k init rest fallback a u))))
 
 def segment (j₀ : Nat) (j : Term n)
     (ok : Proof Δ (state (j₀+1) init rest fallback scanner a table t)) :
@@ -227,12 +227,12 @@ def segment (j₀ : Nat) (j : Term n)
     have le := Proof.impElim (PRA.under (enabled u) (Proof.conjRight run)) (.logical (.premise .zero))
     exact .impIntro (.impElim (Inputs.monotone q j x (.binary .sub (clock u) j))
       ((mapTwo (Inputs.check q) le (.refl x)).eqTrans (PRA.under _ accepted)))
-  have stop : Proof (M.neg :: Δ) (skipped u) :=
-    TreeScan.Orient.split (skipped u) (.logical (.premise .zero))
+  have stop : Proof (M.neg :: Δ) (Joint.remaining u) :=
+    TreeScan.Orient.split (Joint.remaining u) (.logical (.premise .zero))
       (.absurd (.impElim (.logical (.premise (.succ .zero)))
         (.impElim (PRA.under _ (PRA.under _ reach)) (.logical (.premise .zero)))))
   exact .conjIntro last (.impIntro (.conjIntro stop (.impIntro
-    (fallbackRoutes (PRA.under _ (PRA.under _ last)) (.logical (.premise .zero)) (PRA.under _ stop)))))
+    (fallbackRoutes (PRA.under _ (PRA.under _ last)) (.logical (.premise .zero)) (PRA.under _ (.conjLeft stop))))))
 
 def segmentInPRA (j₀ : Nat) (init : Program 1) (rest fallback scanner : Program 3) :
     Proof (n := 0) [] (.all (.all (.all (.all (.imp

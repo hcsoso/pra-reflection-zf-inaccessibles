@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectFallback
+import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectJoint
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -200,14 +200,14 @@ set_option maxRecDepth 9000
 open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Replay.SetReply.Ticket.MobilePair.Left.Register (clock papers localData clauses)
 
 namespace Stretch
-def enabled (t : Term n) := (skipped t).neg
+def enabled (t : Term n) := (Joint.remaining t).neg
 
 theorem enabledFree (t : Term n) : QuantifierFree (enabled t) := by
   repeat first | apply QuantifierFree.imp | apply QuantifierFree.conj | exact .eq _ _ | exact .falsum
 
 theorem enabledSubst {m : Nat} (σ : Fin n → Term m) (t : Term n) :
     (enabled t).subst σ = enabled (t.subst σ) := by
-  simp only [enabled,skipped,Formula.neg,Formula.subst,activeSubst]
+  simp only [enabled,Joint.remaining,Joint.regularSubst,skipped,Formula.neg,Formula.subst,activeSubst]
 
 def relocate (eq : Proof Δ (.eq t u)) (old : Proof Δ (state k init rest fallback scanner a table t)) :
     Proof Δ (state k init rest fallback scanner a table u) := by
@@ -221,15 +221,14 @@ def relocate (eq : Proof Δ (.eq t u)) (old : Proof Δ (state k init rest fallba
     (consEq (.refl _) (consEq (.refl _) (consEq eq (fun i => Fin.elim0 i)))) old
 
 def updateCall (k : Nat) (init : Program 1) (rest fallback : Program 3) :=
-  dispatch k init rest fallback (.proj 1)
+  Joint.update k init rest fallback (.proj 1)
 
 def dispatchCall (j₀ : Nat)
     (old : Proof Δ (state (j₀+1) init rest fallback scanner a table t))
     (yes : Proof Δ (enabled t)) :
     Proof Δ (advanced (j₀+1) init rest fallback scanner a table t
       (.binary (updateCall (j₀+1) init rest fallback) a t)) :=
-  dispatchStep j₀ (.proj 1) old (.refl _)
-    (fun _ no _ => .absurd (.impElim (PRA.under _ (PRA.under _ (PRA.under _ (PRA.under _ yes)))) no))
+  Joint.forward j₀ (.proj 1) old yes (.refl _)
 
 def gate : Program 3 := Inputs.Test.code (enabled (.var 1))
 
