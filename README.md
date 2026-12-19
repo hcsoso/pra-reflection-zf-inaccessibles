@@ -3062,6 +3062,18 @@ archive. The marker comes from the returned membership proof
 and may differ from the paying companion. It remains to carry
 the edge through record selection and execute the command.
 
+### How does selection find the right edge?
+
+The nested denial pointer retains a physical board. The extra
+row test checks that board when the denial returns to a left
+insertion. `ReserveCheck.selectInPRA` obtains the edge for
+the very occurrence picked from the certificate list.
+`copyInPRA` preserves the test when the pointer is updated.
+`authorizeInPRA` now obtains the command guard from checked
+rows without a separate mark hypothesis. The row invariant
+must still be established at issuance and maintained through
+recursive proof copying.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
