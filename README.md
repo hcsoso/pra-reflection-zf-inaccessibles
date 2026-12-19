@@ -3288,6 +3288,24 @@ that membership and a matrix certificate in the receiving frame.
 Transporting the certificates and queuing the clash are separate
 obligations.
 
+### Can the controller issue the next clash?
+
+`Cross.Answer.Queue.resultInPRA` starts with an active mode-five
+call, its left-branch test, the stored history checks and the
+checked Collection rows. It checks the first return, roof draw
+and second return. It proves that the controller queues exactly
+the new pair of certificates and that these satisfy
+`Synthesis.ready` and `MobilePair.Bind.before` with one blank
+entry appended to the labels and history tape.
+
+The proof uses the original charge for the matrix. Adding the
+membership conjunct and the existential binder leaves its rank
+unchanged, so the decreased credit pays for copying the denial.
+The positive certificate stays on the restored side.
+
+The global induction must still carry the row checks into the
+next call and through the other controller transitions.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
