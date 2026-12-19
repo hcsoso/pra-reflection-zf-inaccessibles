@@ -3085,6 +3085,17 @@ This preservation proof uses no credit premise. The physical
 trip and the other proof checks still have their own credit
 requirements.
 
+### Is the mark present in the actual insertion certificate?
+
+`ReserveCheck.buildInPRA` starts with the insertion controller
+entry and empty number environment. It follows the first edge
+through both registrations. Reframing preserves the pointer
+of each denial. Combining these denials with the order evidence
+and the object witness gives the recursive mark check on the
+compiler's insertion proof code. The proof uses the entry's
+actual insertion command. It requires no premise about a mark
+on either saved board.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
