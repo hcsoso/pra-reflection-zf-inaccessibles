@@ -3690,6 +3690,15 @@ covers the thirteen fixed books. Its extension to all tower paths
 still requires `TowerCovered k`, a syntactic membership proof for both
 least-number tables.
 
+The insertion and collection handlers each advance the physical clock by
+four moves. Both preserve the two reserve checks on the returned proof.
+Insertion checks the two marked pages separately. Collection checks the
+saved trigger at the intermediate page. In both cases the proof is
+transported to the caller using independence from the numerical
+environment. The source environment may contain number parameters.
+The two closed handler laws are audited in `Audit.lean`. Connecting
+these handlers to the source and quoted dispatch tables remains separate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
