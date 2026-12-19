@@ -3370,6 +3370,18 @@ transports that page to the saved side of the actual paste, then inserts
 the returned head. The scan has an empty case and an append rule.
 Its preservation through the whole controller remains to be established.
 
+### Preserving the saved context through repeated set replies
+
+`Cross.Vault.chainInPRA` proves that the same bounded loop preserves
+the stronger shelf scan for every iteration. Mode 3 keeps the archive
+unchanged. Mode 4 appends two pages and stores the new witness. Mode 5
+appends one page and a blank cell. Earlier rows retain their page indices.
+At the final call the proof restores the head and tail together, even
+when the loop has already stopped on another kind of call.
+
+The remaining tasks include extending this invariant through ordinary
+deductions, regular and minimum service, and deriving it at initialization.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
