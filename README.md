@@ -152,6 +152,14 @@ ZF numeral program. The resulting closed PRA deduction cuts the
 representative into any checked continuation with at least one object
 slot. The transfer of tuples and arbitrary formulas is still needed.
 
+[Tuple opening](TimeTravelZF/BoundaryTITupleCompile.lean) extends the
+reader to all parameters of each fixed arithmetic formula. The program
+opens the actual conclusion code, reading the tuple in reverse order so
+that the first variable ends in slot zero. It supplies the translated
+matrix, the least inductive set, each representative at the original
+index and an object-invariant denial. Its remaining premise is a
+checked deduction in this matrix context.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
