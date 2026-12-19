@@ -177,6 +177,14 @@ formula in the same context. Each numerical rule recovers all earlier
 values from the representative rows and tests the reconstructed cell.
 Replay of this extended scanner remains a separate obligation.
 
+Specialize.rootInPRA now starts from the actual theory proof predicate,
+including the zero-boundary case. It cuts the checked conclusion against
+the transfer refutation. Specialize.seedInPRA also initializes the
+arithmetic facts when the conclusion is false. Specialize.replayInPRA
+preserves shape and evaluated agreement at one numerical opening, and
+Specialize.first routes an archived argument to the arithmetic service.
+The global controller must still supply the archive and preserve its invariants.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
