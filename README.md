@@ -3667,9 +3667,16 @@ positions and each copied row on the right shifts as a whole.
 The [smaller-row handler](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterUpAnswer.lean)
 reads the requested point and height from the premise. It reconstructs
 the path there and uses the strict inequality in the arithmetic context
-to select the lower member. This covers quoted opcode 25. The remaining
-quoted cases are insertion failures, collection, regularity and least
-number. Source insertion and collection remain open.
+to select the lower member. This covers quoted opcode 25.
+
+The [regularity handler](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterRegHandler.lean)
+uses two ticks for opcode 20. Resetting the marked point preserves the
+archive and the membership edge. Reframing the denial preserves the
+pointer checked by both reservation tests. The following pair draw saves
+these two premises together and starts the regularity service. The
+[catalogue proof](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterRegResolve.lean)
+leaves insertion failures, collection and least number as quoted cases.
+Source insertion and collection remain open.
 
 ## The game with permanent boundaries
 
