@@ -3610,6 +3610,14 @@ a strict bound on the witness. The proof reads the bound from the
 checked row and membership entries and verifies both conjuncts in
 the extended environment.
 
+A common roof must reach both requested objects, even when either
+lies above level zero. The handler draws its pair at level k and
+takes the second roof. It reads the two old slots from the denial
+under the object binder, applies the level bound on the intermediate
+board and verifies both edges. Source and quoted common roofs use
+this same handler. The remaining source branches are the bank,
+insertion and collection.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
