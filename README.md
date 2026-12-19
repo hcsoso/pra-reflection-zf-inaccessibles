@@ -62,6 +62,15 @@ strict inequality terminate the search by contradiction. This leaves
 construction of the positive argument, registration of the negative
 callbacks, and the checked transfer from the set translation open.
 
+The subsequent numerical argument construction in `Witness.produce`
+packs choices for a true formula into one number. `NumericBridge.dispatch`
+takes a checked incoming certificate and a saved negative entry. It
+identifies a caller with the reversed numerical link, supplies a witness
+for the body, and validates the list of newly required negative facts.
+This still requires a physical certificate for the argument and journal
+entries implementing the new facts. The initial call also requires
+the checked transfer to numerical syntax.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
