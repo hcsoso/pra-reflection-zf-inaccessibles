@@ -3821,6 +3821,11 @@ given their instruction equations. The first draws two roofs at the recovered
 boundary level. The second draws a registration pair at zero and preserves
 the first pair on its saved page. Controller equations and replay remain open.
 
+LocalPair.protectInPRA assembles the positive rawQ witness from the
+registered denial and proves that its roof and strict edge survive both
+draws. The resulting two-entry context contains the original negative
+proof and the new positive proof in the same object environment.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
