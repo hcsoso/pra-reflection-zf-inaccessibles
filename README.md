@@ -185,6 +185,13 @@ preserves shape and evaluated agreement at one numerical opening, and
 Specialize.first routes an archived argument to the arithmetic service.
 The global controller must still supply the archive and preserve its invariants.
 
+Volume.startInPRA checks the same root with a scanner that can also
+resume at any site of the formula-specific proof or the fixed proofs.
+Volume.allCases and Volume.route split successful scans into the source,
+ordinary, numerical and closed proof cases. The minimum draw now
+uses a catalogue parameter shared across the two collections.
+Volume.reflect still requires the initial annotation and progress deductions.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
