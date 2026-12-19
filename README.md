@@ -3580,7 +3580,13 @@ object depth. The replay loop now handles numerical witnesses and
 instances throughout the ordinary books and the tower. A second table
 handles the source arithmetic stock. Each successful arithmetic lookup
 either launches the requested service or rules out the current state
-by the checked equations. Quoted arithmetic leaves still need coverage.
+by the checked equations.
+
+The combined catalogue includes the source stock, the tower at the
+chosen height and all thirteen ordinary roots. A path induction keeps
+the context of each reachable calculation, row equality or nonzero
+test. The resolver excludes all three constructors and passes the
+original path to the remaining terminal cases.
 
 ## The game with permanent boundaries
 
