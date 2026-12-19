@@ -3163,6 +3163,21 @@ Together these facts discharge the dispatch conditions.
 invariant two steps after the original call. The proof assumes
 the incoming reserve check. Its preservation still needs proof.
 
+### Can either return lose a denial's reserved pair?
+
+The guard at a denial depends only on its tag and pointer.
+The path induction in `TagReturn` therefore transports it when
+the return changes the frame and formula but preserves the tag
+and pointer. The induction checks the children at smaller path
+addresses and retains the object witness condition.
+
+`ReserveCheck.firstInPRA` carries the selected positive tree
+through the first return. For mode three, the object witness
+and the right child of its conjunction give the denial.
+`ReserveCheck.secondInPRA` checks that denial on the merged
+board in the frame of the restored positive proof.
+The restored positive proof needs its own reserve check.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
