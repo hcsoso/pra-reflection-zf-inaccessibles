@@ -3592,8 +3592,11 @@ The graph table covers the seven quoted rules for order, equality and
 membership. The last birth of the pair draw supplies a saturated board
 and its diagonal. Equality transport moves the physical endpoints of
 a membership certificate and preserves its saved ticket. The proof
-checks both the subject and container replacements. The separate
-source rules for transitivity and edges still require dispatch.
+checks both the subject and container replacements.
+
+The source scanner reads the endpoints from the active instruction.
+The direct transitivity and edge handlers use those endpoints in both
+the request and its proof. Four source branches remain.
 
 ## The game with permanent boundaries
 
