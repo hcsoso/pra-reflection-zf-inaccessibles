@@ -160,7 +160,7 @@ def openEmpty (rest decide : Program 3)
   have recs : Proof Δ (Records.ready k (initCode k) (Block.tickets k rest) (Block.updatesAt decide)
       scanner a .zero (sourceTable k a) .zero .zero (Labels.initial k pol g)) :=
     .conjIntro (.conjIntro (Inputs.empty _ _) (.conjIntro (Labels.startTape _ _ _ _ _)
-      (.conjIntro (.refl _) (Safe.nil _ _ _ _ _))))
+      (.conjIntro (Labels.initializeSize _) (Safe.nil _ _ _ _ _))))
       (.conjIntro (SourceLog.initial _ _ _) (Store.initial _ _ _ _))
   exact .conjIntro (.conjIntro recs (.conjIntro (initialSite pol proof sizeOk)
     (.conjIntro (Shelf.empty _ _ _ _ _ _ _ _) (Schedule.selectEq _ _ _ _ _ _ _ _))))

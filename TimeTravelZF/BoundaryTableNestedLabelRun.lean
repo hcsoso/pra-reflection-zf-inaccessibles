@@ -131,7 +131,7 @@ def beginInPRA (k : Nat) (init : Program 1) (emit decide : Program 3) :
       (current k init emit decide (.var 0) .zero (initial k (strategy k init emit decide) (.var 0)) .zero))) :=
   .allIntro (.conjIntro (rightField (Controller.start _ _ _ _ _))
     (.conjIntro (Inputs.empty _ _) (.conjIntro (startTape _ _ _ _ _)
-      (.conjIntro (.refl _) (Safe.nil _ _ _ _ _)))))
+      (.conjIntro (initializeSize _) (Safe.nil _ _ _ _ _)))))
 
 def ordinary (old : Proof Δ (current k init emit decide g i labels log))
     (cmd : Proof Δ (.eq (Batch.Mixed.action k (strategy k init emit decide) g i) (Batch.Mixed.original t)))

@@ -3615,8 +3615,30 @@ lies above level zero. The handler draws its pair at level k and
 takes the second roof. It reads the two old slots from the denial
 under the object binder, applies the level bound on the intermediate
 board and verifies both edges. Source and quoted common roofs use
-this same handler. The remaining source branches are the bank,
-insertion and collection.
+this same handler.
+
+How does a bank remain available when a trip moves its index?
+The [label tape](TimeTravelZF/BoundaryTableNestedLabelTape.lean)
+records the initial insert at tick two. The
+[board search](TimeTravelZF/BoundaryTableNestedBankSearch.lean)
+tests both the flag and the tick. Its PRA proof starts with a hit at
+an arbitrary index and extends the scan to the full width. A trip
+transports a hit from the current board. This gives
+[a witness after every passing prefix](TimeTravelZF/BoundaryTableNestedBankRun.lean).
+The [bank handler](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterBankHandler.lean)
+uses the resulting board after a pair draw. The scanner and quoted
+bank requests share the same reply, even when the quoted denial is
+farther down the context. The source cases left are insertion and
+collection.
+
+When a later request names a bank, a different copy can have the
+same birth time. The [archive invariant](TimeTravelZF/BoundaryTableNestedBankSpanRun.lean)
+keeps the two supports immediately before every tick-two insert on
+every saved board. It treats the restored and shifted copies separately.
+The [row construction](TimeTravelZF/BoundaryTableNestedBankSpanSupply.lean)
+then gives an edge to the specified insert. Using this for arbitrary
+bank labels still requires excluding spurious labels at other ticks
+and integrating the row draw with the replay controller.
 
 ## The game with permanent boundaries
 

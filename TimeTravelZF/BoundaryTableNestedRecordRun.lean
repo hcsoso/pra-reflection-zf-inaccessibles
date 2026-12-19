@@ -188,7 +188,7 @@ def beginInPRA (k : Nat) (init : Program 1) (emit decide scanner : Program 3) :
       (initial k (strategy k init emit decide) (SourceBudget.input k (.var 1)))))) :=
   .allIntro (.allIntro (.conjIntro
     (.conjIntro (Inputs.empty _ _) (.conjIntro (startTape _ _ _ _ _)
-      (.conjIntro (.refl _) (Safe.nil _ _ _ _ _))))
+      (.conjIntro (initializeSize _) (Safe.nil _ _ _ _ _))))
     (.conjIntro (SourceLog.initial _ _ _) (Store.initial _ _ _ _))))
 
 def plain (old : Proof Δ (ready k init emit decide scanner a i table log shelf labels))
