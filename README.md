@@ -135,6 +135,14 @@ The successor instance combines this rule with all thirteen closed cuts.
 It requires a checked continuation under the new assumptions and a
 matching saved binder for replay.
 
+[Successor step](TimeTravelZF/BoundaryTILiteralAdvance.lean) discharges
+that continuation for the numeral reader. Given two object slots, a
+representative of the input, its set-theoretic successor and a denial
+that the successor represents the next number, the program produces
+a checked proof at the original context and width. It instantiates
+the two objects and uses a single conjunction cut. The closed PRA
+deduction quantifies over the input, context and width.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive

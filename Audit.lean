@@ -5516,6 +5516,10 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Transfer.Literal.invokeInPRA
 #print axioms Inaccessible.Induction.Transfer.Literal.successorInPRA
 #print axioms Inaccessible.Induction.Transfer.Literal.successorReturnInPRA
+#print axioms Inaccessible.Induction.Transfer.Literal.inst
+#print axioms Inaccessible.Induction.Transfer.Literal.lift
+#print axioms Inaccessible.Induction.Transfer.Literal.Pair.inPRA
+#print axioms Inaccessible.Induction.Transfer.Literal.advanceInPRA
 #print axioms Inaccessible.Induction.Transfer.Index.allowsNew
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Service.Least.Drawing.Route.Unified.Extended.fireInPRA
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.Numeric.Menu.Extended.instanceAvailable
