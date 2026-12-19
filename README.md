@@ -3777,6 +3777,12 @@ two legal moves, the two checked proof rows, the nonzero continuation
 address and the exact next queue. The proof still needs integration
 with the global service loop.
 
+The roof return now preserves the two reserve tests, saved vault,
+funding and grade. `resumeRoofInPRA` computes the ordinary call in the
+queue after both moves. Its premise includes the guards of the incoming
+context. The proof rules out a special address for the received denial
+before transporting that singleton across the draw.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
