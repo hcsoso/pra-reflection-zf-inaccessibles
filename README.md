@@ -216,6 +216,13 @@ recovers the exact negative occurrence, reopens both bound witnesses
 and gives the handler the matching slots and offer for a separately
 checked incoming argument. The two certificates can differ.
 
+Provenance.respond reduces every numerical call at a funded site to
+the legacy case or a reply with an updated journal and a certified
+argument. The working object list can be cleared because the arithmetic
+body only reads numerical bindings. Provenance.follow permits another
+lookup from this reply. The funding and physical transition obligations
+remain separate.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
