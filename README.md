@@ -3796,7 +3796,13 @@ the live markers have moved. The scan survives log extension with a
 checked entry, archive growth and time travel. `Collect.planRootInPRA`
 checks it on the initial records. `Collect.prepareInPRA` uses it to
 recover at least four fuel units after the first collection return.
-The later reserve records still need to be issued.
+
+The first follow-up is now constructed by `Collect.issueGraphInPRA`.
+Mode 7 issues the physical pair command. Its saved page supplies three
+units of fuel, the domain edge and the permanent boundary. The resulting
+mode 8 denial has a checked tree and journal entry. The second follow-up
+has a conditional constructor. Its clock comes from the physical reserve
+dot, since the generic callback frame has a zero key.
 
 ## The game with permanent boundaries
 

@@ -222,7 +222,7 @@ def miss (yes no : Program 3) (i v g : Term n) {d d' : Nat} (ne : d' ≠ d)
   rw [plug] at h
   exact .impElim (Anchor.distinct d' d ne) ((PRA.under P₀ e.symmEq).eqTrans h)
 
-def send (k : Nat) (rest : Program 3) := route 6 (ticket k) rest
+def send (k : Nat) (rest : Program 3) := route 6 (ticket k) (route 7 Block.roofTicket rest)
 
 variable {origin : Term n}
 

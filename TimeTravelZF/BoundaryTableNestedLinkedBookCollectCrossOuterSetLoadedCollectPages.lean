@@ -213,15 +213,15 @@ def reserve (k : Nat) (N u w : Term n) :=
     (.conj (slotBound k j)
     (.conj (.eq q (.unary .succ r))
     (.conj (Env.live r (tl (Env.obj w)))
-      (reservePair k N u a j r q (.unary .pred (Exit.key w)))))))
+      (reservePair k N u a j r q (Return.tick (Command.atDot k u r)))))))
 
 def routeAt (w : Term n) := Term.ternary .ifZero (which w) (fst w) (which w)
 def addressOf (a : Term n) := fst (snd (snd (snd (fst (snd (snd a))))))
 
 def check (k : Nat) (N u l w : Term n) :=
   Formula.imp (.eq l .zero)
-    (.conj (.imp (.eq (routeAt w) (.numeral 7)) (Internal.lower (Frame.fuel u) (.numeral 4)))
-    (.conj (.imp (.eq (routeAt w) (.numeral 8)) (domain k u w))
+    (.conj (.imp (.eq (routeAt w) (.numeral 7)) (.conj (Internal.lower (Frame.fuel u) (.numeral 4)) (Env.live (width k u) (Env.obj w))))
+    (.conj (.imp (.eq (routeAt w) (.numeral 8)) (.conj (domain k u w) (Env.live (width k u) (Env.obj w))))
       (.imp (.eq (routeAt w) (.numeral 9)) (reserve k N u w))))
 
 def schema (k : Nat) : Formula 3 :=
@@ -235,7 +235,7 @@ theorem free (k : Nat) : QuantifierFree (schema k) := by
 theorem inst (k : Nat) (N u a : Term n) :
     (schema k).subst (Generate.triple N u a) = check k N u (addressOf a) (Store.frameOf a) := by
   simp only [schema,check,addressOf,Store.frameOf,routeAt,which,domain,reserve,reservePair,
-    Inputs.inRange,slotBound,pt,Env.get,tl,Exit.key,Frame.fuel,controls,Internal.lower,
+    Inputs.inRange,slotBound,pt,Env.get,tl,Return.tick,Command.atDot,Frame.fuel,controls,Internal.lower,
     inBoard,width,Pages.dotAt,Return.ordinary,dot,Grid.indices,down,History.numberSubst,
     Env.live,Env.peak,Env.obj,companions,mem,hd,pair,fst,snd,size,
     Formula.subst,Term.subst_binary,Term.subst_ternary,Term.subst_unary,Term.numeral,

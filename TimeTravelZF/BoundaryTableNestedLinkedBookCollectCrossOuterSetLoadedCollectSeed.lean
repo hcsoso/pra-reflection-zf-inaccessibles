@@ -209,17 +209,20 @@ def fourAtRoot (k : Nat) (a : Term n) :
   exact replaceBound (leftField (saved.eqTrans base)).symmEq (.refl _) (incBound full)
 
 def firstModes {m₀ : Nat} (le : m₀+1 ≤ 7)
+    (live : Proof Δ (Env.live (width k u) (Env.obj (Annotation.frame t))))
     (mode : Proof Δ (.eq (Service.mode t) (.numeral (m₀+1))))
     (fuel : Proof Δ (Internal.lower (Frame.fuel u) (.numeral 4))) :
     Proof Δ (check k N u (Annotation.left t) (Annotation.frame t)) := by
   apply Proof.impIntro
-  exact .conjIntro (.impIntro (PRA.under _ (PRA.under _ fuel)))
+  exact .conjIntro (.impIntro (PRA.under _ (PRA.under _ (.conjIntro fuel live))))
     (.conjIntro (.impIntro (.absurd (.impElim (Anchor.distinct (m₀+1) 8 (by omega))
       ((PRA.under _ (PRA.under _ mode.symmEq)).eqTrans assumeEq))))
     (.impIntro (.absurd (.impElim (Anchor.distinct (m₀+1) 9 (by omega))
       ((PRA.under _ (PRA.under _ mode.symmEq)).eqTrans assumeEq)))))
 
 def initialEntry (q : Request) (x z y : Term n)
+    (live : Proof Δ (Env.live x (Env.obj (field (q.index+1) y))))
+    (len : Proof Δ (.eq (width k u) (.unary .succ x)))
     (slot₀ : Proof Δ (Travel.slot p d u))
     (clock : Proof Δ (.eq d (.unary .succ A)))
     (fuel : Proof Δ (Internal.lower (Frame.fuel u) (.numeral 4)))
@@ -229,13 +232,16 @@ def initialEntry (q : Request) (x z y : Term n)
   let r := reference log (form q.body) .zero .zero .zero
   have pivot := Annotation.tail (Annotation.tail (Annotation.tail
     (Annotation.tail (Annotation.tail (Annotation.tail (Proof.refl (Δ := Δ) t))))))
+  have fr := Annotation.head (Annotation.tail (Annotation.tail (Annotation.tail pivot)))
+  have obj := mapOne .leftCode (mapOne bindings fr)
+  have env := replaceBound len.symmEq (mapOne .succ (Env.peakMap obj).symmEq) (withinNext live)
   have time := (mapOne .leftCode (mapOne .rightCode (Annotation.head pivot))).eqTrans
     (Birth.timeEq _ _ _)
   have pos := (Fresh.indexAt (Δ := Δ) t r).eqTrans ((mapOne .succ time).eqTrans clock.symmEq)
   have hit := (mapTwo Lists.lookup (.refl p) pos).eqTrans slot₀
   have le : q.index+1 ≤ 7 := by cases q <;> decide
   exact PageTest.append old (install (t := t) (r := r) (Inputs.value hit)
-    (firstModes le (modeOf _ _ _ _ _ _ _ _ _) fuel))
+    (firstModes le env (modeOf _ _ _ _ _ _ _ _ _) fuel))
 
 def atRoot (j : Nat) (pol : Program 3) (a log : Term n) :=
   let g := SourceBudget.input (j+1) a
@@ -243,23 +249,23 @@ def atRoot (j : Nat) (pol : Program 3) (a log : Term n) :=
   PageTest.holds (program (j+1)) (header g).budget src.log log
 
 def addRoot (j i : Nat) (q : Request) (pol : Program 3) (a log : Term n)
-    (old : Proof Δ (atRoot j pol a log)) :
+    (le : i ≤ j) (old : Proof Δ (atRoot j pol a log)) :
     Proof Δ (atRoot j pol a (Journal.put j i q (SourceBudget.input (j+1) a) log)) := by
   have data := anchors (Δ := Δ) (j+1) pol a
   have link := ChoiceBatch.unpack (Proof.conjLeft data)
   have clock := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight data)))
-  exact initialEntry q _ _ (slotFrame j i) link.past clock (fourAtRoot _ _) old
+  exact initialEntry q _ _ (slotFrame j i) (envAt _ _ _ le) (.conjLeft (.conjRight data)) link.past clock (fourAtRoot _ _) old
 
-def allRoot (j h : Nat) (pol : Program 3) (a : Term n) :
+def allRoot (j h : Nat) (pol : Program 3) (a : Term n) (le : h ≤ j+1) :
     Proof Δ (atRoot j pol a (Journal.book j (SourceBudget.input (j+1) a) h)) := by
   induction h with
   | zero => exact PageTest.empty _ _ _
-  | succ h ih => exact addRoot j h .collection pol a _ (addRoot j h .roofs pol a _ ih)
+  | succ h ih => exact addRoot j h .collection pol a _ (by omega) (addRoot j h .roofs pol a _ (by omega) (ih (by omega)))
 
 def planRoot (j : Nat) (pol : Program 3) (a : Term n) :
     Proof Δ (atRoot j pol a (read (SourceBudget.input (j+1) a) (Journal.plan j).log)) := by
   rw [Journal.logEq]
-  exact allRoot _ _ _ _
+  exact allRoot _ _ _ _ (Nat.le_refl _)
 
 def planRootInPRA (j : Nat) (pol : Program 3) :
     Proof (n := 0) [] (.all (atRoot j pol (.var 0)

@@ -201,13 +201,13 @@ def fuelFrom (h : Proof Δ (PageTest.atSaved (program k) N z))
     (zero : Proof Δ (.eq (Annotation.left (note z)) .zero))
     (mode : Proof Δ (.eq (Service.mode (note z)) (.numeral 7))) :
     Proof Δ (Internal.lower (Frame.fuel (Shelf.saved z)) (.numeral 4)) :=
-  .impElim (.conjLeft (.impElim (useSaved h) zero)) mode
+  .conjLeft (.impElim (.conjLeft (.impElim (useSaved h) zero)) mode)
 
 def domainFrom (h : Proof Δ (PageTest.atSaved (program k) N z))
     (zero : Proof Δ (.eq (Annotation.left (note z)) .zero))
     (mode : Proof Δ (.eq (Service.mode (note z)) (.numeral 8))) :
     Proof Δ (domain k (Shelf.saved z) (Annotation.frame (note z))) :=
-  .impElim (.conjLeft (.conjRight (.impElim (useSaved h) zero))) mode
+  .conjLeft (.impElim (.conjLeft (.conjRight (.impElim (useSaved h) zero))) mode)
 
 def pairFrom (h : Proof Δ (PageTest.atSaved (program k) N z))
     (zero : Proof Δ (.eq (Annotation.left (note z)) .zero))

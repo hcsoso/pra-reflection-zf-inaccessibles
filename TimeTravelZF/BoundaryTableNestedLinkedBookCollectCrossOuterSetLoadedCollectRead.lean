@@ -201,7 +201,7 @@ theorem shapeFree (k : Nat) : QuantifierFree (shape k) := by
 theorem shapeInst (k : Nat) (N u l w : Term n) :
     (shape k).subst (values N u l w) = check k N u l w := by
   simp only [shape,check,routeAt,which,domain,reserve,reservePair,
-    Inputs.inRange,slotBound,pt,Env.get,tl,Exit.key,Frame.fuel,controls,Internal.lower,
+    Inputs.inRange,slotBound,pt,Env.get,tl,Return.tick,Command.atDot,Frame.fuel,controls,Internal.lower,
     inBoard,width,Pages.dotAt,Return.ordinary,dot,Grid.indices,down,History.numberSubst,
     Env.live,Env.peak,Env.obj,companions,mem,hd,pair,fst,snd,size,
     Formula.subst,Term.subst_binary,Term.subst_ternary,Term.subst_unary,Term.numeral,
