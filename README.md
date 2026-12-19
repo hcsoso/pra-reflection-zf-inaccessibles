@@ -3444,6 +3444,17 @@ The right child supplies evidence after the old numerical bound is
 removed. Membership tickets retain their endpoints. The two denial
 pointers come from slots zero and one past the returned number.
 
+### All five returns
+
+`Cross.Vault.ServiceLoop.routeInPRA` starts at a checked deduction
+with an enabled clash. Its primitive recursive program takes a requested
+length and runs the service loop for that many iterations. Every active
+iteration advances the physical clock. The first ordinary return freezes
+the loop. If the requested prefix has not already passed, the program
+therefore supplies a checked deduction at a strictly later clock.
+The proof uses quantifier-free induction on the iteration count and
+requires no assumption that the service loop eventually returns.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
