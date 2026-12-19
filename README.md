@@ -3455,6 +3455,15 @@ therefore supplies a checked deduction at a strictly later clock.
 The proof uses quantifier-free induction on the iteration count and
 requires no assumption that the service loop eventually returns.
 
+### Consecutive clashes
+
+`Cross.Vault.Outer.cascadeInPRA` iterates the five-mode dispatcher.
+If the requested prefix is still missing, the result is a checked
+non-clash branch whose clock is at least the starting clock. The
+induction counts outer calls, each of which strictly advances the clock
+or supplies the prefix. The separate `prefixProof` construction still
+requires a dispatcher and proofs of progress for the non-clash rules.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
