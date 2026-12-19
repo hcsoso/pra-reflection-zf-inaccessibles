@@ -237,6 +237,12 @@ free pointer, positive width and a formula-dependent fuel bound.
 Provenance.ferry copies the incoming argument through that same return
 and retains its numerical agreement with the saved row.
 
+Provenance.routeAll combines Time Travel and Draw into one local
+inference. A ready grade-one row and checked call with both journal
+invariants reduce to a legacy handler or a continuation on a proper
+legal extension with both invariants restored. The grade bound descends
+through the actual occurrence chosen by the arithmetic branch.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive

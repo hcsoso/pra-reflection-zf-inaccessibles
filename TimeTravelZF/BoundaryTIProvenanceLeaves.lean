@@ -39,16 +39,22 @@ def Leaves (Δ : List (Formula n)) (T : Signed.Formula) (G : Tower.Site n) (R : 
   ∀ (j : Nat) (B : Signed.Formula) (a b v : Term n) (ys : List (Term n)),
     Occurs T j B → B.arity ≤ ys.length → Proof (request G a b v ys B :: Δ) R
 
-def reduceOffer {u f x c w : Term n} {xs : List (Term n)} {i : Nat}
+def Priced (Δ : List (Formula n)) (T : Signed.Formula) (G : Tower.Site n) (d : Nat)
+    (R : Formula n) :=
+  ∀ (j : Nat) (B : Signed.Formula) (a b v : Term n) (ys : List (Term n)),
+    Occurs T j B → B.arity ≤ ys.length → Tower.grade B + 1 ≤ d →
+      Proof (request G a b v ys B :: Δ) R
+
+def pricedOffer {u f x c w : Term n} {xs : List (Term n)} {i : Nat}
     (A : Signed.Formula) (pos : Occurs T i A) (scope : A.arity ≤ xs.length)
-    (run : Leaves Δ T G R) :
+    (limit : Tower.grade A ≤ d) (run : Priced Δ T G d R) :
     Proof Δ (.imp (slots w xs A.arity)
       (.imp (Tower.offer T G .zero u f x c w Signed.Term.var xs i A) R)) := by
   match A with
   | .atom _ => exact .impIntro (.impIntro (.absurd (.logical (.premise .zero))))
   | .neg B =>
     refine .impIntro (.impIntro (.impElim
-      (PRA.under _ (PRA.under _ (.impIntro (run _ B x c w xs pos.neg scope)))) ?_))
+      (PRA.under _ (PRA.under _ (.impIntro (run _ B x c w xs pos.neg scope limit)))) ?_))
     have h : Proof (Tower.offer T G .zero u f x c w Signed.Term.var xs i (.neg B) ::
         slots w xs (Signed.Formula.neg B).arity :: Δ)
         (Tower.offer T G .zero u f x c w Signed.Term.var xs i (.neg B)) :=
@@ -62,9 +68,11 @@ def reduceOffer {u f x c w : Term n} {xs : List (Term n)} {i : Nat}
     have h := decode (Δ := slots w xs (Signed.Formula.conj B C).arity :: Δ)
       (w := w) (xs := xs) (d := max B.arity C.arity) (.logical (.premise .zero))
     refine .impIntro (branch ?_ ?_)
-    · exact .impElim (PRA.under _ (reduceOffer B pos.left scope.1 run))
+    · exact .impElim (PRA.under _ (pricedOffer B pos.left scope.1
+          (Nat.le_trans (Nat.le_max_left _ _) limit) run))
         (encode (h.restrict (Nat.le_max_left _ _)))
-    · exact .impElim (PRA.under _ (reduceOffer C pos.right scope.2 run))
+    · exact .impElim (PRA.under _ (pricedOffer C pos.right scope.2
+          (Nat.le_trans (Nat.le_max_right _ _) limit) run))
         (encode (h.restrict (Nat.le_max_right _ _)))
   | .ex B =>
     have le : B.arity ≤ (Signed.Formula.ex B).arity+1 := by
@@ -74,8 +82,15 @@ def reduceOffer {u f x c w : Term n} {xs : List (Term n)} {i : Nat}
     have hv := (h.extend (lhs x)).restrict le
     rw [Transfer.Matrix.underVar] at hv
     rw [Tower.offer,Transfer.Matrix.underVar]
-    exact .impIntro (.impElim (PRA.under _ (reduceOffer B pos.ex
-      (xs := lhs x :: xs) (by simp only [List.length_cons]; omega) run)) (encode hv))
+    exact .impIntro (.impElim (PRA.under _ (pricedOffer B pos.ex
+      (xs := lhs x :: xs) (by simp only [List.length_cons]; omega) limit run)) (encode hv))
 termination_by structural A
+
+def reduceOffer {u f x c w : Term n} {xs : List (Term n)} {i : Nat}
+    (A : Signed.Formula) (pos : Occurs T i A) (scope : A.arity ≤ xs.length)
+    (run : Leaves Δ T G R) :
+    Proof Δ (.imp (slots w xs A.arity)
+      (.imp (Tower.offer T G .zero u f x c w Signed.Term.var xs i A) R)) :=
+  pricedOffer A pos scope (Nat.le_refl _) (fun j B a b v ys q e _ => run j B a b v ys q e)
 
 end TimeTravelZF.Inaccessible.Induction.Provenance
