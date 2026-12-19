@@ -3852,7 +3852,12 @@ Global iteration over all the services remains open.
 The four positive-boundary services now share a single pair of physical
 controllers. `Collect.Shared.advanceInPRA` proves that each waiting mode
 from 6 through 9 returns to the same request invariant with its updated
-journal, certificates and clock. The mode is still supplied separately.
+journal, certificates and clock.
+
+The packed register now has a quantifier-free invariant and a binary
+primitive recursive update. `Collect.Shared.dispatchInPRA` proves strict
+clock growth and preservation whenever one of the four tests succeeds.
+The fallback for ordinary requests remains to be proved.
 
 ## The game with permanent boundaries
 
