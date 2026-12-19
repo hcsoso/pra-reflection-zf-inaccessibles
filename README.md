@@ -3360,6 +3360,16 @@ register the physical play passes through the next step, even if the
 requested prefix is longer. The checks on the returned head still need
 to be combined with those on the saved context when execution resumes.
 
+### Recovering the saved context
+
+`Cross.Vault.restoreInPRA` restores all three checks on the returned
+head and every row of the saved context. The extra hypothesis scans the
+shelf by physical position, so duplicate formulas are checked separately.
+It uses the saved page named by the corresponding log entry. The proof
+transports that page to the saved side of the actual paste, then inserts
+the returned head. The scan has an empty case and an append rule.
+Its preservation through the whole controller remains to be established.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
