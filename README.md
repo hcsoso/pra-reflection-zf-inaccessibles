@@ -2895,6 +2895,23 @@ The branch still assumes the pair command, positive fuel, synchronized
 record checks and the seal check on the returned tree. The result
 does not yet install the next instruction or establish general replay.
 
+### Where does right insertion get its fuel?
+
+A zero address bypasses the ordinary ticket's funding check.
+The proof now checks each log entry for positive saved fuel
+when the address is zero and the frame has tag four. A copy
+references the same log entry. Identity of the saved page gives
+the fuel on return. `Credit.birthInPRA` proves that insertion
+preserves this check from the five units supplied by ordinary
+entry. The issue, first pair and second pair's saved page cost
+three units in total.
+
+`Ticket.sendInPRA` selects the pair instruction in mode four and
+derives the fuel bound from this log invariant. It advances the
+records, book and checked clash on the shared controller.
+Preservation of the log and seal invariants throughout replay and
+the next instruction after the clash remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
