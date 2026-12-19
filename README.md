@@ -44,6 +44,15 @@ selects a failed factor. These proofs are independent of the formulas
 in the input set-theoretic deduction. Integrating the answers into the
 physical controller remains necessary.
 
+The checked conclusion now gives an object-level PRA proof of a joint
+initial condition. It retains the denial in the compiled context and supplies
+the negative signed entry at the actual parameters. The history induction
+rule in `BoundaryTILocal` reduces reflection to initialization after the
+opening draw and progress at a single annotated state. A local move can
+use a bound oracle answer. Its private record may change freely, while
+proper extension concerns only the public history. The rule is conditional.
+An invariant and physical transitions for the extra denial are still needed.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
