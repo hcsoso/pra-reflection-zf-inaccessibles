@@ -3420,6 +3420,10 @@ it returns a checked register after the return, reset and pair draw.
 The origin is unchanged. Both proof guards, both tapes and the
 archived contexts are available to the next call.
 
+`Cross.Vault.Refill.runInPRA` checks the binary primitive recursive
+program on a packed register. At mode one with zero left count it
+advances the clock by three and preserves the entire register invariant.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
