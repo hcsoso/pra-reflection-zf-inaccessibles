@@ -3255,6 +3255,22 @@ call, `Cross.Check.callInPRA` recovers the saved record and board
 closure from checked rows and the existing link. Executing the
 two moves still requires the controller to emit their commands.
 
+### How does the controller find the pivot after drawing?
+
+The mode-five branch draws a single roof. Queue tag 18 saves
+the previous register alongside the request. Its instruction
+field is zero, so the minimum search cannot intercept the trip.
+The controller reads the marker position from the width of the
+previous debited board and the pivot from the selected frame.
+
+`Cross.Driver.runInPRA` supplies both commands.
+`Cross.Answer.runInPRA` derives the membership edge from the
+returned answer and checks that its domain is the one saved in
+the frame. It proves the required witness edge and agreement
+for the input and every indexed parameter on the resulting
+board. This step assumes an active mode-five call with checked
+rows. It leaves the assembly of the next logical clash open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
