@@ -2969,6 +2969,20 @@ images remain valid. Neither argument needs to be ordinary.
 atomic proof update. Lifting the stronger check through whole
 trees and saved records remains open.
 
+### Does the stronger check survive a recursive copy?
+
+`MobilePair.Transport.copyInPRA` checks the complete tree
+produced by the level-sensitive copying program. The induction
+uses the smaller codes of both children at a pair and the
+body at each binder. Scope at the object binder uses the
+extended object list. At the number binder the list is
+unchanged. The proof keeps the history cutoff fixed.
+
+`MobilePair.Weaken.extractInPRA` recovers the earlier seal
+check on the same tree for any parametric proof checker.
+The converse is unnecessary. Propagating the stronger check
+through saved records and controller returns remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
