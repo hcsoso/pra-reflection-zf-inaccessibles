@@ -3029,6 +3029,17 @@ labels and tape. Its mode is unrestricted.
 The other branches still need their own preservation arguments
 before a uniform replay induction is available.
 
+### Can a left insertion find the earlier positive proof?
+
+`MobilePair.Left.recoverInPRA` starts at the active call before
+a zero-address return in mode three. The physical return
+restores the insertion point. The page archive and diagonal
+check follow from the legal prefix. The frame and label then
+identify the positive matrix proof at a strictly earlier
+cutoff and the checked negative subtree on the current board.
+This lookup still needs a legal trip to bring the two proofs
+onto a common board.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
