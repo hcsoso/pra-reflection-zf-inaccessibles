@@ -3120,6 +3120,22 @@ on the actual successor board with the moved environment.
 The auxiliary checks and comparison with the positive proof
 are separate obligations.
 
+### Why do the two environments agree after travel?
+
+Both payment histories list their indices in order. Each saved
+parameter lies below both payment positions. The parameter
+edges therefore identify its two occurrences, including when
+the parameter is permanent. For the witness, the lower edge
+uses the marker history. Transitivity then identifies that
+image with the copied witness. The insertion matrix skips the
+pivot slot, so no comparison of the two pivots is required.
+
+`Left.compareInPRA` proves the matrix comparison and
+`Left.realignInPRA` rebuilds the denial in the saved positive
+frame on the actual successor board. This uses the proof
+archive. A numerical reply program also needs access to the
+stored positive certificate.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
