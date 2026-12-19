@@ -2951,6 +2951,24 @@ This closes the local right insertion transition under
 `backed`. Establishing that premise whenever a later service
 needs it remains part of the general replay proof.
 
+### Which handles may move when the saved proof is copied?
+
+A permanent position projects to a point with flag one. The
+flag test alone therefore cannot justify moving a key by the
+number of ordinary points on a saved board. The physical copy
+fixes permanent positions, while the proof code adds that
+number to both handles of a frozen pair.
+
+`MobilePair.issue` proves that the two freshly issued handles
+are at least the number of permanent positions. Under this
+additional check, `MobilePair.copyInPRA` proves that the
+physical and proof copies agree. The marker retains its stamp,
+its history ends in the translated key, and both argument
+images remain valid. Neither argument needs to be ordinary.
+`MobilePair.atomInPRA` applies this calculation to the actual
+atomic proof update. Lifting the stronger check through whole
+trees and saved records remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
