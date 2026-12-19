@@ -310,6 +310,16 @@ the recomputed fuel and the entire public header agree with the original
 ones, independently of the row, labels and auxiliary controller data.
 Both laws retain the premise that the proposed segment passes the checks.
 
+For a live ordinary register and a matching rule, `Restart.cutInPRA`,
+`Restart.replacementInPRA` and `Restart.insertionInPRA` prove that
+the computed next register advances and supplies a legal proper extension.
+Each extracts successful checks from the resulting register.
+`Restart.Inspect.view` is an adapter for consumers of the safety
+projection. Its other projection is reflexive and gives no information
+about earlier play. Strict growth comes from `Restart.reached`.
+The register still requires the ordinary proof records. Admitting a
+numerical return into that register remains a separate obligation.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
