@@ -21,6 +21,19 @@ for that schedule. `consistency n` applies the stopping scheme.
 each universally quantified bounded matrix with number parameters.
 Full arithmetic reflection and its uniform proof generator remain open.
 
+[History induction](TimeTravelZF/BoundaryTIInduction.lean) yields induction
+for every arithmetic formula with parameters. For a proposed counterexample
+at m choose budget m+1. The opening draw leaves m units of fuel. Consider
+legal histories for which the formula fails at the remaining fuel. The
+base case excludes zero. Drawing one level-zero roof spends a unit, so
+contraposition of the induction step keeps the extension in the family.
+A maximal history is impossible. This argument uses the variable budget
+of the history scheme.
+
+[Schedule termination](TimeTravelZF/BoundaryTIStop.lean) follows by applying
+maximality to the histories attained at some index of a single schedule.
+This gives an interpretation of stopping deductions in the history scheme.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
