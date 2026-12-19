@@ -3598,6 +3598,12 @@ The source scanner reads the endpoints from the active instruction.
 The direct transitivity and edge handlers use those endpoints in both
 the request and its proof. Four source branches remain.
 
+For the predecessor rule, the reply and the replay program evaluate
+the same term in the current numerical environment. At zero the reply
+carries an atomic equality. Otherwise it carries a predecessor witness
+with an equality check in the extended environment. The two gap rules
+convert between strict comparison and a witnessed difference.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
