@@ -3930,6 +3930,11 @@ dispatcher combines both with clash and any verified base entry. The
 coverage lemmas use the existing library and tower catalogues at scanner
 index k.pred. Other quoted rules still need their handlers.
 
+The mixed controller now handles graph instructions 10–16, the direct
+transitivity and edge tests, and leaf instructions 22, 24, 27, 29 and
+30–32. The graph handlers recover physical validity and the diagonal
+condition from the same two-column move that extends the proof records.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
