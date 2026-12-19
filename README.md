@@ -170,6 +170,13 @@ runtime value, even after different earlier substitutions. Specialize.refute
 checks the entire sequence of object instantiations down to the clash with
 the grouped facts. Its numerical premises still need to be opened.
 
+Specialize.reduceInPRA now opens those premises. For each formula
+and arity bound it checks a primitive recursive auxiliary refutation
+given the rendered arithmetic target and the opposite numerical
+formula in the same context. Each numerical rule recovers all earlier
+values from the representative rows and tests the reconstructed cell.
+Replay of this extended scanner remains a separate obligation.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
