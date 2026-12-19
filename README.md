@@ -320,6 +320,16 @@ about earlier play. Strict growth comes from `Restart.reached`.
 The register still requires the ordinary proof records. Admitting a
 numerical return into that register remains a separate obligation.
 
+`Restart.directInPRA` verifies a bounded loop for reading, cut, unpacking,
+witness introduction, replacement and insertion at every boundary count.
+`Restart.structuralInPRA` includes clash and the two invocation modes at
+positive boundary counts. Given a live starting register and admitted
+row, if the requested positive length fails to produce a legal proper
+extension with a ready row, the loop produces a live register outside
+its menu with a nondecreasing clock. This leaves other service gates open.
+The admission test now also checks the region archive, which supplies
+the ordering facts needed by the invocation handlers.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive

@@ -36,8 +36,17 @@ open TimeTravelZF.ReflectionEngine.Inaccessible.Deduction.Permanent.Merge.Reserv
 open TimeTravelZF.ReflectionEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.Span renaming beginAt → spanRoot
 variable {cfg : Header n} {src : Row n} {g v : Term n}
 
+open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Zone renaming debitState → zoneDebit, roofAll → zoneRoofs
+
+def archiveRoot (k : Nat) (pol : Program 3) (c a : Term n) :
+    let src := Batch.Mixed.now k pol (Launch.root k c a) .zero
+    Proof Δ (Region.Archive.state k src.log src.board) := by
+  have e := (Batch.Mixed.startEq (Δ := Δ) k pol (Launch.root k c a)).eqTrans (Generate.seedEq _ _ _)
+  exact Region.Archive.rewriteState (leftField (leftField (leftField e))) (rightField (leftField (leftField e)))
+    (Region.Archive.roofs _ _ (Region.Archive.rootState k c a) 4)
+
 def physical (k : Nat) (p b labels : Term n) :=
-  Formula.conj (Region.Heights.state k p b)
+  Formula.conj (.conj (Region.Heights.state k p b) (Region.Archive.state k p b))
     (.conj (Reflexivity.onBoard k p b)
     (.conj (BankTrace.present k b)
     (.conj (Span.state k p b)
@@ -54,7 +63,7 @@ def physicalRoot (M : Funded.Model) (pol : Program 3) (k : Nat) (a : Term n) :
   have tags := Labels.seeded (Proof.conjLeft align)
   have span := spanRoot (Δ := Δ) M k pol a
   have pos := Proof.conjRight (Proof.conjRight span)
-  exact .conjIntro (Capped.beginAt _ _ _ _)
+  exact .conjIntro (.conjIntro (Capped.beginAt _ _ _ _) (archiveRoot _ _ _ _))
     (.conjIntro (MixedDiagonal.beginAt _ _ _) (.conjIntro (bankRoot M k pol a)
     (.conjIntro span (.conjIntro (BankTrace.replaceSlot tags (.conjRight align))
       (RowAnchor.changeLabels tags (.conjIntro (.conjRight h)
@@ -85,8 +94,9 @@ def physicalCycle
   have bank := Proof.conjRight (Proof.conjRight old)
   have extra := Proof.conjRight bank
   have tags := Proof.conjRight extra
-  refine .conjIntro (.impElim (Capped.roofAll _ _ _ _ _)
-    (Capped.debitState (Region.Heights.travel guard (.conjLeft old)))) ?_
+  refine .conjIntro (.conjIntro (.impElim (Capped.roofAll _ _ _ _ _)
+    (Capped.debitState (Region.Heights.travel guard (.conjLeft (.conjLeft old)))))
+    (.impElim (zoneRoofs _ _ _ _ _) (zoneDebit (Region.Archive.travel guard (.conjRight (.conjLeft old)))))) ?_
   refine .conjIntro (afterDiagonal _ (Series.Dynamic.nextBoard _ _ _ _ .zero)) ?_
   exact .conjIntro (.impElim (BankTrace.roofAll _ _ _ _ _)
     (BankTrace.charge (BankTrace.trip _ q (.conjLeft bank))))

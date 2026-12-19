@@ -89,7 +89,8 @@ def fallback (k : Nat) (pol : Program 3) (c a : Term n) :
   have tags := Labels.seeded (Proof.conjLeft align)
   have span := Span.replace pages board (Span.seriesState _ _ 4 (Span.rootState k c a))
   have pos := Proof.conjRight (Proof.conjRight span)
-  exact .conjIntro (.conjLeft h) (.conjIntro (Capped.beginAt _ _ _ _)
+  exact .conjIntro (.conjLeft h) (.conjIntro (.conjIntro (Capped.beginAt _ _ _ _)
+    (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.archiveRoot _ _ _ _))
     (.conjIntro (Nested.MixedDiagonal.beginAt _ _ _) (.conjIntro mark
     (.conjIntro span (.conjIntro (replaceSlot tags (.conjRight align))
       (RowAnchor.changeLabels tags (.conjIntro (.conjRight h)

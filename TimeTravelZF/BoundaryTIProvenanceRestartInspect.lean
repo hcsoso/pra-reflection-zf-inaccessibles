@@ -116,7 +116,18 @@ def capped (steps : Proof Δ (Inputs.passes (checks k policy) i (Launch.root k c
     Proof Δ (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Capped.atTime k policy (Launch.root k c a) i) := by
   have h := start (Δ := Δ) k policy c a
   iterate 1 replace h := Proof.conjRight h
-  exact .impElim (.impElim (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Capped.inductionProof _ _ _ _) (.conjLeft h)) steps
+  exact .impElim (.impElim (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Capped.inductionProof _ _ _ _) (.conjLeft (.conjLeft h))) steps
+
+def archiveBegin (k : Nat) (policy : Program 3) (a : Term n) :
+    let src := Restart.now k policy (SourceBudget.input k a) .zero
+    Proof Δ (Region.Archive.state k src.log src.board) :=
+  .conjRight (.conjLeft (.conjRight (start k policy (.unary (SourceBudget.fuel k) a) a)))
+
+def archive (steps : Proof Δ (Inputs.passes (checks k policy) i (Launch.root k c a))) :
+    Proof Δ (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Zone.atTime k policy (Launch.root k c a) i) := by
+  have h := start (Δ := Δ) k policy c a
+  iterate 1 replace h := Proof.conjRight h
+  exact .impElim (.impElim (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Zone.inductionProof _ _ _ _) (.conjRight (.conjLeft h))) steps
 
 def clocked (steps : Proof Δ (Inputs.passes (checks k policy) i (Launch.root k c a))) :
     Proof Δ (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Clocked.atTime k policy (Launch.root k c a) i) := by

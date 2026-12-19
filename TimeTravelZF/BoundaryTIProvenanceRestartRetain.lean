@@ -99,7 +99,9 @@ def retained (steps : Proof Δ (Inputs.passes (checks k (strategyAt k init emit 
   have anchor := Proof.conjRight span
   have e := startTape (Δ := Δ) k init emit decide g
   exact .conjIntro (.conjLeft (.conjLeft (reached steps)))
-    (.conjIntro (.impElim (.impElim (advance0 k policy g idx) (.conjLeft geom)) steps)
+    (.conjIntro (.conjIntro (.impElim (.impElim (advance0 k policy g idx) (.conjLeft (.conjLeft geom))) steps)
+      (.impElim (.impElim (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Zone.inductionProof k policy g idx)
+        (.conjRight (.conjLeft geom))) steps))
     (.conjIntro (.impElim (.impElim (advance1 k policy g idx) (.conjLeft diag)) steps)
     (.conjIntro (.impElim (.impElim (advance2 k policy g idx) (.conjLeft bank)) steps)
     (.conjIntro (.impElim (.impElim (advance3 k policy g idx) (.conjLeft span)) steps)
