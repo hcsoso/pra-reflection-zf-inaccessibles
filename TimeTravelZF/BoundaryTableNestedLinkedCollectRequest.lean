@@ -172,8 +172,15 @@ def packet (g reg pc x w ctx cs log shelf : Term n) :=
   pair .zero (ReturnCode.carry reg (Shelf.saved z) (trip (header g).budget z)
     log pc w (snd (argument x)) (firstArg x) .zero (pair z shelf))
 
+/-- Collection may later receive a witness at any level. At positive
+height use the last permanent slot for the physical insertion. The
+packet still carries the original domain in the logical frame. -/
+def anchorAt (g domain : Term n) :=
+  let h := (header g).height
+  Term.ternary .ifZero h domain (.unary .pred h)
+
 def assemble (g reg pc x w ctx cs log shelf : Term n) :=
-  Block.beginLink (pt w (firstArg x)) (keyAt x ctx cs) (packet g reg pc x w ctx cs log shelf)
+  Block.beginLink (anchorAt g (pt w (firstArg x))) (keyAt x ctx cs) (packet g reg pc x w ctx cs log shelf)
 
 def layout : Term 9 :=
   assemble (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7) (.var 8)
@@ -185,13 +192,13 @@ def args (g reg pc x w ctx cs log shelf : Term n) : Fin 9 → Term n :=
 set_option maxHeartbeats 1800000 in
 theorem inst (g reg pc x w ctx cs log shelf : Term n) :
     layout.subst (args g reg pc x w ctx cs log shelf) = assemble g reg pc x w ctx cs log shelf := by
-  simp only [layout,assemble,packet,Block.beginLink,Block.sendLink,askTrip,Command.ticket,Sequence.Journey.addr,tagged,
+  simp only [layout,assemble,anchorAt,packet,Block.beginLink,Block.sendLink,askTrip,Command.ticket,Sequence.Journey.addr,tagged,
     ReturnCode.carry,header,pt,Env.obj,Env.get,
     keyAt,targetAt,firstArg,TreeScan.argument,TreeScan.instr,TreeScan.fields,
     selectedKey,Cert.pointer,Cert.details,Inputs.pick,Exit.pos,Exit.neg,TreeScan.push,
     Shelf.saved,trip,ChoiceBatch.pasteData,Merge.dot,Travel.fields,levelAt,Shelf.first,Shelf.second,
     amountAt,historyA,historyB,markDot,Grid.indices,note,noteAt,keyDot,Annotation.origin,
-    hd,tl,pair,fst,snd,Term.subst_one,Term.numeral,Term.subst_zero,Term.subst_binary,Term.subst_unary,Term.subst]
+    hd,tl,pair,fst,snd,Term.subst_one,Term.numeral,Term.subst_zero,Term.subst_ternary,Term.subst_binary,Term.subst_unary,Term.subst]
   all_goals rfl
 
 def program : Program 3 := .comp (Test.term layout) Prepare.selectors

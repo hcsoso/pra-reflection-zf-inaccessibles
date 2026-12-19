@@ -234,7 +234,7 @@ def deliver {next : Term n}
   have packet := Proof.conjLeft (Proof.conjRight (Proof.conjRight (run pre en)))
   have eq := (mapTwo (direct k) (Proof.refl g) packet).eqTrans
     (directEq k g (reg 0) (reg 1) (reg 2) (Shelf.saved z) (trip (header g).budget z)
-      log pc w (matrixAt x) (firstArg x) .zero (reg 4) (reg 3) (pt w (firstArg x))
+      log pc w (matrixAt x) (firstArg x) .zero (reg 4) (reg 3) (CollectRequest.anchorAt g (pt w (firstArg x)))
       (Block.sendLink z) .zero (pair z shelf))
   exact transport eq (answer pre en)
 

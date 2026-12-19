@@ -271,7 +271,7 @@ def decode {next : Term n}
   let z := ticket x ctx cs
   have packet := Proof.conjLeft (Proof.conjRight (Proof.conjRight (run pre en)))
   exact read k g (reg 0) (reg 1) (reg 2) log pc w (matrixAt x) (firstArg x) .zero
-    z shelf (reg 4) (reg 3) (pt w (firstArg x)) (Block.sendLink z)
+    z shelf (reg 4) (reg 3) (CollectRequest.anchorAt g (pt w (firstArg x))) (Block.sendLink z)
     .zero (Shelf.saved z) (trip (header g).budget z) packet
 
 def select (k : Nat) : Program 2 := Schedule.selectCode.apply₁ (program k)

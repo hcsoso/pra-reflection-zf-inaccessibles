@@ -1,5 +1,5 @@
 import TimeTravelZF.BoundaryTableNestedLinkedBookCollectPlay
-import TimeTravelZF.BoundaryTablePageCollect
+import TimeTravelZF.BoundaryTablePageCollectTop
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -147,13 +147,44 @@ open Store (ctxOf xsOf pageOf)
 
 namespace Collection
 
+/-- The physical anchor reaches the top level for all boundary counts,
+including the zero-boundary game in which we keep the domain itself. -/
+def topAnchor (height : Proof Δ (.eq (header g).height (.numeral k)))
+    (inside : Proof Δ (inBoard k b x))
+    (cap : Proof Δ (Internal.lower (.numeral k) (level k b x))) :
+    let o := CollectRequest.anchorAt g x
+    Proof Δ (.conj (inBoard k b o) (.eq (level k b o) (.numeral k))) := by
+  have e := mapThree .ifZero height (.refl x) (mapOne .pred height)
+  cases k with
+  | zero =>
+    have eq := e.eqTrans (zeroBranch _ _)
+    exact .conjIntro (replaceBound (.refl _) (mapOne .succ eq.symmEq) inside)
+      ((mapTwo (Machine.level 0) (.refl _) eq).eqTrans (endFit cap))
+  | succ d =>
+    have eq := e.eqTrans ((succBranch _ _ _).eqTrans (predSucc (.numeral d)))
+    have lt : Proof Δ (Permanent.slotBound (d+1) (.numeral d)) := withinSelf _
+    exact .conjIntro (replaceBound (.refl _) (mapOne .succ eq.symmEq) (Permanent.within b lt))
+      ((mapTwo (Machine.level (d+1)) (.refl _) eq).eqTrans (Permanent.levelAt b lt))
+
+def anchorLaw (k : Nat) (g b x : Term n) :=
+  let o := CollectRequest.anchorAt g x
+  Formula.imp (.eq (header g).height (.numeral k))
+    (.imp (inBoard k b x) (.imp (Internal.lower (.numeral k) (level k b x))
+      (.conj (inBoard k b o) (.eq (level k b o) (.numeral k)))))
+
+def anchorInPRA (k : Nat) :
+    Proof (n := 0) [] (.all (.all (.all (anchorLaw k (.var 2) (.var 1) (.var 0))))) := by
+  repeat apply Proof.allIntro
+  exact .impIntro (.impIntro (.impIntro (topAnchor (.logical (.premise (.succ (.succ .zero))))
+    (.logical (.premise (.succ .zero))) (.logical (.premise .zero)))))
+
 def response (k : Nat) (init : Program 1) (rest decide : Program 3)
     (a i pc x log w shelf ctx cs : Term n) :=
   let g := SourceBudget.input k a
   let pol := Block.policyAt k init rest decide
   let src := Batch.Mixed.now k pol g i
   let z := ticket x ctx cs
-  let o := pt w (firstArg x)
+  let o := CollectRequest.anchorAt g (pt w (firstArg x))
   let y := CollectRequest.packet g (Batch.Mixed.reg k pol g i) pc x w ctx cs log shelf
   Formula.conj (matchesRow (Batch.Mixed.now k pol g (.unary .succ i))
       (History.Insertion.issue k (header g) src o))
@@ -169,7 +200,7 @@ def request {next : Term n}
     let g := SourceBudget.input k a
     let pol := Block.policyAt k init rest decide
     Proof Δ (.eq (Block.queued k init rest decide g i)
-      (Block.beginLink (pt w (firstArg x)) (ticket x ctx cs)
+      (Block.beginLink (CollectRequest.anchorAt g (pt w (firstArg x))) (ticket x ctx cs)
         (CollectRequest.packet g (Batch.Mixed.reg k pol g i) pc x w ctx cs log shelf))) := by
   have nextEq := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjLeft pre)))
   have q := Proof.conjRight (Proof.conjRight (Proof.conjRight pre))
@@ -196,9 +227,12 @@ def run {next : Term n}
   have credit := extendBound cap (incBound (Denials.positive _))
   have hx : Proof Δ (inBoard k src.board (pt w (firstArg x))) := Env.everyIndex env _
   have levelBound := Capped.limitAt pass hx
-  have ok : Proof Δ (History.Insertion.allowed k src (pt w (firstArg x))) :=
-    .conjIntro (Ordinary.live fuel) (.conjIntro (Batch.chargedLive hx)
-      (replaceBound (.refl _) (Frame.debitLevel hx).symmEq levelBound))
+  have hi := replaceBound (.refl _) (Frame.debitLevel hx).symmEq levelBound
+  have top := topAnchor (Launch.readRoot (Δ := Δ) k (.unary (SourceBudget.fuel k) a) a).height
+    (Batch.chargedLive hx) hi
+  have ok : Proof Δ (History.Insertion.allowed k src (CollectRequest.anchorAt g (pt w (firstArg x)))) :=
+    .conjIntro (Ordinary.live fuel) (.conjIntro (.conjLeft top)
+      (replaceBound (.refl _) (Proof.conjRight top).symmEq (withinSelf _)))
   have ops := Block.traceLink (request pre en)
   have step := Batch.Mixed.insertStep pass (.conjLeft (.conjLeft ops)) ok
   have trace := Batch.Mixed.Linked.play
@@ -243,9 +277,18 @@ def runProof (a i table pc x log labels w shelf ctx xs cs next : Term n) :
   have three := Inputs.previous four
   have two := Inputs.previous three
   have archived := Pages.Collect.stored (Proof.conjLeft trace) (Pages.Collect.draw (Proof.conjLeft out))
-  have ok := Proof.conjRight (Proof.conjRight (Proof.conjRight out))
-  have edge := Pages.Collect.extra (Proof.conjLeft out) (Proof.conjLeft (Proof.conjRight ok))
+  let g := SourceBudget.input k a
+  let pol := Block.policyAt k init rest decide
+  let src := Batch.Mixed.now k pol g i
   have site := Proof.conjLeft (Proof.conjRight (Proof.conjLeft h))
+  have env := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight site)))
+  have hx : Proof (E :: P :: Δ) (inBoard k src.board (pt w (firstArg x))) := Env.everyIndex env _
+  have cap := Capped.limitAt (Inputs.previous (Inputs.previous two)) hx
+  have hi := replaceBound (.refl _) (Frame.debitLevel hx).symmEq cap
+  have top := topAnchor (Launch.readRoot (Δ := E :: P :: Δ) k (.unary (SourceBudget.fuel k) a) a).height
+    (Batch.chargedLive hx) hi
+  have edge := Pages.Collect.extraDomain (Proof.conjLeft out) (Batch.chargedLive hx)
+    (replaceBound (Proof.conjRight top).symmEq (.refl _) hi)
   have room := Pages.Collect.room (Proof.conjLeft out) (Proof.conjLeft (Proof.conjRight site))
   have fuel := replaceBound (pageFuel k _).symmEq (.refl _) room
   have read := Support.Check.canonical (.conjIntro archived (.conjIntro fuel

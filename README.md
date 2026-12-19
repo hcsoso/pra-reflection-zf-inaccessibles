@@ -3207,6 +3207,40 @@ the same register invariant and its clock increases by two.
 `Register.passed` extracts the physical prefix check. Branch
 selection and other kinds of register still need integration.
 
+### What if a Collection witness lies above the domain?
+
+The original physical insertion used the domain's level.
+An unrestricted witness can lie above it. The bridge into the
+copied collection set requires a level bound on that witness.
+The physical request now uses the last permanent slot at positive
+height. Its level is the height itself. At height zero the
+request keeps the domain and every level is zero.
+
+`Collection.anchorInPRA` verifies this choice. The logical
+packet still names the original domain. `Pages.Collect.extraDomain`
+proves the required edge for that domain even when the insertion
+uses a different slot. `Collection.runInPRA` checks the modified
+request and the archived domain lookup. The later use of the
+collection set still requires a separate return argument.
+
+### How does the witness reach the copied collection set?
+
+The first return restores the two marked positions on the saved
+page. `Cross.issueInPRA` and `Cross.restoreInPRA` verify their levels,
+the edge from the domain and the remaining draw credit. The first
+position remembers all earlier parameters. The second position
+has maximum level, so the copying rule connects every current
+witness to the image of this position.
+
+`Cross.playInPRA` checks a single roof draw followed by a trip
+using the first position as pivot. `Cross.linkedInPRA` combines
+the two moves with the preceding return and checks the resulting
+edges and agreements on the actual board. Its premises include
+the archived record, command equations, board closure, an input
+edge, a live witness and an earlier parameter. The proof still
+needs the controller to maintain these premises and the logical
+argument that combines the matrix with the copied denial.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

@@ -185,7 +185,7 @@ def activate {next : Term n}
   let mid := Batch.Mixed.now k pol g (Ordinary.bump 2 i)
   let dst := Batch.Mixed.now k pol g (Ordinary.bump 4 i)
   let u := debit src.board
-  let o := pt w (firstArg x)
+  let o := CollectRequest.anchorAt g (pt w (firstArg x))
   let z := ticket x ctx cs
   let v := width k src.board
   let f := colHole (firstArg x) (matrixAt x)
