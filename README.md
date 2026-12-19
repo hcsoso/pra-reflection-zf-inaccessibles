@@ -3866,6 +3866,12 @@ register is valid. If the prefix check fails, all four boundary tests
 have failed and a waiting request satisfies the original five-mode
 classification. Resuming the ordinary services on mixed journals remains open.
 
+For a waiting ordinary request, `Collect.Shared.landInPRA` verifies the
+first trip, saved page and transferred proof tree. In mode one,
+`Collect.Shared.Pin.regularInPRA` also verifies the refill and pair draw
+under the same policy, with the dependency proofs and actual queue.
+The new journal entry and reassembly of the next request remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
