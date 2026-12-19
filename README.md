@@ -3108,6 +3108,18 @@ the specified merged board, unchanged log, extended tape and
 grade one. The next queue is the result of the reply program.
 Comparing the two proofs on this board is still required.
 
+### Is there enough credit to copy the denial?
+
+The insertion charge counts two successors above the embedded
+formula's requirement. Renaming to the insertion matrix preserves
+rank. One successor pays for negation and the other for the
+decrease in the trip's credit. The paying point has full credit,
+so the copy meets its bound even at equality.
+`Left.transferInPRA` obtains the copied negative certificate
+on the actual successor board with the moved environment.
+The auxiliary checks and comparison with the positive proof
+are separate obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
