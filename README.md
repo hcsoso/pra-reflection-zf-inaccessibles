@@ -3306,6 +3306,18 @@ The positive certificate stays on the restored side.
 The global induction must still carry the row checks into the
 next call and through the other controller transitions.
 
+### Returning to the controller after Collection
+
+`Cross.Answer.Queue.resumeInPRA` carries the record book through the draw
+and travel, then installs the clash as an active call three steps after
+the original call. The label and witness tapes each gain one blank cell.
+
+`Cross.Check.continueInPRA` and `Cross.Check.bothInPRA` preserve both
+the insertion and Collection checks across the mode 3 and 4 returns.
+The mode 4 draw saves the checked matrix on the witness tape. Mode 3
+recovers it from that particular cell and transports the denial separately.
+The mode 5 return still needs both checks on its outgoing certificates.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
