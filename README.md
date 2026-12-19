@@ -3739,9 +3739,8 @@ with an extended destination test. Setting the test back to the original
 one gives definitionally the old checklist (`Permit.original`).
 `Permit.choiceInPRA` recovers the pivot credit at lookup and separates
 the two new request shapes from the legacy case. Neither new shape can
-serve as an ordinary insertion or collection key. This proves admission
-only. Execution still needs local roof and collection handlers, including
-the two nested denials produced while answering collection.
+serve as an ordinary insertion or collection key. Collection still
+needs two nested denials for the function and bound requests.
 
 `Zone.orderedInPRA` proves the region invariant along every checked
 mixed history by quantifier-free induction, including numerical batches
@@ -3749,8 +3748,7 @@ and variable-length roof batches. For mode 6, `Permit.emitInPRA` reads
 the slot from the selected record, even when the incoming edge refers
 to a copied environment. Given a live draw counter and dispatch to
 this ticket, the next move passes the verifier and places a fresh roof
-strictly between the challenger and the saved boundary. Returning
-that witness to the proof and preserving the service loop remain open.
+strictly between the challenger and the saved boundary.
 
 `Permit.initialInPRA` now allows arbitrary emission and response programs.
 `Permit.driveInPRA` derives the level-specific command from the actual
@@ -3766,14 +3764,18 @@ returned existential proof and extracts both its edge to the permanent
 slot and its certified denial. It covers modes 6 and 7. For mode 6,
 `Permit.twoMovesInPRA` proves that a queued call with checked proof
 data returns and then draws the local roof. The edge, restored fuel
-and second command are now conclusions of this proof. The next step
-is to deliver the resulting witness to the denial.
+and second command are conclusions of this proof.
 
 `Permit.restartInPRA` constructs the higher-roof witness from the two
 edges and the roof flag, transports the returned denial across the draw,
 and certifies the two rows together. The denial has a nonzero address.
-The remaining execution step is to queue that ordinary call and
-preserve the complete loop invariant.
+
+`Permit.finishInPRA` now computes and writes that queue. The update
+reads the register saved just before the draw so that the old width
+names the new witness. Starting with the waiting call, it proves the
+two legal moves, the two checked proof rows, the nonzero continuation
+address and the exact next queue. The proof still needs integration
+with the global service loop.
 
 ## The game with permanent boundaries
 
