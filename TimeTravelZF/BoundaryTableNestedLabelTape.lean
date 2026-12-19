@@ -125,8 +125,18 @@ carries the label of the first birth in its payload. Roof births carry zero. -/
 def data (w c y : Term n) :=
   pair (Support.Check.Origin.label c (Env.obj w)) y
 
+/-- Only the bank seed and numbered row commands may create labels
+with tags two and three. An insertion supplies either no origin or
+a tag-one origin, even if the controller input is malformed. -/
+def safeLabel (y : Term n) := Term.ternary .ifZero y .zero (tagTerm 1 (tl y))
+
+def originLabel (eq : Proof Δ (.eq y (Support.Check.Origin.label c x))) :
+    Proof Δ (.eq (safeLabel y) (Support.Check.Origin.label c x)) :=
+  (selectLive _ _ (liveEq eq.symmEq (nodeLive _ _))).eqTrans
+    (mapTwo .nodeCode (.refl _) ((Ledger.tailEqOf eq).eqTrans (tailEq _ _)))
+
 def labelAt (k : Nat) (init : Program 1) (emit decide : Program 3) (g i : Term n) :=
-  fst (snd (snd (snd (saved k init emit decide g i))))
+  safeLabel (fst (snd (snd (snd (saved k init emit decide g i)))))
 
 def padStep : Program 3 :=
   Arithmetic.Program.Batch.extend.apply₂ (nodeCode.apply₂ (.zero 3) (.zero 3)) (.proj 1)
@@ -208,7 +218,7 @@ def advanceTape (e : Proof Δ (.eq (tape k init emit decide g i) labels)) :
   let ys := Generate.triple i labels g
   have eq : (next k init emit decide (.var 0) (.var 1) (.var 2)).subst ys =
       next k init emit decide i labels g := by
-    simp only [next,Prefix.tags,Prefix.table,blanks,extend,padLabels,Travel.snoc,TreeScan.push,labelAt,saved,run,
+    simp only [next,Prefix.tags,Prefix.table,blanks,extend,padLabels,Travel.snoc,TreeScan.push,labelAt,safeLabel,tl,tagTerm,Term.numeral,saved,run,
       Batch.Mixed.action,Batch.Mixed.now,Batch.Mixed.reg,Generate.decode,Travel.size,fst,snd,
       Term.subst_unary,Term.subst_binary,Term.subst_ternary,Term.subst_zero,Term.subst]
     all_goals rfl
@@ -242,7 +252,7 @@ def advanceInsert (e : Proof Δ (.eq (tape k init emit decide g i) labels))
       (padLabels (Travel.snoc labels (Support.Check.Origin.label c (Env.obj w))) 2)) := by
   have live : Proof Δ (nonzeroTerm (fst (Batch.Mixed.action k (strategy k init emit decide) g i))) :=
     .impIntro (.impElim (.succNotZero _) ((PRA.under _ (leftField cmd)).symmEq.eqTrans assumeEq))
-  have tag := leftField (rightField (rightField (rightField q)))
+  have tag := originLabel (leftField (rightField (rightField (rightField q))))
   have add := mapTwo Arithmetic.Program.Batch.extend (mapTwo .nodeCode tag (Proof.refl .zero)) (Proof.refl labels)
   have pad (d : Nat) : Proof Δ (.eq (padLabels (Travel.snoc labels (labelAt k init emit decide g i)) d)
       (padLabels (Travel.snoc labels (Support.Check.Origin.label c (Env.obj w))) d)) := by

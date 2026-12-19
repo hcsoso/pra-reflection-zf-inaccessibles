@@ -153,7 +153,7 @@ def advanceTriple (e : Proof Δ (.eq (tape k init emit decide g i) labels))
       (padLabels (Travel.snoc labels .zero) 2)) := by
   have live : Proof Δ (nonzeroTerm (fst (Batch.Mixed.action k (strategy k init emit decide) g i))) :=
     .impIntro (.impElim (.succNotZero _) ((PRA.under _ (leftField cmd)).symmEq.eqTrans assumeEq))
-  have tag := leftField (rightField (rightField (rightField q)))
+  have tag := Cert.Vault.Special.Mixed.selectZero .zero (tagTerm 1 (tl (fst (snd (snd (snd (saved k init emit decide g i))))))) (leftField (rightField (rightField (rightField q))))
   have add := mapTwo Arithmetic.Program.Batch.extend (mapTwo .nodeCode tag (Proof.refl .zero)) (Proof.refl labels)
   have pad (d : Nat) : Proof Δ (.eq (padLabels (Travel.snoc labels (labelAt k init emit decide g i)) d)
       (padLabels (Travel.snoc labels .zero) d)) := by

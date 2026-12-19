@@ -179,13 +179,6 @@ def selectUnique (z : Term n) (l : Proof Δ (unique L t)) (r : Proof Δ (unique 
   · exact relocate (selectZero _ _ assumeEq) (PRA.under _ l)
   · exact relocate (selectLive _ _ (.logical (.premise .zero))) (PRA.under _ r)
 
-def safeLabel (y : Term n) := Term.ternary .ifZero y .zero (tagTerm 1 (tl y))
-
-def originLabel (eq : Proof Δ (.eq y (Support.Check.Origin.label c x))) :
-    Proof Δ (.eq (safeLabel y) (Support.Check.Origin.label c x)) :=
-  (selectLive _ _ (liveEq eq.symmEq (nodeLive _ _))).eqTrans
-    (mapTwo .nodeCode (.refl _) ((Ledger.tailEqOf eq).eqTrans (tailEq _ _)))
-
 def safeUnique (y : Term n) (old : Proof Δ (unique L t)) :
     Proof Δ (unique (Travel.snoc L (safeLabel y)) t) := by
   refine extendOne old (Orient.split (.eq y .zero) ?_ ?_)

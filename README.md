@@ -3636,9 +3636,28 @@ same birth time. The [archive invariant](TimeTravelZF/BoundaryTableNestedBankSpa
 keeps the two supports immediately before every tick-two insert on
 every saved board. It treats the restored and shifted copies separately.
 The [row construction](TimeTravelZF/BoundaryTableNestedBankSpanSupply.lean)
-then gives an edge to the specified insert. Using this for arbitrary
-bank labels still requires excluding spurious labels at other ticks
-and integrating the row draw with the replay controller.
+then gives an edge to the specified insert. Ordinary insertions now
+write either zero or a set label, preserving canonical set labels.
+The [label invariant](TimeTravelZF/BoundaryTableNestedBankOnly.lean)
+therefore locates every bank label at tick two. This discharges the
+uniqueness premise of the row construction.
+
+The [row replay rule](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossRowRun.lean)
+preserves the branch guards, the source log and the saved proofs through
+a row of arbitrary numerical height. Its PRA induction appends one numbered
+label and one blank continuation slot per birth. The
+[bank supply handler](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterSupplyHandler.lean)
+uses the initial width to locate the last point of the row on the new
+board. It returns the witness and checks the membership edge to the
+requested bank after extending the object environment. The
+[catalogue](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterSupplyResolve.lean)
+now covers quoted opcode 23.
+
+For a subsequent request below a row, a matching birth time alone does
+not justify an edge to the requested copy. The
+[physical row certificate](TimeTravelZF/BoundaryTableNestedBankRowAnchor.lean)
+survives a right shift and gives the edge under the board hypotheses.
+Its availability at every reachable row remains open.
 
 ## The game with permanent boundaries
 
