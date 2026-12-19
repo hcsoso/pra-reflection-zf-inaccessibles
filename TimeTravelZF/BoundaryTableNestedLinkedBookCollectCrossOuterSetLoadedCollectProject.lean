@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectBoth
+import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectOutput
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping

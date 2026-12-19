@@ -3849,6 +3849,11 @@ restores the records and page tests, and verifies its grade. The update
 distinguishes the mode-nine and legacy mode-five packets by the saved request.
 Global iteration over all the services remains open.
 
+The four positive-boundary services now share a single pair of physical
+controllers. `Collect.Shared.advanceInPRA` proves that each waiting mode
+from 6 through 9 returns to the same request invariant with its updated
+journal, certificates and clock. The mode is still supplied separately.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

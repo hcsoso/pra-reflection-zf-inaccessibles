@@ -198,16 +198,16 @@ def issuePairFromQueue (k : Nat) (init : Program 1) (rest decide : Program 3)
     (id₀ : Proof Δ (identifies .collection (sourceF r) (Annotation.frame (note (selectedKey ctx cs f))))) :
     Proof Δ (Batch.Mixed.atPair k (Block.policyAt k init (roofDriver k rest) decide) g i) := by
   let v := Batch.Mixed.reg k (Block.policyAt k init (roofDriver k rest) decide) g i
-  let other := send k (Driver.dispatch k)
+  let other := Collect.LocalPair.dispatchAt k (Driver.dispatch k)
   have tag := (mapOne .leftCode (mapOne .pred (Proof.conjLeft id₀))).eqTrans (headEq _ _)
   have mode := (Service.modeEq z ctx cs f log shelf origin).eqTrans (Service.large tag)
   have out := Proof.conjLeft (Controller.output queue)
   have first := out.eqTrans (Service.Regular.trigger k (Call.minEmit k other)
-    (Service.Regular.Refill.roof (Call.Layout.ticket rest)) _ _ _ _)
+    (Service.Regular.Refill.roof (Collect.LocalPair.plainTicket rest)) _ _ _ _)
   have skip := first.eqTrans (Service.Regular.skip (d := 5) (Service.Regular.resetAt k)
     (Call.minEmit k other) i v g mode)
   have next := skip.eqTrans (Service.Least.Routing.skipTwo (d := 4) _ _ _ _ _ mode)
-  have select := next.eqTrans (miss (ticket k) (route 7 Block.roofTicket (Driver.dispatch k)) i v g
+  have select := next.eqTrans (miss (ticket k) (route 7 Block.roofTicket (route 8 Collect.LocalPair.ticket (route 9 (Cutting.ticket k) (Driver.dispatch k)))) i v g
     (d := 6) (d' := 7) (by decide) mode)
   exact (select.eqTrans (hit _ _ i v g mode)).eqTrans (Block.roofEq _ _ _ _)
 

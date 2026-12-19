@@ -185,7 +185,7 @@ set_option pp.maxSteps 220
 
 variable {args vals certs origin : Term n} {fallback : Program 3}
 
-def issueCode (k : Nat) (rest : Program 3) := Call.requestAt k (send k (Driver.dispatch k)) rest
+def issueCode (k : Nat) (rest : Program 3) := Collect.LocalPair.sendLocal k rest
 
 def result (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
     (a i table log labels w shelf args certs f origin : Term n) :=

@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedTransport
+import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectSelect
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -186,7 +186,7 @@ set_option pp.maxSteps 220
 variable {alternate : Program 3} {origin : Term n}
 
 def roofDriver (k : Nat) (rest : Program 3) :=
-  Service.emitAt k (Call.requestAt k (send k (Driver.dispatch k)) rest)
+  Service.emitAt k (Collect.LocalPair.sendLocal k rest)
 
 def issueFromQueue (k : Nat) (init : Program 1) (rest decide : Program 3)
     (i g z ctx cs f log shelf origin r : Term n)
@@ -196,17 +196,17 @@ def issueFromQueue (k : Nat) (init : Program 1) (rest decide : Program 3)
     Proof Δ (Batch.Mixed.atLocalRoof k (Block.policyAt k init (roofDriver k rest) decide) g i
       (index (note (selectedKey ctx cs f)))) := by
   let v := Batch.Mixed.reg k (Block.policyAt k init (roofDriver k rest) decide) g i
-  let other := send k (Driver.dispatch k)
+  let other := Collect.LocalPair.dispatchAt k (Driver.dispatch k)
   have tag := (mapOne .leftCode (mapOne .pred (Proof.conjLeft id₀))).eqTrans (headEq _ _)
   have mode := (Service.modeEq z ctx cs f log shelf origin).eqTrans (Service.large tag)
   have out := Proof.conjLeft (Controller.output queue)
   have first := out.eqTrans (Service.Regular.trigger k (Call.minEmit k other)
-    (Service.Regular.Refill.roof (Call.Layout.ticket rest)) _ _ _ _)
+    (Service.Regular.Refill.roof (Collect.LocalPair.plainTicket rest)) _ _ _ _)
   have skip := first.eqTrans (Service.Regular.skip (d := 4) (Service.Regular.resetAt k)
     (Call.minEmit k other) i v g mode)
   exact (skip.eqTrans (Service.Least.Routing.skipTwo (d := 3) _ _ _ _ _ mode)).eqTrans
     (sendRoof (r := r) (z := z) (log := log) (shelf := shelf) (origin := origin)
-      k (Driver.dispatch k) i v g id₀)
+      k (route 8 Collect.LocalPair.ticket (route 9 (Cutting.ticket k) (Driver.dispatch k))) i v g id₀)
 
 def carryLaw (k : Nat) (init : Program 1) (rest decide scanner : Program 3)
     (a i table log labels tape w shelf ctx xs cs z args certs f origin x u : Term n) :=

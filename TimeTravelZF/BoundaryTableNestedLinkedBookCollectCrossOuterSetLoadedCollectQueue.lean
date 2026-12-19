@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectOutput
+import TimeTravelZF.BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectNextRoute
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -193,8 +193,13 @@ namespace GraphReply
 open TreeScan.ClosedUse (form)
 variable {args vals certs origin : Term n} {fallback : Program 3}
 
-def routes (k : Nat) := route 6 (Output.program k) (route 7 (replyCode k) (Driver.response k))
-def response (k : Nat) (fallback : Program 3) := Call.responseAt k (routes k) fallback
+def routes (k : Nat) := LocalPair.routes k
+def response (k : Nat) (fallback : Program 3) := LocalPair.respondLocal k fallback
+
+def plainReply (k : Nat) (fallback : Program 3) :=
+  let tail := switchAt 20 Thin.pop fallback
+  switchAt 17 (Service.Regular.Initial.Resume.program k)
+    (switchAt 4 (Service.Regular.Initial.choose Service.Regular.Initial.hold tail) tail)
 
 def roofQueue (k : Nat) (init : Program 1) (run fallback : Program 3)
     (i g z args certs f log shelf origin r : Term n)
@@ -210,7 +215,7 @@ def roofQueue (k : Nat) (init : Program 1) (run fallback : Program 3)
   have mode := (Service.modeEq z args certs f log shelf origin).eqTrans (modeOfKind .roofs kind)
   have out := Proof.conjRight (Controller.output queue)
   have first := out.eqTrans (Service.Regular.route k (Call.minReply k alt)
-    (Service.Regular.Refill.decider k (Call.Layout.continuation k fallback)) _ _ _ _)
+    (Service.Regular.Refill.decider k (plainReply k fallback)) _ _ _ _)
   have skip := first.eqTrans (Service.Regular.skip (d := 4) Service.Regular.retain
     (Call.minReply k alt) (pair i v) u g mode)
   have go := skip.eqTrans (Service.Least.Routing.skipTwo (d := 3) _ _ _ _ _ mode)
@@ -231,11 +236,11 @@ def graphQueue (k : Nat) (init : Program 1) (run fallback : Program 3)
   have mode := (Service.modeEq z args certs f log shelf origin).eqTrans (modeOfKind .collection kind)
   have out := Proof.conjRight (Controller.output queue)
   have first := out.eqTrans (Service.Regular.route k (Call.minReply k alt)
-    (Service.Regular.Refill.decider k (Call.Layout.continuation k fallback)) _ _ _ _)
+    (Service.Regular.Refill.decider k (plainReply k fallback)) _ _ _ _)
   have skip := first.eqTrans (Service.Regular.skip (d := 5) Service.Regular.retain
     (Call.minReply k alt) (pair i v) u g mode)
   have go := skip.eqTrans (Service.Least.Routing.skipTwo (d := 4) _ _ _ _ _ mode)
-  have next := go.eqTrans (miss (Output.program k) (route 7 (replyCode k) (Driver.response k)) (pair i v) u g (d := 6) (d' := 7) (by decide) mode)
+  have next := go.eqTrans (miss (Output.program k) (route 7 (replyCode k) (route 8 (LocalPair.replyCode k) (route 9 Driver.hold (Driver.response k)))) (pair i v) u g (d := 6) (d' := 7) (by decide) mode)
   exact (next.eqTrans (hit _ _ _ _ _ mode)).eqTrans (GraphReply.read _ _ _ _ _ _ _ _ _ _ _)
 
 

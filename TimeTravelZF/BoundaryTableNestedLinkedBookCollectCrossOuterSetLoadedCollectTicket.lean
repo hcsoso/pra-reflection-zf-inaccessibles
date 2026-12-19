@@ -197,67 +197,6 @@ namespace LocalPair
 open Path.Retain
 variable {level₀ : Term n}
 
-def levelOf (t : Term n) := pt (Annotation.frame t) .one
-def readSlot : Program 3 := Test.term (levelOf (note (selectedKey (.var 0) (.var 1) (.var 2))))
-
-def readSlotEq (ctx cs f : Term n) :
-    Proof Δ (.eq (.ternary readSlot ctx cs f) (levelOf (note (selectedKey ctx cs f)))) := by
-  let σ := Generate.triple ctx cs f
-  have e := Test.termEq (Δ := Δ) σ (levelOf (note (selectedKey (.var 0) (.var 1) (.var 2))))
-  simp only [levelOf,pt,Env.obj,selectedKey,note,noteAt,Cert.pointer,Cert.details,
-    Inputs.pick,Exit.pos,Env.get,Exit.neg,TreeScan.push,Annotation.frame,hd,Term.numeral,Term.subst_one,Term.subst_zero,fst,snd,
-    Term.subst_binary,Term.subst_unary,Term.subst] at e
-  exact e
-
-def slotCode : Program 1 :=
-  let L := fun p : Program 1 => Program.leftCode.apply₁ p
-  let R := fun p : Program 1 => Program.rightCode.apply₁ p
-  let body := R (L (R (R (.proj 0))))
-  let args := L (R body)
-  readSlot.apply₃ (L args) (R args) (L body)
-
-def slotEq (v ctx cs f log shelf origin : Term n) :
-    Proof Δ (.eq (.unary slotCode (Service.request v ctx cs f log shelf origin)) (levelOf (note (selectedKey ctx cs f)))) := by
-  let q := Service.request v ctx cs f log shelf origin
-  let σ : Fin 1 → Term n := Fin.cases q Fin.elim0
-  have id : Proof Δ (.eq (.app (.proj 0) σ) q) := .equation (.proj 0 σ)
-  have code := (unaryComp .rightCode _ σ id).eqTrans (pairFields.right _ _)
-  have data := (unaryComp .rightCode _ σ code).eqTrans (pairFields.right _ _)
-  have call := (unaryComp .leftCode _ σ data).eqTrans (pairFields.left _ _)
-  have body := (unaryComp .rightCode _ σ call).eqTrans (pairFields.right _ _)
-  have key := (unaryComp .leftCode _ σ body).eqTrans (pairFields.left _ _)
-  have kids := (unaryComp .rightCode _ σ body).eqTrans (pairFields.right _ _)
-  have args := (unaryComp .leftCode _ σ kids).eqTrans (pairFields.left _ _)
-  have left := (unaryComp .leftCode _ σ args).eqTrans (pairFields.left _ _)
-  have right := (unaryComp .rightCode _ σ args).eqTrans (pairFields.right _ _)
-  exact (ternaryComp readSlot _ _ _ σ left right key).eqTrans (readSlotEq _ _ _)
-
-
-def ticket : Program 3 :=
-  Batch.Mixed.wrap (Command.doubleCode.apply₂ regPart (slotCode.apply₁ queuePart))
-
-def actual (i v g z ctx cs f log shelf origin : Term n) :
-    let q := Service.request z ctx cs f log shelf origin
-    let w := ProofTree.Context.resume (note (selectedKey ctx cs f))
-    Proof Δ (.eq (.ternary ticket i (pair v q) g)
-      (Batch.Mixed.original (Command.issuePair (Generate.decode v).board (pt w .one)))) := by
-  let q := Service.request z ctx cs f log shelf origin
-  let σ := Generate.triple i (pair v q) g
-  let t := note (selectedKey ctx cs f)
-  have frame := Proof.conjLeft (ProofTree.Context.branchEnv (Δ := Δ) (counter t) (Annotation.frame t))
-  have idx := (slotEq (Δ := Δ) z ctx cs f log shelf origin).eqTrans (mapTwo getDefault frame.symmEq (.refl _))
-  have eq := (binaryComp Command.doubleCode regPart _ σ
-    (regEq (Δ := Δ) i g (.refl _))
-    ((unaryComp slotCode queuePart σ (queueEq i g (.refl _))).eqTrans idx)).eqTrans
-      (Command.doubleCodeEq _ _)
-  exact (Batch.Mixed.wrapEq _ _ _ _).eqTrans (mapTwo .pairCode (.refl _) (mapTwo .pairCode (.refl _) eq))
-
-def dispatchAt (k : Nat) (other : Program 3) := send k (route 8 ticket (route 9 (Cutting.ticket k) other))
-
-def sendLocal (k : Nat) (rest : Program 3) :=
-  Service.Regular.Initial.send k (Call.minEmit k (dispatchAt k (Driver.dispatch k)))
-    (switchAt 20 Block.roofTicket rest)
-
 def firstCommand (k : Nat) (init : Program 1) (rest decide : Program 3)
     (i g z ctx cs f log shelf origin : Term n)
     (queue : Proof Δ (.eq (Block.queued k init (Service.emitAt k (sendLocal k rest)) decide g i)
