@@ -5477,6 +5477,11 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Witness.prepare
 #print axioms Inaccessible.Induction.NumericBridge.dispatch
 #print axioms Inaccessible.Induction.NumericBridge.atRoot
+#print axioms Inaccessible.Induction.NumericBridge.objectFree
+#print axioms Inaccessible.Induction.NumericBridge.deliver
+#print axioms Inaccessible.Induction.NumericBridge.emitProof
+#print axioms Inaccessible.Induction.NumericBridge.returnProof
+#print axioms Inaccessible.Induction.NumericBridge.sendDirect
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.certifyQ
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.exposeGraph
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.exposeCounter

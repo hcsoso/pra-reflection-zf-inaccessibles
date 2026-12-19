@@ -71,6 +71,14 @@ This still requires a physical certificate for the argument and journal
 entries implementing the new facts. The initial call also requires
 the checked transfer to numerical syntax.
 
+`NumericBridge.emit` now constructs the evidence and physical tree
+from the witness and a directory of callbacks. `returnProof` proves
+validity and the recursive numerical checks after copying to the
+actual caller. Its journal premise concerns precisely the negative
+leaves of the positive argument. `sendDirect` discharges it for
+arguments made of atoms, conjunctions and existential quantifiers.
+Journal allocation and the other controller invariants remain open.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
