@@ -5569,6 +5569,11 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.serve
 #print axioms Inaccessible.Induction.Provenance.follow
 #print axioms Inaccessible.Induction.Provenance.respond
+#print axioms Inaccessible.Induction.Provenance.transitPair
+#print axioms Inaccessible.Induction.Provenance.allocate
+#print axioms Inaccessible.Induction.Provenance.progress
+#print axioms Inaccessible.Induction.Provenance.launch
+#print axioms Inaccessible.Induction.Provenance.step
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Service.Least.Drawing.Route.Unified.Extended.General.Draw.newDraw
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Service.Least.Drawing.Route.Unified.Extended.General.Draw.fixedDraw
 #print axioms Inaccessible.Induction.Transfer.Index.allowsNew

@@ -36,4 +36,21 @@ elab "lift_formulas " ids:ident+ : tactic => do
     seen.toList.toArray).map mkIdent
   evalTactic (← `(tactic| simp only [$[$rules:ident],*]))
 
+theorem subNum {n m : Nat} (σ : Fin n → Term m) (k : Nat) :
+    (Term.numeral k).subst σ = Term.numeral k := by
+  induction k with
+  | zero => exact Term.subst_zero _
+  | succ k ih => rw [Term.numeral, Term.subst_unary, ih]; rfl
+
+elab "subst_formulas " ids:ident+ : tactic => do
+  let env ← getEnv
+  let mut seen : NameSet := {}
+  for id in ids do
+    let name ← realizeGlobalConstNoOverloadWithInfo id
+    seen := collect env name seen
+  let rules := (#[``Formula.subst, ``Term.subst_zero, ``Term.subst_one, ``subNum,
+    ``Term.subst_unary, ``Term.subst_binary, ``Term.subst_ternary] ++
+    seen.toList.toArray).map mkIdent
+  evalTactic (← `(tactic| simp only [$[$rules:ident],*]))
+
 end TimeTravelZF.Inaccessible.Induction.RenameForms

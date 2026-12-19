@@ -223,6 +223,13 @@ body only reads numerical bindings. Provenance.follow permits another
 lookup from this reply. The funding and physical transition obligations
 remain separate.
 
+Provenance.step now realizes the pair by a charged Draw. With a ready
+row, available credit, free pointer, positive width, sufficient budget,
+intact journal and checked incoming call outside the old gate, the
+successor handler obtains a proper legal extension and an arithmetic
+handoff. The proof transports the destination and incoming tree through
+the debit and both births.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
