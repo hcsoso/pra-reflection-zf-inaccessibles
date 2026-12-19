@@ -3816,6 +3816,11 @@ The object-language proofs takeGraphInPRA and takeCounterInPRA recover the
 saved domain or roof pair on the restored board. They project the incoming
 tree and verify the singleton denial queue. The next draws remain open.
 
+LocalPair.issueInPRA now verifies the two commands after graph selection
+given their instruction equations. The first draws two roofs at the recovered
+boundary level. The second draws a registration pair at zero and preserves
+the first pair on its saved page. Controller equations and replay remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
