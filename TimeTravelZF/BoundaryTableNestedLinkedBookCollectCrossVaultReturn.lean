@@ -167,23 +167,19 @@ open Reindex
 def current (k : Nat) (pol : Program 3) (a i labels tape log shelf : Term n) :=
   Scan.holds k labels tape (Batch.Mixed.now k pol (SourceBudget.input k a) i).log log shelf
 
-def returnedRows (k : Nat) (pol : Program 3) (a i labels tape log shelf args certs f : Term n) :=
+def restoredTail (k : Nat) (pol : Program 3) (a i labels tape log shelf args certs f : Term n) :=
   let g := SourceBudget.input k a
-  let N := (header g).budget
   let dst := Batch.Mixed.now k pol g (.unary .succ i)
   let z := selectedKey args certs f
-  let x := ProofTree.Move.proofAt (liveTree k N args certs f)
-  let c := returnedTree k N args certs f
   Formula.conj (current k pol a (.unary .succ i) labels tape log shelf)
     (checked k labels tape (snapshot k dst.log dst.board) (Shelf.target args certs f)
-      (TreeScan.push (source z) (savedCtx z)) (TreeScan.push x (savedXs z))
-      (TreeScan.push c (savedTrees shelf z)))
+      (savedCtx z) (savedXs z) (savedTrees shelf z))
 
-def restoreContext
+def restoreTail
     (old : Proof Δ (Left.Dual.valid k init other rest alternate fallback scanner
       a i table log labels tape w shelf args vals certs f origin))
     (cells : Proof Δ (current k (Left.policyAt k init other rest alternate fallback) a i labels tape log shelf)) :
-    Proof Δ (returnedRows k (Left.policyAt k init other rest alternate fallback)
+    Proof Δ (restoredTail k (Left.policyAt k init other rest alternate fallback)
       a i labels tape log shelf args certs f) := by
   let g := SourceBudget.input k a
   let pol := Left.policyAt k init other rest alternate fallback
@@ -217,6 +213,29 @@ def restoreContext
   have tail := Store.lookup (z := z) (Store.relocate pages store) slot
   have id := Proof.conjRight (Proof.conjRight (Proof.conjLeft (Batch.Mixed.reached (Proof.conjLeft done))))
   have rest₀ := thawAt raw done hit tail len id (Book.lookup kept slot) (Scan.lookup more slot)
+  exact .conjIntro more rest₀
+
+def returnedRows (k : Nat) (pol : Program 3) (a i labels tape log shelf args certs f : Term n) :=
+  let g := SourceBudget.input k a
+  let N := (header g).budget
+  let dst := Batch.Mixed.now k pol g (.unary .succ i)
+  let z := selectedKey args certs f
+  let x := ProofTree.Move.proofAt (liveTree k N args certs f)
+  let c := returnedTree k N args certs f
+  Formula.conj (current k pol a (.unary .succ i) labels tape log shelf)
+    (checked k labels tape (snapshot k dst.log dst.board) (Shelf.target args certs f)
+      (TreeScan.push (source z) (savedCtx z)) (TreeScan.push x (savedXs z))
+      (TreeScan.push c (savedTrees shelf z)))
+
+def restoreContext
+    (old : Proof Δ (Left.Dual.valid k init other rest alternate fallback scanner
+      a i table log labels tape w shelf args vals certs f origin))
+    (cells : Proof Δ (current k (Left.policyAt k init other rest alternate fallback) a i labels tape log shelf)) :
+    Proof Δ (returnedRows k (Left.policyAt k init other rest alternate fallback)
+      a i labels tape log shelf args certs f) := by
+  have tail := restoreTail old cells
+  have more := Proof.conjLeft tail
+  have rest₀ := Proof.conjRight tail
   have received := Answer.Queue.receive old
   have back := Proof.conjLeft received
   have head := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight back)))

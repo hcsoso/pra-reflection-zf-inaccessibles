@@ -3401,6 +3401,12 @@ entry. The second supplies the live context. Both use the enlarged tapes.
 The separate construction of these rows retains the inherited denial's
 pointer and extracts the membership ticket from the returned proof.
 
+`Cross.Vault.Refill.resetInPRA` obtains the strengthened dependency
+context at the reset board from a dual call with a checked archive,
+the regularity tag, returned membership and the two reset equations.
+It recovers the denial from slot zero of the saved tail before inserting
+the returned head. Synchronization follows from the reached history.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
