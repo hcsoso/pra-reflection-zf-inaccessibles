@@ -3051,6 +3051,17 @@ physical page, using the same timestamp as the proof archive.
 paying point, its physical companion mark and positive budget.
 The projection alone does not retain this mark.
 
+### Where can the mark be recovered?
+
+`Left.atBirthInPRA` follows the first companion edge of the
+insertion triple through a debit and any fixed series of roof
+draws. `Left.restoreInPRA` keeps a saved edge on the restored
+board. Given this edge in the selected record, `Left.readyInPRA`
+derives the grade-one command guard from the active call and
+archive. The marker comes from the returned membership proof
+and may differ from the paying companion. It remains to carry
+the edge through record selection and execute the command.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
