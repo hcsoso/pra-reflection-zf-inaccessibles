@@ -3604,6 +3604,12 @@ carries an atomic equality. Otherwise it carries a predecessor witness
 with an equality check in the extended environment. The two gap rules
 convert between strict comparison and a witnessed difference.
 
+For a member of a bank or a row, the handler takes the witness
+from the membership evidence at that occurrence. A row also requires
+a strict bound on the witness. The proof reads the bound from the
+checked row and membership entries and verifies both conjuncts in
+the extended environment.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
