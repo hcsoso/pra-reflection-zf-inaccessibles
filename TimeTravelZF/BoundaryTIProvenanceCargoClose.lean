@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTIProvenanceCargoLift
+import TimeTravelZF.BoundaryTIProvenanceEquipped
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Induction.Provenance
 open Arithmetic Arithmetic.Program PRLogic PRA PRA.Specialize
@@ -62,8 +62,7 @@ def Retain (Δ : List (Formula n)) (M : Transfer.Funded.Model) (scanner : Progra
     (cfg : Header n) (tab prev : Term n) (R : Formula n) :=
   ∀ (s : State (n+3)) (tags cells stack : Term (n+3)),
     Proof (Formula.conj (later test T k (upHeader cfg) (up tab) (up prev) s)
-      (carriedAt M scanner (up input) k (upHeader cfg) s.current (up tab)
-        tags cells s.log stack) :: upCtx Δ) R.weaken.weaken.weaken
+      (equipped M scanner (up input) k (upHeader cfg) (up tab) s tags cells stack) :: upCtx Δ) R.weaken.weaken.weaken
 
 def provisionAt (M : Transfer.Funded.Model) (scanner : Program 3) (input : Term n)
     (k : Nat) (cfg : Header n) (src : Row n) (tab g c labels tape shelf : Term n) :=
@@ -102,12 +101,12 @@ def closeCargo (labels tape shelf : Term n)
   have funded : Proof Ξ F.weaken.weaken.weaken := .logical (.premise (.succ (.succ (.succ .zero))))
   unfold F provisionAt at funded
   rw [liftProvision,liftProvision,liftProvision] at funded
-  have saved := Proof.conjLeft funded
-  have extended := cargoReply (siteAt k (up cfg.budget) (up tab) (up dst.log) (up dst.board) (up g))
-    (nextPair (nextPair (nextPair D))) j (rise (numerical v)) (.var 0) B
-    (Proof.conjRight funded) (log := up g) (Proof.conjRight saved)
+  have carried : Proof Ξ (equipped M scanner (up input) k (upHeader cfg) (up tab)
+      s (up tags) (up cells) (extendShelf (up shelf) B)) :=
+    equipReply (cfg := upHeader cfg) (src := upRow dst) (tab := up tab)
+      (g := up g) ok funded
   have step := run s (up tags) (up cells) (extendShelf (up shelf) B)
   exact .impElim (PRA.under _ (PRA.under _ (PRA.under _ (PRA.under _ (.impIntro step)))))
-    (.conjIntro res (.conjIntro (.conjLeft saved) extended))
+    (.conjIntro res carried)
 
 end TimeTravelZF.Inaccessible.Induction.Provenance

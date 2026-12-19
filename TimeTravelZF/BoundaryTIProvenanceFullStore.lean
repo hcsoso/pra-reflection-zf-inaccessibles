@@ -72,7 +72,7 @@ def complete (M : Transfer.Funded.Model) (scanner : Program 3) (input : Term n)
     (test : Program 1) (T : Signed.Formula) (k : Nat) (cfg : Header n) (tab : Term n)
     (s : State n) (labels tape shelf : Term n) :=
   Formula.conj (valid test T k cfg tab s)
-    (carriedAt M scanner input k cfg s.current tab labels tape s.log shelf)
+    (equipped M scanner input k cfg tab s labels tape shelf)
 
 theorem subComplete (σ : Fin n → Term m) (M : Transfer.Funded.Model) (scanner : Program 3)
     (input : Term n) (test : Program 1) (T : Signed.Formula) (k : Nat) (cfg : Header n)
@@ -81,7 +81,8 @@ theorem subComplete (σ : Fin n → Term m) (M : Transfer.Funded.Model) (scanner
       complete M scanner (input.subst σ) test T k (subHeader σ cfg) (tab.subst σ)
         (subState σ s) (labels.subst σ) (tape.subst σ) (shelf.subst σ) := by
   unfold complete
-  rw [Formula.subst,subValid,subCarried]
+  unfold equipped
+  rw [Formula.subst,subValid,Formula.subst,subCarried,subChecks]
   rfl
 
 def assignAll (cfg : Header n) (tab t input : Term n) (xs : List (Term n)) (i : Fin 29) :=

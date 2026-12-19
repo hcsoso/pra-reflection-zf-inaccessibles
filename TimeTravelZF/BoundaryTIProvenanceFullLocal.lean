@@ -78,7 +78,7 @@ def localStep (M : Transfer.Funded.Model) (scanner : Program 3) (input : Term n)
   refine retainedStep (s := s) (cfg := cfg) (test := test) (T := T) (k := k) (tab := tab)
     (labels := σ 17) (tape := σ 18) (shelf := σ 19)
     (.logical (.premise (.succ (.succ .zero)))) (.conjLeft (.logical (.premise (.succ .zero))))
-    (.conjRight (.logical (.premise (.succ .zero)))) ?_ (again M scanner input test T k cfg tab t)
+    (.conjLeft (.conjRight (.logical (.premise (.succ .zero))))) ?_ (again M scanner input test T k cfg tab t)
   exact .absurd (.impElim (.logical (.premise (.succ .zero))) (.logical (.premise .zero)))
 
 def headerTen : Header 10 := ⟨.var 0,.var 1,.var 2,.var 3,.var 4,.var 5⟩

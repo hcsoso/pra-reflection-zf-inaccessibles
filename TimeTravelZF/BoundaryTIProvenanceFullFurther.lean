@@ -101,7 +101,7 @@ theorem liftFurther (M : Transfer.Funded.Model) (scanner : Program 3) (input : T
 
 def advanceTape {prev : Term n} {s : State n}
     (h : Proof Δ (.conj (later test T k cfg tab prev s)
-      (carriedAt M scanner input k cfg s.current tab labels tape s.log shelf))) :
+      (equipped M scanner input k cfg tab s labels tape shelf))) :
     Proof Δ (further M scanner input test T k cfg tab prev) := by
   refine .exIntro s.current.tape ?_
   rw [Formula.instantiate,subExtension,headerDrop,dropRise,dropRise,dropRise]

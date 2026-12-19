@@ -276,9 +276,12 @@ reserve tape and shelf with the other seventeen private fields. A single
 code now witnesses both numerical validity and all saved records at the
 same legal history. The closed local PRA proof preserves that conjunction.
 The closed U proof uses one history induction instance to obtain an
-ordinary receiver with those same checks. It does not yet establish
-the active argument checks required by ordinary dispatch or the complete
-arithmetic reflection scheme.
+ordinary receiver with those same checks. The family also requires the
+active argument to satisfy `Loaded.valid`. At a negative leaf the proof
+selects the precise directory slot and checks its mode against both
+reserve rules. Conjunction splits the directory range and numerical
+existence extends the environment before descending. The ordinary
+continuation and the full reflection scheme remain open.
 
 ## ZF and the game with zero permanent boundaries
 
