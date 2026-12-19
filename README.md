@@ -3812,6 +3812,10 @@ The first collection denial is ordinary because its argument is a
 negation, while no special handler takes a negation as input.
 Executing the newly registered graph callback is a separate obligation.
 
+The object-language proofs takeGraphInPRA and takeCounterInPRA recover the
+saved domain or roof pair on the restored board. They project the incoming
+tree and verify the singleton denial queue. The next draws remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
