@@ -3530,6 +3530,22 @@ arithmetic stock and the alternatives in `pendingLeaf`, including the
 two book gates. It does not yet establish a contradiction at every
 such branch.
 
+### Passing from the ordinary scanner to the tower scanner
+
+A wrapper can have a child accepted through a quotation path. Testing
+the child with the ordinary scanner alone would miss that transition.
+`Read.gate` instead checks the instruction, context inclusion, and
+the child under the active scanner. This covers all thirteen fixed
+book wrappers, including the two saved replacement proofs.
+
+`Scan.towerInPRA` uses the same scanner for the active branch and its
+saved log. The loop combines the direct restriction test with cut,
+clash, unpack, witness, split and instantiation. `Scan.after` reduces
+a deduction under the missing-prefix hypothesis to four families of
+cases at its final branch. These are arithmetic stock, six terminal
+rules, the library catalogue and the paths in the finite tower proof.
+The case proofs are still required.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
