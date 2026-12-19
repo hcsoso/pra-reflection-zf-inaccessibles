@@ -34,6 +34,16 @@ of the history scheme.
 maximality to the histories attained at some index of a single schedule.
 This gives an interpretation of stopping deductions in the history scheme.
 
+For a fixed arithmetic conclusion the [signed table](TimeTravelZF/BoundaryTIOracleTable.lean)
+lists both signs of each subformula. A request supplies an occurrence index,
+a tuple and a challenge. The [PRA answer proof](TimeTravelZF/BoundaryTIOracleRun.lean)
+gives an existential reply from a true signed entry. Positive existential
+entries use the reply as the witness. Negative existential entries accept
+the challenge as an arbitrary instance. For a failed conjunction the reply
+selects a failed factor. These proofs are independent of the formulas
+in the input set-theoretic deduction. Integrating the answers into the
+physical controller remains necessary.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
