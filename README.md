@@ -263,6 +263,14 @@ filters and supplies all seven blank reserve rows. The reply lemmas extend
 the register and filters at fixed pages. Transport across a change of
 pages and the ordinary continuation still require verification.
 
+The numerical step now preserves the journal, shelf, page filters, identity
+checks and reserve tapes. Time Travel changes the board while preserving
+the pages. Each of the next two Draw pages extends both tapes. The reply
+appends one empty shelf cell for each new negative entry. The local
+deduction `retainedStep` supplies these facts to the continuation under
+the three numerical witnesses. The earlier closed induction still uses
+the smaller state. The ordinary continuation remains open.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
