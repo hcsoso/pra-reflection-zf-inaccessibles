@@ -2983,6 +2983,22 @@ check on the same tree for any parametric proof checker.
 The converse is unnecessary. Propagating the stronger check
 through saved records and controller returns remains open.
 
+### What survives when a later page is appended?
+
+The stronger archive check uses the index of each saved page
+as the cutoff for its stored tree. Extending the archive
+preserves the earlier page and the bounds on the frozen pair.
+The proof of `MobilePair.Bank.issueInPRA` checks the newly
+saved proof before extending its tape, so that proof cannot
+refer to the record being issued. Blank rows are handled by
+`blankInPRA`.
+
+`MobilePair.Bank.reopenInPRA` reads a left insertion at its
+actual point and label. It recovers the positive proof with
+a strictly earlier cutoff and retains the stronger check on
+the negative subtree at the current cutoff. Transport to a
+common frame and integration with the controller remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
