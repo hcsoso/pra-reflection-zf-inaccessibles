@@ -294,6 +294,15 @@ height, diagonal and bank invariants. The initial ordinary site is
 checked in PRA by `ArithmeticSeed.ordinaryInPRA`. Restarting the
 ordinary program and verifying the uniform generator are still open.
 
+`Provenance.Restart.segmentInPRA` checks a restart from a supplied
+row and label tape. The admission test checks readiness and the physical
+invariants. On an admitted input, each nonempty prefix passing the mixed
+checks yields a legal proper extension of the supplied tape at the original
+budget, with the physical invariants preserved. The proof counts appended
+moves from the supplied tape. It does not assume a canonical earlier run.
+Proving that the ordinary dispatcher supplies passing prefixes and
+transports the source records requires additional arguments.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
