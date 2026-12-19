@@ -2912,6 +2912,16 @@ records, book and checked clash on the shared controller.
 Preservation of the log and seal invariants throughout replay and
 the next instruction after the clash remain open.
 
+### Can another service spoil the saved fuel?
+
+`Credit.servicesInPRA` checks the actual log extensions for
+regularity, minimum and collection. The first two frames have
+first fields one and two. Both decode to tag zero under the
+insertion test. Collection has tag five. None can introduce a
+new tag-four obligation. Together with ordinary nonzero entries
+and the insertion calculation this supplies the local credit
+checks. Their use in the replay induction remains open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
