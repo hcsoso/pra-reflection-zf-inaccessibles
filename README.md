@@ -3316,7 +3316,23 @@ the original call. The label and witness tapes each gain one blank cell.
 the insertion and Collection checks across the mode 3 and 4 returns.
 The mode 4 draw saves the checked matrix on the witness tape. Mode 3
 recovers it from that particular cell and transports the denial separately.
-The mode 5 return still needs both checks on its outgoing certificates.
+The following result extends these two checks to the mode 5 return.
+
+### One program for the three set replies
+
+`Cross.Answer.Queue.dispatchInPRA` proves that a single primitive recursive
+program updates the auxiliary register on left-zero calls in modes 3, 4
+and 5. It preserves both certificate checks and the witness tape invariant.
+The clock increases by two in modes 3 and 4 and by three in mode 5.
+The conclusion gives a common lower bound of two and a live successor.
+
+For mode 5 the matrix stays on the saved side, while the denial is
+copied and rebuilt. The two transports use separate environment
+comparisons. The new positive tree combines a roof membership leaf and
+the transported matrix before introducing its object witness.
+
+The branch hypothesis applies to the current call only. A general
+finite-prefix proof still needs the other transitions and initialization.
 
 ## The game with permanent boundaries
 
