@@ -3196,6 +3196,17 @@ The mode-three proof keeps the tape and checks both clash rows.
 These are conditional transition theorems. The initial state
 and the other transitions still need the common invariants.
 
+### Can PRA compute the next replay state?
+
+The replay register packs the clock, the current arguments and
+proofs, the continuation, and the archive data into one number.
+Its invariant is quantifier-free and commutes with substitution.
+`Register.runInPRA` verifies both primitive recursive updates.
+For the corresponding insertion branch, the output satisfies
+the same register invariant and its clock increases by two.
+`Register.passed` extracts the physical prefix check. Branch
+selection and other kinds of register still need integration.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
