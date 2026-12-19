@@ -3954,6 +3954,11 @@ minimum journal, its page checks and the evidence for the stored
 formulas. The handler reads the original budget from the chosen
 denial and uses the same journal for the command and the reply.
 
+The mixed catalogue combines the checked leaf handlers. Once the
+structural scan has failed, Catalogue.resolve reduces coverage to
+the two set instructions, both at source sites and inside quoted
+trees. Its minimum lookup hypothesis is explicit.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
