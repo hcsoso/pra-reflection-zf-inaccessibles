@@ -3514,6 +3514,22 @@ the final board. The executable decoder resumes the right premise.
 as the unary rules and clashes. `Handler.cutCases` eliminates cut
 from the remaining branch obligations.
 
+### Split and instantiation
+
+Both rules construct a new context before entering the service loop.
+`Invoke.launch` checks the newly constructed input rows while retaining
+the original branch as the return address. For splitting, it rechecks
+both children at a common environment. For instantiation, it transports
+the certificate through substitution and uses the diagonal at the
+selected object. `Invoke.executeInPRA` covers both modes.
+
+`Handler.logicalInPRA` iterates the resulting dispatcher for the
+Replace scanner. Under a missing-prefix hypothesis it reaches a checked
+branch. `Handler.logicalCases` reduces further deductions there to the
+arithmetic stock and the alternatives in `pendingLeaf`, including the
+two book gates. It does not yet establish a contradiction at every
+such branch.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
