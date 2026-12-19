@@ -3783,6 +3783,13 @@ queue after both moves. Its premise includes the guards of the incoming
 context. The proof rules out a special address for the received denial
 before transporting that singleton across the draw.
 
+For collection, `Collect.receiveInPRA` transports both reserve checks
+to the actual double denial. `Collect.certifyQ` builds the intermediate
+roof proof given a checked denial of the counterexample. The projections
+in `Collect.exposeCounter` separate the graph witness under two binders
+from the denial under one. Issuing and funding the two later calls and
+executing the final paste remain open.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
