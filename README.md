@@ -3096,6 +3096,18 @@ compiler's insertion proof code. The proof uses the entry's
 actual insertion command. It requires no premise about a mark
 on either saved board.
 
+### Does the controller actually take the second trip?
+
+`Left.driveInPRA` starts at an active mode-three call with
+zero return address, the incoming archive and checked rows.
+The new request program reads the call context and certificate
+codes from the queue. It computes the marker and pivot from
+the returned proof and the paying pair from the denial frame.
+The second transition passes the machine check and produces
+the specified merged board, unchanged log, extended tape and
+grade one. The next queue is the result of the reply program.
+Comparing the two proofs on this board is still required.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

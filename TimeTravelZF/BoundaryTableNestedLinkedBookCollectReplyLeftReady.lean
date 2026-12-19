@@ -174,6 +174,25 @@ def readyAt (k : Nat) (cfg : Header n) (dst : Row n) (z x : Term n) :=
   let ticket := request k dst z x
   commandGuard k cfg dst (Generate.raw ticket) ticket
 
+def payer (z : Term n) := Facts.pt (ProofTree.Context.resume (note z)) .zero
+def marker (x : Term n) := fst (rhs (lhs (rhs x)))
+def indexAt (x : Term n) := Seal.Match.pivot (lhs (rhs x))
+def pastAt (k : Nat) (src : Row n) (x : Term n) :=
+  Env.get src.log (Seal.Records.tick (snapshot k src.log src.board) (lhs (rhs x)))
+
+def resolved (k : Nat) (src : Row n) (z x : Term n) :=
+  let y := payer z
+  let e := lhs (rhs x)
+  let s := snapshot k src.log src.board
+  let j := indexAt x
+  let r := marker x
+  let u := pastAt k src x
+  travelTicket y (.unary .succ y) r j (physical k src.board y) (physical k src.board r)
+    u (physical k u j) (Travel.Agreement.image (Seal.Match.markDot s e) j) .one
+
+def completeAt (k : Nat) (cfg : Header n) (src : Row n) (z x : Term n) :=
+  Formula.conj (readyAt k cfg src z x) (.eq (request k src z x) (resolved k src z x))
+
 def prepare
     (safe : Proof Δ (Safe.insertion false cfg.budget (snapshot k dst.log dst.board)
       labels (note z) (refAt (fst z))))
@@ -185,7 +204,7 @@ def prepare
     (bank : let v := Annotation.frame (note z)
       Proof Δ (Bank.result k cfg.budget dst.log table dst.board log labels tape (size tape)
         (Exit.key v) (bodyOf v) (argsOf v) (ProofTree.Context.resume (note z)) x c)) :
-    Proof Δ (readyAt k cfg dst z x) := by
+    Proof Δ (completeAt k cfg dst z x) := by
   let t := note z
   let v := Annotation.frame t
   let N := cfg.budget
@@ -206,10 +225,11 @@ def prepare
     (k := k) (b := dst.board) (N := N) (key := Exit.key v) read))).symmEq (.refl _) fuel
   have args := mapTwo .pairCode pt.symmEq (mapTwo .pairCode (mapOne .succ pt.symmEq)
     (Proof.refl (pair (fst (rhs (lhs (rhs x)))) (Seal.Match.pivot (lhs (rhs x))))))
-  exact travelOK (travelEq args (.refl _) checks) checks enough
-    (replaceBound grade.symmEq (.refl _) (withinSelf .one))
+  have out := travelEq args (Proof.refl Term.one) checks
+  exact .conjIntro (travelOK out checks enough
+    (replaceBound grade.symmEq (.refl _) (withinSelf .one))) out
 
-def ready
+def resolve
     (call : Proof Δ (Call.activeCall k init other rest alternate fallback scanner
       a i table log labels w shelf args vals certs f origin))
     (zero : Proof Δ (.eq (Annotation.left (note (selectedKey args certs f))) .zero))
@@ -219,7 +239,7 @@ def ready
     (mark : Proof Δ (reserved (selectedKey args certs f))) :
     let g := SourceBudget.input k a
     let pol := policyAt k init other rest alternate fallback
-    Proof Δ (readyAt k (header g) (Batch.Mixed.now k pol g (.unary .succ i))
+    Proof Δ (completeAt k (header g) (Batch.Mixed.now k pol g (.unary .succ i))
       (selectedKey args certs f) (ProofTree.Move.proofAt (liveTree k (header g).budget args certs f))) := by
   have result := recover call zero test history
   have ins := Proof.conjLeft call
@@ -234,6 +254,20 @@ def ready
   have point := restorePoint raw link safe
   have grade := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight link))))
   exact prepare safe point (restoreMark link mark) grade (.conjRight (.conjRight result))
+
+def ready
+    (call : Proof Δ (Call.activeCall k init other rest alternate fallback scanner
+      a i table log labels w shelf args vals certs f origin))
+    (zero : Proof Δ (.eq (Annotation.left (note (selectedKey args certs f))) .zero))
+    (test : Proof Δ (.eq (Service.mode (note (selectedKey args certs f))) (.numeral 3)))
+    (history : Proof Δ (Bind.before k (policyAt k init other rest alternate fallback)
+      a i table log labels tape args certs f))
+    (mark : Proof Δ (reserved (selectedKey args certs f))) :
+    let g := SourceBudget.input k a
+    let pol := policyAt k init other rest alternate fallback
+    Proof Δ (readyAt k (header g) (Batch.Mixed.now k pol g (.unary .succ i))
+      (selectedKey args certs f) (ProofTree.Move.proofAt (liveTree k (header g).budget args certs f))) := by
+  exact .conjLeft (resolve call zero test history mark)
 
 def readyLaw (k : Nat) (init : Program 1) (other rest alternate fallback scanner : Program 3)
     (a i table log labels tape w shelf args vals certs f origin : Term n) :=
