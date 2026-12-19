@@ -218,9 +218,13 @@ def joinLeft
   let z := selectedKey args certs f
   let x := ProofTree.Move.proofAt (liveTree k (header g).budget args certs f)
   let c := returnedTree k (header g).budget args certs f
+  let src := Batch.Mixed.now k pol g j
+  let dst := Batch.Mixed.now k pol g (.unary .succ j)
   Proof Δ (.conj (.conj (MobilePair.Left.opened k pol a i table log labels tape args certs f)
     (MobilePair.Left.landed k pol g j z x))
-    (MobilePair.Left.paired k pol a j table log labels tape z x c)) := by
+    (.conj (MobilePair.Left.paired k pol a j table log labels tape z x c)
+      (Vault.aligned k labels tape (snapshot k dst.log dst.board)
+        (MobilePair.Left.formulas z) (MobilePair.Left.arguments k src z x c) (MobilePair.Left.proofs k src z x c)))) := by
   let g := SourceBudget.input k a
   let pol := policyAt k init rest fallback
   let src := Batch.Mixed.now k pol g (.unary .succ i)
@@ -263,9 +267,11 @@ def joinLeft
     (TreeScan.push (refute k src z x c (positiveEnv x)) .zero)
   have live := (mapTwo (paramCourse (MobilePair.Tree.step k)) eq (.refl _)).eqTrans (Proof.conjRight yes)
   have len' := (Proof.conjLeft (Proof.conjRight prior)).eqTrans (mapOne Lists.size pages.symmEq)
-  exact .conjIntro (.conjIntro result done) (.conjIntro (Service.Least.clashRows (.conjLeft yes) no)
+  refine .conjIntro (.conjIntro result done) (.conjIntro (.conjIntro (Service.Least.clashRows (.conjLeft yes) no)
     (.conjIntro (.conjLeft prior) (.conjIntro len' (.conjIntro (Bank.rebase pages (.conjLeft data))
-      (.conjIntro (.conjLeft (.conjRight data)) live)))))
+      (.conjIntro (.conjLeft (.conjRight data)) live))))) ?_)
+  exact Vault.add (Vault.add (Inputs.initial _ _)
+    (Mobile.negative (Links.formulaEq (.refl _)) (.conjLeft no))) (.conjRight yes)
 
 
 end SetCalls

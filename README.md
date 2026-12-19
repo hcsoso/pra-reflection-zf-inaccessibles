@@ -3897,6 +3897,12 @@ proof recovers its ticket after the pair draw. Collection recovers its
 answer and routes the held request past the counter test. These are local
 steps toward the three outstanding replay cases.
 
+Both insertion cases now return to the shared controller. Each closed
+PRA derivation advances the clock twice. On the left, the copied denial
+is mobile because its outer formula is negative. On the right, the
+two new pages carry the saved tape and the proof of the literal through
+the draw. The updated state checks both entries of the conflicting pair.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
