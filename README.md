@@ -104,6 +104,14 @@ proofs into a continuation, given its check under the extended scanner and
 a cut rule in the original scanner. Replay of the extended scanner and
 generation of the continuation remain separate obligations.
 
+[Transfer routing](TimeTravelZF/BoundaryTITransferRoute.lean) now checks
+which closed proof a transfer cut selects and validates its lowered root.
+Every listed path resolves to a valid site. The extended catalogs cover
+numerical binders, applications and both the predicate and term for each
+minimum request. The minimum instruction proof stops at the input to the
+drawing rule. Incorporating the enlarged gate into that rule and proving
+global replay remain open.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
