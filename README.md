@@ -204,6 +204,12 @@ the local instruction at the resulting context. With no boundaries it
 starts from empty rows. Its conclusion does not assert that the entire
 controller register has been initialized.
 
+Provenance.intact checks every row against the old gate or a signed
+arithmetic occurrence with an evaluated formula, numerical tuple and
+negative truth. ArithmeticSeed.trustedInPRA checks the initial log.
+Provenance.write preserves this invariant down both sides of a
+conjunction and through existential witnesses in a numerical reply.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
