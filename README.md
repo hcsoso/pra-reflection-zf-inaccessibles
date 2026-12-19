@@ -3657,7 +3657,19 @@ For a subsequent request below a row, a matching birth time alone does
 not justify an edge to the requested copy. The
 [physical row certificate](TimeTravelZF/BoundaryTableNestedBankRowAnchor.lean)
 survives a right shift and gives the edge under the board hypotheses.
-Its availability at every reachable row remains open.
+The [history induction](TimeTravelZF/BoundaryTableNestedBankRowHistory.lean)
+checks this certificate at every row on the current and saved boards.
+For a saved board the label tape may have grown. Its old time stamps
+are still in range, so the longer tape agrees at every point on that
+board. When a return combines two boards, points on the left keep their
+positions and each copied row on the right shifts as a whole.
+
+The [smaller-row handler](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterUpAnswer.lean)
+reads the requested point and height from the premise. It reconstructs
+the path there and uses the strict inequality in the arithmetic context
+to select the lower member. This covers quoted opcode 25. The remaining
+quoted cases are insertion failures, collection, regularity and least
+number. Source insertion and collection remain open.
 
 ## The game with permanent boundaries
 
