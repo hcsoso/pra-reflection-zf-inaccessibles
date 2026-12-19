@@ -179,7 +179,7 @@ structure At (k : Nat) (Δ : List (Formula n)) (u : Term n) (site : Site) where
   same : Proof Δ (.eq (val (Encode.env site.gamma)) (Read.context u))
   valid : site.Valid
   child : ∀ {side : Bool} {z : Site}, Reach site [side] z →
-    Proof Δ (TreeScan.provesAt (rules k) (code z) (val (Encode.env z.gamma)))
+    Proof Δ (TreeScan.provesAt (rules k.pred) (code z) (val (Encode.env z.gamma)))
 
 def ordinary {p : List Bool} (idx : Nat) (lt : idx < 13)
     (path : Reach (startAt idx) p site) (ok : site.Valid)
@@ -187,9 +187,9 @@ def ordinary {p : List Bool} (idx : Nat) (lt : idx < 13)
       (.eq (TreeScan.ctx (Read.subject u)) (Read.context u)))) : At k Δ u site := by
   have eq := (Proof.conjLeft h).eqTrans (Encode.exactAddress path)
   exact ⟨eq, ((ctxMap eq).eqTrans (Stock.addressContext _ _ _ _)).symmEq.eqTrans (.conjRight h),
-    ok, fun edge => Theory.Compile.TowerReplay.fromLibrary k (Encode.accept lt (path.append edge))⟩
+    ok, fun edge => Theory.Compile.TowerReplay.fromLibrary k.pred (Encode.accept lt (path.append edge))⟩
 
-def tower {p : List Bool} (path : Reach (Theory.Compile.TowerReplay.start k) p site)
+def tower {p : List Bool} (path : Reach (Theory.Compile.TowerReplay.start k.pred) p site)
     (ok : site.Valid)
     (h : Proof Δ (.conj (.eq (Read.subject u) (code site))
       (.eq (Read.context u) (val (Encode.env site.gamma))))) : At k Δ u site :=

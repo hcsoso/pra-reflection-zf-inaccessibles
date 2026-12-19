@@ -194,12 +194,12 @@ def load (k : Nat) (init : Program 1) (rest scanner : Program 3) (r : Key) :
     Op.handler k init rest scanner ok
   else Menu.empty k init (chain rest) scanner (.zero 3)
 
-variable (base : Menu.Entry k init (chain rest) (rules k))
-def entries := GraphLeaf.Index.build base (load k init rest (rules k)) (GraphLeaf.Index.keys extract k)
+variable (base : Menu.Entry k init (chain rest) (rules k.pred))
+def entries := GraphLeaf.Index.build base (load k init rest (rules k.pred)) (GraphLeaf.Index.keys extract k)
 
 def recognizes {op : Op} {o m : Nat}
     (at₀ : Quoted.At k Δ u ⟨op.tree,o,m,Γ⟩) :
-    Proof Δ (enabledAt (Menu.gate (load k init rest (rules k) (op,o,m,Γ)).key) u) := by
+    Proof Δ (enabledAt (Menu.gate (load k init rest (rules k.pred) (op,o,m,Γ)).key) u) := by
   have ok : op.tree.check o m Γ = true := at₀.valid.2
   unfold load
   rw [dite_eq_left ok]
@@ -219,7 +219,7 @@ def reject
 def keep
     (off : Proof Δ (exhausted base u))
     (hit : Proof Δ (enabledAt (Menu.gate base.key) u)) : Proof Δ R₀ :=
-  reject base off (GraphLeaf.Index.retains base (load k init rest (rules k))
+  reject base off (GraphLeaf.Index.retains base (load k init rest (rules k.pred))
     (GraphLeaf.Index.keys extract k) hit)
 
 def excludeOp {op : Op} {o m : Nat}
@@ -227,7 +227,7 @@ def excludeOp {op : Op} {o m : Nat}
     (at₀ : Quoted.At k Δ u ⟨op.tree,o,m,Γ⟩)
     (loc : ArithmeticLeaf.Located k ⟨op.tree,o,m,Γ⟩) : Proof Δ R₀ := by
   have eq : extract ⟨op.tree,o,m,Γ⟩ = some (op,o,m,Γ) := by cases op <;> rfl
-  exact reject base off (GraphLeaf.Index.covers base (load k init rest (rules k))
+  exact reject base off (GraphLeaf.Index.covers base (load k init rest (rules k.pred))
     (GraphLeaf.Index.keys extract k) (GraphLeaf.Index.found extract loc eq) (recognizes at₀))
 
 def remaining (t : Aux.Tree) := GapLeaf.remaining t ∧
@@ -241,7 +241,7 @@ def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) 
 
 def resolve
     (old : Proof Δ (atBranch k init (tickets (chain rest))
-      (ArithmeticLeaf.catalogueReply (installed base)) (rules k) a table u))
+      (ArithmeticLeaf.catalogueReply (installed base)) (rules k.pred) a table u))
     (off : Proof Δ (exhausted base u))
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), GraphLeaf.Direct.remaining br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))

@@ -197,12 +197,12 @@ def empty (k : Nat) (init : Program 1) (rest scanner fallback : Program 3) :
     exact .absurd (.impElim (Anchor.distinct 0 1 (by decide)) (zero.symmEq.eqTrans yes))
 
 def numericalLoop (k : Nat) (init : Program 1) (rest fallback : Program 3) :=
-  loopHandler (empty k init rest (rules k) fallback)
+  loopHandler (empty k init rest (rules k.pred) fallback)
 
 def numericalInPRA (k : Nat) (init : Program 1) (rest fallback : Program 3) :
-    Proof (n := 0) [] (.all (.all (.all (.all (law (empty k init rest (rules k) fallback)
+    Proof (n := 0) [] (.all (.all (.all (.all (law (empty k init rest (rules k.pred) fallback)
       (.var 3) (.var 2) (.var 1) (.var 0)))))) :=
-  loopInPRA (empty k init rest (rules k) fallback)
+  loopInPRA (empty k init rest (rules k.pred) fallback)
 
 end Menu
 end Numeric

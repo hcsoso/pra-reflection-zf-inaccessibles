@@ -3686,9 +3686,12 @@ recovers the original positive instance after the draws. The
 [handler](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterMinHandler.lean)
 then combines it with the last trial denial and the receiver.
 The [resolver](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterMinResolve.lean)
-covers the thirteen fixed books. Its extension to all tower paths
-still requires `TowerCovered k`, a syntactic membership proof for both
-least-number tables.
+covers the thirteen fixed books. [BoundaryLimited](TimeTravelZF/BoundaryLimited.lean)
+constructs a derivation of the tower sequent in which every least-number
+request uses the bank failure predicate with one of two variable slots.
+The compiler uses this derivation directly. The
+[coverage proof](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterSetRequests.lean)
+follows each request through lowering and checks membership in both tables.
 
 The insertion and collection handlers each advance the physical clock by
 four moves. Both preserve the two reserve checks on the returned proof.
@@ -3705,8 +3708,40 @@ says that any guarded branch implies acceptance of every finite prefix
 of the specified physical policy. The proof handles source leaves by
 changing scanners and quoted leaves by reconstructing the key membership
 tests from the checked site. The default reply and residual command are
-both zero programs. The proof still needs tower coverage and a guarded
-initial branch from a checked contradiction to yield consistency.
+both zero programs. `SetBirth.replayInPRA` discharges coverage for all k.
+The physical count k uses book index k.pred because the book indexed by
+j proves the tower sequent for j+1 permanent boundaries.
+
+At zero boundaries the direct initialization gives `Start.zeroPrefixes`
+and `Start.zeroConsistency`. For [Π₁ reflection](TimeTravelZF/BoundaryPiOne.lean)
+the cut keeps the same tower context on both sides. The left script
+introduces the counterexamples and returns to the original proof at its
+saved denial. This gives `Universal.fromConsistency` for any boundary
+count and `Universal.zeroPiOne` from the zero-boundary stopping instance.
+
+For a positive count, [the initialization proof](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedPositive.lean)
+builds the singleton context from one fixed input program. It checks the
+same certificate tree against the physical, arithmetic and reserve tests.
+The remaining premise `Loaded.obligations` asks for a checked archive
+and level data, including the local roof and collection responses. The
+positive-count stopping reduction remains conditional on that premise.
+
+For each of the `j+1` boundaries, `Loaded.Journal.plan j` saves one local
+roof request and one collection request. Their ranks fit the initial
+cut budget. The closed PRA proof `Journal.auditInPRA` checks storage,
+funding and the geometry of every level, and proves that the existing
+five-mode dispatcher rejects the last collection record. Thus this
+particular plan cannot supply the required archive until the dispatcher
+also handles boundary requests.
+
+`Permit.rootInPRA` verifies the entire initial checklist for this plan
+with an extended destination test. Setting the test back to the original
+one gives definitionally the old checklist (`Permit.original`).
+`Permit.choiceInPRA` recovers the pivot credit at lookup and separates
+the two new request shapes from the legacy case. Neither new shape can
+serve as an ordinary insertion or collection key. This proves admission
+only. Execution still needs local roof and collection handlers, including
+the two nested denials produced while answering collection.
 
 ## The game with permanent boundaries
 

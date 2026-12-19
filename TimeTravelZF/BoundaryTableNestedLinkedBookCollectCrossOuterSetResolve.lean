@@ -183,26 +183,26 @@ def pairHandler : Handler k init rest fallback scanner :=
 
 def discharge
     (off : Proof Δ (enabledAt (pairHandler (k := k) (init := init) (rest := rest)
-      (fallback := fallback) (scanner := rules k)).gate u).neg) :
-    Proof Δ (.conj (ruleAt (Leaf.rule 18 Leaf.insertKeys) (rules k) u).neg
-      (ruleAt Replace.rule (rules k) u).neg) := by
+      (fallback := fallback) (scanner := rules k.pred)).gate u).neg) :
+    Proof Δ (.conj (ruleAt (Leaf.rule 18 Leaf.insertKeys) (rules k.pred) u).neg
+      (ruleAt Replace.rule (rules k.pred) u).neg) := by
   have miss := Handler.remaining InsertCode.handler CollectCode.handler off
   exact .conjIntro (Handler.excludes _ _ (.conjLeft miss)) (Handler.excludes _ _ (.conjRight miss))
 
-variable (base : Menu.Entry k init (LeastLeaf.chain k rest) (rules k))
+variable (base : Menu.Entry k init (LeastLeaf.chain k rest) (rules k.pred))
 
 def replies := ArithmeticLeaf.catalogueReply (LeastLeaf.installed base)
 
-def compiled : Handler k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k) :=
+def compiled : Handler k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k.pred) :=
   Handler.first pairHandler (Menu.loopHandler (ArithmeticLeaf.complete (LeastLeaf.installed base)).entry)
 
 def resolve (tower : TowerCovered k)
-    (old : Proof Δ (atBranch k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k) a table u))
+    (old : Proof Δ (atBranch k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k.pred) a table u))
     (off : Proof Δ (enabledAt (compiled base).gate u).neg) : Proof Δ .falsum := by
   let E := (ArithmeticLeaf.complete (LeastLeaf.installed base)).entry
   have both := Handler.remaining pairHandler (Menu.loopHandler E) off
   have neg := discharge (.conjLeft both)
-  have miss := Handler.remaining (Scan.handler k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k))
+  have miss := Handler.remaining (Scan.handler k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k.pred))
     (Menu.install (Menu.build E (Menu.catalogue k))) (.conjRight both)
   have exhausted : Proof Δ (LeastLeaf.exhausted base u) :=
     .conjIntro (Scan.eliminate (.conjLeft miss)) (.conjRight miss)
@@ -222,11 +222,11 @@ def resolve (tower : TowerCovered k)
     all_goals exact False.elim h
 
 def law (a table j t : Term n) :=
-  Formula.imp (atBranch k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k) a table t)
+  Formula.imp (atBranch k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k.pred) a table t)
     (Answer.Queue.legal k init (tickets (LeastLeaf.chain k rest)) (replies base) a j)
 
 def proof (tower : TowerCovered k) (a table j t : Term n) : Proof Δ (law base a table j t) := by
-  let P := atBranch k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k) a table t
+  let P := atBranch k init (tickets (LeastLeaf.chain k rest)) (replies base) (rules k.pred) a table t
   let Q := missed k init (tickets (LeastLeaf.chain k rest)) (replies base) a j
   have old : Proof (Q :: P :: Δ) P := .logical (.premise (.succ .zero))
   have no : Proof (Q :: P :: Δ) Q := .logical (.premise .zero)
@@ -241,11 +241,11 @@ def inPRA (tower : TowerCovered k) :
 
 
 def machine (k : Nat) (init : Program 1) :=
-  Menu.empty k init (LeastLeaf.chain k (.zero 3)) (rules k) (.zero 3)
+  Menu.empty k init (LeastLeaf.chain k (.zero 3)) (rules k.pred) (.zero 3)
 
 def prefixAt (tower : TowerCovered k)
     (old : Proof Δ (atBranch k init (tickets (LeastLeaf.chain k (.zero 3)))
-      (replies (machine k init)) (rules k) a table t)) (j : Term n) :
+      (replies (machine k init)) (rules k.pred) a table t)) (j : Term n) :
     Proof Δ (Answer.Queue.legal k init (tickets (LeastLeaf.chain k (.zero 3)))
       (replies (machine k init)) a j) :=
   .impElim (proof (machine k init) tower a table j t) old

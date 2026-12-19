@@ -176,7 +176,7 @@ variable {site : Site} {o m : Nat}
 variable {A₀ B₀ : Aux.F} {t₀ t₁ : Aux.Tree} {Λ : Aux.Ctx}
 
 def cut (at₀ : At k Δ u ⟨.cut A₀ t₀ t₁,o,m,Γ⟩) :
-    Proof Δ (ruleAt cutRule (rules k) u) := by
+    Proof Δ (ruleAt cutRule (rules k.pred) u) := by
   have ea := Encode.ident (Δ := Δ) (form A₀)
   have shape := Encode.two ea at₀.same (Encode.ident (addr t₀ (A₀ :: Γ)))
     (Encode.ident (addr t₁ (A₀.neg :: Γ)))
@@ -187,7 +187,7 @@ def cut (at₀ : At k Δ u ⟨.cut A₀ t₀ t₁,o,m,Γ⟩) :
     (TreeScan.transport (.refl _) (Encode.cons (Encode.tag 8 ea) at₀.same).symmEq right))
 
 def keep (at₀ : At k Δ u ⟨.keep Λ t₀,o,m,Γ⟩) :
-    Proof Δ (enabledAt (Read.gate (rules k)) u) := by
+    Proof Δ (enabledAt (Read.gate (rules k.pred)) u) := by
   have ok : (Tree.keep Λ t₀).check o m Γ = true := at₀.valid.2
   simp only [Aux.Tree.check,Bool.and_eq_true,selectable_iff] at ok
   have shape := Encode.one 1 (Encode.ident (Encode.env Λ)) at₀.same (Encode.ident (addr t₀ Λ))
@@ -195,7 +195,7 @@ def keep (at₀ : At k Δ u ⟨.keep Λ t₀,o,m,Γ⟩) :
     (Encode.subset Λ ok.1 at₀.same) (at₀.child (.keep .here)))
 
 def clash (at₀ : At k Δ u ⟨.clash A₀,o,m,Γ⟩) :
-    Proof Δ (ruleAt clashRule (rules k) u) := by
+    Proof Δ (ruleAt clashRule (rules k.pred) u) := by
   have ok : (Tree.clash A₀).check o m Γ = true := at₀.valid.2
   simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at ok
   have ea := Encode.ident (Δ := Δ) (form A₀)
@@ -206,7 +206,7 @@ def clash (at₀ : At k Δ u ⟨.clash A₀,o,m,Γ⟩) :
       (cellArgument _ _ _ _ _ _) (cellContext _ _ _ _ _)).intro (.conjIntro (.refl _) both))
 
 def unpack (at₀ : At k Δ u ⟨.unpack A₀ B₀ t₀,o,m,Γ⟩) :
-    Proof Δ (ruleAt unpackRule (rules k) u) := by
+    Proof Δ (ruleAt unpackRule (rules k.pred) u) := by
   have ok : (Tree.unpack A₀ B₀ t₀).check o m Γ = true := at₀.valid.2
   simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at ok
   have ea := Encode.ident (Δ := Δ) (form A₀)

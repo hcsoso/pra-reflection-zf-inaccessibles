@@ -211,7 +211,7 @@ theorem included {s z : Site} {path : List Bool} (h : Reach s path z) :
   | keep _ ih | unpack _ ih | obj _ ih => exact ih
 
 def catalogue (k : Nat) :=
-  atSite (Theory.Compile.TowerReplay.start k) ++
+  atSite (Theory.Compile.TowerReplay.start k.pred) ++
     (List.range 13).flatMap (fun idx => atSite (startAt idx))
 
 theorem ordinary {idx : Nat} {z : Site} {path : List Bool} (lt : idx < 13)
@@ -219,17 +219,17 @@ theorem ordinary {idx : Nat} {z : Site} {path : List Bool} (lt : idx < 13)
   fun _ e => List.mem_append_right _ (List.mem_flatMap.mpr ⟨idx,List.mem_range.mpr lt,included h e⟩)
 
 theorem tower {z : Site} {path : List Bool}
-    (h : Reach (Theory.Compile.TowerReplay.start k) path z) : atSite z ⊆ catalogue k :=
+    (h : Reach (Theory.Compile.TowerReplay.start k.pred) path z) : atSite z ⊆ catalogue k :=
   fun _ e => List.mem_append_left _ (included h e)
 
-variable (base : Entry k init rest (rules k))
-def onKey (k : Nat) (init : Program 1) (rest : Program 3) : Key → Entry k init rest (rules k)
-  | .bind g A => witness k init rest (rules k) g A
-  | .applyAt A t => ApplyNumber.instanceEntry k init rest (rules k) A t
+variable (base : Entry k init rest (rules k.pred))
+def onKey (k : Nat) (init : Program 1) (rest : Program 3) : Key → Entry k init rest (rules k.pred)
+  | .bind g A => witness k init rest (rules k.pred) g A
+  | .applyAt A t => ApplyNumber.instanceEntry k init rest (rules k.pred) A t
 
 def insert (row : Key) := first (onKey k init rest row) base
 
-def build (rows : List Key) : Entry k init rest (rules k) :=
+def build (rows : List Key) : Entry k init rest (rules k.pred) :=
   rows.foldr (fun row next => insert next row) base
 
 def retains (rows : List Key) (h : Proof Δ (enabledAt (gate base.key) u)) :

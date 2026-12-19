@@ -47,11 +47,12 @@ theorem included {s z : Library.Site} (h : Reach s path z) :
   | right _ ih => exact fun _ e => List.mem_append_right _ (ih e)
   | _ _ ih => exact ih
 
-def catalog := (List.range 13).flatMap fun j => bodies (startAt j).tree
+def catalog := Rows.failure (.var 0) ::
+  (List.range 13).flatMap fun j => bodies (startAt j).tree
 
 theorem contains {j : Nat} {A : F} {t : Num} (lt : j < 13)
     (h : Reach (startAt j) path ⟨.least A t,o,m,Γ⟩) : A ∈ catalog :=
-  List.mem_flatMap.mpr ⟨j,List.mem_range.mpr lt,included h (by simp [bodies])⟩
+  List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨j,List.mem_range.mpr lt,included h (by simp [bodies])⟩)
 
 def chain (fallback : Program 1) : List F → Program 1
   | [] => fallback

@@ -252,7 +252,7 @@ def instanceEntry (k : Nat) (init : Program 1) (rest scanner : Program 3)
 def recognized {o m : Nat} {t₀ : Aux.Tree}
     (at₀ : Quoted.At k Δ u ⟨.instanceN A₀ term₀ t₀,o,m,Γ⟩) :
     Proof Δ (enabledAt (Menu.gate
-      (instanceEntry k init rest (Theory.Compile.TowerReplay.rules k) A₀ term₀).key) u) := by
+      (instanceEntry k init rest (Theory.Compile.TowerReplay.rules k.pred) A₀ term₀).key) u) := by
   have data := Quoted.numberInstance at₀
   have both := Proof.conjRight data
   have pos := Proof.conjRight both

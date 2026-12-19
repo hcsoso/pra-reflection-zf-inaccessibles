@@ -245,7 +245,7 @@ def witness (k : Nat) (init : Program 1) (rest scanner : Program 3)
 
 def recognized {o m : Nat} {t₀ : Aux.Tree}
     (at₀ : Quoted.At k Δ u ⟨.witnessN A₀ t₀,o,m,Γ⟩) :
-    Proof Δ (enabledAt (gate (witness k init rest (Theory.Compile.TowerReplay.rules k) Γ A₀).key) u) :=
+    Proof Δ (enabledAt (gate (witness k init rest (Theory.Compile.TowerReplay.rules k.pred) Γ A₀).key) u) :=
   (gateEq _ _).eqTrans ((detect _ Γ A₀ _ _).give (.conjIntro at₀.same (Quoted.numberWitness at₀)))
 
 end Menu

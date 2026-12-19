@@ -190,7 +190,7 @@ def listed (op : Op) := (op.predicate,op.term) ∈ Service.Least.Drawing.Route.U
 instance (op : Op) : Decidable (listed op) := by unfold listed; infer_instance
 
 def TowerCovered (k : Nat) := ∀ {op : Op} {o m : Nat} {Γ : Aux.Ctx} {path : List Bool},
-  Reach (Theory.Compile.TowerReplay.start k) path ⟨op.tree,o,m,Γ⟩ → listed op
+  Reach (Theory.Compile.TowerReplay.start k.pred) path ⟨op.tree,o,m,Γ⟩ → listed op
 
 theorem covered {op : Op} {o m : Nat} (tower : TowerCovered k)
     (loc : ArithmeticLeaf.Located k ⟨op.tree,o,m,Γ⟩) : listed op := by
@@ -210,13 +210,13 @@ def load (k : Nat) (init : Program 1) (rest scanner : Program 3) (r : Key) :
     Op.handler k init rest scanner ok.1 ok.2.1 ok.2.2
   else Menu.empty k init (chain k rest) scanner (.zero 3)
 
-variable (base : Menu.Entry k init (chain k rest) (rules k))
-def entries := GraphLeaf.Index.build base (load k init rest (rules k)) (GraphLeaf.Index.keys extract k)
+variable (base : Menu.Entry k init (chain k rest) (rules k.pred))
+def entries := GraphLeaf.Index.build base (load k init rest (rules k.pred)) (GraphLeaf.Index.keys extract k)
 
 def recognizes {op : Op} {o m : Nat}
     (both : listed op)
     (at₀ : Quoted.At k Δ u ⟨op.tree,o,m,Γ⟩) :
-    Proof Δ (enabledAt (Menu.gate (load k init rest (rules k) (op,o,m,Γ)).key) u) := by
+    Proof Δ (enabledAt (Menu.gate (load k init rest (rules k.pred) (op,o,m,Γ)).key) u) := by
   have ok : op.tree.check o m Γ = true := at₀.valid.2
   unfold load
   rw [dite_eq_left (And.intro ok both)]
@@ -236,7 +236,7 @@ def reject
 def keep
     (off : Proof Δ (exhausted base u))
     (hit : Proof Δ (enabledAt (Menu.gate base.key) u)) : Proof Δ R₀ :=
-  reject base off (GraphLeaf.Index.retains base (load k init rest (rules k))
+  reject base off (GraphLeaf.Index.retains base (load k init rest (rules k.pred))
     (GraphLeaf.Index.keys extract k) hit)
 
 def excludeOp (tower : TowerCovered k) {op : Op} {o m : Nat}
@@ -244,7 +244,7 @@ def excludeOp (tower : TowerCovered k) {op : Op} {o m : Nat}
     (at₀ : Quoted.At k Δ u ⟨op.tree,o,m,Γ⟩)
     (loc : ArithmeticLeaf.Located k ⟨op.tree,o,m,Γ⟩) : Proof Δ R₀ := by
   have eq : extract ⟨op.tree,o,m,Γ⟩ = some (op,o,m,Γ) := by cases op <;> rfl
-  exact reject base off (GraphLeaf.Index.covers base (load k init rest (rules k))
+  exact reject base off (GraphLeaf.Index.covers base (load k init rest (rules k.pred))
     (GraphLeaf.Index.keys extract k) (GraphLeaf.Index.found extract loc eq) (recognizes (covered tower loc) at₀))
 
 def pending : Aux.Tree → Prop
@@ -257,7 +257,7 @@ def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) 
 
 def resolve (tower : TowerCovered k)
     (old : Proof Δ (atBranch k init (tickets (chain k rest))
-      (ArithmeticLeaf.catalogueReply (installed base)) (rules k) a table u))
+      (ArithmeticLeaf.catalogueReply (installed base)) (rules k.pred) a table u))
     (off : Proof Δ (exhausted base u))
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), FreshBank.remaining br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))

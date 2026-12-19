@@ -181,7 +181,7 @@ open Read (subject)
 variable {test₀ : Program 2}
 open Theory.Compile.TowerReplay (rules)
 open Forward (tickets)
-variable (base : Entry k init rest (rules k))
+variable (base : Entry k init rest (rules k.pred))
 variable {R₀ : Formula n}
 
 def remaining : Aux.Tree → Prop
@@ -192,7 +192,7 @@ def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) 
   ∀ {z : Site} {A : Formula n}, Quoted.At k (A :: Δ) u z → remaining z.tree → Proof (A :: Δ) R₀
 
 def dispatch {z : Site} (h : Quoted.At k Δ u z) (listed : atSite z ⊆ catalogue k)
-    (off : Proof Δ (Scan.exhausted (rules k) u))
+    (off : Proof Δ (Scan.exhausted (rules k.pred) u))
     (miss : Proof Δ (enabledAt (gate (build base (catalogue k)).key) u).neg)
     (more : remaining z.tree → Proof Δ R₀) : Proof Δ R₀ := by
   apply Quoted.dispatch h off
@@ -203,7 +203,7 @@ def dispatch {z : Site} (h : Quoted.At k Δ u z) (listed : atSite z ⊆ catalogu
   case instanceN => exact .absurd (.impElim miss (instanceAvailable base h listed))
   all_goals exact more rest₀
 
-def books (off : Proof Δ (Scan.exhausted (rules k) u))
+def books (off : Proof Δ (Scan.exhausted (rules k.pred) u))
     (miss : Proof Δ (enabledAt (gate (build base (catalogue k)).key) u).neg)
     (more : Interiors k Δ u R₀) :
     Library.Cases Δ (Read.subject u) (Read.context u) R₀ := by
@@ -215,10 +215,10 @@ def books (off : Proof Δ (Scan.exhausted (rules k) u))
     (show Proof (A :: Δ) A from .logical (.premise .zero))
   exact .impIntro (dispatch base h (ordinary lt path) (PRA.under A off) (PRA.under A miss) (more h))
 
-def towerCases (off : Proof Δ (Scan.exhausted (rules k) u))
+def towerCases (off : Proof Δ (Scan.exhausted (rules k.pred) u))
     (miss : Proof Δ (enabledAt (gate (build base (catalogue k)).key) u).neg)
     (more : Interiors k Δ u R₀) :
-    Theory.Compile.TowerReplay.Cases k Δ (Read.subject u) (Read.context u) R₀ := by
+    Theory.Compile.TowerReplay.Cases k.pred Δ (Read.subject u) (Read.context u) R₀ := by
   intro p z path ok
   let A := Formula.conj (.eq (Read.subject u) (Library.Encode.code z))
     (.eq (Read.context u) (val (Library.Encode.env z.gamma)))
@@ -228,35 +228,35 @@ def towerCases (off : Proof Δ (Scan.exhausted (rules k) u))
 
 def policyReply := (build base (catalogue k)).reply
 
-def loopHandler : Handler k init (tickets rest) (policyReply base) (rules k) :=
-  Handler.first (Scan.handler k init (tickets rest) (policyReply base) (rules k))
+def loopHandler : Handler k init (tickets rest) (policyReply base) (rules k.pred) :=
+  Handler.first (Scan.handler k init (tickets rest) (policyReply base) (rules k.pred))
     (install (build base (catalogue k)))
 
 def exhausted (u : Term n) :=
-  Formula.conj (Scan.exhausted (rules k) u)
+  Formula.conj (Scan.exhausted (rules k.pred) u)
     (enabledAt (gate (build base (catalogue k)).key) u).neg
 
 def law (a table j t : Term n) :=
   let u := (loopHandler base).run a j t
-  Formula.imp (atBranch k init (tickets rest) (policyReply base) (rules k) a table t)
+  Formula.imp (atBranch k init (tickets rest) (policyReply base) (rules k.pred) a table t)
     (.imp (missed k init (tickets rest) (policyReply base) a j)
-      (.conj (atBranch k init (tickets rest) (policyReply base) (rules k) a table u)
+      (.conj (atBranch k init (tickets rest) (policyReply base) (rules k.pred) a table u)
         (.conj (Internal.lower (fst u) (fst t)) (exhausted base u))))
 
 def proof (a table j t : Term n) :
     Proof Δ (law base a table j t) := by
-  let P := atBranch k init (tickets rest) (policyReply base) (rules k) a table t
+  let P := atBranch k init (tickets rest) (policyReply base) (rules k.pred) a table t
   let Q := missed k init (tickets rest) (policyReply base) a j
   have old : Proof (Q :: P :: Δ) P := .logical (.premise (.succ .zero))
   have no : Proof (Q :: P :: Δ) Q := .logical (.premise .zero)
   have done := (loopHandler base).finish old no
   have tail := Proof.conjRight done
-  have off := Handler.remaining (Scan.handler k init (tickets rest) (policyReply base) (rules k))
+  have off := Handler.remaining (Scan.handler k init (tickets rest) (policyReply base) (rules k.pred))
     (install (build base (catalogue k))) (.conjRight tail)
   exact .impIntro (.impIntro (.conjIntro (.conjLeft done) (.conjIntro (.conjLeft tail)
     (.conjIntro (Scan.eliminate (.conjLeft off)) (.conjRight off)))))
 
-def resolve (old : Proof Δ (atBranch k init (tickets rest) (policyReply base) (rules k) a table u))
+def resolve (old : Proof Δ (atBranch k init (tickets rest) (policyReply base) (rules k.pred) a table u))
     (off : Proof Δ (exhausted base u))
     (stock : Links.ArithmeticCases Δ (subject u) (Read.context u) R₀)
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), Scan.Terminal br →

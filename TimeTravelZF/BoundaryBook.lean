@@ -1,4 +1,5 @@
 import TimeTravelZF.BoundaryTheoryCut
+import TimeTravelZF.BoundaryLimited
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Theory.Compile
 open Arithmetic Arithmetic.Program PRLogic PRA
@@ -30,7 +31,10 @@ theorem hypothesisFits (k : Nat) : (hypothesis k).Fits 0 0 := by
   omega
 
 def pages (k : Nat) : Ctx := [(assumption k).neg,hypothesis k]
-def manuscript (k : Nat) : Der 0 0 (pages k) := universeProof k
+def manuscript (k : Nat) : Der 0 0 (pages k) := (Aux.Bounded.verified k).val
+
+theorem manuscriptAllowed (k : Nat) : Aux.Allowed (manuscript k).erase :=
+  (Aux.Bounded.verified k).property
 
 theorem pagesScoped (k : Nat) : Aux.Replay.Scoped 0 0 (pages k) := by
   intro A h

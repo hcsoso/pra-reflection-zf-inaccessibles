@@ -179,9 +179,9 @@ open Ledger
 open Path.Retain
 open Forward (issuing tickets respond)
 open Theory.Compile.TowerReplay (rules)
-variable (base : Menu.Entry k init (chain k rest) (rules k))
+variable (base : Menu.Entry k init (chain k rest) (rules k.pred))
 
-def entries := Menu.first (handler k init rest (rules k)) base
+def entries := Menu.first (handler k init rest (rules k.pred)) base
 def installed := Common.installed (entries base)
 def exhausted (u : Term n) := Common.exhausted (entries base) u
 variable {R₀ : Formula n}
@@ -192,7 +192,7 @@ def keep (off : Proof Δ (exhausted base u))
 
 def excludeBank (off : Proof Δ (exhausted base u))
     (hit : Proof Δ (enabled (Read.subject u) (Read.context u))) : Proof Δ R₀ :=
-  Common.keep (entries base) off (Menu.front (handler k init rest (rules k)) base (recognized hit))
+  Common.keep (entries base) off (Menu.front (handler k init rest (rules k.pred)) base (recognized hit))
 
 def remaining : {q : Program 3} → Replace.Branch q → Prop
   | _, .insert | _, .collection => True
@@ -209,7 +209,7 @@ def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) 
 
 def resolve
     (old : Proof Δ (atBranch k init (tickets (chain k rest))
-      (ArithmeticLeaf.catalogueReply (installed base)) (rules k) a table u))
+      (ArithmeticLeaf.catalogueReply (installed base)) (rules k.pred) a table u))
     (off : Proof Δ (exhausted base u))
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), remaining br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))

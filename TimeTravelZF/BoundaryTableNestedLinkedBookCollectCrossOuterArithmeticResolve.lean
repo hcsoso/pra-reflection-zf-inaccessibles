@@ -182,7 +182,7 @@ variable {aa bb : Aux.Num} {eqn : Aux.Equation}
 
 open Theory.Compile.TowerReplay (rules)
 open Forward (tickets)
-variable (base : Menu.Entry k init (extra rest) (rules k))
+variable (base : Menu.Entry k init (extra rest) (rules k.pred))
 variable {R₀ : Formula n}
 
 def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) :=
@@ -190,7 +190,7 @@ def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) 
     Located k z → remaining z.tree → Proof (A :: Δ) R₀
 
 def resolveAll
-    (old : Proof Δ (atBranch k init (tickets (extra rest)) (catalogueReply base) (rules k) a table u))
+    (old : Proof Δ (atBranch k init (tickets (extra rest)) (catalogueReply base) (rules k.pred) a table u))
     (off : Proof Δ (Menu.exhausted (complete base).entry u))
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), Scan.Terminal br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))

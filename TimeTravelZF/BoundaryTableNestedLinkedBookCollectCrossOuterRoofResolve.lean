@@ -209,9 +209,9 @@ def quoted {o m i j : Nat} (site : Quoted.At k Δ u ⟨.commonRoof i j,o,m,Γ⟩
     (cellArgument .zero 17 d g .zero .zero) (cellContext _ _ _ _ _)).intro
     (.conjIntro (.refl _) (.conjIntro (Library.Encode.presentAt site.same ok key) (.refl _))))
 
-variable (base : Menu.Entry k init (chain k rest) (rules k))
+variable (base : Menu.Entry k init (chain k rest) (rules k.pred))
 
-def entries := Menu.first (handler k init rest (rules k)) base
+def entries := Menu.first (handler k init rest (rules k.pred)) base
 def installed := DownLeaf.installed (entries base)
 def exhausted (u : Term n) := DownLeaf.exhausted (entries base) u
 variable {R₀ : Formula n}
@@ -222,7 +222,7 @@ def keep (off : Proof Δ (exhausted base u))
 
 def excludeRoof (off : Proof Δ (exhausted base u))
     (hit : Proof Δ (ruleAt rule Replace.scanner u)) : Proof Δ R₀ :=
-  DownLeaf.keep (entries base) off (Menu.front (handler k init rest (rules k)) base (recognized hit))
+  DownLeaf.keep (entries base) off (Menu.front (handler k init rest (rules k.pred)) base (recognized hit))
 
 def remaining : {q : Program 3} → Replace.Branch q → Prop
   | _, .freshLeaf | _, .insert | _, .collection => True
@@ -239,7 +239,7 @@ def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) 
 
 def resolve
     (old : Proof Δ (atBranch k init (tickets (chain k rest))
-      (ArithmeticLeaf.catalogueReply (installed base)) (rules k) a table u))
+      (ArithmeticLeaf.catalogueReply (installed base)) (rules k.pred) a table u))
     (off : Proof Δ (exhausted base u))
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), remaining br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))

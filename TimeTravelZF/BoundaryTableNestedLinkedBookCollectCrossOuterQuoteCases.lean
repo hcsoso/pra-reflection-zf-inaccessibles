@@ -179,7 +179,7 @@ variable {R₀ : Formula n}
 def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) :=
   ∀ {z : Site} {A : Formula n}, At k (A :: Δ) u z → remaining z.tree → Proof (A :: Δ) R₀
 
-def books (off : Proof Δ (Scan.exhausted (rules k) u)) (more : Interiors k Δ u R₀) :
+def books (off : Proof Δ (Scan.exhausted (rules k.pred) u)) (more : Interiors k Δ u R₀) :
     Library.Cases Δ (Read.subject u) (Read.context u) R₀ := by
   apply Library.useChecked
   intro idx p lt z path ok
@@ -189,16 +189,16 @@ def books (off : Proof Δ (Scan.exhausted (rules k) u)) (more : Interiors k Δ u
     (show Proof (A :: Δ) A from .logical (.premise .zero))
   exact .impIntro (dispatch h (PRA.under A off) (more h))
 
-def towerCases (off : Proof Δ (Scan.exhausted (rules k) u)) (more : Interiors k Δ u R₀) :
-    Theory.Compile.TowerReplay.Cases k Δ (Read.subject u) (Read.context u) R₀ := by
+def towerCases (off : Proof Δ (Scan.exhausted (rules k.pred) u)) (more : Interiors k Δ u R₀) :
+    Theory.Compile.TowerReplay.Cases k.pred Δ (Read.subject u) (Read.context u) R₀ := by
   intro p z path ok
   let A := Formula.conj (.eq (Read.subject u) (code z))
     (.eq (Read.context u) (val (Encode.env z.gamma)))
   have h := tower (u := u) path ok (show Proof (A :: Δ) A from .logical (.premise .zero))
   exact .impIntro (dispatch h (PRA.under A off) (more h))
 
-def resolve (old : Proof Δ (atBranch k init rest fallback (rules k) a table u))
-    (off : Proof Δ (Scan.exhausted (rules k) u))
+def resolve (old : Proof Δ (atBranch k init rest fallback (rules k.pred) a table u))
+    (off : Proof Δ (Scan.exhausted (rules k.pred) u))
     (stock : Links.ArithmeticCases Δ (Read.subject u) (Read.context u) R₀)
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), Scan.Terminal br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))

@@ -194,19 +194,19 @@ theorem included {s z : Site} {p : List Bool} (path : Reach s p z) :
   | right _ ih => exact fun _ e => List.mem_append_right _ (ih e)
   | keep _ ih | unpack _ ih | obj _ ih | num _ ih => exact ih
 
-def catalogue (k : Nat) := Stock.sourceStock ++ (atSite (Theory.Compile.TowerReplay.start k) ++
+def catalogue (k : Nat) := Stock.sourceStock ++ (atSite (Theory.Compile.TowerReplay.start k.pred) ++
   (List.range 13).flatMap (fun idx => atSite (startAt idx)))
 
 theorem valid (k : Nat) : Stock.Valid (catalogue k) := by
   refine Stock.append Stock.sourceValid (Stock.append
-    (Stock.collectValid (Theory.Compile.TowerReplay.valid k).2) ?_)
+    (Stock.collectValid (Theory.Compile.TowerReplay.valid k.pred).2) ?_)
   intro e mem
   obtain ⟨i,lt,h⟩ := List.mem_flatMap.mp mem
   exact Stock.collectValid (Library.fixedValid i (List.mem_range.mp lt)).2 e h
 
 /-- Keep the original path available for the next table of terminal rules. -/
 def Located (k : Nat) (z : Site) :=
-  (∃ p, Reach (Theory.Compile.TowerReplay.start k) p z) ∨ (∃ i p, i < 13 ∧ Reach (startAt i) p z)
+  (∃ p, Reach (Theory.Compile.TowerReplay.start k.pred) p z) ∨ (∃ i p, i < 13 ∧ Reach (startAt i) p z)
 
 theorem listed {z : Site} (loc : Located k z) : atSite z ⊆ catalogue k := by
   intro e mem
@@ -221,13 +221,13 @@ theorem leafMem {z : Site} (loc : Located k z) (arith : Stock.arithmetic z.tree 
   obtain ⟨t,o,m,g⟩ := z
   cases t <;> first | exact List.mem_cons_self .. | exact False.elim (Bool.false_ne_true arith)
 
-variable (base : Menu.Entry k init (extra rest) (rules k))
+variable (base : Menu.Entry k init (extra rest) (rules k.pred))
 def complete := compile base (catalogue k) (valid k)
 
 def catalogueReply := Menu.policyReply (complete base).entry
 
 def miss {R₀ : Formula n} (e : Stock.Entry) (mem : e ∈ catalogue k)
-    (old : Proof Δ (atBranch k init (tickets (extra rest)) (catalogueReply base) (rules k) a table u))
+    (old : Proof Δ (atBranch k init (tickets (extra rest)) (catalogueReply base) (rules k.pred) a table u))
     (off : Proof Δ (Menu.exhausted (complete base).entry u))
     (site : Proof Δ (matchesAt e (Read.subject u) (Read.context u))) : Proof Δ R₀ :=
   .absurd (.impElim (Proof.conjRight off) (Menu.retains (complete base).entry (Menu.catalogue k)
@@ -236,7 +236,7 @@ def miss {R₀ : Formula n} (e : Stock.Entry) (mem : e ∈ catalogue k)
 def remaining (t : Aux.Tree) := Menu.remaining t ∧ Stock.arithmetic t = false
 
 def eliminate {z : Site} {R₀ : Formula n}
-    (old : Proof Δ (atBranch k init (tickets (extra rest)) (catalogueReply base) (rules k) a table u))
+    (old : Proof Δ (atBranch k init (tickets (extra rest)) (catalogueReply base) (rules k.pred) a table u))
     (off : Proof Δ (Menu.exhausted (complete base).entry u))
     (at₀ : Quoted.At k Δ u z) (loc : Located k z)
     (more : remaining z.tree → Proof Δ R₀) : Proof Δ R₀ := by

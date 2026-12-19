@@ -6,14 +6,14 @@ open TimeTravelZF.Aux.Union (tail)
 variable {n m u : Nat} {Γ : Ctx}
 
 def powerTail (_hu : u < n+1) (r : roof u ∈ Γ) (bad : (localPower 0 u).neg ∈ Γ) :
-    Der (n+2) m (prec 0 (u+1) :: roof 0 :: prec 1 0 :: Γ.map lift) := by
-  apply withScreen (u := u+1) (by omega) (tail (List.mem_cons_of_mem _ (upMem r)))
+    Bounded (n+2) m (prec 0 (u+1) :: roof 0 :: prec 1 0 :: Γ.map lift) := by
+  apply Bounded.Copy.TimeTravelZF.Aux.Boundary.withScreen (u := u+1) (by omega) (tail (List.mem_cons_of_mem _ (upMem r)))
     (List.mem_cons_self ..)
   have no : (localPower 2 (u+2)).neg ∈ (Γ.map lift).map lift := by
     have h := upMem (upMem bad)
     simp only [lift,rename,renameLocal] at h
     exact h
-  exact usePower (u := u+2) (by omega)
+  exact Bounded.Copy.TimeTravelZF.Aux.Boundary.usePower (u := u+2) (by omega)
     (tail (tail (List.mem_cons_of_mem _ (upMem (upMem r)))))
     (List.mem_cons_of_mem _ (List.mem_cons_self ..))
     (tail (List.mem_cons_of_mem _ (List.mem_cons_self ..))) (tail (tail (List.mem_cons_self ..)))
@@ -154,17 +154,18 @@ namespace Direct
 open ByTable (checks)
 
 namespace Fixed
-open Aux.Boundary (powerTail powerContext atPower fullPower)
+open Aux.Boundary (powerTail powerContext atPower)
+open Aux.Bounded.Copy.TimeTravelZF.Aux.Boundary (fullPower)
 
 def powerBranch (depth nums : Nat) {Γ : Aux.Ctx} (r : Aux.F.roof 0 ∈ Γ)
     (hr : localRoofs 0 ∈ Γ) (bad : (Aux.Boundary.image ZF.Boundary.fullPower).neg ∈ Γ) : Site :=
-  ⟨Aux.Replay.lower (fullPower (n := depth) (m := nums) r hr bad).erase Γ,depth+1,nums,Γ⟩
+  ⟨Aux.Replay.lower (fullPower (n := depth) (m := nums) r hr bad).val.erase Γ,depth+1,nums,Γ⟩
 
 def powerPath : List Bool := List.replicate 11 false ++ [true]
 
 def afterPower (depth nums : Nat) {Γ : Aux.Ctx} (r : Aux.F.roof 0 ∈ Γ) :
     Aux.Der (depth+4) nums (nextContext 0 2 (powerContext Γ)) :=
-  powerTail (n := depth+2) (u := 2) (by omega) (atPower r) (List.mem_cons_self ..)
+  (powerTail (n := depth+2) (u := 2) (by omega) (atPower r) (List.mem_cons_self ..)).val
 
 theorem upper (hr : localRoofs 0 ∈ Γ) : localRoofs 2 ∈ powerContext Γ := atPower hr
 theorem lower (Γ : Aux.Ctx) : Aux.F.prec 0 2 ∈ powerContext Γ :=

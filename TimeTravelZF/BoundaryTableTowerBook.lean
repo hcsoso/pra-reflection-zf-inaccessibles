@@ -124,7 +124,8 @@ namespace Direct
 open ByTable (checks)
 
 namespace Fixed
-open Aux.Boundary (tower towerProof Collects collection)
+open Aux.Boundary (tower)
+open Aux.Bounded.Copy.TimeTravelZF.Aux.Boundary (towerProof Collects collection)
 variable {C₀ : Aux.F}
 
 /-- The second branch descends one level. The first stays at this boundary. -/
@@ -172,8 +173,8 @@ def route (k j : Nat) := false :: true :: towerRoute k j
 
 theorem fromBook (k j : Nat) (hj : j ≤ k) :
     Found j 0 (route k j) (Theory.Compile.TowerReplay.start k) := by
-  change Found j 0 (route k j) (siteOf (Aux.Boundary.root collection k))
-  unfold Aux.Boundary.root
+  change Found j 0 (route k j) (siteOf (Aux.Bounded.Copy.TimeTravelZF.Aux.Boundary.root collection k))
+  unfold Aux.Bounded.Copy.TimeTravelZF.Aux.Boundary.root
   apply viaShare
   apply atTop k j hj
 

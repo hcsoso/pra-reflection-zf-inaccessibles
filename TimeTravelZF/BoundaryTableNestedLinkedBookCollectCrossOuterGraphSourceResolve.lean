@@ -183,17 +183,17 @@ namespace Direct
 open Separate.Leaf (transKeys edgeKeys)
 
 open Theory.Compile.TowerReplay (rules)
-variable (base : Menu.Entry k init (extra (graph rest)) (rules k))
+variable (base : Menu.Entry k init (extra (graph rest)) (rules k.pred))
 
-def tail := Menu.first (Rule.handler .edge k init rest (rules k)) base
-def combined := Menu.first (Rule.handler .trans k init rest (rules k)) (tail base)
+def tail := Menu.first (Rule.handler .edge k init rest (rules k.pred)) base
+def combined := Menu.first (Rule.handler .trans k init rest (rules k.pred)) (tail base)
 def installed := entries (combined base)
 
 variable {R₀ : Formula n}
 def reject
     (off : Proof Δ (Menu.exhausted (ArithmeticLeaf.complete (installed base)).entry u))
     (hit : Proof Δ (enabledAt (Menu.gate (combined base).key) u)) : Proof Δ R₀ :=
-  keepMenu (installed base) off (Index.retains (combined base) (GraphLeaf.load k init rest (rules k))
+  keepMenu (installed base) off (Index.retains (combined base) (GraphLeaf.load k init rest (rules k.pred))
     (Index.keys extract k) hit)
 
 def remaining : {q : Program 3} → Replace.Branch q → Prop
@@ -202,7 +202,7 @@ def remaining : {q : Program 3} → Replace.Branch q → Prop
 
 def resolve
     (old : Proof Δ (atBranch k init (tickets (extra (graph rest)))
-      (ArithmeticLeaf.catalogueReply (installed base)) (rules k) a table u))
+      (ArithmeticLeaf.catalogueReply (installed base)) (rules k.pred) a table u))
     (off : Proof Δ (Menu.exhausted (ArithmeticLeaf.complete (installed base)).entry u))
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), remaining br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))

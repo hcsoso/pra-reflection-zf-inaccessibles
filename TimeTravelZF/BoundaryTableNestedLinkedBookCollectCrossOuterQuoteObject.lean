@@ -177,7 +177,7 @@ variable {site : Site} {o m : Nat}
 variable {A₀ : Aux.F} {t₀ : Aux.Tree}
 
 def witness (at₀ : At k Δ u ⟨.witness A₀ t₀,o,m,Γ⟩) :
-    Proof Δ (ruleAt witnessRule (rules k) u) := by
+    Proof Δ (ruleAt witnessRule (rules k.pred) u) := by
   have ok : (Tree.witness A₀ t₀).check o m Γ = true := at₀.valid.2
   simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at ok
   have ea := Encode.ident (Δ := Δ) (form A₀)
@@ -210,7 +210,7 @@ def openInstance {arg₀ : Term n}
         (.conjIntro mem (TreeScan.recover ok)))))
 
 def instanceAt {idx : Nat} (at₀ : At k Δ u ⟨.instanceAt A₀ idx t₀,o,m,Γ⟩) :
-    Proof Δ (ruleAt Inst.rule (rules k) u) := by
+    Proof Δ (ruleAt Inst.rule (rules k.pred) u) := by
   obtain ⟨⟨pos,rfl⟩,checked⟩ := at₀.valid
   simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at checked
   have ea := Encode.ident (Δ := Δ) (form A₀)
@@ -221,7 +221,7 @@ def instanceAt {idx : Nat} (at₀ : At k Δ u ⟨.instanceAt A₀ idx t₀,o,m,�
     (Encode.tip eb (Encode.cons (Encode.tag 8 eb) at₀.same))
   have path : Includes clashRule Replace.scanner := logicalClash _
   exact openInstance (at₀.eq.eqTrans shape) (Inst.principalEq _ _ _) (Inst.childEq _ _ _) no yes
-    (Theory.Compile.TowerReplay.fromLibrary k (Library.promote (TreeScan.clash path
+    (Theory.Compile.TowerReplay.fromLibrary k.pred (Library.promote (TreeScan.clash path
       (presentTail _ yes) (presentHead _ _))))
 
 end Quoted

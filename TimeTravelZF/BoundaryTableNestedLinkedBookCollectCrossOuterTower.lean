@@ -178,7 +178,7 @@ structure Cases (k : Nat) (Δ : List (Formula n)) (u : Term n) (R : Formula n) w
   leaf : ∀ {q : Program 3} (br : Replace.Branch q), Terminal br →
     Proof Δ (.imp (ruleAt q Replace.scanner u) R)
   books : Library.Cases Δ (subject u) (Read.context u) R
-  tower : Theory.Compile.TowerReplay.Cases k Δ (subject u) (Read.context u) R
+  tower : Theory.Compile.TowerReplay.Cases k.pred Δ (subject u) (Read.context u) R
 
 variable {goal₀ : Formula n}
 
@@ -188,15 +188,15 @@ def Cases.under (C : Cases k Δ u goal₀) (A : Formula n) : Cases k (A :: Δ) u
   books e h := PRA.under A (C.books e h)
   tower p z h v := PRA.under A (C.tower p z h v)
 
-def basic (off : Proof Δ (exhausted (rules k) u))
+def basic (off : Proof Δ (exhausted (rules k.pred) u))
     (cases₀ : Cases k Δ u goal₀) :
     Proof Δ (.imp (TreeScan.provesAt Replace.scanner (subject u) (Read.context u)) goal₀) :=
   .impIntro (legacy (PRA.under _ off) (.logical (.premise .zero))
     (fun e h v => PRA.under _ (cases₀.arithmetic e h v))
     (fun br h => PRA.under _ (cases₀.leaf br h)))
 
-def resolve (old : Proof Δ (atBranch k init rest fallback (rules k) a table u))
-    (off : Proof Δ (exhausted (rules k) u))
+def resolve (old : Proof Δ (atBranch k init rest fallback (rules k.pred) a table u))
+    (off : Proof Δ (exhausted (rules k.pred) u))
     (cases₀ : Cases k Δ u goal₀) : Proof Δ goal₀ := by
   have site := Proof.conjLeft (Proof.conjRight (Proof.conjLeft old))
   have tree := Proof.conjRight (Proof.conjRight (Proof.conjRight
@@ -209,14 +209,14 @@ def resolve (old : Proof Δ (atBranch k init rest fallback (rules k) a table u))
       (fun e h => PRA.under _ (cases₀.books e h))
 
 def residual (k : Nat) (init : Program 1) (rest fallback : Program 3) (a j t : Term n) :=
-  (handler k init rest fallback (rules k)).run a j t
+  (handler k init rest fallback (rules k.pred)).run a j t
 
-def after (old : Proof Δ (atBranch k init rest fallback (rules k) a table t))
+def after (old : Proof Δ (atBranch k init rest fallback (rules k.pred) a table t))
     (no : Proof Δ (missed k init rest fallback a j))
     (close : let u := residual k init rest fallback a j t
-             Proof Δ (atBranch k init rest fallback (rules k) a table u) →
+             Proof Δ (atBranch k init rest fallback (rules k.pred) a table u) →
              Proof Δ (Internal.lower (fst u) (fst t)) →
-             Proof Δ (exhausted (rules k) u) → Cases k Δ u goal₀) :
+             Proof Δ (exhausted (rules k.pred) u) → Cases k Δ u goal₀) :
     Proof Δ goal₀ := by
   have final := Proof.impElim (.impElim (proof a table j t) old) no
   have branch := Proof.conjLeft final
@@ -224,7 +224,7 @@ def after (old : Proof Δ (atBranch k init rest fallback (rules k) a table t))
   exact resolve branch (.conjRight data) (close branch (.conjLeft data) (.conjRight data))
 
 def towerInPRA (k : Nat) (init : Program 1) (rest fallback : Program 3) :
-    Proof (n := 0) [] (.all (.all (.all (.all (law k init rest fallback (rules k) (.var 3) (.var 2) (.var 1) (.var 0)))))) := by
+    Proof (n := 0) [] (.all (.all (.all (.all (law k init rest fallback (rules k.pred) (.var 3) (.var 2) (.var 1) (.var 0)))))) := by
   repeat apply Proof.allIntro
   exact proof _ _ _ _
 

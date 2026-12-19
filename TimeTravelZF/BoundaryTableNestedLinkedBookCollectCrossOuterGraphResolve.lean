@@ -201,12 +201,12 @@ def load (k : Nat) (init : Program 1) (rest scanner : Program 3) (r : Key) :
     Step.handler k init rest scanner ok
   else Menu.empty k init (extra (graph rest)) scanner (.zero 3)
 
-variable (base : Menu.Entry k init (extra (graph rest)) (rules k))
-def entries := Index.build base (load k init rest (rules k)) (Index.keys extract k)
+variable (base : Menu.Entry k init (extra (graph rest)) (rules k.pred))
+def entries := Index.build base (load k init rest (rules k.pred)) (Index.keys extract k)
 
 def recognizes {op : Step} {o m : Nat}
     (at₀ : Quoted.At k Δ u ⟨op.tree,o,m,Γ⟩) :
-    Proof Δ (enabledAt (Menu.gate (load k init rest (rules k) (op,o,m,Γ)).key) u) := by
+    Proof Δ (enabledAt (Menu.gate (load k init rest (rules k.pred) (op,o,m,Γ)).key) u) := by
   have ok : op.tree.check o m Γ = true := at₀.valid.2
   unfold load
   rw [dite_eq_left ok]
@@ -219,7 +219,7 @@ def excludeStep {op : Step} {o m : Nat}
     (at₀ : Quoted.At k Δ u ⟨op.tree,o,m,Γ⟩)
     (loc : ArithmeticLeaf.Located k ⟨op.tree,o,m,Γ⟩) : Proof Δ R₀ := by
   have eq : extract ⟨op.tree,o,m,Γ⟩ = some (op,o,m,Γ) := by cases op <;> rfl
-  exact keepMenu (entries base) off (Index.covers base (load k init rest (rules k))
+  exact keepMenu (entries base) off (Index.covers base (load k init rest (rules k.pred))
     (Index.keys extract k) (Index.found extract loc eq) (recognizes at₀))
 
 def remaining (t : Aux.Tree) := ArithmeticLeaf.remaining t ∧
@@ -233,7 +233,7 @@ def Interiors (k : Nat) (Δ : List (Formula n)) (u : Term n) (R₀ : Formula n) 
 
 def resolve
     (old : Proof Δ (atBranch k init (tickets (extra (graph rest)))
-      (ArithmeticLeaf.catalogueReply (entries base)) (rules k) a table u))
+      (ArithmeticLeaf.catalogueReply (entries base)) (rules k.pred) a table u))
     (off : Proof Δ (Menu.exhausted (ArithmeticLeaf.complete (entries base)).entry u))
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), Scan.Terminal br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))

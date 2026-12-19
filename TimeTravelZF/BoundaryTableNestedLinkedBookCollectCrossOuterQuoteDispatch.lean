@@ -176,7 +176,7 @@ variable {site : Site} {o m : Nat}
 variable {A₀ B₀ : Aux.F} {t₀ t₁ : Aux.Tree}
 
 def split (at₀ : At k Δ u ⟨.split A₀ B₀ t₀ t₁,o,m,Γ⟩) :
-    Proof Δ (ruleAt splitRule (rules k) u) := by
+    Proof Δ (ruleAt splitRule (rules k.pred) u) := by
   have ok := at₀.valid
   simp only [Site.Valid,Aux.Replay.Normal,Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at ok
   obtain ⟨⟨ma,mb,rfl,rfl⟩,⟨⟨no,_⟩,_⟩⟩ := ok
@@ -204,7 +204,7 @@ def remaining : Aux.Tree → Prop
   | .witness .. | .instanceAt .. => False
   | _ => True
 
-def dispatch {R : Formula n} (at₀ : At k Δ u site) (off : Proof Δ (Scan.exhausted (rules k) u))
+def dispatch {R : Formula n} (at₀ : At k Δ u site) (off : Proof Δ (Scan.exhausted (rules k.pred) u))
     (more : remaining site.tree → Proof Δ R) : Proof Δ R := by
   obtain ⟨tree,o,m,Γ⟩ := site
   cases tree

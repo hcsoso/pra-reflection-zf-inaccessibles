@@ -182,13 +182,13 @@ variable {aa bb : Aux.Num} {eqn : Aux.Equation}
 
 open Theory.Compile.TowerReplay (rules)
 open Forward (tickets)
-variable (base : Menu.Entry k init (extra rest) (rules k))
+variable (base : Menu.Entry k init (extra rest) (rules k.pred))
 
 def stock := compile base Stock.sourceStock Stock.sourceValid
 def reply := Menu.policyReply (stock base).entry
 
 def rejected {R₀ : Formula n}
-    (old : Proof Δ (atBranch k init (tickets (extra rest)) (reply base) (rules k) a table u))
+    (old : Proof Δ (atBranch k init (tickets (extra rest)) (reply base) (rules k.pred) a table u))
     (off : Proof Δ (Menu.exhausted (stock base).entry u)) :
     Links.ArithmeticCases Δ (Read.subject u) (Read.context u) R₀ := by
   intro e mem _
@@ -198,7 +198,7 @@ def rejected {R₀ : Formula n}
     (Menu.retains (stock base).entry (Menu.catalogue k) h)))
 
 def resolve {R₀ : Formula n}
-    (old : Proof Δ (atBranch k init (tickets (extra rest)) (reply base) (rules k) a table u))
+    (old : Proof Δ (atBranch k init (tickets (extra rest)) (reply base) (rules k.pred) a table u))
     (off : Proof Δ (Menu.exhausted (stock base).entry u))
     (leaf : ∀ {q : Program 3} (br : Replace.Branch q), Scan.Terminal br →
       Proof Δ (.imp (ruleAt q Replace.scanner u) R₀))
@@ -206,7 +206,7 @@ def resolve {R₀ : Formula n}
   Menu.resolve (stock base).entry old off (rejected base old off) leaf more
 
 def stockInPRA (k : Nat) (init : Program 1) (rest fallback : Program 3) :
-    let tab := stock (Menu.empty k init (extra rest) (rules k) fallback)
+    let tab := stock (Menu.empty k init (extra rest) (rules k.pred) fallback)
     Proof (n := 0) [] (.all (.all (.all (.all (Menu.law tab.entry
       (.var 3) (.var 2) (.var 1) (.var 0)))))) :=
   Menu.loopInPRA _

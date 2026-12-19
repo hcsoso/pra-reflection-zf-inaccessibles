@@ -187,7 +187,7 @@ open Theory.Compile.TowerReplay (rules)
 namespace Index
 
 def sites (s : Site) := (paths s.tree).map (fun p => p.foldl Library.advance s)
-def roots (k : Nat) := sites (Theory.Compile.TowerReplay.start k) ++
+def roots (k : Nat) := sites (Theory.Compile.TowerReplay.start k.pred) ++
   (List.range 13).flatMap (fun j => sites (startAt j))
 
 theorem memSites {s z : Site} {p : List Bool} (path : Reach s p z) : z ∈ sites s :=
@@ -244,14 +244,14 @@ def keepBase (base : Menu.Entry k init (extra rest) scanner)
       (ArithmeticLeaf.compile base tail good).entry (keepBase base tail good hit)
 termination_by structural rows
 
-def keepCompiled (base : Menu.Entry k init (extra rest) (rules k))
+def keepCompiled (base : Menu.Entry k init (extra rest) (rules k.pred))
     (rows : List Stock.Entry) (ok : Stock.Valid rows)
     (off : Proof Δ (Menu.exhausted (ArithmeticLeaf.compile base rows ok).entry u))
     (hit : Proof Δ (enabledAt (Menu.gate base.key) u)) {R₀ : Formula n} : Proof Δ R₀ :=
   .absurd (.impElim (.conjRight off) (Menu.retains (ArithmeticLeaf.compile base rows ok).entry
     (Menu.catalogue k) (keepBase base rows ok hit)))
 
-def keepMenu (base : Menu.Entry k init (extra rest) (rules k))
+def keepMenu (base : Menu.Entry k init (extra rest) (rules k.pred))
     (off : Proof Δ (Menu.exhausted (ArithmeticLeaf.complete base).entry u))
     (hit : Proof Δ (enabledAt (Menu.gate base.key) u)) {R₀ : Formula n} : Proof Δ R₀ :=
   keepCompiled base (ArithmeticLeaf.catalogue k) (ArithmeticLeaf.valid k) off hit

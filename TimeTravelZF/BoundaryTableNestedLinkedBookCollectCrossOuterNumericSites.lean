@@ -183,7 +183,7 @@ def numberWitness (at₀ : At k Δ u ⟨.witnessN A₀ t₀,o,m,Γ⟩) :
     let d := val (form A₀)
     Proof Δ (.conj (.eq x (unaryCell 8 d g (lhs x)))
       (.conj (mem g (tagTerm 11 d))
-        (TreeScan.provesAt (rules k) (lhs x)
+        (TreeScan.provesAt (rules k.pred) (lhs x)
           (TreeScan.push d (val (Encode.env (Γ.map Aux.F.liftN))))))) := by
   have ok : (Tree.witnessN A₀ t₀).check o m Γ = true := at₀.valid.2
   simp only [Aux.Tree.check,Bool.and_eq_true,containsAt_iff] at ok

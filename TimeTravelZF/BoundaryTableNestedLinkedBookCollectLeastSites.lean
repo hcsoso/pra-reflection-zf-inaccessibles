@@ -170,11 +170,14 @@ theorem included {s z : Site} {path : List Bool} (h : Reach s path z) :
   | right _ ih => exact fun _ e => List.mem_append_right _ (ih e)
   | _ _ ih => exact ih
 
-def catalog := (List.range 13).flatMap fun j => sites (startAt j).tree
+def catalog : List Lookup.Entry :=
+  (Aux.Rows.failure (.var 0), .var 0) :: (Aux.Rows.failure (.var 0), .var 1) ::
+    (List.range 13).flatMap fun j => sites (startAt j).tree
 
 theorem contains {j o m : Nat} {A : Aux.F} {t : Aux.Num} {path : List Bool} (lt : j < 13)
     (h : Reach (startAt j) path ⟨.least A t,o,m,Γ⟩) : (A,t) ∈ catalog :=
-  List.mem_flatMap.mpr ⟨j,List.mem_range.mpr lt,included h (by simp [sites])⟩
+  List.mem_cons_of_mem _ (List.mem_cons_of_mem _
+    (List.mem_flatMap.mpr ⟨j,List.mem_range.mpr lt,included h (by simp [sites])⟩))
 
 def request (u : Lookup.Entry) := Signal.requestCode u.2
 def responseAt (k : Nat) (u : Lookup.Entry) := Signal.program k u.1 u.2
