@@ -3838,6 +3838,12 @@ level-zero registration. The return establishes agreement at the input
 and a physical edge from the witness to the copied roof at the saved level.
 Transporting the graph and denial into one new context remains to be proved.
 
+CounterReturn.pairedInPRA now proves both sides in the same recipient frame.
+The graph reads only slots 1, 0 and 3, so replacing the roof in slot 2
+preserves it. The denial uses agreement of the copied input, roof and
+parameters. Both certificates satisfy all five checks in Loaded.valid.
+The pending work is to reconnect the resulting call to the replay loop.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
