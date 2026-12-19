@@ -210,6 +210,12 @@ negative truth. ArithmeticSeed.trustedInPRA checks the initial log.
 Provenance.write preserves this invariant down both sides of a
 conjunction and through existential witnesses in a numerical reply.
 
+Provenance.reenter reads the slot of the actual recovered pointer.
+It routes a prior row to the legacy handler. For an arithmetic row it
+recovers the exact negative occurrence, reopens both bound witnesses
+and gives the handler the matching slots and offer for a separately
+checked incoming argument. The two certificates can differ.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
