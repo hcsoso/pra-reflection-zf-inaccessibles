@@ -3923,6 +3923,13 @@ instruction tables on the current physical registers. The Minimum lookup
 is installed in the ordinary tails. The comparison is local to that
 request and does not identify the two histories.
 
+For numerical quantifiers, a pair draw preserves the journal and its
+page checks. The witness rule enters its child with an extended numerical
+environment. The instance rule starts the verified waiting loop. The
+dispatcher combines both with clash and any verified base entry. The
+coverage lemmas use the existing library and tower catalogues at scanner
+index k.pred. Other quoted rules still need their handlers.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
