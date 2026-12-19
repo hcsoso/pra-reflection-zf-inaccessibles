@@ -96,6 +96,14 @@ references and retain their own numerical environments. The destination
 remains available after all the insertions. The proof does not yet
 supply the paid moves or the global controller invariants.
 
+[Transfer](TimeTravelZF/BoundaryTITransferOperations.lean) packages thirteen
+closed auxiliary proofs for arithmetic. The application lemmas instantiate
+number variables before object variables and use only logical rules at the
+call sites. The PRA proof `allThirteen` checks a program that cuts these
+proofs into a continuation, given its check under the extended scanner and
+a cut rule in the original scanner. Replay of the extended scanner and
+generation of the continuation remain separate obligations.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
