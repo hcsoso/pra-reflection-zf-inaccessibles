@@ -271,6 +271,15 @@ deduction `retainedStep` supplies these facts to the continuation under
 the three numerical witnesses. The earlier closed induction still uses
 the smaller state. The ordinary continuation remains open.
 
+The strengthened history family in `Provenance.Full` packs the labels,
+reserve tape and shelf with the other seventeen private fields. A single
+code now witnesses both numerical validity and all saved records at the
+same legal history. The closed local PRA proof preserves that conjunction.
+The closed U proof uses one history induction instance to obtain an
+ordinary receiver with those same checks. It does not yet establish
+the active argument checks required by ordinary dispatch or the complete
+arithmetic reflection scheme.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
