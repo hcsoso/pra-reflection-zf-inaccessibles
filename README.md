@@ -3501,6 +3501,19 @@ second context entry to the loop at depth 32. For the Replace scanner,
 stock cases and the remaining alternatives in `Handler.pending`.
 These include cut, splitting, instantiation and terminal rules.
 
+### Saving the left premise of a cut
+
+`Outer.Cut.cutInPRA` advances the input clock twice. The first move
+draws one roof. The second draws two pages, with the middle board
+recorded for the saved left premise. The left premise has a checked
+proof code, so the new denial cannot select a special service. Its
+stored context is checked at the saved board and the active context at
+the final board. The executable decoder resumes the right premise.
+
+`Handler.cutLoopInPRA` incorporates this transition in the same loop
+as the unary rules and clashes. `Handler.cutCases` eliminates cut
+from the remaining branch obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
