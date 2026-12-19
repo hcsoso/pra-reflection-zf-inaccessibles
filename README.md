@@ -127,6 +127,14 @@ under further number binders. At each fixed input the generated syntax
 agrees with the auxiliary calculus substitution, including object indices.
 This addresses the numerical label comparison for the return step.
 
+[Literal applications](TimeTravelZF/BoundaryTILiteralSuccessor.lean)
+compile the instantiated body, check the exact terminal cell and verify
+its cut width. The scanner obtains the value by evaluating the argument
+in the empty frame and checks the entire cell against its reconstruction.
+The successor instance combines this rule with all thirteen closed cuts.
+It requires a checked continuation under the new assumptions and a
+matching saved binder for replay.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
