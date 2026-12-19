@@ -3474,6 +3474,19 @@ proof transports the archived rows across both new pages before it
 restricts the active rows. Each accepted restriction advances the clock
 by one under the installed service policy.
 
+### Iterating mixed deductions
+
+`Outer.unpackInPRA` splits a conjunction into two context rows while
+preserving the environment of each child. `Outer.Handler.first` combines
+two partial dispatchers with priority on the left. Its proof checks
+that a declined combined test excludes both alternatives.
+
+`Handler.residualInPRA` and `Handler.excludeInPRA` apply to the same
+loop. Set the depth parameter to 32 to cover all Keep indices in
+`ReplaceCases`. If the prefix is missing, the loop ends at a checked
+branch that admits none of those indices, Single, Fresh.keep, unpack
+or clash. This leaves the other source rules to handle.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
