@@ -3566,6 +3566,17 @@ program. The forwarding theorem excludes regularity and least search.
 The two passed programs still need their numerical implementations and
 invariant preservation proofs.
 
+### Numerical witness certificates
+
+The paired draw now advances records and saved books at either numeric
+opcode. For each fixed context the witness reply program rebuilds the
+certificates at the extended numeric environment. Its row proof uses an
+inverse substitution cancelling the variable shift. The proof handles
+different owner codes with equal projections and preserves both packet
+checks, mobile seals, physical checks, tree checks and arithmetic checks.
+The width test still needs to follow the numerical witness child before
+the new branch can be installed in the replay loop.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
