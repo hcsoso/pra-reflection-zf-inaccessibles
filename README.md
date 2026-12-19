@@ -3074,6 +3074,17 @@ rows without a separate mark hypothesis. The row invariant
 must still be established at issuance and maintained through
 recursive proof copying.
 
+### Does the check survive a copy of the whole proof?
+
+`ReserveCheck.Transport.copyTreeInPRA` proves this for the
+existing level-sensitive copying program. The induction checks
+the updated pointer at the root and invokes the earlier results
+at both children of a pair or at the child of a witness.
+The object case also transports the agreement on the new board.
+This preservation proof uses no credit premise. The physical
+trip and the other proof checks still have their own credit
+requirements.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
