@@ -3414,6 +3414,12 @@ bound of archived trees, and verifies the funding condition for the
 new regularity entry. The second dependency supplies the membership
 ticket at the final board. The diagonal supplies self-agreement.
 
+`Cross.Vault.Refill.resumeInPRA` closes the mode-one branch. From
+the checked register and archive, zero left count and regularity mode,
+it returns a checked register after the return, reset and pair draw.
+The origin is unchanged. Both proof guards, both tapes and the
+archived contexts are available to the next call.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
