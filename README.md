@@ -3696,8 +3696,17 @@ Insertion checks the two marked pages separately. Collection checks the
 saved trigger at the intermediate page. In both cases the proof is
 transported to the caller using independence from the numerical
 environment. The source environment may contain number parameters.
-The two closed handler laws are audited in `Audit.lean`. Connecting
-these handlers to the source and quoted dispatch tables remains separate.
+The two closed handler laws are audited in `Audit.lean`.
+
+`SetBirth.prefixInPRA` combines the handlers with the dispatch tables.
+For any fixed k and initialization program, given the syntactic proof
+`TowerCovered k`, it constructs a closed PRA derivation. Its conclusion
+says that any guarded branch implies acceptance of every finite prefix
+of the specified physical policy. The proof handles source leaves by
+changing scanners and quoted leaves by reconstructing the key membership
+tests from the checked site. The default reply and residual command are
+both zero programs. The proof still needs tower coverage and a guarded
+initial branch from a checked contradiction to yield consistency.
 
 ## The game with permanent boundaries
 
