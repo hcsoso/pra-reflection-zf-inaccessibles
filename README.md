@@ -5,6 +5,22 @@ number of inaccessible cardinals. The consistency reduction uses
 primitive recursive stopping. Full arithmetic reflection requires
 arithmetic induction on histories and a uniform proof generator.
 
+## Finitary reduction for each boundary count
+
+The [combined proof](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectBranchComplete.lean)
+exports the following results in `TimeTravelZF.Inaccessible.Finitary`.
+For each fixed natural number `n`, including zero, `legalPlays n` is a
+closed PRA deduction quantified over the proof code and play length.
+The budget is one plus the output of `budgetPred n`. The schedule is
+`strategy n`. The proof uses the manuscript game and the project's
+`Theory.refute n` checker.
+
+`sound n` derives consistency in PRA from the single stopping instance
+for that schedule. `consistency n` applies the stopping scheme.
+`universalInPRA` and `universal` give the corresponding deductions for
+each universally quantified bounded matrix with number parameters.
+Full arithmetic reflection and its uniform proof generator remain open.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
@@ -3973,6 +3989,16 @@ the preceding tower index and the journal containing both services at
 each boundary. `Positive.allPrefixes`, `sound` and `piOne` discharge the
 lookup and startup premises. They still take `Positive.Handlers`, the two
 set instructions for this particular controller, as a Lean argument.
+
+`Positive.handlers` now supplies both instructions. An insertion appends
+services 3 and 4, and a collection appends service 5. Each preserves the
+page conditions on older entries. The proof of caller selection excludes
+the additional services by comparing the actual formulas. In the closest
+case, stripping the outer existential, negation and inner existential
+leaves different tags in the first conjunct. `Specialize` reuses the
+previous proofs by substituting the new security operations in both
+their types and their proof terms. Lean checks each resulting declaration
+in the kernel.
 
 ## The game with permanent boundaries
 
