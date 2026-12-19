@@ -3804,6 +3804,14 @@ mode 8 denial has a checked tree and journal entry. The second follow-up
 has a conditional constructor. Its clock comes from the physical reserve
 dot, since the generic callback frame has a zero key.
 
+The dispatcher recognizes the two later collection formulas. Theorems
+`GraphReply.resumeInPRA` and `GraphReply.resumeRoofInPRA` use the same
+command and response programs. They check the actual next queue,
+the physical page scan, both guards and the grade for modes 7 and 6.
+The first collection denial is ordinary because its argument is a
+negation, while no special handler takes a negation as input.
+Executing the newly registered graph callback is a separate obligation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

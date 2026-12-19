@@ -185,10 +185,16 @@ def boundary (k : Nat) (t r : Term n) :=
   accepts k (sourceF r) (counter t) (Annotation.frame t) (Links.context r)
     (Annotation.deps t) (Links.notes r) (children r) (Annotation.page t)
 
+def later (t r : Term n) :=
+  follows (sourceF r) (counter t) (Annotation.frame t) (Links.context r)
+    (Annotation.deps t) (Links.notes r) (children r)
+
+def specialRow (k : Nat) (t r : Term n) := Formula.imp (boundary k t r).neg (later t r)
+
 def choice (k : Nat) (t r : Term n) :=
   Formula.conj (nonzeroTerm (fst (Annotation.frame t)))
     (.conj (Internal.lower (Travel.credit (Annotation.pivot t)) (required (sourceF r)))
-      (.imp (boundary k t r).neg (.eq (.unary Seal.Back.replayGate (Links.target t r)) .one)))
+      (.imp (specialRow k t r).neg (.eq (.unary Seal.Back.replayGate (Links.target t r)) .one)))
 
 def choose (ok : Proof Δ (valid k N s labels log))
     (hit : Proof Δ (pointsTo log bound f t r))
@@ -201,7 +207,7 @@ def choose (ok : Proof Δ (valid k N s labels log))
       (Annotation.pivot t) (counter t) (Annotation.left t) (Annotation.frame t)
       (Annotation.page t) (Links.context r) (Annotation.deps t) (Links.notes r)
       (children r)).elim (branchAssumption (Δ := Δ) P₀)
-    have row : Proof (P₀ :: Δ) (boundary k t r) :=
+    have row : Proof (P₀ :: Δ) (specialRow k t r) :=
       readRow (Links.number r) (Annotation.origin t) (.conjRight good)
     exact .impIntro (.conjIntro (.conjLeft good)
       (.impIntro (.absurd (.impElim (.logical (.premise .zero)) (PRA.under _ row)))))

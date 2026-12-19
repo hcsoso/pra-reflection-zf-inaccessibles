@@ -219,7 +219,7 @@ def fromGuard (guard : Proof Δ (Cert.Vault.Special.Mixed.guarded Seal.Back.repl
 def legacy (pages : Proof Δ (SetLog.valid N s labels log))
     (hit : Proof Δ (pointsTo log bound f t r))
     (zero : Proof Δ (.eq (Annotation.left t) .zero))
-    (route : Proof Δ (choice k t r)) (no : Proof Δ (boundary k t r).neg) :
+    (route : Proof Δ (choice k t r)) (no : Proof Δ (specialRow k t r).neg) :
     Proof Δ (Safe.routes N s labels t r) :=
   Safe.routeProof zero (fromGuard (.conjIntro (.conjLeft route)
     (.impElim (.conjRight (.conjRight route)) no)) pages hit zero)
@@ -239,16 +239,39 @@ def overFive {m₀ : Nat} (gt : 5 < m₀)
   · intro e
     exact .impElim (Anchor.distinct m₀ 5 (by omega)) ((PRA.under _ eq.symmEq).eqTrans e)
 
-def largeRequest {m₀ : Nat} (gt : 5 < m₀)
+def largeRoute {m₀ : Nat} (gt : 5 < m₀)
     (eq : Proof Δ (.eq (Service.mode t) (.numeral m₀)))
     (pages : Proof Δ (SetLog.valid N s labels log))
     (hit : Proof Δ (pointsTo log bound f t r))
     (zero : Proof Δ (.eq (Annotation.left t) .zero))
-    (route : Proof Δ (choice k t r)) : Proof Δ (boundary k t r) :=
-  Orient.split (boundary k t r) (.logical (.premise .zero))
+    (route : Proof Δ (choice k t r)) : Proof Δ (specialRow k t r) :=
+  Orient.split (specialRow k t r) (.logical (.premise .zero))
     (.absurd (overFive gt (PRA.under _ eq)
       (legacy (PRA.under _ pages) (PRA.under _ hit) (PRA.under _ zero)
         (PRA.under _ route) (.logical (.premise .zero)))))
+
+
+def tagMode {j₀ : Nat} {A₀ : Aux.F}
+    (tag : Proof Δ (tagFor (j₀+1) A₀ f (Annotation.frame t))) :
+    Proof Δ (.eq (Service.mode t) (.numeral (j₀+1))) :=
+  Service.large ((mapOne .leftCode (mapOne .pred (Proof.conjLeft tag))).eqTrans (headEq _ _))
+
+def largeRequest {m₀ : Nat} (gt : 5 < m₀) (lt : m₀ < 8)
+    (eq : Proof Δ (.eq (Service.mode t) (.numeral m₀)))
+    (pages : Proof Δ (SetLog.valid N s labels log))
+    (hit : Proof Δ (pointsTo log bound f t r))
+    (zero : Proof Δ (.eq (Annotation.left t) .zero))
+    (route : Proof Δ (choice k t r)) : Proof Δ (boundary k t r) := by
+  have rule := largeRoute gt eq pages hit zero route
+  refine Orient.split (boundary k t r) (.logical (.premise .zero)) ?_
+  have follow := Proof.impElim (PRA.under _ rule) (.logical (.premise .zero))
+  have no : Proof ((boundary k t r).neg :: Δ)
+      (tagFor 8 graphFormula (sourceF r) (Annotation.frame t)).neg :=
+    .impIntro (.impElim (Anchor.distinct m₀ 8 (by omega))
+      ((PRA.under _ (PRA.under _ eq.symmEq)).eqTrans (tagMode (j₀ := 7) (.logical (.premise .zero)))))
+  have nine := Proof.impElim (Proof.conjLeft follow) no
+  exact .absurd (.impElim (Anchor.distinct m₀ 9 (by omega))
+    ((PRA.under _ eq.symmEq).eqTrans (tagMode (j₀ := 8) nine)))
 
 def modeOfKind (d₀ : Request) (h : Proof Δ (identifies d₀ f (Annotation.frame t))) :
     Proof Δ (.eq (Service.mode t) (.numeral (d₀.index+1))) :=

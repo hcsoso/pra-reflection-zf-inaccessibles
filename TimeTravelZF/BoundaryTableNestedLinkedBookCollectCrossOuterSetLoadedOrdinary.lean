@@ -257,6 +257,26 @@ def impossible (d₀ : Request) (same : Proof Δ (compatible f goalAt))
   Shapes.mismatch (i := 8) (j := 9) (by decide)
     (.conjRight (Cert.ordered (Signature.unbind (rewriteSource (id₀.eqTrans (spelling d₀)) same))))
 
+
+def graphShape :
+    Proof Δ (.eq (form graphFormula) (tagTerm 10 (Exit.neg (form (Aux.Boundary.rawQ 1 2 0))))) := by
+  let Q := Aux.Boundary.rawQ 1 2 0
+  have e : Proof Δ (.eq (form (.neg Q)) (Exit.neg (form Q))) :=
+    fixedEq (xs := Fin.cases .zero (Fin.cases .zero Fin.elim0)) (p := Source.Quote.form Q) 8 (.refl _)
+  exact (existsEq _).eqTrans (tag 10 e)
+
+def excludeLater (same : Proof Δ (compatible (sourceF r) goalAt)) (h : Proof Δ (later t r)) :
+    Proof Δ .falsum := by
+  have no : Proof Δ (tagFor 8 graphFormula (sourceF r) (Annotation.frame t)).neg := by
+    apply Proof.impIntro
+    have shape := (Proof.conjRight (show Proof (tagFor 8 graphFormula (sourceF r) (Annotation.frame t) :: Δ)
+      (tagFor 8 graphFormula (sourceF r) (Annotation.frame t)) from .logical (.premise .zero))).eqTrans graphShape
+    exact Shapes.mismatch (i := 8) (j := 9) (by decide)
+      (Signature.unbind (rewriteSource shape (PRA.under _ same)))
+  have last := Proof.impElim (Proof.conjLeft h) no
+  exact membership same ((Proof.conjRight last).eqTrans
+    ((existsEq _).eqTrans (tag 10 (join (GraphLeaf.Step.encodedMem 0 3) (.refl _)))))
+
 def ordinary (old : Proof Δ (Shelf.valid k N table p b log bound w ctx xs cs))
     (safe : Proof Δ (security k N p b labels log))
     (deny : Proof Δ (mem ctx (Exit.neg goalAt))) :
@@ -269,7 +289,9 @@ def ordinary (old : Proof Δ (Shelf.valid k N table p b log bound w ctx xs cs))
   have route := choose (PRA.under _ safe) (PRA.under _ hit) assumeEq
   have no : Proof _ (boundary k (note (selectedKey ctx cs goalAt)) (refAt (fst (selectedKey ctx cs goalAt)))).neg :=
     .impIntro (rejects _ (PRA.under _ shape) (.logical (.premise .zero)) (fun q => impossible q))
-  exact exclude shape (legacy (PRA.under _ (.conjRight safe)) (PRA.under _ hit) assumeEq route no)
+  have neither : Proof _ (specialRow k (note (selectedKey ctx cs goalAt)) (refAt (fst (selectedKey ctx cs goalAt)))).neg :=
+    .impIntro (excludeLater (PRA.under _ shape) (.impElim (.logical (.premise .zero)) (PRA.under _ no)))
+  exact exclude shape (legacy (PRA.under _ (.conjRight safe)) (PRA.under _ hit) assumeEq route neither)
 
 end Higher
 end Permit

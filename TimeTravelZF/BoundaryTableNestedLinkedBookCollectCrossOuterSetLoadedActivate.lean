@@ -196,7 +196,7 @@ def accepted (d₀ : Request)
   have pages := Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight labels₀)))
   have caller := Proof.conjLeft (Proof.conjRight (Proof.conjRight land))
   have tail := Proof.conjRight h
-  have row := largeRequest d₀.large mode pages (.conjLeft caller)
+  have row := largeRequest d₀.large (by cases d₀ <;> decide) mode pages (.conjLeft caller)
     (.conjLeft tail) (.conjLeft (.conjRight tail))
   exact .conjIntro row (identifyMode d₀ mode row)
 

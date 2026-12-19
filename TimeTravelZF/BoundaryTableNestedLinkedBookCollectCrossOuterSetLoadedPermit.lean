@@ -193,7 +193,25 @@ def accepts (k : Nat) (f pc w ctx xs ann refs u : Term n) :=
       (.conj (.eq pc .zero) (.conj (.eq ctx .zero) (.conj (.eq xs .zero)
         (.conj (.eq ann .zero) (.conj (.eq refs .zero) (nonzeroTerm (fst (snd (snd u)))))))))))
 
-def schema (k : Nat) : Formula 8 := accepts k (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7)
+
+open Aux.Boundary (rawQ lowHit rawAnswer)
+
+def graphFormula : Aux.F := .ex (.neg (rawQ 1 2 0))
+def counterFormula : Aux.F :=
+  .ex (.conj (.mem 0 3) (.conj (lowHit 0 4 2) (.neg (rawAnswer 0 1 2))))
+
+def tagFor (m : Nat) (A₀ : Aux.F) (f w : Term n) :=
+  Formula.conj (.eq (fst w) (tagTerm m .zero)) (.eq f (form A₀))
+
+def follows (f pc w ctx xs ann refs : Term n) :=
+  Formula.conj (.imp (tagFor 8 graphFormula f w).neg (tagFor 9 counterFormula f w))
+    (.conj (.eq pc .zero) (.conj (.eq ctx .zero) (.conj (.eq xs .zero)
+      (.conj (.eq ann .zero) (.eq refs .zero)))))
+
+def admitted (k : Nat) (f pc w ctx xs ann refs u : Term n) :=
+  Formula.imp (accepts k f pc w ctx xs ann refs u).neg (follows f pc w ctx xs ann refs)
+
+def schema (k : Nat) : Formula 8 := admitted k (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7)
 def values (f pc w ctx xs ann refs u : Term n) : Fin 8 → Term n :=
   Fin.cases f (Fin.cases pc (Fin.cases w (Fin.cases ctx (Fin.cases xs (Fin.cases ann (Fin.cases refs (Fin.cases u Fin.elim0)))))))
 
@@ -201,12 +219,12 @@ theorem free (k : Nat) : QuantifierFree (schema k) := by
   repeat' first | apply QuantifierFree.conj | apply QuantifierFree.imp | exact .eq _ _ | exact .falsum
 
 theorem subst (k : Nat) (f pc w ctx xs ann refs u : Term n) :
-    (schema k).subst (values f pc w ctx xs ann refs u) = accepts k f pc w ctx xs ann refs u := by
+    (schema k).subst (values f pc w ctx xs ann refs u) = admitted k f pc w ctx xs ann refs u := by
   have num (m : Nat) : Term.subst (values f pc w ctx xs ann refs u) (.numeral m) = .numeral m := by
     induction m with
     | zero => simp only [Term.numeral,Term.subst_zero]
     | succ m ih => simp only [Term.numeral,Term.subst_unary,ih]
-  simp only [schema,values,accepts,identifies,nonzeroTerm,snd,Formula.neg,slotBound,Internal.lower,Env.obj,form,
+  simp only [schema,values,admitted,follows,tagFor,accepts,identifies,nonzeroTerm,snd,Formula.neg,slotBound,Internal.lower,Env.obj,form,
     fst,tagTerm,hd,tl,TreeScan.push,num,Formula.subst,Term.subst_binary,Term.subst_unary,
     Term.subst_zero,Term.subst,Fin.cases_zero]
   rfl
@@ -255,14 +273,23 @@ def equation (k : Nat) (idx f j v pc l w u ctx xs ann refs : Term n) :
 variable {refs : Term n}
 
 def readRow (idx j : Term n) (h : Proof Δ (.eq (.unary (code k)
-    (Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs)) .one)) : Proof Δ (accepts k f pc w ctx xs ann refs u) := by
+    (Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs)) .one)) : Proof Δ (admitted k f pc w ctx xs ann refs u) := by
   rw [← subst]
   exact (Test.correct _ (free k)).take ((equation k _ _ _ _ _ _ _ _ _ _ _ _).symmEq.eqTrans h)
 
-def grant (idx j v l u : Term n) (h : Proof Δ (accepts k f pc w ctx xs ann refs u)) :
+def grantEither (idx j v l u : Term n) (h : Proof Δ (admitted k f pc w ctx xs ann refs u)) :
     Proof Δ (.eq (.unary (code k) (Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs)) .one) := by
   rw [← subst] at h
   exact (equation k _ _ _ _ _ _ _ _ _ _ _ _).eqTrans ((Test.correct _ (free k)).give h)
+
+
+def grant (idx j v l u : Term n) (h : Proof Δ (accepts k f pc w ctx xs ann refs u)) :
+    Proof Δ (.eq (.unary (code k) (Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs)) .one) :=
+  grantEither idx j v l u (.impIntro (.absurd (.impElim (.logical (.premise .zero)) (PRA.under _ h))))
+
+def grantLater (k : Nat) (idx j v l u : Term n) (h : Proof Δ (follows f pc w ctx xs ann refs)) :
+    Proof Δ (.eq (.unary (code k) (Cert.Vault.Special.Mixed.item idx f j v pc l w u ctx xs ann refs)) .one) :=
+  grantEither idx j v l u (.impIntro (PRA.under _ h))
 
 end Permit
 end Loaded
