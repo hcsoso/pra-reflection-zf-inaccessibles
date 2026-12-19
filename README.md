@@ -143,6 +143,15 @@ a checked proof at the original context and width. It instantiates
 the two objects and uses a single conjunction cut. The closed PRA
 deduction quantifies over the input, context and width.
 
+[Reading a ZF numeral](TimeTravelZF/BoundaryTIReaderCut.lean)
+uses quantifier-free induction on the length of the numeral. For target
+p and stage i the available width is d + (p − i), so taking one more
+witness provides exactly the width required by the previous stage.
+A second induction identifies the formula with the rendering of the
+ZF numeral program. The resulting closed PRA deduction cuts the
+representative into any checked continuation with at least one object
+slot. The transfer of tuples and arbitrary formulas is still needed.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
