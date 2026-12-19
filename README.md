@@ -3790,6 +3790,14 @@ in `Collect.exposeCounter` separate the graph witness under two binders
 from the denial under one. Issuing and funding the two later calls and
 executing the final paste remain open.
 
+A separate primitive recursive scan checks collection reserves on the
+physical saved boards. The saved pivot fixes the page index even when
+the live markers have moved. The scan survives log extension with a
+checked entry, archive growth and time travel. `Collect.planRootInPRA`
+checks it on the initial records. `Collect.prepareInPRA` uses it to
+recover at least four fuel units after the first collection return.
+The later reserve records still need to be issued.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
