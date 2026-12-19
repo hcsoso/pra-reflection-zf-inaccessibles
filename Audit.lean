@@ -5464,6 +5464,12 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Annotated.current
 #print axioms Inaccessible.Induction.Annotated.respond
 #print axioms Inaccessible.Induction.Annotated.localReflection
+#print axioms Inaccessible.Induction.Stored.save
+#print axioms Inaccessible.Induction.Stored.retrieve
+#print axioms Inaccessible.Induction.NumericBridge.conflict
+#print axioms Inaccessible.Induction.NumericBridge.Checked.child
+#print axioms Inaccessible.Induction.NumericBridge.recover
+#print axioms Inaccessible.Induction.NumericBridge.selectCall
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.certifyQ
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.exposeGraph
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.exposeCounter

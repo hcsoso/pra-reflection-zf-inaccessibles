@@ -53,6 +53,15 @@ use a bound oracle answer. Its private record may change freely, while
 proper extension concerns only the public history. The rule is conditional.
 An invariant and physical transitions for the extra denial are still needed.
 
+For the numerical part, `NumericBridge.selectCall` proves a local
+alternative in PRA. If a valid, deeply checked certificate agrees in
+shape and evaluated code with a false numerical formula, a single
+number selects a negative occurrence with a true body. The proof
+projects actual witnesses at numerical existentials. Equality and
+strict inequality terminate the search by contradiction. This leaves
+construction of the positive argument, registration of the negative
+callbacks, and the checked transfer from the set translation open.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
