@@ -163,7 +163,7 @@ namespace LaunchPair
 def packet (k : Nat) (g v w x c log shelf origin : Term n) :=
   let src := Generate.decode v
   let m := pairProof k (header g).budget src.log (debit src.board)
-    (lhs x) (Facts.pt w .zero) (lhs (rhs (rhs x)))
+    (lhs x) (Facts.pt w .zero) (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c))))
   let pos := Depth.atom (Env.extended false w (lhs x)) literalCode m
   Synthesis.request (Service.Least.two literalCode (Exit.neg literalCode))
     (Service.Least.two pos (rhs (rhs (lhs c)))) literalCode log shelf origin

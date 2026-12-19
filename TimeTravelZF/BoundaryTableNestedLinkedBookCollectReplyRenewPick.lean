@@ -192,7 +192,7 @@ def picked (neg : Term n) (h : Proof Δ (MobilePair.strong k s tape bound u (Fac
 def renewed (k : Nat) (N p b table log labels tape w x c F P B : Term n) :=
   let more := pairTape k N p (debit b) tape w x c F
   let next := newLabels labels
-  let m := pairProof k N p (debit b) (lhs x) (Facts.pt w .zero) (lhs (rhs (rhs x)))
+  let m := pairProof k N p (debit b) (lhs x) (Facts.pt w .zero) (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c))))
   let v := Env.extended false w (lhs x)
   let f : Term n := literalCode
   let args := Service.Least.two f (Exit.neg f)

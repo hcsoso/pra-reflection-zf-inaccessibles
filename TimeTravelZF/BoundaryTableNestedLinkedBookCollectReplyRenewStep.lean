@@ -175,7 +175,7 @@ def successor (k : Nat) (init : Program 1) (other rest alternate fallback scanne
   let w := ProofTree.Context.resume (note (selectedKey args certs f))
   let x := ProofTree.Move.proofAt (liveTree k N args certs f)
   let c := returnedTree k N args certs f
-  let m := pairProof k N src.log (debit src.board) (lhs x) (Facts.pt w .zero) (lhs (rhs (rhs x)))
+  let m := pairProof k N src.log (debit src.board) (lhs x) (Facts.pt w .zero) (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c))))
   let v := Env.extended false w (lhs x)
   let pos := Depth.atom v literalCode m
   let F := bodyOf (Annotation.frame (note (selectedKey args certs f)))

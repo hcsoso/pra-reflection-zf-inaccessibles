@@ -168,7 +168,7 @@ def issued (k : Nat) (labels tape N p b table log l i j w f x c : Term n) :=
   Formula.conj (valid k (snoc labels l) out N (savedPage p b) table log)
     (.conj (Seal.Match.valid (snoc labels l) out N)
       (.conj (.eq (size out) (size (savedPage p b)))
-        (Seal.ticket out (size out) (size tape) (Seal.payload i j x))))
+        (Seal.ticket out (size out) (size tape) (Seal.payload i j (pair x c)))))
 
 def ready (k : Nat) (labels tape N p b table log i j w f x c : Term n) :=
   Formula.conj (.eq (size labels) (size p)) (.conj (.eq (size tape) (size p))
@@ -182,7 +182,7 @@ set_option maxHeartbeats 1000000 in
 def issue (l : Term n) (h : Proof Δ (ready k labels tape N p b table log i j w f x c)) :
     Proof Δ (issued k labels tape N p b table log l i j w f x c) := by
   let body := Seal.Records.body (Prefix.Check.body k b) w f c
-  let z := Seal.record (size tape) (Seal.payload i j x) body
+  let z := Seal.record (size tape) (Seal.payload i j (pair x c)) body
   have len := Proof.conjLeft h
   have size₀ := Proof.conjLeft (Proof.conjRight h)
   have data := Proof.conjRight (Proof.conjRight h)

@@ -171,7 +171,7 @@ def landed (k : Nat) (init : Program 1) (other rest alternate fallback scanner :
   let w := ProofTree.Context.resume (note (selectedKey args certs f))
   let x := ProofTree.Move.proofAt (liveTree k N args certs f)
   let c := returnedTree k N args certs f
-  let m := pairProof k N src.log (debit src.board) (lhs x) (Facts.pt w .zero) (lhs (rhs (rhs x)))
+  let m := pairProof k N src.log (debit src.board) (lhs x) (Facts.pt w .zero) (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c))))
   let v := Env.extended false w (lhs x)
   let pos := Depth.atom v literalCode m
   Call.activeCall k init (route other) rest reply fallback scanner a (.unary .succ j)
@@ -195,8 +195,8 @@ def land
   have step := Proof.conjLeft (Proof.conjLeft pending)
   have one := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight step))))
   have draw := Proof.conjLeft adv
-  have pair := Proof.conjLeft draw
-  have eq := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight pair))))
+  have pairStep := Proof.conjLeft draw
+  have eq := Proof.conjLeft (Proof.conjRight (Proof.conjRight (Proof.conjRight (Proof.conjRight pairStep))))
   have grade := replaceBound (eq.eqTrans one).symmEq (.refl _) (withinSelf .one)
   have archive := Proof.conjRight draw
   have ready := Proof.conjRight (Proof.conjRight adv)
@@ -211,7 +211,7 @@ def land
   let w₀ := ProofTree.Context.resume (note (selectedKey args certs f))
   let x := ProofTree.Move.proofAt (liveTree k N args certs f)
   let c := returnedTree k N args certs f
-  let m := pairProof k N src.log (debit src.board) (lhs x) (Facts.pt w₀ .zero) (lhs (rhs (rhs x)))
+  let m := pairProof k N src.log (debit src.board) (lhs x) (Facts.pt w₀ .zero) (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c))))
   let v := Env.extended false w₀ (lhs x)
   let pos := Depth.atom v literalCode m
   have ins : Proof Δ (Synthesis.inputs k init emit reply a (.unary .succ j)

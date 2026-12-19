@@ -3136,6 +3136,22 @@ frame on the actual successor board. This uses the proof
 archive. A numerical reply program also needs access to the
 stored positive certificate.
 
+### How can the reply program find the positive proof?
+
+The frozen membership argument now contains the proof value
+and the certificate tree together. The archive checks both
+fields at the recorded cutoff. The root of that tree determines
+the frame. `Left.useInPRA` checks the two projections against
+the archive. `Left.joinInPRA` restores the positive proof,
+verifies the two-entry clash context on the merged board and
+renews the incoming archive for its selected positive proof.
+
+The mode-three responder reads the pre-trip register and the
+queued request. It needs no access to the auxiliary tape.
+`Left.Queue.installInPRA` identifies the next queue with the
+synthesis request for this clash. Establishing the remaining
+machine invariants for dispatch is a separate obligation.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

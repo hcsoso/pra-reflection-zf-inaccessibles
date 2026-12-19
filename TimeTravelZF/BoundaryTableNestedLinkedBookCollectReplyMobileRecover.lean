@@ -167,10 +167,10 @@ def recovered (k : Nat) (N p table log labels tape bound s key F xs e : Term n) 
   let j := Seal.Records.tick s e
   let u := Seal.Records.savedPage s tape e
   let w := Seal.Records.savedFrame s tape e
-  let c := Seal.Records.savedTree s tape e
+  let c := snd (Seal.Records.savedArg e)
   Formula.conj (Internal.lower bound (.unary .succ j))
     (.conj (Seal.Match.boundTo N u (Seal.Match.member e) (Seal.Match.pivot e) key F xs w (Seal.Records.savedFormula s tape e))
-      (atTick k labels tape N p table log j u w (insMatrix F) (Seal.Records.savedArg e) c))
+      (atTick k labels tape N p table log j u w (insMatrix F) (fst (Seal.Records.savedArg e)) c))
 
 set_option maxHeartbeats 800000 in
 def recover (old : Proof Δ (valid k labels tape N p table log))

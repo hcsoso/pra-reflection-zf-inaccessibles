@@ -196,7 +196,7 @@ def opposed (k : Nat) (labels tape N p b table log key F xs w x c : Term n) :=
   let P := Series.logAt k N p b .zero 2
   let B := Series.body k N p b .zero 2
   let u := lhs x
-  let m := pairProof k N p b u (Facts.pt w .zero) (lhs (rhs (rhs x)))
+  let m := pairProof k N p b u (Facts.pt w .zero) (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c))))
   Formula.conj (pairResult k labels tape N p b table log key F xs w x c)
     (.conj (atomChecked k N P B table log next more w u m)
       (certified k N table P B log next (Env.extended false w u) (Exit.neg (joinCode 1 .zero .one))

@@ -178,7 +178,7 @@ def row (k : Nat) (labels tape N p table log z : Term n) :=
   let data := fst (rhs z)
   let b := snd (rhs z)
   Formula.imp (nonzeroTerm z) (atTick k labels tape N p table log (lhs z) (fst b)
-    (fst (snd b)) (fst (snd (snd b))) (snd (snd data)) (snd (snd (snd b))))
+    (fst (snd b)) (fst (snd (snd b))) (fst (snd (snd data))) (snd (snd (snd data))))
 
 def schema (k : Nat) : Formula 7 := row k (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6)
 set_option maxHeartbeats 1000000 in
@@ -241,8 +241,8 @@ def change {tick₁' u' w' f' x' c' : Term n}
   exact consEq (.refl _) (consEq (.refl _) (consEq (.refl _) (consEq (.refl _) (consEq (.refl _) (consEq (.refl _) (consEq K (consEq U (consEq W (consEq F (consEq X (consEq C (fun i => Fin.elim0 i))))))))))))
 
 def store (h : Proof Δ (atTick k labels tape N p table log tick₁ u w f x c)) :
-    Proof Δ (row k labels tape N p table log (Seal.record tick₁ (Seal.payload i j x) (Seal.Records.body u w f c))) := by
-  have eq := tailEq (Δ := Δ) (.numeral 1) (pair tick₁ (pair (Seal.payload i j x) (Seal.Records.body u w f c)))
+    Proof Δ (row k labels tape N p table log (Seal.record tick₁ (Seal.payload i j (pair x c)) (Seal.Records.body u w f c))) := by
+  have eq := tailEq (Δ := Δ) (.numeral 1) (pair tick₁ (pair (Seal.payload i j (pair x c)) (Seal.Records.body u w f c)))
   have rest := Annotation.tail eq
   have data := Annotation.head rest
   have block := Annotation.tail rest
@@ -250,12 +250,13 @@ def store (h : Proof Δ (atTick k labels tape N p table log tick₁ u w f x c)) 
   have arg := Annotation.tail frame
   exact .impIntro (PRA.under _ (change (Annotation.head eq).symmEq (Annotation.head block).symmEq
     (Annotation.head frame).symmEq (Annotation.head arg).symmEq
-    (Annotation.tail (Annotation.tail data)).symmEq (Annotation.tail arg).symmEq h))
+    (Annotation.head (Annotation.tail (Annotation.tail data))).symmEq
+    (Annotation.tail (Annotation.tail (Annotation.tail data))).symmEq h))
 
 def fetch (old : Proof Δ (valid k labels tape N p table log)) (hit : Proof Δ (Seal.ticket tape bound tick₁ x)) :
     let b := Seal.content tape tick₁
     Proof Δ (atTick k labels tape N p table log tick₁ (fst b) (fst (snd b)) (fst (snd (snd b)))
-      (snd (snd x)) (snd (snd (snd b)))) := by
+      (fst (snd (snd x))) (snd (snd (snd x)))) := by
   have lookup := decode (Entries.get old (Proof.conjRight hit))
   have prior := Proof.impElim lookup (nodeLive _ _)
   have eq := tailEq (Δ := Δ) (.numeral 1) (pair tick₁ (pair x (Seal.content tape tick₁)))
@@ -264,14 +265,15 @@ def fetch (old : Proof Δ (valid k labels tape N p table log)) (hit : Proof Δ (
   have frame := mapOne .rightCode block
   have arg := mapOne .rightCode frame
   exact change (Annotation.head eq) (mapOne .leftCode block) (mapOne .leftCode frame)
-    (mapOne .leftCode arg) (mapOne .rightCode (mapOne .rightCode (Annotation.head rest)))
-    (mapOne .rightCode arg) prior
+    (mapOne .leftCode arg)
+    (mapOne .leftCode (mapOne .rightCode (mapOne .rightCode (Annotation.head rest))))
+    (mapOne .rightCode (mapOne .rightCode (mapOne .rightCode (Annotation.head rest)))) prior
 
 set_option maxHeartbeats 800000 in
 def lookup (old : Proof Δ (valid k labels tape N p table log)) (h : Proof Δ (Seal.check s tape bound i j e)) :
     Proof Δ (.conj (Internal.lower bound (.unary .succ (Seal.Records.tick s e)))
       (atTick k labels tape N p table log (Seal.Records.tick s e) (Seal.Records.savedPage s tape e)
-        (Seal.Records.savedFrame s tape e) (Seal.Records.savedFormula s tape e) (Seal.Records.savedArg e) (Seal.Records.savedTree s tape e))) := by
+        (Seal.Records.savedFrame s tape e) (Seal.Records.savedFormula s tape e) (fst (Seal.Records.savedArg e)) (snd (Seal.Records.savedArg e)))) := by
   have hit := Proof.conjRight (Proof.conjRight (Proof.conjRight h))
   exact .conjIntro (.conjLeft hit) (fetch old hit)
 

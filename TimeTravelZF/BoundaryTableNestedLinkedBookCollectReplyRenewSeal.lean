@@ -169,7 +169,7 @@ def second (d e : Term n) (h : Proof Δ (rightData k labels tape N p b table log
       (afterBirth k N p b d (tag .zero .one e)) table log key F xs w x c)
       (.conj (boundedEdge (snapshot k p b) (lhs x) (Facts.pt w .zero))
         (Seal.ticket more (size more) (size p)
-          (Seal.payload (lhs x) (Facts.pt w .zero) (lhs (rhs (rhs x))))))) := by
+          (Seal.payload (lhs x) (Facts.pt w .zero) (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c)))))))) := by
   have len := Proof.conjLeft h
   have size₀ := Proof.conjLeft (Proof.conjRight h)
   have pos := Proof.conjRight (Proof.conjRight h)
@@ -200,7 +200,7 @@ def pairResult (k : Nat) (labels tape N p b table log key F xs w x c : Term n) :
   let B := Series.body k N p b .zero 2
   let u := lhs x
   let j := Facts.pt w .zero
-  let proof := pairProof k N p b u j (lhs (rhs (rhs x)))
+  let proof := pairProof k N p b u j (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c))))
   Formula.conj (rightData k next more N P B table log key F xs w x c)
     (.conj (rightAnswer k N table P B log next w F x c)
       (MobilePair.strong k (pairBoard k N p b) more (size more) u j proof))

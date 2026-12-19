@@ -194,7 +194,7 @@ def completeRows (pages : Proof Δ (.eq P p)) (board : Proof Δ (.eq B b))
 
 def resumed (k : Nat) (labels tape N p b table log F w x c P B : Term n) :=
   let more := pairTape k N p (debit b) tape w x c F
-  let m := pairProof k N p (debit b) (lhs x) (Facts.pt w .zero) (lhs (rhs (rhs x)))
+  let m := pairProof k N p (debit b) (lhs x) (Facts.pt w .zero) (pair (lhs (rhs (rhs x))) (lhs (rhs (lhs c))))
   settled k N P B table log (newLabels labels) more w (lhs x) m (rhs (rhs (rhs x))) (rhs (rhs (lhs c)))
 
 set_option maxHeartbeats 1400000 in
