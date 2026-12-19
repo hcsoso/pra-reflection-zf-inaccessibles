@@ -2937,6 +2937,20 @@ of the actual successor queue to that call under the mode-four
 and archive hypotheses. Establishing the new call's entry
 conditions and iterating all cases remain open.
 
+### Does the new call meet the entry conditions?
+
+`LaunchPair.landInPRA` proves that the clash two steps later
+is an active call under the same controller. The return sets
+the grade to one and the pair preserves it. The saved proof
+archive is unchanged. Both literals occur in the two-element
+context, and the draw supplies the updated records and book.
+The queue equality therefore lets the dispatch proof handle
+either address of the new denial.
+
+This closes the local right insertion transition under
+`backed`. Establishing that premise whenever a later service
+needs it remains part of the general replay proof.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
