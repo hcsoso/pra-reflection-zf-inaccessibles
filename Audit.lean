@@ -5574,6 +5574,13 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.progress
 #print axioms Inaccessible.Induction.Provenance.launch
 #print axioms Inaccessible.Induction.Provenance.step
+#print axioms Inaccessible.Induction.Provenance.maintain
+#print axioms Inaccessible.Induction.Provenance.debitReserve
+#print axioms Inaccessible.Induction.Provenance.recoverBalance
+#print axioms Inaccessible.Induction.Provenance.arrive
+#print axioms Inaccessible.Induction.Provenance.ferry
+#print axioms Inaccessible.Induction.Provenance.awaken
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.savedFunds
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Service.Least.Drawing.Route.Unified.Extended.General.Draw.newDraw
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Service.Least.Drawing.Route.Unified.Extended.General.Draw.fixedDraw
 #print axioms Inaccessible.Induction.Transfer.Index.allowsNew

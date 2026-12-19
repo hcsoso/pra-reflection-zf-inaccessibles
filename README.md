@@ -230,6 +230,13 @@ successor handler obtains a proper legal extension and an arithmetic
 handoff. The proof transports the destination and incoming tree through
 the debit and both births.
 
+Provenance.solvent bounds fuel on the page saved at each arithmetic
+address. ArithmeticSeed.savedFunds proves this at initialization for
+all boundary counts. Provenance.awaken derives a proper legal return,
+free pointer, positive width and a formula-dependent fuel bound.
+Provenance.ferry copies the incoming argument through that same return
+and retains its numerical agreement with the saved row.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
