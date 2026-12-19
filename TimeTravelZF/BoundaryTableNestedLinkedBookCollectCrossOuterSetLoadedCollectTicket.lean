@@ -252,11 +252,11 @@ def actual (i v g z ctx cs f log shelf origin : Term n) :
       (Command.doubleCodeEq _ _)
   exact (Batch.Mixed.wrapEq _ _ _ _).eqTrans (mapTwo .pairCode (.refl _) (mapTwo .pairCode (.refl _) eq))
 
-def dispatchAt (k : Nat) (other : Program 3) := send k (route 8 ticket other)
+def dispatchAt (k : Nat) (other : Program 3) := send k (route 8 ticket (route 9 (Cutting.ticket k) other))
 
 def sendLocal (k : Nat) (rest : Program 3) :=
   Service.Regular.Initial.send k (Call.minEmit k (dispatchAt k (Driver.dispatch k)))
-    (switchAt 19 Block.roofTicket rest)
+    (switchAt 20 Block.roofTicket rest)
 
 def firstCommand (k : Nat) (init : Program 1) (rest decide : Program 3)
     (i g z ctx cs f log shelf origin : Term n)
@@ -267,7 +267,7 @@ def firstCommand (k : Nat) (init : Program 1) (rest decide : Program 3)
     Proof Δ (atPair k pol g i (pt (ProofTree.Context.resume (note (selectedKey ctx cs f))) .one)) := by
   let v := Batch.Mixed.reg k (Block.policyAt k init (Service.emitAt k (sendLocal k rest)) decide) g i
   let other := dispatchAt k (Driver.dispatch k)
-  let tail := switchAt 19 Block.roofTicket rest
+  let tail := switchAt 20 Block.roofTicket rest
   let final₀ := switchAt 17 Block.roofTicket
     (switchAt 4 (Service.Regular.Initial.choose Service.Regular.Initial.reset tail) tail)
   have mode := (Service.modeEq z ctx cs f log shelf origin).eqTrans mode₀
@@ -277,9 +277,9 @@ def firstCommand (k : Nat) (init : Program 1) (rest decide : Program 3)
   have skip := first.eqTrans (Service.Regular.skip (d := 6) (Service.Regular.resetAt k)
     (Call.minEmit k other) i v g mode)
   have next := skip.eqTrans (Service.Least.Routing.skipTwo (d := 5) _ _ _ _ _ mode)
-  have six := next.eqTrans (miss (Permit.ticket k) (route 7 Block.roofTicket (route 8 ticket (Driver.dispatch k)))
+  have six := next.eqTrans (miss (Permit.ticket k) (route 7 Block.roofTicket (route 8 ticket (route 9 (Cutting.ticket k) (Driver.dispatch k))))
     i v g (d := 6) (d' := 8) (by decide) mode)
-  have seven := six.eqTrans (miss Block.roofTicket (route 8 ticket (Driver.dispatch k))
+  have seven := six.eqTrans (miss Block.roofTicket (route 8 ticket (route 9 (Cutting.ticket k) (Driver.dispatch k)))
     i v g (d := 7) (d' := 8) (by decide) mode)
   exact (seven.eqTrans (hit _ _ i v g mode)).eqTrans (actual _ _ _ _ _ _ _ _ _ _)
 

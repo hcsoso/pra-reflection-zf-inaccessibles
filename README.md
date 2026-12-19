@@ -3832,6 +3832,12 @@ from the old and new registers. The level-zero registration draw then returns
 the exact synthesis request with the extended journal. This local handler
 still needs integration with the other service cases and the mode-nine return.
 
+CounterReturn.executeInPRA now verifies the mode-nine draw and travel from
+a waiting call. The controller reserves tag 18 for travel and tag 19 for
+level-zero registration. The return establishes agreement at the input
+and a physical edge from the witness to the copied roof at the saved level.
+Transporting the graph and denial into one new context remains to be proved.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,

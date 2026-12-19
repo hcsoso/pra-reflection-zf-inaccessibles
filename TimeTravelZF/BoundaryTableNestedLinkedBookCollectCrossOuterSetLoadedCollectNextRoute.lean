@@ -198,10 +198,10 @@ open Path.Retain
 variable {level₀ : Term n}
 
 def routes (k : Nat) := route 6 (Permit.Output.program k)
-  (route 7 (GraphReply.replyCode k) (route 8 (replyCode k) (Driver.response k)))
+  (route 7 (GraphReply.replyCode k) (route 8 (replyCode k) (route 9 Driver.hold (Driver.response k))))
 
 def respondLocal (k : Nat) (fallback : Program 3) :=
-  Service.Regular.Initial.respond k (Call.minReply k (routes k)) (switchAt 19 Thin.pop fallback)
+  Service.Regular.Initial.respond k (Call.minReply k (routes k)) (switchAt 20 Thin.pop fallback)
 
 def queuedNext (k : Nat) (init : Program 1) (run fallback : Program 3)
     (i g z args certs f log shelf origin : Term n)
@@ -216,7 +216,7 @@ def queuedNext (k : Nat) (init : Program 1) (run fallback : Program 3)
   let v := Batch.Mixed.reg k pol g i
   let u := Batch.Mixed.reg k pol g (.unary .succ i)
   let alt := routes k
-  let tail := switchAt 19 Thin.pop fallback
+  let tail := switchAt 20 Thin.pop fallback
   let final₀ := switchAt 17 (Service.Regular.Initial.Resume.program k)
     (switchAt 4 (Service.Regular.Initial.choose Service.Regular.Initial.hold tail) tail)
   have mode := (Service.modeEq z args certs f log shelf origin).eqTrans kind
@@ -226,7 +226,7 @@ def queuedNext (k : Nat) (init : Program 1) (run fallback : Program 3)
   have skip := first.eqTrans (Service.Regular.skip (d := 6) Service.Regular.retain
     (Call.minReply k alt) (pair i v) u g mode)
   have go := skip.eqTrans (Service.Least.Routing.skipTwo (d := 5) _ _ _ _ _ mode)
-  let last := route 8 (replyCode k) (Driver.response k)
+  let last := route 8 (replyCode k) (route 9 Driver.hold (Driver.response k))
   have six := go.eqTrans (miss (Permit.Output.program k) (route 7 (GraphReply.replyCode k) last)
     (pair i v) u g (d := 6) (d' := 8) (by decide) mode)
   have seven := six.eqTrans (miss (GraphReply.replyCode k) last (pair i v) u g
@@ -234,46 +234,46 @@ def queuedNext (k : Nat) (init : Program 1) (run fallback : Program 3)
   exact (seven.eqTrans (hit _ _ _ _ _ mode)).eqTrans (read _ _ _ _ _ _ _ _ _ _ _)
 
 def popNext (i v g x : Term n) :
-    Proof Δ (.eq (.ternary Thin.pop i (pair v (tagged 18 x)) g) x) := by
-  let σ := Generate.triple i (pair v (tagged 18 x)) g
+    Proof Δ (.eq (.ternary Thin.pop i (pair v (tagged 19 x)) g) x) := by
+  let σ := Generate.triple i (pair v (tagged 19 x)) g
   exact (unaryComp .rightCode queuePart σ (queueEq i g (.refl _))).eqTrans (pairFields.right _ _)
 
 def drawNext (k : Nat) (rest : Program 3) (i v g x : Term n) :
-    Proof Δ (.eq (.ternary (Block.tickets k (Service.emitAt k (sendLocal k rest))) i (pair v (tagged 18 x)) g)
+    Proof Δ (.eq (.ternary (Block.tickets k (Service.emitAt k (sendLocal k rest))) i (pair v (tagged 19 x)) g)
       (Batch.Mixed.original (Command.issuePair (Generate.decode v).board .zero))) := by
-  refine (Dispatch.skip (j := 18) (a := 11) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 12) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 13) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 14) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 8) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 5) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 6) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 3) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 9) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 10) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 16) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 17) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 4) (by decide) _ _ _ _ _ _).eqTrans ?_
-  exact (Dispatch.hit 18 _ _ _ _ _ _).eqTrans (Block.roofEq _ _ _ _)
+  refine (Dispatch.skip (j := 19) (a := 11) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 12) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 13) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 14) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 8) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 5) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 6) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 3) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 9) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 10) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 16) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 17) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 4) (by decide) _ _ _ _ _ _).eqTrans ?_
+  exact (Dispatch.hit 19 _ _ _ _ _ _).eqTrans (Block.roofEq _ _ _ _)
 
 def updateNext (k : Nat) (fallback : Program 3) (i v g x : Term n) :
-    Proof Δ (.eq (.ternary (Block.updatesAt (Service.update k (respondLocal k fallback))) i (pair v (tagged 18 x)) g)
+    Proof Δ (.eq (.ternary (Block.updatesAt (Service.update k (respondLocal k fallback))) i (pair v (tagged 19 x)) g)
       x) := by
-  refine (Dispatch.skip (j := 18) (a := 11) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 12) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 13) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 14) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 15) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 8) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 5) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 6) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 3) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 9) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 10) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 16) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 17) (by decide) _ _ _ _ _ _).eqTrans ?_
-  refine (Dispatch.skip (j := 18) (a := 4) (by decide) _ _ _ _ _ _).eqTrans ?_
-  exact (Dispatch.hit 18 _ _ _ _ _ _).eqTrans (popNext _ _ _ _)
+  refine (Dispatch.skip (j := 19) (a := 11) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 12) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 13) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 14) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 15) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 8) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 5) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 6) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 3) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 9) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 10) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 16) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 17) (by decide) _ _ _ _ _ _).eqTrans ?_
+  refine (Dispatch.skip (j := 19) (a := 4) (by decide) _ _ _ _ _ _).eqTrans ?_
+  exact (Dispatch.hit 19 _ _ _ _ _ _).eqTrans (popNext _ _ _ _)
 
 end LocalPair
 end Collect

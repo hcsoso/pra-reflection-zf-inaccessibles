@@ -215,7 +215,7 @@ def answerCode (k : Nat) (v u g args certs f log shelf origin : Term n) :=
   let old := Generate.decode u
   let q := Series.handle k N old.log (debit old.board) (pt (ProofTree.Context.resume t) .one) 1
   let y := Env.extended false w q
-  tagged 18 (Synthesis.request context (certsAt k N log w q c src) goal
+  tagged 19 (Synthesis.request context (certsAt k N log w q c src) goal
     (journal k N log y src) (snoc shelf .zero) origin)
 
 def layout (k : Nat) : Term 9 :=
