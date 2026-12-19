@@ -3271,6 +3271,23 @@ for the input and every indexed parameter on the resulting
 board. This step assumes an active mode-five call with checked
 rows. It leaves the assembly of the next logical clash open.
 
+### Which objects must agree for the new clash?
+
+The retained matrix keeps its witness and input. Its formula skips
+the collection slot, so replacing just that slot needs no comparison
+between the two roofs. The copied denial instead compares the input
+and all earlier parameters with their images. Its collection slot
+already contains the receiving roof. Neither comparison identifies
+the witness with its image.
+
+`Cross.Answer.prepareInPRA` verifies both comparisons and the
+membership certificate at the actual copied roof. The two
+comparisons use the explicit formula for the joined board.
+`Cross.Answer.assembleInPRA` constructs the existential proof from
+that membership and a matrix certificate in the receiving frame.
+Transporting the certificates and queuing the clash are separate
+obligations.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
