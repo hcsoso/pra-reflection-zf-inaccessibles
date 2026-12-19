@@ -3152,6 +3152,17 @@ queued request. It needs no access to the auxiliary tape.
 synthesis request for this clash. Establishing the remaining
 machine invariants for dispatch is a separate obligation.
 
+### Does the new request actually start a call?
+
+The second return keeps the page log fixed. Its ordinary command
+therefore leaves the labels unchanged, and lookup on each old
+page gives the same result. This transfers the records and the
+book to the merged board. The return sets the grade to one.
+Together these facts discharge the dispatch conditions.
+`Left.renewInPRA` gives the next active call and its archive
+invariant two steps after the original call. The proof assumes
+the incoming reserve check. Its preservation still needs proof.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
