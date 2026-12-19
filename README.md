@@ -3407,6 +3407,13 @@ the regularity tag, returned membership and the two reset equations.
 It recovers the denial from slot zero of the saved tail before inserting
 the returned head. Synchronization follows from the reached history.
 
+`Cross.Vault.Refill.drawInPRA` takes the checked pair at the reset
+board through both draws and constructs the next checked clash. It
+retains old proof tickets at their original cutoffs, extends the log
+bound of archived trees, and verifies the funding condition for the
+new regularity entry. The second dependency supplies the membership
+ticket at the final board. The diagonal supplies self-agreement.
+
 ## The game with permanent boundaries
 
 [InaccessibleGame](TimeTravelZF/InaccessibleGame.lean) implements draws,
