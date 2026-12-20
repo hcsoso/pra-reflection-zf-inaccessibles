@@ -41,7 +41,7 @@ def refuteRun (v : Admissible Δ σ w) (u : Populated G) (M : Model) (k : Nat)
   let pol := marker s.arity
   have stop := cutoff v u k p h (.unary (Packed.fuel M k) a) a
   let C : Formula (m+1) := (Inputs.passes (checks k pol) (.var 0) (rise (Packed.input M k a))).neg
-  refine s.withWitness h (controllerRoom k p).wide v u (C := C) stop ?_
+  refine s.withWitness (fun _ => h) (controllerRoom k p).wide v u (C := C) stop ?_
   have eq : rise (Packed.input M k a) = Packed.input M k (rise a) := by
     unfold Packed.input
     rw [Restart.Cutoff.rootRise]
@@ -53,6 +53,6 @@ def refuteRun (v : Admissible Δ σ w) (u : Populated G) (M : Model) (k : Nat)
 def openedOk (v : Admissible Δ σ w) (M : Model) (k : Nat)
     (p : Term 2) (h : Proof Δ (symbolOk (.numeral 3) p)) (a : Term m) :
     Proof Δ (well (.unary .succ w) (opened M k p σ a)) :=
-  (controller k p).formulaOk h v.up (failed M k (marker (controller k p).arity) (rise a) (.var 0))
+  (controller k p).formulaOk (fun _ => h) v.up (failed M k (marker (controller k p).arity) (rise a) (.var 0))
 
 end TimeTravelZF.Arithmetic.Certificate.Parameter.Slot

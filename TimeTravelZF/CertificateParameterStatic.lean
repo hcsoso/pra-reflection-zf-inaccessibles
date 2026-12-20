@@ -58,7 +58,7 @@ def Compatible (L : HistoryInduction.Language) :=
   peak L.legal < slot.arity ∧ peak L.proper < slot.arity
 
 theorem fits (L : HistoryInduction.Language) (t : Term n) :
-    (Slot.mk (freshFor L) t).Compatible L := by
+    (Slot.mk (freshFor L) (fun _ => t)).Compatible L := by
   simp only [Compatible,freshFor]
   omega
 

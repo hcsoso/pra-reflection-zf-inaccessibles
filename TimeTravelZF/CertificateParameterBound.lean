@@ -17,7 +17,7 @@ open Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command
 variable {G : Ambient Δ w}
 
 def chosen (L : Language) (p : Term 2) : Slot 2 :=
-  ⟨max 4 (freshFor L),p⟩
+  ⟨max 4 (freshFor L),fun _ => p⟩
 
 theorem chosenFits (L : Language) (p : Term 2) : (chosen L p).Compatible L := by
   simp only [Compatible,chosen,freshFor]
@@ -33,6 +33,6 @@ def policyCutoff (v : Admissible Δ σ w) (u : Populated G) (k : Nat)
   let s := chosen (Inaccessible.Induction.language k) p
   have gt : 3 < s.arity := Nat.lt_of_lt_of_le (by decide : 3 < 4) (Nat.le_max_left _ _)
   let q := Restart.Cutoff.Guarded.missed (Δ := []) k (marker s.arity) c a path
-  exact s.transferTI h (chosenFits _ _) v u q.raw (q.valid s.arity gt)
+  exact s.transferTI (fun _ => h) (chosenFits _ _) v u q.raw (q.valid s.arity gt)
 
 end TimeTravelZF.Arithmetic.Certificate.Parameter.Slot

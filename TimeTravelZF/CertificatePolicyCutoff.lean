@@ -24,7 +24,7 @@ def capacity (k : Nat) :=
   max (max 4 (freshFor (Inaccessible.Induction.language k)))
     (max (formulaPeak (startSchema k) + 1) (formulaPeak (advanceSchema k) + 1))
 
-def controller (k : Nat) (p : Term 2) : Slot 2 := ⟨capacity k,p⟩
+def controller (k : Nat) (p : Term 2) : Slot 2 := ⟨capacity k,fun _ => p⟩
 
 theorem controllerFits (k : Nat) (p : Term 2) : (controller k p).Compatible (Inaccessible.Induction.language k) := by
   simp only [Compatible,controller,capacity,freshFor]
@@ -41,8 +41,8 @@ def cutoff (v : Admissible Δ σ w) (u : Populated G) (k : Nat)
   let s := controller k p
   let pol := marker s.arity
   let q := block k pol (Launch.amount c) (Launch.root k c a)
-  have stop := s.transferTI h (controllerFits k p) v u q.raw (q.valid _ (controllerRoom k p).wide)
+  have stop := s.transferTI (fun _ => h) (controllerFits k p) v u q.raw (q.valid _ (controllerRoom k p).wide)
   let pass := unbounded (Δ := []) (controllerRoom k p) pol c a
-  exact HistoryRow.apply stop (Row.history (pass.run h v G) _)
+  exact HistoryRow.apply stop (Row.history (pass.run (fun _ => h) v G) _)
 
 end TimeTravelZF.Arithmetic.Certificate.Parameter.Slot
