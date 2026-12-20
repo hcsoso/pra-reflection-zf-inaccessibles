@@ -437,6 +437,13 @@ tapes at all indices of this restarted run would form a nonempty family
 of legal histories with no maximal member. The private index witnesses
 membership, and each successor appends a move.
 
+[Maximum register clock](TimeTravelZF/BoundaryTIProvenanceFrozenRegisters.lean)
+uses the cutoff inside the history theory. If every checked register
+had a strictly later one, arithmetic induction derived from history
+induction would produce a register above every bound. Its prefix check
+would then contradict the cutoff. This argument does not require
+determinism or an upper bound on register codes.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
