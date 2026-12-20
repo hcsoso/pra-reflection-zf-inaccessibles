@@ -330,6 +330,17 @@ its menu with a nondecreasing clock. This leaves other service gates open.
 The admission test now also checks the region archive, which supplies
 the ordering facts needed by the invocation handlers.
 
+The ordinary journal gate alone can reject saved arithmetic denials.
+`Frozen.enterInPRA` derives two quantifier-free scans from the original
+truth and credit invariants. One admits paid numerical rows with the
+required formula shapes. The other checks membership in the original
+journal for zero-left rows with key at least eleven. Nonzero-left writes
+and service modes at most ten preserve that membership check.
+`Frozen.restoreInPRA` recovers both invariants from the original journal
+and the two scans on the output. The gate excludes new exceptions at
+object heads and negated object heads. Plumbing both scans through the
+ordinary dispatcher remains open.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
