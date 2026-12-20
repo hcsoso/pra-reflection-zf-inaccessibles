@@ -328,6 +328,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionCutOrders](TimeTravelZF/CertificateSessionCutOrders.lean) recovers both child scanner proofs and verifies the two successive cut commands and final route. The next obligations concern the physical rows, journal extension and right child.
 [CertificateSessionCutTrace](TimeTravelZF/CertificateSessionCutTrace.lean) verifies both physical transitions. The first leaves the entry budget for the second. The proof transports the two tapes, page archive, set filter, funding and tree at each intermediate time under explicit bounds. The new journal entry and right child remain to be checked.
 [CertificateSessionJournalInsert](TimeTravelZF/CertificateSessionJournalInsert.lean) verifies ordinary insertion for both variable journal tests. Prefix induction preserves each old entry. The scanner check rules out a zero proof address. Cut still requires the specialized source facts and right child.
+[CertificateSessionCutSave](TimeTravelZF/CertificateSessionCutSave.lean) derives the left premise bounds at the intermediate board and checks both journals after inserting the exact memo and reference. The physical book extension and right branch remain open.
 
 ### Construction history
 
