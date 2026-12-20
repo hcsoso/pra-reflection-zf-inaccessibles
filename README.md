@@ -175,6 +175,12 @@ are the syntax of the translated conclusion and the refutation itself.
 [Constructor proofs](TimeTravelZF/CertificateTranslateCases.lean) now
 verify all local cases of the syntax obligation in PRA. Combining them
 requires induction on the coded source, including inversion of the arity test.
+[The uniform syntax deduction](TimeTravelZF/CertificateFormInduction.lean)
+now supplies that induction. A primitive recursive prefix test records
+success at every smaller address. Two quantifier-free inductions justify
+reading the prefix and extending it. The address decreases even when
+entering a quantifier increases the depth. Both syntax checks are now
+discharged, leaving the construction and PRA verification of the refutation.
 
 ### Construction history
 
