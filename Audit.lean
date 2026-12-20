@@ -6010,6 +6010,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Template.Standard.transferTI
 #print axioms Arithmetic.Certificate.Template.Standard.cutoff
 #print axioms Arithmetic.Certificate.Uniform.Fields.cutoff
+#print axioms Arithmetic.Certificate.Template.Boot.policyIndependent
+#print axioms Arithmetic.Certificate.Template.Boot.initialLegal
+#print axioms Arithmetic.Certificate.Template.Boot.properFrom
+#print axioms Arithmetic.Certificate.Uniform.Fields.firstLegal
+#print axioms Arithmetic.Certificate.Uniform.Fields.proofInput
+#print axioms Arithmetic.Certificate.Uniform.Fields.negativeInput
+#print axioms Arithmetic.Certificate.Uniform.Fields.checkedGenerator
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA
