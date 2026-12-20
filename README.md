@@ -271,6 +271,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateCatalogueGate](TimeTravelZF/CertificateCatalogueGate.lean) discharges that obligation. The decoder handles only the literal, node and pair programs used in proof addresses. Lowering the decoded address before enumerating its requests preserves the branch order of the actual lowered tree. The resulting gate agrees with the reflection engine for every admissible arithmetic input.
 [CertificateScannerBook](TimeTravelZF/CertificateScannerBook.lean) constructs the controller from the specialized menu and the formula transfer. It enumerates the actual paths through the lowered proof, follows them from the root, and compiles the lookup table in the original order. The specialized menu still needs its own uniform generator.
 [CertificateMenuFormula](TimeTravelZF/CertificateMenuFormula.lean) generates the principal formula and its instance from codes for the saved terms. Simultaneous substitution preserves the order of the saved list, with the new argument prepended only for the instance. Generating the saved list and assembling the menu remain open.
+[CertificateMenuBook](TimeTravelZF/CertificateMenuBook.lean) closes both obligations. For each boundary count a single arithmetic term computes the exact controller program code from the arity bound and signed formula code. The induction handles an empty menu as well as each successive rule. The journal and the endpoint proof certificates remain open.
 
 ### Construction history
 
