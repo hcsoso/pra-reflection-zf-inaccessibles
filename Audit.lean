@@ -6197,6 +6197,9 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.pulseLabels
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.PageGrowth.transport
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.pulseArchive
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.pulseFilter
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Positive.reached
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.pulseFunding
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
