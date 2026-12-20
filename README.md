@@ -425,6 +425,12 @@ strictly below zero. The first two read it from the selected request,
 and the other two read it from the saved page. The zero program therefore
 uses only the ordinary services and the unchanged empty board.
 
+[Returning to the interpreter](TimeTravelZF/BoundaryTIProvenanceFrozenResponse.lean)
+uses a second quantifier-free induction to bound the exit clock below
+by the starting clock. For a missed prefix, a call from a structural rule
+or a clash either restarts with a strictly advanced register or gives a
+numerical departure to a proper history extension.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
