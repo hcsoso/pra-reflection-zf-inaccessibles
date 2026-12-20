@@ -6100,6 +6100,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.frameChecks
 #print axioms Arithmetic.Certificate.Uniform.Fields.frameSites
 #print axioms Arithmetic.Certificate.Uniform.Fields.frameSolvency
+#print axioms Arithmetic.Certificate.Symbolic.specialize
+#print axioms Arithmetic.Certificate.RootCode.guardThreeOk
+#print axioms Arithmetic.Certificate.Uniform.Fields.savedJournal
+#print axioms Arithmetic.Certificate.Uniform.Fields.useGuarded
+#print axioms Arithmetic.Certificate.Uniform.Fields.carriedSpecialize
+#print axioms Arithmetic.Certificate.Uniform.Fields.carriedHistory
 #print axioms Arithmetic.Certificate.Parameter.Gates.shallowTest
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
