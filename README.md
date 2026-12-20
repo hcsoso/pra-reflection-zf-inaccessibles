@@ -239,6 +239,11 @@ derivation and the specialization chain.
 number specializations. A scan through auxiliary formulas tracks the number
 of bound variables and shifts the free parameters to their current slots.
 The chain now needs the refutation under the object quantifiers.
+[CertificateObjectRoot](TimeTravelZF/CertificateObjectRoot.lean) supplies that
+refutation. The renaming scan distinguishes object and number binders, and
+the two passes build all object instances and their enclosing cuts. The
+specialization chain is now generated from the parameter count and sentence
+code alone. The root still requires the closed derivation address.
 
 ### Construction history
 
