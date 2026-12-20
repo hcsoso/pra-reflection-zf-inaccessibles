@@ -351,6 +351,15 @@ ordinary record predicate with the enlarged gate and the frozen journal
 check at time zero. The remaining dispatcher work includes preserving
 this check on each branch and mounting the complete control register.
 
+`Frozen.cutInPRA` carries the source and membership tests through a
+cut, recovering truth and funding for the resulting journal. The cut
+writer uses the nonzero left proof to discharge the new test.
+`Frozen.runInPRA` uses the strengthened register for reading, cut,
+unpacking and witness introduction at all boundary counts. If a requested
+positive length fails to yield a ready legal proper extension, this loop
+exits those four cases with the journal invariants and a live register.
+The hypotheses include that register at the start of the block.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
