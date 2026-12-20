@@ -270,6 +270,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateGateChain](TimeTravelZF/CertificateGateChain.lean) constructs the exact gate program from the ordered catalogue of least-number bodies. The compiler preserves repeated occurrences. Generating this catalogue from the translated proof is a separate obligation.
 [CertificateCatalogueGate](TimeTravelZF/CertificateCatalogueGate.lean) discharges that obligation. The decoder handles only the literal, node and pair programs used in proof addresses. Lowering the decoded address before enumerating its requests preserves the branch order of the actual lowered tree. The resulting gate agrees with the reflection engine for every admissible arithmetic input.
 [CertificateScannerBook](TimeTravelZF/CertificateScannerBook.lean) constructs the controller from the specialized menu and the formula transfer. It enumerates the actual paths through the lowered proof, follows them from the root, and compiles the lookup table in the original order. The specialized menu still needs its own uniform generator.
+[CertificateMenuFormula](TimeTravelZF/CertificateMenuFormula.lean) generates the principal formula and its instance from codes for the saved terms. Simultaneous substitution preserves the order of the saved list, with the new argument prepended only for the instance. Generating the saved list and assembling the menu remain open.
 
 ### Construction history
 
