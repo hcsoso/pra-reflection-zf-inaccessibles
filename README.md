@@ -219,6 +219,10 @@ history plan from three numerical inputs for the root program, gate and journal.
 The budget and family have PRA syntax proofs for all inputs. Exact inputs recover
 the funded root under each binder and the corresponding budget and history property.
 The seed and escape certificates remain premises of the uniform checking theorem.
+[CertificateInnerScript](TimeTravelZF/CertificateInnerScript.lean) reduces the root
+program calculation to generating the inner tuple script. The numerical compiler
+translates arithmetic term syntax to program syntax. A second scan builds the
+denial under binders, substituting the corresponding numeral for each parameter.
 
 ### Construction history
 
