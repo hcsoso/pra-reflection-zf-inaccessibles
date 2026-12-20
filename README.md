@@ -172,6 +172,9 @@ refutation and the two syntax checks remain obligations inside PRA.
 the context obligation. Quantifier-free induction verifies numeral encoding
 and the full parameter tuple at symbolic width. The outstanding obligations
 are the syntax of the translated conclusion and the refutation itself.
+[Constructor proofs](TimeTravelZF/CertificateTranslateCases.lean) now
+verify all local cases of the syntax obligation in PRA. Combining them
+requires induction on the coded source, including inversion of the arity test.
 
 ### Construction history
 

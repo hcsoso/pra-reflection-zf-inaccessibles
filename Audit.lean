@@ -5722,6 +5722,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Assembly.packedOk
 #print axioms Arithmetic.Certificate.Uniform.checkedContext
 #print axioms Arithmetic.Certificate.Uniform.reduce
+#print axioms Arithmetic.Certificate.Translation.varCase
+#print axioms Arithmetic.Certificate.Translation.smallerCase
+#print axioms Arithmetic.Certificate.Translation.exCase
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA
