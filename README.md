@@ -19,7 +19,17 @@ The budget is one plus the output of `budgetPred n`. The schedule is
 for that schedule. `consistency n` applies the stopping scheme.
 `universalInPRA` and `universal` give the corresponding deductions for
 each universally quantified bounded matrix with number parameters.
-Full arithmetic reflection and its uniform proof generator remain open.
+
+## Full arithmetic reflection
+
+[arithmeticReflection](TimeTravelZF/BoundaryTIProvenanceFrozenReflection.lean)
+constructs a closed deduction of `Theory.reflection k m T` in PRA with
+arithmetic induction on histories for each boundary count `k` and each
+signed arithmetic formula `T` with arity at most `m`. The construction
+accepts extra number parameters. Proving in PRA that a single primitive
+recursive function produces these deductions on formula codes remains open.
+
+### Construction history
 
 [History induction](TimeTravelZF/BoundaryTIInduction.lean) yields induction
 for every arithmetic formula with parameters. For a proposed counterexample
@@ -497,6 +507,14 @@ increasing the numerical depth only under a numerical quantifier.
 [The assembled table](TimeTravelZF/BoundaryTIProvenanceFrozenResolveAll.lean)
 rules out every interpreter case under the preceding hypotheses and the
 catalogue equality, including when the parameter list is empty.
+
+The [initial and resumed computations](TimeTravelZF/BoundaryTIProvenanceFrozenDepartRun.lean)
+both force a proper extension of the current tape. The initial extension
+gives a nonempty family of legal histories. Induction supplies a maximal
+member. Its [return record](TimeTravelZF/BoundaryTIProvenanceFrozenOuterReturn.lean)
+resumes the computation at that same tape, contradicting maximality.
+The [budget comparison](TimeTravelZF/BoundaryTIProvenanceFrozenOuterPrice.lean)
+changes only the legality test and leaves the saved records intact.
 
 ## ZF and the game with zero permanent boundaries
 
