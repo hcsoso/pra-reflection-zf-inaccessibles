@@ -1,20 +1,8 @@
-import TimeTravelZF.CertificateVaryingRow
-import Lean.Elab.Tactic
+import TimeTravelZF.CertificateVaryingTest
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Varying
 open Aux
-
-theorem transport {I : Type} {k : Nat} {env : I → Fin k → Nat}
-    (a b : I → Nat) (G H : I → Ctx)
-    (e : ∀ j, Der (a j) (b j) (G j) = Der (a j) (b j) (H j))
-    (p : ∀ j, Der (a j) (b j) (H j)) (same : ∀ j, G j = H j)
-    (u : UniformTree env (fun j => (p j).erase)) :
-    UniformTree env (fun j => ((e j).mpr (p j)).erase) := by
-  have h : (fun j => ((e j).mpr (p j)).erase) = fun j => (p j).erase :=
-    funext fun j => BinderCode.eraseMpr _ _ (same j)
-  rw [h]
-  exact u
 
 namespace BuildTree
 open Lean Meta Elab Tactic
@@ -23,6 +11,10 @@ private partial def head (e : Expr) : MetaM Expr := do
   let e := e.consumeMData.headBeta
   if e.getAppFn.isLambda && e.isApp then return ← head (e.getAppFn.beta e.getAppArgs)
   if e.isLet then return ← head (e.letBody!.instantiate1 e.letValue!)
+  if e.isAppOf ``Der.sameJoin && (← getEnv).contains `TimeTravelZF.Arithmetic.Certificate.Varying.generalJoin then return e
+  if e.isAppOf ``Der.sameRefl && (← getEnv).contains `TimeTravelZF.Arithmetic.Certificate.Varying.generalRefl then return e
+  if e.isAppOf ``dite && e.getAppArgs[1]!.hasFVar then return e
+  if e.isAppOf ``Raw.transportTest then return e
   if e.isAppOf ``Eq.mpr || e.isAppOf ``Eq.mp then return e
   if let some c := e.getAppFn.constName? then
     if c.getPrefix == ``Der && (← getConstInfo c).isCtor then return e
@@ -62,10 +54,47 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
   let x ← head e
   let args := x.getAppArgs
   let c := x.getAppFn.constName!
+  if c == ``Der.sameJoin || c == ``Der.sameRefl then
+    let lam := fun v => mkLambdaFVars #[d.j] v
+    let len := if c == ``Der.sameJoin then 5 else 3
+    let rule := if c == ``Der.sameJoin then `TimeTravelZF.Arithmetic.Certificate.Varying.generalJoin
+      else `TimeTravelZF.Arithmetic.Certificate.Varying.generalRefl
+    let inputs ← (args.extract 2 len).mapM (fun v => do fixed d v)
+    let rest ← (args.extract (len+1) args.size).mapM (fun v => do lam v)
+    return ← mkAppM rule (#[← lam args[0]!,← lam args[1]!] ++ inputs ++
+      #[← context d args[len]!] ++ rest)
+  if c == ``dite then
+    let prop := args[1]!
+    unless prop.isAppOf ``Membership.mem do throwError "Unexpected conditional {prop.getAppFn}"
+    let c ← fixed d prop.appArg!
+    let g ← context d prop.appFn!.appArg!
+    let ty ← whnf args[0]!
+    let pars := ty.getAppArgs
+    let lam := fun v => mkLambdaFVars #[d.j] v
+    let arm (positive : Bool) : Search Expr := do
+      let p ← lam (if positive then prop else mkNot prop)
+      let domain ← mkAppM ``Subtype #[p]
+      let h ← mkAppM ``Context.pull #[d.ctx,p]
+      let subEnv := (← inferType h).getAppArgs[2]!
+      withLocalDeclD `z domain fun z => do
+        let val ← mkAppM ``Subtype.val #[z]
+        let proof ← mkAppM ``Subtype.property #[z]
+        let f := args[if positive then 3 else 4]!.replaceFVar d.j val
+        build ⟨subEnv,z,h⟩ (mkApp f proof)
+    return ← mkAppM ``decideContext #[c,g,← lam pars[0]!,← lam pars[1]!,← lam pars[2]!,
+      ← lam args[2]!,← lam args[3]!,← lam args[4]!,← arm true,← arm false]
+  if c == ``Raw.transportTest then
+    let lam := fun v => mkLambdaFVars #[d.j] v
+    let rest ← (args.extract 10 args.size).mapM (fun p => do lam p)
+    return ← mkAppM ``RawCode.family (#[d.env,← lam args[1]!,← lam args[0]!,
+      ← fixed d args[2]!,← fixed d args[3]!,← fixed d args[4]!,← fixed d args[5]!,
+      ← lam args[6]!,← lam args[7]!,← fixed d args[8]!,← fixed d args[9]!] ++ rest)
   if c == ``Eq.mpr || c == ``Eq.mp then
     let some (_,lhs,rhs) := (← inferType args[2]!).eq? | throwError "Expected equality"
     let (lhs,rhs) := if c == ``Eq.mpr then (lhs,rhs) else (rhs,lhs)
     let eq ← if c == ``Eq.mpr then pure args[2]! else mkEqSymm args[2]!
+    let lhs ← whnf lhs
+    let rhs ← whnf rhs
     unless lhs.isAppOf ``Der && rhs.isAppOf ``Der do throwError "Unexpected cast {lhs} {rhs}"
     let a := lhs.getAppArgs
     let b := rhs.getAppArgs
@@ -89,6 +118,10 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
     return ← mkAppM (.str ``UniformTree c.getString!) #[← fixed d args[3]!,← child 1]
   let treeName := Name.str ``Tree c.getString!
   let arity := (← getConstInfoCtor treeName).numFields
+  if [``Der.calculate,``Der.nonzero,``Der.rowEq].contains c then
+    let fields ← (args.extract 3 (2+arity)).mapM (fun v => do fixed d v)
+    let e ← mkAppM ``Calculation.erase #[args[if c == ``Der.rowEq then 7 else 2+arity]!]
+    return ← mkAppM (.str ``UniformTree c.getString!) (#[d.env] ++ fields ++ #[← mkLambdaFVars #[d.j] e])
   let fields ← (args.extract 3 (3+arity)).mapM (fun v => do fixed d v)
   return ← mkAppM ``UniformTree.constant #[d.env,mkAppN (mkConst treeName) fields]
 
