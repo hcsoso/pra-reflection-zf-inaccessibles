@@ -1,5 +1,5 @@
 
-import TimeTravelZF.CertificateModeFilter
+import TimeTravelZF.CertificateSessionPairLaw
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Uniform.Fields
@@ -43,13 +43,20 @@ def switchWidth (k : Nat) := max (Slot.peak Restart.Cutoff.Guarded.Mode.flag + 1
 def headerWidth (k : Nat) := max (Slot.maximum (fun i => Slot.termPeak (headPattern k i)) + 1)
   (switchWidth k)
 
+open Restart.Cutoff.Guarded.Dynamic.Session (pairLaw)
+
 def frameWidth (k : Nat) :=
-  max (Ports.controllerWidth k) (max creditWidth
+  max (max (Ports.controllerWidth k) (formulaPeak (pairLaw k Term.var) + 1)) (max creditWidth
     (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (max (headerWidth k) (max (formulaPeak (dispatchLaw k) + 1) (formulaPeak (receiverLaw k) + 1))))))))))
 
 def frame := (z.bind k P).slots k (frameWidth k)
 
-theorem frameController : Ports.controllerWidth k ≤ frameWidth k := Nat.le_max_left _ _
+theorem frameController : Ports.controllerWidth k ≤ frameWidth k :=
+  Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_left _ _)
+
+theorem framePair : formulaPeak (pairLaw k Term.var) < frameWidth k :=
+  Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _)
+
 theorem frameCredit : creditWidth ≤ frameWidth k :=
   Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_right _ _)
 
