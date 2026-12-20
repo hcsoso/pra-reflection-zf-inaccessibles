@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTIProvenanceFrozenNumberApply
+import TimeTravelZF.BoundaryTIProvenanceFrozenSiteList
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -220,10 +220,12 @@ open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen renaming departure �
 open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen.Registers (dataAt finalAt forceNumber reject)
 open TimeTravelZF.PackedEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared renaming policyAt → branchPolicy
 open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Mixed renaming check → blockCheck
+variable {sites₀ : List (Aux.F × Aux.Num)}
+open TimeTravelZF.SiteEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute renaming ticket → ticketAt, continuation → continueAt
 variable {M : Model}
 
 
-structure Situation (M : Model) (k : Nat) (init : Program 1) (rest scanner fallback : Program 3)
+structure Situation (sites₀ : List (Aux.F × Aux.Num)) (M : Model) (k : Nat) (init : Program 1) (rest scanner fallback : Program 3)
     (Δ : List (Formula n)) (u : Term n) where
   p : Term n
   src : Row n
@@ -234,27 +236,27 @@ structure Situation (M : Model) (k : Nat) (init : Program 1) (rest scanner fallb
   idx : Term n
   ready : Proof Δ (Restart.available k (History.header (M.input k p)) src labels)
   saved : Proof Δ (savedJournal M k scanner p base)
-  last : Proof Δ (finalAt M k init (ticket (tickets rest)) (continuation k fallback) scanner
+  last : Proof Δ (finalAt M k init (ticketAt sites₀ (tickets rest)) (continueAt sites₀ k fallback) scanner
     (dataAt p src labels base aux) tab u)
   miss : Proof Δ (Inputs.passes (blockCheck k
-    (branchPolicy M k init (ticket (tickets rest)) (continuation k fallback)))
+    (branchPolicy M k init (ticketAt sites₀ (tickets rest)) (continueAt sites₀ k fallback)))
     idx (Packed.input M k (dataAt p src labels base aux))).neg
   deny : Proof Δ (jumpResult M k scanner p tab src.tape).neg
 
-def Situation.under (S : Situation M k init rest scanner fallback Δ u) (P : Formula n) :
-    Situation M k init rest scanner fallback (P :: Δ) u :=
+def Situation.under (S : Situation sites₀ M k init rest scanner fallback Δ u) (P : Formula n) :
+    Situation sites₀ M k init rest scanner fallback (P :: Δ) u :=
   ⟨S.p,S.src,S.labels,S.base,S.aux,S.tab,S.idx,PRA.under P S.ready,PRA.under P S.saved,
     PRA.under P S.last,PRA.under P S.miss,PRA.under P S.deny⟩
 
-structure Entry (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3) where
+structure Entry (sites₀ : List (Aux.F × Aux.Num)) (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3) where
   key : Program 2
   reply : Program 3
   correct : ∀ {m : Nat} {Ξ : List (Formula m)} {fallback : Program 3} {u : Term m},
-    Situation M k init rest scanner fallback Ξ u →
+    Situation sites₀ M k init rest scanner fallback Ξ u →
     Proof Ξ (enabledAt (Numeric.Menu.gate key) u) →
     Routes Ξ u fallback reply → Proof Ξ .falsum
 
-variable (L₀ R₀ : Entry M k init rest scanner)
+variable (L₀ R₀ : Entry sites₀ M k init rest scanner)
 
 def combined := Program.ifOne L₀.key L₀.key R₀.key
 def physical := Program.ifOne (Numeric.Menu.test L₀.key) L₀.reply R₀.reply
@@ -289,7 +291,7 @@ def routesRight (route : Routes Δ u fallback (physical L₀ R₀))
   exact (route i v g r).eqTrans (selectNo neg (.refl _))
 
 
-def first : Entry M k init rest scanner where
+def first : Entry sites₀ M k init rest scanner where
   key := combined L₀ R₀
   reply := physical L₀ R₀
   correct := by
@@ -302,7 +304,7 @@ def first : Entry M k init rest scanner where
       have yes := (bypass L₀ R₀ miss).symmEq.eqTrans (PRA.under P.neg hit)
       exact R₀.correct (S.under P.neg) yes (routesRight L₀ R₀ (underRoute P.neg route) miss)
 
-def silent (S : Situation M k init rest scanner L₀.reply Δ u) :
+def silent (S : Situation sites₀ M k init rest scanner L₀.reply Δ u) :
     Proof Δ (enabledAt (Numeric.Menu.gate L₀.key) u).neg :=
   .impIntro (L₀.correct (S.under _) (.logical (.premise .zero)) (fun _ _ _ _ => .refl _))
 

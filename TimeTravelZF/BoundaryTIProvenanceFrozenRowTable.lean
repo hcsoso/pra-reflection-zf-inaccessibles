@@ -220,31 +220,32 @@ open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen renaming departure �
 open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen.Registers (dataAt finalAt forceNumber reject)
 open TimeTravelZF.PackedEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared renaming policyAt → branchPolicy
 open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Mixed renaming check → blockCheck
+variable {sites₀ : List (Aux.F × Aux.Num)}
 variable {M : Model}
 
 namespace Bank
 open Ledger Path.Retain
-open TimeTravelZF.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Bank renaming beginService → sendBank
+open TimeTravelZF.SiteEngine.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Bank renaming beginService → sendBank
 def handler (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3) :
-    Entry M k init (Numeric.FreshBank.chain k rest) scanner where
+    Entry sites₀ M k init (Numeric.FreshBank.chain k rest) scanner where
   key := Numeric.FreshBank.siteKey
   reply := Numeric.FreshBank.replyCode k
   correct := by
     intro m₀ Ξ fallback u S hit route
-    have sent := sendBank M (.conjLeft S.last) hit route
+    have sent := sendBank sites₀ M (.conjLeft S.last) hit route
     exact S.already sent (leftField (leftField (Proof.refl _)))
 end Bank
 
 namespace Roof
 open Ledger Path.Retain
-open TimeTravelZF.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Roof renaming beginService → sendRoof
+open TimeTravelZF.SiteEngine.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Roof renaming beginService → sendRoof
 def handler (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3) :
-    Entry M k init (Numeric.Common.chain k rest) scanner where
+    Entry sites₀ M k init (Numeric.Common.chain k rest) scanner where
   key := Numeric.Common.siteKey
   reply := Numeric.Common.replyCode k
   correct := by
     intro m₀ Ξ fallback u S hit route
-    have sent := TimeTravelZF.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Roof.beginService M (.conjLeft S.last) hit route
+    have sent := TimeTravelZF.SiteEngine.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Roof.beginService sites₀ M (.conjLeft S.last) hit route
     exact S.already sent (leftField (leftField (Proof.refl _)))
 end Roof
 
@@ -252,29 +253,29 @@ namespace SupplyRow
 open Ledger Path.Retain
 set_option maxHeartbeats 770000
 variable {op : Numeric.SupplyRow.Op} {o m : Nat}
-open TimeTravelZF.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.SupplyRow renaming beginService → sendSupply
+open TimeTravelZF.SiteEngine.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.SupplyRow renaming beginService → sendSupply
 def handler (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3)
     (ok : op.tree.check o m Γ = true) :
-    Entry M k init (Numeric.SupplyRow.chain k rest) scanner where
+    Entry sites₀ M k init (Numeric.SupplyRow.chain k rest) scanner where
   key := op.siteKey Γ
   reply := op.replyCode k
   correct := by
     intro m₀ Ξ fallback u S hit route
-    have sent := sendSupply M ok (.conjLeft S.last) hit route
+    have sent := sendSupply sites₀ M ok (.conjLeft S.last) hit route
     exact S.already sent (leftField (leftField (Proof.refl _)))
 end SupplyRow
 
 namespace UpRow
 set_option maxHeartbeats 650000
 variable {op : Numeric.UpRow.Op} {o m : Nat}
-open TimeTravelZF.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.UpRow renaming beginService → sendUpRow
+open TimeTravelZF.SiteEngine.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.UpRow renaming beginService → sendUpRow
 def handler (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3)
-    (ok : (op.tree).check o m Γ = true) : Entry M k init (Numeric.UpRow.chain k rest) scanner where
+    (ok : (op.tree).check o m Γ = true) : Entry sites₀ M k init (Numeric.UpRow.chain k rest) scanner where
   key := op.siteKey Γ
   reply := op.replyCode
   correct := by
     intro m₀ Ξ fallback u S hit route
-    have sent := sendUpRow M ok (.conjLeft S.last) hit route
+    have sent := sendUpRow sites₀ M ok (.conjLeft S.last) hit route
     exact S.already sent (leftField (leftField (Proof.refl _)))
 end UpRow
 
@@ -283,9 +284,9 @@ set_option maxHeartbeats 550000
 open Source.Quote (addr)
 open Library.Encode (ident)
 variable {op : Numeric.GapLeaf.Op} {o m : Nat} {eqn : Aux.Equation}
-open TimeTravelZF.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.GapLeaf renaming beginService → sendGapLeaf
+open TimeTravelZF.SiteEngine.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.GapLeaf renaming beginService → sendGapLeaf
 def handler (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3)
-    (ok : op.tree.check o m Γ = true) : Entry M k init (Numeric.GapLeaf.chain rest) scanner where
+    (ok : op.tree.check o m Γ = true) : Entry sites₀ M k init (Numeric.GapLeaf.chain rest) scanner where
   key := op.siteKey Γ
   reply := op.replyCode
   correct := by
@@ -294,10 +295,10 @@ def handler (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3)
       ((Menu.gateEq _ _).symmEq.eqTrans hit)
     let P := Formula.eq (Numeric.GapLeaf.Op.input (Numeric.GapLeaf.Op.ownerAt u) op) .zero
     refine TreeScan.Orient.split P ?_ ?_
-    · have sent := sendGapLeaf M (yes := true) ok (PRA.under P (.conjLeft S.last))
+    · have sent := sendGapLeaf sites₀ M (yes := true) ok (PRA.under P (.conjLeft S.last))
         (PRA.under P data) (Menu.underRoute P route) (.logical (.premise .zero))
       exact (S.under P).already sent (leftField (leftField (Proof.refl _)))
-    · have sent := sendGapLeaf M (yes := false) ok (PRA.under P.neg (.conjLeft S.last))
+    · have sent := sendGapLeaf sites₀ M (yes := false) ok (PRA.under P.neg (.conjLeft S.last))
         (PRA.under P.neg data) (Menu.underRoute P.neg route) (.logical (.premise .zero))
       exact (S.under P.neg).already sent (leftField (leftField (Proof.refl _)))
 end GapLeaf

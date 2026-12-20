@@ -208,8 +208,9 @@ structure OtherCases (k : Nat) (T : Signed.Formula) {m : Nat} (ok : T.arity ≤ 
 variable {T₀ : Signed.Formula} {ok : T₀.arity ≤ m}
 
 
-def resolveNumbers (baseEntry : ReplyEntry M k init rest (Volume.controller k T₀ ok))
-    (S : Situation M k init rest (Volume.controller k T₀ ok)
+variable {sites₀ : List (Aux.F × Aux.Num)}
+def resolveNumbers (baseEntry : ReplyEntry sites₀ M k init rest (Volume.controller k T₀ ok))
+    (S : Situation sites₀ M k init rest (Volume.controller k T₀ ok)
       (numberTable baseEntry (Volume.numbers (Matrix.book T₀ ok) k)).reply Δ u)
     (c : OtherCases k T₀ ok Δ u R) : Proof Δ R := by
   refine resolve S.ready S.saved S.last S.miss S.deny

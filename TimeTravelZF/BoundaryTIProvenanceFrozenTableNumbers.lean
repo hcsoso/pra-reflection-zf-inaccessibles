@@ -220,16 +220,17 @@ open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen renaming departure �
 open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen.Registers (dataAt finalAt forceNumber reject)
 open TimeTravelZF.PackedEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared renaming policyAt → branchPolicy
 open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Mixed renaming check → blockCheck
+variable {sites₀ : List (Aux.F × Aux.Num)}
 variable {M : Model}
 
 
-open TimeTravelZF.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Binder renaming descend → nextBinder
-open TimeTravelZF.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Instance (sendNumber)
+open TimeTravelZF.SiteEngine.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Binder renaming descend → nextBinder
+open TimeTravelZF.SiteEngine.JournalEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.OrdinaryRoute.Table.Instance (sendNumber)
 open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen.Services renaming respond → respondNumber
 open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen.Registers renaming reject → rejectAdvance
 
 def witness (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3)
-    (Γ : Aux.Ctx) (A : Aux.F) : Entry M k init rest scanner where
+    (Γ : Aux.Ctx) (A : Aux.F) : Entry sites₀ M k init rest scanner where
   key := Numeric.Menu.siteKey scanner Γ A
   reply := Numeric.witnessCode Γ A
   correct := by
@@ -240,18 +241,18 @@ def witness (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3)
     have top := Proof.refl (Δ := Ξ) (Numeric.Menu.binderRows Γ A u)
     refine rejectAdvance (v := Numeric.Menu.binderRows Γ A u) S.last
       (.conjIntro ?_ (replaceBound (leftField top).symmEq (.refl _) (withinSelf _)))
-    refine nextBinder M (A₀ := A) (Γ := Γ) (Proof.conjLeft ok) (.conjLeft S.last)
+    refine nextBinder sites₀ M (A₀ := A) (Γ := Γ) (Proof.conjLeft ok) (.conjLeft S.last)
       (.conjLeft data) (.conjLeft (.conjRight data)) (.conjRight (.conjRight data)) ?_
     intro i v g reg
     exact (route i v g reg).eqTrans (Numeric.witnessEq Γ A i v g reg _ _ _ _ _ _ _ _)
 
 def instanceAt (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3)
-    (A : Aux.F) (t₀ : Aux.Num) : Entry M k init rest scanner where
+    (A : Aux.F) (t₀ : Aux.Num) : Entry sites₀ M k init rest scanner where
   key := Numeric.ApplyNumber.siteKey A t₀
   reply := Numeric.ApplyNumber.replyCode A t₀
   correct := by
     intro m Ξ fallback u S hit route
-    have sent := sendNumber M A t₀ (.conjLeft S.last) hit route
+    have sent := sendNumber sites₀ M A t₀ (.conjLeft S.last) hit route
     have stamp := leftField (leftField (Proof.refl (Δ := Ξ) (Numeric.ApplyNumber.beginAt A t₀ u)))
     have out := respondNumber (u := fst (Numeric.ApplyNumber.beginAt A t₀ u)) sent (.refl _) S.miss
     have adapt := Proof.conjRight out
@@ -264,33 +265,33 @@ def instanceAt (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 
 open Numeric.Menu (Key atSite)
 
 def onKey (M : Model) (k : Nat) (init : Program 1) (rest scanner : Program 3) :
-    Key → Entry M k init rest scanner
+    Key → Entry sites₀ M k init rest scanner
   | .bind g A => witness M k init rest scanner g A
   | .applyAt A t => instanceAt M k init rest scanner A t
 
-variable (base : Entry M k init rest scanner)
-def insert (row : Key) := first (onKey M k init rest scanner row) base
+variable (base : Entry sites₀ M k init rest scanner)
+def insert (row : Key) := first (onKey (sites₀ := sites₀) M k init rest scanner row) base
 
-def build (rows : List Key) : Entry M k init rest scanner :=
+def build (rows : List Key) : Entry sites₀ M k init rest scanner :=
   rows.foldr (fun row next => insert next row) base
 
 def retains (rows : List Key) (h : Proof Δ (enabledAt (Numeric.Menu.gate base.key) u)) :
     Proof Δ (enabledAt (Numeric.Menu.gate (build base rows).key) u) := by
   match rows with
   | [] => exact h
-  | r :: tail => exact back (onKey M k init rest scanner r) (build base tail) (retains tail h)
+  | r :: tail => exact back (onKey (sites₀ := sites₀) M k init rest scanner r) (build base tail) (retains tail h)
 termination_by structural rows
 
 def covers {row : Key} (rows : List Key) (mem : row ∈ rows)
-    (hit : Proof Δ (enabledAt (Numeric.Menu.gate (onKey M k init rest scanner row).key) u)) :
+    (hit : Proof Δ (enabledAt (Numeric.Menu.gate (onKey (sites₀ := sites₀) M k init rest scanner row).key) u)) :
     Proof Δ (enabledAt (Numeric.Menu.gate (build base rows).key) u) := by
   match rows with
   | [] => exact False.elim (List.not_mem_nil mem)
   | r :: tail =>
     by_cases e : row = r
     · subst r
-      exact front (onKey M k init rest scanner row) (build base tail) hit
-    · exact back (onKey M k init rest scanner r) (build base tail) (covers tail ((List.mem_cons.mp mem).resolve_left e) hit)
+      exact front (onKey (sites₀ := sites₀) M k init rest scanner row) (build base tail) hit
+    · exact back (onKey (sites₀ := sites₀) M k init rest scanner r) (build base tail) (covers tail ((List.mem_cons.mp mem).resolve_left e) hit)
 termination_by structural rows
 
 end Blocked

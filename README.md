@@ -475,6 +475,12 @@ an arbitrary labelled point. The scan survives both the arithmetic
 cycle and ordinary tape updates. [Board handlers](TimeTravelZF/BoundaryTIProvenanceFrozenRowTable.lean)
 use it to justify supply, including after a restart.
 
+[Regularity and least witnesses](TimeTravelZF/BoundaryTIProvenanceFrozenSpecialCoverage.lean)
+use the actual list of minimum requests for the input book. Every listed
+site occurs in the finite search over all four sources. A regularity
+call advances twice. The least-witness call charges its denial against
+the packed input budget and preserves the journal using mode two.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive

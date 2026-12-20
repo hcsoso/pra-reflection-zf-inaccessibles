@@ -220,6 +220,7 @@ open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen renaming departure �
 open TimeTravelZF.Inaccessible.Induction.Provenance.Frozen.Registers (dataAt finalAt forceNumber reject)
 open TimeTravelZF.PackedEngine.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared renaming policyAt → branchPolicy
 open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Mixed renaming check → blockCheck
+variable {sites₀ : List (Aux.F × Aux.Num)}
 variable {M : Model}
 
 
@@ -261,7 +262,7 @@ def numberWitness (at₀ : ControllerSite.At scanner Δ u ⟨.witnessN A₀ t₀
       (TreeScan.transport left (Encode.cons ea tail).symmEq (at₀.child (.num .here))))
 
 
-variable (base : Entry M k init rest scanner)
+variable (base : Entry sites₀ M k init rest scanner)
 
 def atWitness
     (listed : Listed k book ⟨.witnessN A₀ t₀,o,d,Γ⟩)
@@ -285,12 +286,12 @@ def atInstance
       ((Numeric.ApplyNumber.detect A₀ term₀ (subject u) (Read.context u)).give
         (.conjIntro (.conjLeft data) (.conjIntro (.conjLeft both) present))))
 
-def noWitness (S : Situation M k init rest scanner (build base (Volume.numbers book k)).reply Δ u)
+def noWitness (S : Situation sites₀ M k init rest scanner (build base (Volume.numbers book k)).reply Δ u)
     (listed : Listed k book ⟨.witnessN A₀ t₀,o,d,Γ⟩)
     (hit : ControllerSite.At scanner Δ u ⟨.witnessN A₀ t₀,o,d,Γ⟩) : Proof Δ .falsum :=
   .impElim (silent _ S) (atWitness base listed hit)
 
-def noInstance (S : Situation M k init rest scanner (build base (Volume.numbers book k)).reply Δ u)
+def noInstance (S : Situation sites₀ M k init rest scanner (build base (Volume.numbers book k)).reply Δ u)
     (listed : Listed k book ⟨.instanceN A₀ term₀ t₀,o,d,Γ⟩)
     (hit : Quoted.At k Δ u ⟨.instanceN A₀ term₀ t₀,o,d,Γ⟩) : Proof Δ .falsum :=
   .impElim (silent _ S) (atInstance base listed hit)
