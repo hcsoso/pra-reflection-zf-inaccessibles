@@ -366,6 +366,13 @@ initial denial and each numerical return. Simultaneous substitution
 changes the budget, pages and board together. The register also needs
 a selected site and a matching queue.
 
+[The initial run](TimeTravelZF/BoundaryTIProvenanceFrozenSeedRun.lean)
+now derives the starting register directly from a proof and a denial.
+The queue reads a branch from the restart payload, and the selected site
+keeps its original fuel bound. For each requested positive length,
+failure to obtain proper growth leaves a checked register outside the
+four direct cases. Handling the other cases remains necessary.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
