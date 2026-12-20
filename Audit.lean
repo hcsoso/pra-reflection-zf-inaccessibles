@@ -6119,6 +6119,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Instancing.preserves
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerWell
 #print axioms Arithmetic.Certificate.Uniform.Fields.readAnswer
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.iterateCalls
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.clockBound
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.segment
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.respond
+#print axioms Arithmetic.Certificate.Parameter.Slot.splitService
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
