@@ -41,9 +41,16 @@ operation for any number of binders, including zero.
 the first hypothesis of the checked child. The PRA proof combines that
 step with closure. For reflection the width is the number of parameters
 plus one for the proof code. [The numerical equivalence](TimeTravelZF/CertificateReflection.lean)
-requires correctness at the open child. The two implemented branches
-preserve this condition. The remaining rules still use a program
-parameter, so correctness of the entire checker remains open.
+requires correctness at the open child.
+
+[Modus ponens](TimeTravelZF/CertificateMP.lean) reads two strictly earlier
+entries. It compares the antecedent and reconstructs the entire expected
+major sequent, including width and context. [The combined checker](TimeTravelZF/CertificateExact.lean)
+is sound and complete conditional on three numerical specifications.
+These cover PRA proof checking, recognition of history induction instances,
+and lifting a nonempty context under a binder. [The assembly deductions](TimeTravelZF/CertificateAssembly.lean)
+use these subprograms inside PRA. Implementing and verifying the three
+subprograms remains necessary.
 
 ### Construction history
 
