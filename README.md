@@ -304,6 +304,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateFramePack](TimeTravelZF/CertificateFramePack.lean) transfers the symbolic journal and admission checks to any packed command. [CertificateVariableRestore](TimeTravelZF/CertificateVariableRestore.lean) recovers the source and the original filter from a checked log, including when the log has grown. The initial service state and transitions still need the symbolic inputs.
 [CertificateDynamicStart](TimeTravelZF/CertificateDynamicStart.lean) constructs the initial return state with independent price, admission, send, reply and scan programs. [CertificateDynamicRegister](TimeTravelZF/CertificateDynamicRegister.lean) proves both directions of register conversion. Applying this construction to the archive still requires matching its header and the service transitions.
 [CertificateInstallHeader](TimeTravelZF/CertificateInstallHeader.lean) proves that the six archived header fields may be replaced by the header of the symbolic input under every binder. [CertificateArchiveReturn](TimeTravelZF/CertificateArchiveReturn.lean) uses this equality to supply all return inputs except the two dispatch rows. The transition proof remains open.
+[CertificateDispatchReturn](TimeTravelZF/CertificateDispatchReturn.lean) obtains both rows from the moving receiver, argument checks and two receiver permission tests. The remaining local obligation is to derive those tests when the ordinary branch is selected.
 
 ### Construction history
 

@@ -10,6 +10,18 @@ open Inaccessible.Induction.Provenance
 open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Transfer.Dest renaming inspect → oldTest, sites → oldSites
 variable (z : Fields) (k : Nat) (P : Ports)
 
+
+open TreeScan.Travel.Inputs.Archive.Links.Cert (pointer)
+open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Refill (allowed)
+
+def receiverOK (k : Nat) :=
+  allowed k (pointer (Full.decodeAll (Term.var (n := 29))).receiverTree)
+
+def dispatchFormula (k : Nat) :=
+  Full.dispatchRows k (Full.contextAt Term.var) (.var 27) (Full.decodeAll (Term.var (n := 29))) (.var 17) (.var 18)
+
+def dispatchLaw (k : Nat) := Formula.imp (moving k) (.imp (checks k) (.imp (receiverOK k) (dispatchFormula k)))
+
 def headPattern (k : Nat) : Fin 29 → Term 2 :=
   Layout.fields k .zero .zero (.var 0) (.var 1) .zero
 
@@ -17,7 +29,7 @@ def headerWidth (k : Nat) := Slot.maximum (fun i => Slot.termPeak (headPattern k
 
 def frameWidth (k : Nat) :=
   max (Ports.controllerWidth k) (max creditWidth
-    (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (headerWidth k))))))))
+    (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (max (headerWidth k) (formulaPeak (dispatchLaw k) + 1)))))))))
 
 def frame := (z.bind k P).slots k (frameWidth k)
 
