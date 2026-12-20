@@ -5661,6 +5661,7 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.Restart.bankUnique
 #print axioms Inaccessible.Induction.Provenance.Frozen.Registers.resolveSources
 #print axioms Inaccessible.Induction.Provenance.Frozen.Registers.resolveBooks
+#print axioms Inaccessible.Induction.Provenance.Frozen.Registers.resolveAll
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA

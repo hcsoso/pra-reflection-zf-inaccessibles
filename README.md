@@ -490,6 +490,14 @@ restriction rule its checked child directly.
 leaves the successor literal and the numbered specializations. It assumes
 the maximum register, a failed prefix, and the absence of a departure.
 
+Those two cases share a [certificate construction](TimeTravelZF/BoundaryTIProvenanceFrozenDynamicCert.lean).
+The witness and the saved numerical parameters come from the current
+instruction. Rebuilding the certificate follows the fixed formula tree,
+increasing the numerical depth only under a numerical quantifier.
+[The assembled table](TimeTravelZF/BoundaryTIProvenanceFrozenResolveAll.lean)
+rules out every interpreter case under the preceding hypotheses and the
+catalogue equality, including when the parameter list is empty.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
