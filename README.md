@@ -411,6 +411,14 @@ An ordinary exit resumes the proof, and a numerical exit gives strict
 growth from the original tape. The transition parameter still has to
 be discharged for the concrete service commands.
 
+[Concrete dispatch](TimeTravelZF/BoundaryTIProvenanceFrozenDispatch.lean)
+discharges that transition for each positive boundary count. Modes 1
+through 5 use the selected caller's admission check. The higher requests
+recover the old choice only with a mode bound, and the callback and
+regularity writes preserve the numerical mask. The closed PRA proof
+has no transition parameter. The zero-boundary case and the surrounding
+proof interpreter remain separate obligations.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
