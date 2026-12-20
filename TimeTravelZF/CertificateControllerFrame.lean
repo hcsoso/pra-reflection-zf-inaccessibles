@@ -1,4 +1,4 @@
-import TimeTravelZF.CertificateOrdinaryGate
+import TimeTravelZF.CertificateModeFilter
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Uniform.Fields
@@ -22,6 +22,17 @@ def dispatchFormula (k : Nat) :=
 
 def dispatchLaw (k : Nat) := Formula.imp (moving k) (.imp (checks k) (.imp (receiverOK k) (dispatchFormula k)))
 
+
+open TimeTravelZF.ReflectionEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit renaming combined → legacyGate
+
+def receiverAddress := address (Full.decodeAll (Term.var (n := 29))).receiverTree
+
+def fallbackAt (k : Nat) := Formula.imp (.eq (.unary Restart.Cutoff.Guarded.Mode.flag receiverAddress) .zero)
+  (prior (legacyGate Restart.Cutoff.Guarded.Mode.baseline k) receiverAddress)
+
+def receiverLaw (k : Nat) :=
+  Formula.imp (moving k) (.imp (checks k) (.imp (pages k) (.imp (fallbackAt k) (receiverOK k))))
+
 def headPattern (k : Nat) : Fin 29 → Term 2 :=
   Layout.fields k .zero .zero (.var 0) (.var 1) .zero
 
@@ -29,7 +40,7 @@ def headerWidth (k : Nat) := Slot.maximum (fun i => Slot.termPeak (headPattern k
 
 def frameWidth (k : Nat) :=
   max (Ports.controllerWidth k) (max creditWidth
-    (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (max (headerWidth k) (formulaPeak (dispatchLaw k) + 1)))))))))
+    (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (max (headerWidth k) (max (formulaPeak (dispatchLaw k) + 1) (formulaPeak (receiverLaw k) + 1))))))))))
 
 def frame := (z.bind k P).slots k (frameWidth k)
 

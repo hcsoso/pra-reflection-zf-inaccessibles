@@ -6113,6 +6113,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.returnFromArchive
 #print axioms Arithmetic.Certificate.Uniform.Fields.dispatchProof
 #print axioms Arithmetic.Certificate.Uniform.Fields.returnAtReceiver
+#print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
+#print axioms Arithmetic.Certificate.Uniform.Fields.selectedStart
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Mode.chooseTarget
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Mode.addressAgreement
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.subReady
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.putReturn
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.takeReturn
