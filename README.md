@@ -248,6 +248,7 @@ code alone. The root still requires the closed derivation address.
 context of the arithmetic transfer deduction and rebuilds the address of every
 surrounding inference. This includes the context lifts at both kinds of
 witness. The address of the transfer deduction itself remains an input.
+[CertificateTraversalBound](TimeTravelZF/CertificateTraversalBound.lean) gives a primitive recursive stack evaluator for calls whose contexts change on descent. Its correctness proof allows arbitrary suspended calls and pads the run only after the outermost return.
 
 ### Construction history
 
