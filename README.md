@@ -2,8 +2,9 @@
 
 The current milestone covers ZF and then ZF with each fixed finite
 number of inaccessible cardinals. The consistency reduction uses
-primitive recursive stopping. Full arithmetic reflection requires
-arithmetic induction on histories and a uniform proof generator.
+primitive recursive stopping. Full arithmetic reflection uses
+arithmetic induction on histories. A separate goal is to certify
+the uniform proof generator in PRA.
 
 ## Finitary reduction for each boundary count
 
@@ -29,6 +30,83 @@ signed arithmetic formula `T` with arity at most `m`. The construction
 accepts extra number parameters. Proving in PRA that a single primitive
 recursive function produces these deductions on formula codes remains open.
 
+### What does a reflection proof let us trust?
+
+Fix a boundary count $n$. Write $T_n$ for the set theory studied here
+and $U_n$ for PRA plus arithmetic induction on the game histories
+$H_n$. The question is how to justify an arithmetic conclusion of
+$T_n$ using only reasoning we accept in $U_n$.
+
+Start with one arithmetic sentence $A$ and a concrete $T_n$-proof $p$
+of its set-theoretic translation. PRA can verify the finite check of
+$p$. This gives the premise of the reflection instance
+$\mathrm{Pr}_{T_n}(\ulcorner A\urcorner)\to A$, where the provability
+predicate includes the translation. Modus ponens then gives a
+$U_n$-proof of $A$. Anyone who independently checks that proof can
+use it without trusting the program on any other input.
+
+### What changes when we ask for every formula?
+
+**Full arithmetic reflection** is a scheme. For each arithmetic
+formula $\varphi(\vec x)$ the construction gives a deduction
+
+$$
+U_n\vdash
+\underbrace{\forall\vec x\,
+  \bigl(\mathrm{Pr}_{T_n}(\ulcorner\varphi(\overline{\vec x})\urcorner)
+  \to\varphi(\vec x)\bigr)}_{\mathrm{Refl}_{T_n}(\varphi)}.
+$$
+
+The number parameters are quantified **inside** the deduction. The
+choice of formula is made **outside** it, in Lean. The implementation
+also quantifies over the purported proof code explicitly. This is
+equivalent to using existential provability in the antecedent.
+
+**Internal certification** asks whether PRA itself can verify the
+general claim. Let $c$ encode a formula and its parameter count, and
+let $R_n(c)$ compute the code of its reflection instance. The claim is
+
+$$
+\mathrm{PRA}\vdash\forall c\,
+  \bigl(\mathrm{Form}(c)\to\exists p\,
+  \mathrm{Proof}_{U_n}(p,R_n(c))\bigr).
+$$
+
+Here PRA quantifies over finite strings encoded by numbers. It can
+check whether a proof ends in the requested formula without a truth
+predicate for arbitrary arithmetic formulas.
+
+**The certified proof generator** makes the witness explicit. The
+target is a primitive recursive function $F_n$ and a PRA deduction of
+
+$$
+C_n := \forall c\,
+  \bigl(\mathrm{Form}(c)\to
+  \mathrm{Proof}_{U_n}(F_n(c),R_n(c))\bigr).
+$$
+
+### Why ask for a finite PRA certificate?
+
+A Lean proof about numbers can use reasoning beyond PRA. To make the
+uniform justification independently checkable, the desired evidence
+is a concrete code $q$ with
+$\mathrm{Proof}_{\mathrm{PRA}}(q,\ulcorner C_n\urcorner)=1$.
+A separate checker could verify the steps of $q$ against the rules of
+PRA and confirm its exact conclusion. That would let a reader use
+Lean for proof discovery while relying on the finite check and PRA
+for the uniform syntactic claim. The scheme above is implemented.
+The certified generator and independently checkable certificate
+remain goals.
+
+This separates two questions. Checking $q$ establishes that PRA
+derives the compiler guarantee. To conclude that the resulting
+arithmetic theorems are true, we still need to accept PRA's reasoning
+and the validity of arithmetic induction on $H_n$. The certificate
+does not establish that induction principle. The primitive recursive
+stopping principle used for consistency is a separate assumption.
+
+### How the proof checker is built
+
 The [deduction encoding](TimeTravelZF/CertificateProof.lean) assigns the
 same tag to universal introduction with empty context and to universal
 quantification. One primitive recursive program therefore closes both
@@ -49,8 +127,15 @@ major sequent, including width and context. [The combined checker](TimeTravelZF/
 is sound and complete conditional on three numerical specifications.
 These cover PRA proof checking, recognition of history induction instances,
 and lifting a nonempty context under a binder. [The assembly deductions](TimeTravelZF/CertificateAssembly.lean)
-use these subprograms inside PRA. Implementing and verifying the three
-subprograms remains necessary.
+use these subprograms inside PRA.
+
+The [syntax checks](TimeTravelZF/CertificateContext.lean) recognize
+programs, vectors, terms, formulas and contexts at their declared widths.
+[Context lifting](TimeTravelZF/CertificateScope.lean) shifts only free
+variables. [The history axiom checker](TimeTravelZF/CertificateTI.lean)
+rebuilds the full instance from its budget and property, shifting past
+the new history when testing extensions. Its correctness and the context
+comparison reduce checker exactness to the arithmetic proof checker.
 
 ### Construction history
 
