@@ -258,6 +258,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateVaryingInductive](TimeTravelZF/CertificateVaryingInductive.lean) verifies the inductiveness deduction for a bank at slot zero. The proof generates addresses for the empty and successor cases, sharing the uniform agreement and row equivalence results.
 [CertificateVaryingIndex](TimeTravelZF/CertificateVaryingIndex.lean) discharges ReadAux. It generates the inclusion proof at varying object width, including both instantiations of the least-inductive-set clause, and combines it with the bank index and inductiveness deductions.
 [CertificateVaryingGive](TimeTravelZF/CertificateVaryingGive.lean) completes both binder directions. The minimum argument in [CertificateVaryingRows](TimeTravelZF/CertificateVaryingRows.lean) generates the least-number instruction, its numerical instances and both branches at the current object width. The resulting wrapper works for either direction and an arbitrary recursive child address.
+[CertificateVaryingZero](TimeTravelZF/CertificateVaryingZero.lean) supplies a single zero-term instruction for both transfer directions and both output positions. [CertificateVaryingSlots](TimeTravelZF/CertificateVaryingSlots.lean) codes the variable input and output representatives and their comparison, including the change of offset under object binders.
 
 ### Construction history
 
