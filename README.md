@@ -380,6 +380,13 @@ formula occur in the argument list, and the saved grade supplies the
 lower bound. This establishes entry for arbitrary origin data. It does
 not yet establish progress of the shared dispatcher.
 
+[Six direct cases](TimeTravelZF/BoundaryTIProvenanceFrozenSix.lean)
+now include Replacement and insertion at every boundary count. Both
+targets have head 10, which excludes the numerical exception. Their
+selected callers therefore have a nonzero left field, and their
+ordinary records supply the cost bound. New service writes use modes
+3, 4 and 5, below the frozen numerical range.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
