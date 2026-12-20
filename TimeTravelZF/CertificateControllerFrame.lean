@@ -1,3 +1,4 @@
+
 import TimeTravelZF.CertificateModeFilter
 
 set_option autoImplicit false
@@ -36,7 +37,11 @@ def receiverLaw (k : Nat) :=
 def headPattern (k : Nat) : Fin 29 → Term 2 :=
   Layout.fields k .zero .zero (.var 0) (.var 1) .zero
 
-def headerWidth (k : Nat) := Slot.maximum (fun i => Slot.termPeak (headPattern k i)) + 1
+def switchWidth (k : Nat) := max (Slot.peak Restart.Cutoff.Guarded.Mode.flag + 1)
+  (Slot.peak (legacyGate Restart.Cutoff.Guarded.Mode.baseline k) + 1)
+
+def headerWidth (k : Nat) := max (Slot.maximum (fun i => Slot.termPeak (headPattern k i)) + 1)
+  (switchWidth k)
 
 def frameWidth (k : Nat) :=
   max (Ports.controllerWidth k) (max creditWidth

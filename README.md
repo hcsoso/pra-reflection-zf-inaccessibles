@@ -306,6 +306,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateInstallHeader](TimeTravelZF/CertificateInstallHeader.lean) proves that the six archived header fields may be replaced by the header of the symbolic input under every binder. [CertificateArchiveReturn](TimeTravelZF/CertificateArchiveReturn.lean) uses this equality to supply all return inputs except the two dispatch rows. The transition proof remains open.
 [CertificateDispatchReturn](TimeTravelZF/CertificateDispatchReturn.lean) obtains both rows from the moving receiver, argument checks and two receiver permission tests. The remaining local obligation is to derive those tests when the ordinary branch is selected.
 [CertificateModeStart](TimeTravelZF/CertificateModeStart.lean) derives the initial service state from the guarded selection alone. [CertificateModeAddress](TimeTravelZF/CertificateModeAddress.lean) proves agreement with the original gate at every receiver address for each concrete model. The uniform controller still needs the selection integrated into its arithmetic branch and service transitions.
+[CertificateSwitchStart](TimeTravelZF/CertificateSwitchStart.lean) identifies the ordinary controller test with the guarded program at the code level. [CertificateArchivePayment](TimeTravelZF/CertificateArchivePayment.lean) proves credit at the actual receiver. [CertificateLookupAnswer](TimeTravelZF/CertificateLookupAnswer.lean) specializes the answer table subject to well-formedness of the substituted formula.
 
 ### Construction history
 

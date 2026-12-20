@@ -10,7 +10,7 @@ variable (z : Fields) (k d : Nat) (P : Ports)
 /-- Bind the price and admission channels without changing any of the
 three ternary controller programs. -/
 def bind : Ports :=
-  { P with unary := fun | 0 => Layout.symbol k | 1 => z.admission | _ => z.test }
+  { P with unary := fun | 0 => Layout.symbol k | 1 => z.admission | 2 => z.test | i+3 => P.unary i }
 
 def priceBinding :
     Proof hypotheses (.eq (((z.bind k P).slots k d).code ((z.bind k P).priceChannel k d))

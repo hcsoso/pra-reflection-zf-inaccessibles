@@ -84,7 +84,7 @@ def headAgreement (d : Nat) (i : Fin 29) :
       · exact z.priceAgreement k (frameWidth k) P (σ 0) (.var 20)
     have bound : Slot.termPeak (headPattern k i) < S.arity :=
       Nat.le_trans (Nat.succ_le_succ (Slot.below (fun j => Slot.termPeak (headPattern k j)) i))
-        (Nat.le_trans (frameHeader k) (z.frameSize k P))
+        (Nat.le_trans (Nat.le_max_left _ _) (Nat.le_trans (frameHeader k) (z.frameSize k P)))
     exact (exprAgreement u v agree _).eqTrans (S.staticTerm v _ bound)
   · rw [rehead,ite_eq_right h]
     exact .refl _
