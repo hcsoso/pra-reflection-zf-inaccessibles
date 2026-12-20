@@ -6173,6 +6173,14 @@ open TimeTravelZF
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.itemSub
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.reload
 #print axioms Arithmetic.Certificate.Parameter.Slot.reloadTrial
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Entries.Variable.readSource
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.siteProof
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Permit.Collect.Shared.Reentry.siteSub
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.checkSite
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.packChecked
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.unpackChecked
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.presentAt
+#print axioms Arithmetic.Certificate.Parameter.Slot.reentryProof
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
