@@ -5894,6 +5894,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Run.advance
 #print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Extension.valid
 #print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Run.finish
+#print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Adjunction.existsAdded
+#print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.grow
+#print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Op.initial
+#print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Op.previous
+#print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Op.baseCase
+#print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Op.addition
+#print axioms Arithmetic.Certificate.Varying.TraceRules.Trace.Op.multiplication
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA

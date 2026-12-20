@@ -53,6 +53,7 @@ private structure Data where
   j : Expr
   ctx : Expr
   direct : Bool
+  reuseCast : Bool
 
 private def fixed (d : Data) (x : Expr) : MetaM Expr := do
   if x.containsFVar d.j.fvarId! then throwError "Varying instruction argument {x}"
@@ -106,6 +107,29 @@ private partial def context (d : Data) (x : Expr) : Search Expr := do
   if ← isDefEq (← inferType d.ctx) tgt then return d.ctx
   if let some y ← unfoldDefinition? x then return ← context d y
   throwError "Unknown varying context {x}"
+
+/-- Recover the original proof of context equality from a cast built by
+`rw` or `simp`. This only reuses a subproof of the original congruence.
+The kernel still checks it against the two actual context expressions. -/
+private def castProof? (e : Expr) : MetaM (Option Expr) := do
+  let mut p := e
+  for _ in [:8] do
+    p := p.consumeMData.headBeta
+    if p.isAppOf ``congrArg then
+      let fn := p.getAppArgs[4]!
+      if fn.isAppOf ``Der then return some p.appArg!
+      if fn.isLambda && fn.bindingBody!.isAppOf ``Der then
+        let ctxFn := fn.updateLambdaE! fn.bindingDomain! fn.bindingBody!.appArg!
+        return some (← mkCongrArg ctxFn p.appArg!)
+      return none
+    if p.isAppOf ``id then
+      p := p.appArg!
+      continue
+    let some nm := p.getAppFn.constName? | return none
+    let ci ← getConstInfo nm
+    let some body := ci.value? (allowOpaque := true) | return none
+    p := (body.instantiateLevelParams ci.levelParams p.getAppFn.constLevels!).beta p.getAppArgs
+  return none
 
 private partial def build (d : Data) (e : Expr) : Search Expr := do
   let x ← head e
@@ -166,7 +190,7 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
         let val ← mkAppM ``Subtype.val #[z]
         let proof ← mkAppM ``Subtype.property #[z]
         let f := args[if positive then 3 else 4]!.replaceFVar d.j val
-        build ⟨subEnv,z,h,d.direct⟩ (mkApp f proof)
+        build ⟨subEnv,z,h,d.direct,d.reuseCast⟩ (mkApp f proof)
     return ← mkAppM ``decideContext #[c,g,← lam pars[0]!,← lam pars[1]!,← lam pars[2]!,
       ← lam args[2]!,← lam args[3]!,← lam args[4]!,← arm true,← arm false]
   if c == ``Raw.transportTest then
@@ -186,8 +210,19 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
     let b := rhs.getAppArgs
     let lam := fun v => mkLambdaFVars #[d.j] v
     let goal ← mkForallFVars #[d.j] (← mkEq a[2]! b[2]!)
-    let h ← mkFreshExprMVar goal
-    modify (·.push h.mvarId!)
+    let recover : MetaM (Option Expr) := do
+      unless d.reuseCast do return none
+      let some pr ← castProof? args[2]! | return none
+      let pr ← if c == ``Eq.mpr then pure pr else mkEqSymm pr
+      let pf ← lam pr
+      if ← isDefEq (← inferType pf) goal then return some pf
+      return none
+    let h ← match ← recover with
+      | some pf => pure pf
+      | none => do
+        let h ← mkFreshExprMVar goal
+        modify (·.push h.mvarId!)
+        pure h
     return ← mkAppM ``transport #[← lam a[0]!,← lam a[1]!,← lam a[2]!,← lam b[2]!,
       ← lam eq,← lam args[3]!,h,← build d args[3]!]
   let child (i : Nat) := build d args[args.size-i]!
@@ -272,7 +307,7 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
   let fields ← (args.extract 3 (3+arity)).mapM (fun v => do fixed d v)
   return ← mkAppM ``UniformTree.constant #[d.env,mkAppN (mkConst treeName) fields]
 
-private def run (h : Syntax) (direct : Bool) : TacticM Unit := withMainContext do
+private def run (h : Syntax) (direct : Bool) (reuseCast := false) : TacticM Unit := withMainContext do
   let goal ← getMainGoal
   let tgt ← instantiateMVars (← goal.getType)
   unless tgt.isAppOf ``UniformTree do throwError "Expected UniformTree"
@@ -281,13 +316,15 @@ private def run (h : Syntax) (direct : Bool) : TacticM Unit := withMainContext d
   let (pr,gs) ← withLocalDeclD `j args[1]! fun j => do
     let t := (mkApp args[3]! j).headBeta
     unless t.isAppOf ``Der.erase do throwError "Expected an erasure, got {t.getAppFn}"
-    (build ⟨args[2]!,j,mkFVar ctx,direct⟩ t.appArg!).run #[]
+    (build ⟨args[2]!,j,mkFVar ctx,direct,reuseCast⟩ t.appArg!).run #[]
   unless ← isDefEq (← inferType pr) tgt do throwError "Result mismatch"
   goal.assign pr
   replaceMainGoal gs.toList
 
 elab "vary_tree " h:ident : tactic => run h false
 elab "direct_tree " h:ident : tactic => run h true
+
+elab "replay_tree " h:ident : tactic => run h true true
 
 end BuildTree
 end TimeTravelZF.Arithmetic.Certificate.Varying
