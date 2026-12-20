@@ -244,6 +244,10 @@ refutation. The renaming scan distinguishes object and number binders, and
 the two passes build all object instances and their enclosing cuts. The
 specialization chain is now generated from the parameter count and sentence
 code alone. The root still requires the closed derivation address.
+[CertificateOpenPlan](TimeTravelZF/CertificateOpenPlan.lean) calculates the
+context of the arithmetic transfer deduction and rebuilds the address of every
+surrounding inference. This includes the context lifts at both kinds of
+witness. The address of the transfer deduction itself remains an input.
 
 ### Construction history
 

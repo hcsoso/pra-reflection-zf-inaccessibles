@@ -5809,6 +5809,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ObjectCode.proofEval
 #print axioms Arithmetic.Certificate.ObjectCode.chainEval
 #print axioms Arithmetic.Certificate.ObjectCode.rootEval
+#print axioms Arithmetic.Certificate.AddressCode.quoteEq
+#print axioms Arithmetic.Certificate.LiftNumber.numberEq
+#print axioms Arithmetic.Certificate.AddressCode.packEq
+#print axioms Arithmetic.Certificate.OpenCode.erase
+#print axioms Arithmetic.Certificate.OpenCode.contextEq
+#print axioms Arithmetic.Certificate.OpenCode.addressEq
+#print axioms Arithmetic.Certificate.OpenCode.rootEq
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA
