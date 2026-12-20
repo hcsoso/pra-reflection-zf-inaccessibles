@@ -6220,6 +6220,11 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.TagChoice.cutsAt
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.cutOrders
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.beginCut
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.DrawStep.proof
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.DrawStep.creditProof
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.cutRows
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.growItems
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.runCut
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof

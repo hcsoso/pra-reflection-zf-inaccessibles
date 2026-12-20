@@ -326,6 +326,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionExcludeNarrow](TimeTravelZF/CertificateSessionExcludeNarrow.lean) rules out restriction at a maximal checked register under explicit width bounds. Both parallel lists are reindexed by the same subset. The child retains the scanner proof, and the packed time is exactly the successor of the parent time.
 [CertificateSessionWitness](TimeTravelZF/CertificateSessionWitness.lean) and [CertificateSessionUnpack](TimeTravelZF/CertificateSessionUnpack.lean) exclude the two remaining unary rules under explicit bounds. The scanner is still a parameter. Both rules retain the exact child context. Witness introduction extends the live environment with the object read from the selected row and lifts the previous evidence.
 [CertificateSessionCutOrders](TimeTravelZF/CertificateSessionCutOrders.lean) recovers both child scanner proofs and verifies the two successive cut commands and final route. The next obligations concern the physical rows, journal extension and right child.
+[CertificateSessionCutTrace](TimeTravelZF/CertificateSessionCutTrace.lean) verifies both physical transitions. The first leaves the entry budget for the second. The proof transports the two tapes, page archive, set filter, funding and tree at each intermediate time under explicit bounds. The new journal entry and right child remain to be checked.
 
 ### Construction history
 
