@@ -272,6 +272,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateScannerBook](TimeTravelZF/CertificateScannerBook.lean) constructs the controller from the specialized menu and the formula transfer. It enumerates the actual paths through the lowered proof, follows them from the root, and compiles the lookup table in the original order. The specialized menu still needs its own uniform generator.
 [CertificateMenuFormula](TimeTravelZF/CertificateMenuFormula.lean) generates the principal formula and its instance from codes for the saved terms. Simultaneous substitution preserves the order of the saved list, with the new argument prepended only for the instance. Generating the saved list and assembling the menu remain open.
 [CertificateMenuBook](TimeTravelZF/CertificateMenuBook.lean) closes both obligations. For each boundary count a single arithmetic term computes the exact controller program code from the arity bound and signed formula code. The induction handles an empty menu as well as each successive rule. The journal and the endpoint proof certificates remain open.
+[CertificateJournalFields](TimeTravelZF/CertificateJournalFields.lean) proves that one triple of arithmetic terms per boundary count generates the root symbol, gate and journal for every signed formula at every permitted arity. The exact journal contains the actual controller and fuel program. The endpoint certificates and the internal proof check remain open.
 
 ### Construction history
 
