@@ -168,6 +168,10 @@ deduction from a refutation with the negated conclusion added. The
 [compiler](TimeTravelZF/CertificateReduction.lean) converts the resulting
 symbolic proof term into a binary primitive recursive program. The
 refutation and the two syntax checks remain obligations inside PRA.
+[The premise check](TimeTravelZF/CertificatePremise.lean) now discharges
+the context obligation. Quantifier-free induction verifies numeral encoding
+and the full parameter tuple at symbolic width. The outstanding obligations
+are the syntax of the translated conclusion and the refutation itself.
 
 ### Construction history
 
