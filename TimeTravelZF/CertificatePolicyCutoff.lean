@@ -24,7 +24,7 @@ def capacity (k : Nat) :=
   max (max 4 (freshFor (Inaccessible.Induction.language k)))
     (max (formulaPeak (startSchema k) + 1) (formulaPeak (advanceSchema k) + 1))
 
-def controller (k : Nat) (p : Term 2) : Slot 2 := ⟨capacity k,fun _ => p⟩
+def controller (k : Nat) (p : Term 2) : Slot 2 := ⟨capacity k,fun _ => p,fun _ => .zero⟩
 
 theorem controllerFits (k : Nat) (p : Term 2) : (controller k p).Compatible (Inaccessible.Induction.language k) := by
   simp only [Compatible,controller,capacity,freshFor]

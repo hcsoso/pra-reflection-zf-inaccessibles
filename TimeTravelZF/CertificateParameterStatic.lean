@@ -24,6 +24,17 @@ mutual
     | _, _, .cons f fs => max (peak f) (peaks fs)
 end
 
+theorem belowRec {d : Nat} {f : Program m} (h : peak f < d) : unmarkedBase d f := by
+  cases m with
+  | succ => exact trivial
+  | zero =>
+    match f with
+    | @Program.comp q _ f gs =>
+      rw [peak] at h
+      have ne : q ≠ d := by omega
+      simp [unmarkedBase,recTag,ne]
+    | .zero _ | .proj _ => exact trivial
+
 mutual
   def unaffected {m : Nat} (f : Program m) (h : peak f < slot.arity) :
       Proof Δ (.eq (.numeral (program f)) (slot.code f)) := by
@@ -39,6 +50,7 @@ mutual
       exact Maximal.pairLiteral 3 (node d (node (program f) (args gs))) (.refl _) t
     | .recNat f g =>
       rw [peak] at h
+      rw [slot.recCode f g (belowRec (by omega))]
       have t := Maximal.pairLiteral (program f) (program g)
         (unaffected f (by omega)) (unaffected g (by omega))
       exact Maximal.pairLiteral 4 (node (program f) (program g)) (.refl _) t
@@ -58,7 +70,7 @@ def Compatible (L : HistoryInduction.Language) :=
   peak L.legal < slot.arity ∧ peak L.proper < slot.arity
 
 theorem fits (L : HistoryInduction.Language) (t : Term n) :
-    (Slot.mk (freshFor L) (fun _ => t)).Compatible L := by
+    (Slot.mk (freshFor L) (fun _ => t) (fun _ => .zero)).Compatible L := by
   simp only [Compatible,freshFor]
   omega
 

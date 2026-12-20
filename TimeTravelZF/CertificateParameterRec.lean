@@ -12,12 +12,15 @@ namespace Slot
 variable (slot : Slot n)
 
 def recZeroEq (σ : Fin m → Term n) (xs : Fin k → Term m)
-    (p : Program k) (s : Program (k+2)) :
+    (p : Program k) (s : Program (k+2)) (safe : unmarkedBase slot.arity p) :
     Proof Δ (.eq (.binary result (slot.expr σ (.app (.recNat p s) (Fin.cases .zero xs))) (.numeral 3))
       (slot.expr σ (.app p xs))) := by
   let w : Term n := .numeral (k+1)
   let f := recursion (slot.code p) (slot.code s)
   let v := cons (slot.expr σ .zero) (slot.tuple σ xs)
+  change Proof Δ (.eq (.binary result (appCode w (slot.code (.recNat p s)) v) (.numeral 3))
+    (slot.expr σ (.app p xs)))
+  rw [slot.recCode p s safe]
   have h := Template.Unfold.symbol (Δ := Δ) w f v 3
   have info := MP.right h
   have first := (MP.left (Template.Unfold.vector (Δ := Δ) w f v 3)).eqTrans
@@ -29,13 +32,19 @@ def recZeroEq (σ : Fin m → Term n) (xs : Fin k → Term m)
     (skip (by decide : 2 < 3) (hit (MP.left h) out))))
 
 def recSuccEq (σ : Fin m → Term n) (xs : Fin k → Term m) (t : Term m)
-    (p : Program k) (s : Program (k+2)) :
+    (p : Program k) (s : Program (k+2)) (safe : unmarkedBase slot.arity p) :
     Proof Δ (.eq (.binary result (slot.expr σ
       (.app (.recNat p s) (Fin.cases (.unary .succ t) xs))) (.numeral 4))
       (slot.expr σ (.app s (Fin.cases t (Fin.cases (.app (.recNat p s) (Fin.cases t xs)) xs))))) := by
   let w : Term n := .numeral (k+1)
   let f := recursion (slot.code p) (slot.code s)
   let v := cons (successorCode (slot.expr σ t)) (slot.tuple σ xs)
+  let t₀ := slot.expr σ t
+  let args := slot.tuple σ xs
+  change Proof Δ (.eq (.binary result (appCode w (slot.code (.recNat p s)) v) (.numeral 4))
+    (appCode (.numeral (k+2)) (slot.code s)
+      (cons t₀ (cons (appCode w (slot.code (.recNat p s)) (cons t₀ args)) args))))
+  rw [slot.recCode p s safe]
   have h := Template.Unfold.symbol (Δ := Δ) w f v 4
   have info := MP.right h
   have first := MP.left (Template.Unfold.vector (Δ := Δ) w f v 4)

@@ -26,15 +26,16 @@ structure Ports where
   scan : Term 2
   ticket : Term 2
   reply : Term 2
+  unary : Nat → Term 2 := fun _ => .zero
 
 namespace Ports
 variable (P : Ports) (k d : Nat)
 
 def slots : Slot 2 :=
-  ⟨max (capacity k) d, fun
+  ⟨max (capacity k) d, (fun
     | 0 => P.scan
     | 1 => P.ticket
-    | _ => P.reply⟩
+    | _ => P.reply), P.unary⟩
 
 def valid (hs : Proof Δ (symbolOk (.numeral 3) P.scan))
     (ht : Proof Δ (symbolOk (.numeral 3) P.ticket))

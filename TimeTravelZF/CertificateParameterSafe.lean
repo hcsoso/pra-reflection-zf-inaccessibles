@@ -15,6 +15,8 @@ variable (slot : Slot n) {σ : Slots n m} {τ : Slots n k} {r : Action n} {c : N
 def safeEq (d : Nat) {A : Formula m} (e : Equation A) : Prop :=
   match e with
   | .comp (m := q) (n := l) _ _ _ => ¬ (l = 3 ∧ q = d)
+  | .recZero p _ _ => unmarkedBase d p
+  | .recSucc p _ _ _ => unmarkedBase d p
   | _ => True
 
 def safe (d : Nat) : {m : Nat} → {Γ : List (Formula m)} → {A : Formula m} → Proof Γ A → Prop
@@ -44,8 +46,8 @@ def localEq {A : Formula m} (Δ : List (Formula n)) (σ : Slots n m) (h : Equati
     exact fun _ => (Unfold.zero _ (slot.tuple (σ 0) xs)).eqTrans (Standard.zero σ).symmEq
   | .proj i xs => exact fun _ => Unfold.project (fun j => slot.expr (σ 0) (xs j)) i
   | .comp f gs xs => exact slot.composeEq (σ 0) xs f gs
-  | .recZero p s xs => exact fun _ => slot.recZeroEq (σ 0) xs p s
-  | .recSucc p s xs t => exact fun _ => slot.recSuccEq (σ 0) xs t p s
+  | .recZero p s xs => exact slot.recZeroEq (σ 0) xs p s
+  | .recSucc p s xs t => exact slot.recSuccEq (σ 0) xs t p s
 
 def discharge (Δ : List (Formula n)) {m : Nat} (σ : Slots n m)
     {Γ : List (Formula m)} {A : Formula m} (h : Proof Γ A) :

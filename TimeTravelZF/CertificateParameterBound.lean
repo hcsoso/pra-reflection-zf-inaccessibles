@@ -17,7 +17,7 @@ open Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command
 variable {G : Ambient Δ w}
 
 def chosen (L : Language) (p : Term 2) : Slot 2 :=
-  ⟨max 4 (freshFor L),fun _ => p⟩
+  ⟨max 4 (freshFor L),fun _ => p,fun _ => .zero⟩
 
 theorem chosenFits (L : Language) (p : Term 2) : (chosen L p).Compatible L := by
   simp only [Compatible,chosen,freshFor]
