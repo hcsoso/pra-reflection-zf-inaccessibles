@@ -252,6 +252,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateDescendFinal](TimeTravelZF/CertificateDescendFinal.lean) verifies recursive transfer through arbitrary signed formulas given the atomic deductions and the two binder wrappers. Negation reverses direction. Conjunction sends distinct assumptions to the children. Binding lifts both parts of the context and increments the width.
 [CertificateBinderReader](TimeTravelZF/CertificateBinderReader.lean) reconstructs the reading direction of an existential transfer given the address of the member-index deduction. The reconstruction keeps the substituted numerical formula at the instantiation and the actual saved context at each weakening.
 [CertificateBinderWriter](TimeTravelZF/CertificateBinderWriter.lean) verifies the giving direction and combines both directions. It constructs the bank and row supply branches, verifies the reversal of the two context shifts, and leaves three side deductions to generate, namely memberIndex, representedMember and rowRep.
+[CertificateVarying](TimeTravelZF/CertificateVarying.lean) proves that a fixed erased tree can be addressed at every generated context and handles varying saved contexts under weakening. [CertificateVaryingRow](TimeTravelZF/CertificateVaryingRow.lean) reduces rowRep at zero to interpreted reflexivity at zero.
 
 ### Construction history
 
