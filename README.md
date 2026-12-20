@@ -395,6 +395,15 @@ row belonging to the original journal. Both outcomes preserve the
 checked prefix. The numerical case still needs the return trip to obtain
 a strict extension.
 
+[The numerical trip](TimeTravelZF/BoundaryTIProvenanceFrozenGrowth.lean)
+now gives a legal strict extension of the history at block entry, even
+if the service clock is zero. The negative and positive certificates may
+have distinct owners. The proof transfers the caller to the positive
+owner using agreement of the two environments and keeps the positive
+tree in place. A grade of at least one suffices on entry. The two new
+moves add to the distance already covered in the block and the final
+history carries a complete arithmetic state.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
