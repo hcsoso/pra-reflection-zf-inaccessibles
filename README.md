@@ -373,6 +373,13 @@ keeps its original fuel bound. For each requested positive length,
 failure to obtain proper growth leaves a checked register outside the
 four direct cases. Handling the other cases remains necessary.
 
+[A numerical return](TimeTravelZF/BoundaryTIProvenanceFrozenReturn.lean)
+enters the shared request dispatcher with a checked state at clock zero.
+Its initializer reads the request directly. Both signs of the returned
+formula occur in the argument list, and the saved grade supplies the
+lower bound. This establishes entry for arbitrary origin data. It does
+not yet establish progress of the shared dispatcher.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
