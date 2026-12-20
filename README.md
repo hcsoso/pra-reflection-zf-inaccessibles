@@ -481,6 +481,15 @@ site occurs in the finite search over all four sources. A regularity
 call advances twice. The least-witness call charges its denial against
 the packed input budget and preserves the journal using mode two.
 
+[The combined reply table](TimeTravelZF/BoundaryTIProvenanceFrozenCombined.lean)
+retains the earlier gates as each group of replies is added. The arithmetic
+stock includes the matrix and the fixed books. Every terminal quotation
+now enables a gate in this table. Selecting a closed book gives the
+restriction rule its checked child directly.
+[The resulting reduction](TimeTravelZF/BoundaryTIProvenanceFrozenResolveBooks.lean)
+leaves the successor literal and the numbered specializations. It assumes
+the maximum register, a failed prefix, and the absence of a departure.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
