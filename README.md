@@ -460,6 +460,14 @@ other remaining quoted site has no child, so the old leaf interface
 applies. The conditional theorem `Registers.resolve` lists outstanding
 cases in `Leaves`.
 
+[Numerical quantifiers](TimeTravelZF/BoundaryTIProvenanceFrozenResolveNumbers.lean)
+are now handled for all four sources of quoted nodes. The reply table
+tests entries in order. A successful test either increases the clock
+or forces a numerical departure. The numerical instance already pays
+one step before entering service. The witness passes its child to the
+outer scanner. The reduction works over any verified base reply table
+and leaves the cases listed in `OtherCases`.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
