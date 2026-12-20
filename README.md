@@ -263,6 +263,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateVaryingEngine](TimeTravelZF/CertificateVaryingEngine.lean) proves the traversal rules for variables, zero and successor. The transfer at a successor computes its recursive context before descending, then consumes the returned address. [CertificateVaryingValue](TimeTravelZF/CertificateVaryingValue.lean) recovers the value predicate at every offset at least two by shifting the two initial value graphs. Addition and multiplication still require their binary rules.
 [CertificateVaryingTraversal](TimeTravelZF/CertificateVaryingTraversal.lean) checks the recursive assembly of both binary rules. It reduces the remaining term traversal to Finish.Ends for addition and multiplication at slots zero and one. Each case asks for the addresses of the two trace deductions at the particular output context. The primitive recursive routing, child contexts, and witness choices are already supplied.
 [CertificateVaryingTemplate](TimeTravelZF/CertificateVaryingTemplate.lean) generates the transport proof for an interpreted graph relation at arbitrary widths by induction on the source formula.
+[CertificateVaryingGrowth](TimeTravelZF/CertificateVaryingGrowth.lean) supplies uniform proof addresses once the extended graph and old trace are available. The proof separates the old indices from the new boundary and recovers the two coordinates of a presented pair.
 
 ### Construction history
 
