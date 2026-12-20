@@ -209,6 +209,11 @@ has two witnesses. The source symbol generator computes the code of
 the auxiliary quoting program. The slot compiler relates frame lookups
 to successive tuple projections, with a PRA proof for arbitrary arity.
 The remaining claim component interprets the signed formula on that tuple.
+[CertificateClaimGenerator](TimeTravelZF/CertificateClaimGenerator.lean) completes this component.
+Under d binders the translator keeps indices below d bound and reads the other
+indices from the packed tuple at slot d. Lean checks exactness on signed formulas
+and a PRA deduction of syntactic validity at every positive width, including
+the fallback to falsity for malformed input.
 
 ### Construction history
 
