@@ -49,10 +49,25 @@ private def fixed (d : Data) (x : Expr) : MetaM Expr := do
   if x.containsFVar d.j.fvarId! then throwError "Varying instruction argument {x}"
   return x
 
-private partial def context (d : Data) (x : Expr) : MetaM Expr := do
+private abbrev Search := StateT (Array MVarId) MetaM
+
+private def forms (d : Data) (x : Expr) : Search Expr := do
+  let ns := `TimeTravelZF.Arithmetic.Certificate.Varying.Forms
+  if !x.containsFVar d.j.fvarId! then return ← mkAppM (.str ns "fixedForm") #[d.env,x]
+  let tgt ← mkAppM ns #[d.env,← mkLambdaFVars #[d.j] x]
+  for g in ← get do
+    if (← g.getType) == tgt then return mkMVar g
+  let h ← mkFreshExprMVar tgt
+  modify (·.push h.mvarId!)
+  return h
+
+private partial def context (d : Data) (x : Expr) : Search Expr := do
   let x := x.consumeMData.headBeta
   if !x.containsFVar d.j.fvarId! then return ← mkAppM ``Context.const #[d.env,x]
   let args := x.getAppArgs
+  if x.isAppOf ``List.cons && args[1]!.containsFVar d.j.fvarId! then
+    return ← mkAppM `TimeTravelZF.Arithmetic.Certificate.Varying.Forms.add
+      #[← forms d args[1]!, ← context d args[2]!]
   if x.isAppOf ``List.cons then
     return ← mkAppM ``Context.add #[← fixed d args[1]!, ← context d args[2]!]
   if x.isAppOf ``List.map then
@@ -62,8 +77,6 @@ private partial def context (d : Data) (x : Expr) : MetaM Expr := do
   if ← isDefEq (← inferType d.ctx) tgt then return d.ctx
   if let some y ← unfoldDefinition? x then return ← context d y
   throwError "Unknown varying context {x}"
-
-private abbrev Search := StateT (Array MVarId) MetaM
 
 private partial def build (d : Data) (e : Expr) : Search Expr := do
   let x ← head e
@@ -117,18 +130,37 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
     return ← mkAppM ``transport #[← lam a[0]!,← lam a[1]!,← lam a[2]!,← lam b[2]!,
       ← lam eq,← lam args[3]!,h,← build d args[3]!]
   let child (i : Nat) := build d args[args.size-i]!
+  let ns := `TimeTravelZF.Arithmetic.Certificate.Varying.Forms
+  if c == ``Der.least && args[3]!.containsFVar d.j.fvarId! then
+    let p := args[3]!
+    let i ← fixed d args[4]!
+    let q ← mkAppM ``F.instN #[p,i]
+    let r ← mkAppM ``leastNumber #[p]
+    return ← mkAppM (.str ns "least") #[← forms d p,i,← forms d q,← forms d r]
+  if c == ``Der.clash && args[3]!.containsFVar d.j.fvarId! then
+    return ← mkAppM (.str ns "clash") #[← forms d args[3]!]
   if d.direct && [``Der.keep,``Der.cut,``Der.split,``Der.unpack,``Der.doubleNeg,``Der.instanceAt,
       ``Der.instanceN,``Der.witness,``Der.witnessN].contains c then
     let arity := if [``Der.split,``Der.unpack,``Der.instanceAt,``Der.instanceN].contains c then 2 else 1
+    let count := if c == ``Der.keep then 0 else if c == ``Der.instanceAt || c == ``Der.instanceN then 1 else arity
+    let varying := (args.extract 3 (3+count)).any (·.containsFVar d.j.fvarId!)
     let mut params := #[d.env]
     for i in [:args.size] do
-      let p ← if i >= 3 && i < 3+arity && c != ``Der.keep then fixed d args[i]!
+      let p ← if i >= 3 && i < 3+arity && c != ``Der.keep && !(varying && i < 3+count) then fixed d args[i]!
               else mkLambdaFVars #[d.j] args[i]!
       params := params.push p
+    if varying then
+      for i in [3:3+count] do params := params.push (← forms d args[i]!)
+      if c == ``Der.instanceN then
+        params := params.push (← forms d (← mkAppM ``F.instN #[args[3]!,args[4]!]))
+      if c == ``Der.instanceAt then
+        params := params.push (← forms d (← mkAppM ``F.inst #[args[3]!,args[4]!]))
     if c == ``Der.keep then params := params.push (← context d args[3]!)
     if c == ``Der.cut || c == ``Der.split then params := params.push (← child 2)
     params := params.push (← child 1)
-    return ← mkAppM (.str `TimeTravelZF.Arithmetic.Certificate.Varying.Direct c.getString!) params
+    let target := if varying then `TimeTravelZF.Arithmetic.Certificate.Varying.Flexible
+                  else `TimeTravelZF.Arithmetic.Certificate.Varying.Direct
+    return ← mkAppM (.str target c.getString!) params
   if c == ``Der.keep then
     return ← mkAppM ``UniformTree.keep #[← context d args[3]!,← child 1]
   if c == ``Der.cut then

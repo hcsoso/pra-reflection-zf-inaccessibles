@@ -257,6 +257,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateVaryingTransport](TimeTravelZF/CertificateVaryingTransport.lean) proves that erasing raw congruence removes the ambient width and scope bounds. The tactic reuses this result for interpreted equality. [CertificateVaryingTest](TimeTravelZF/CertificateVaryingTest.lean) compiles a conditional on membership in a varying context. The two branches are verified on their respective subtypes. [CertificateVaryingBank](TimeTravelZF/CertificateVaryingBank.lean) gives the bank index deduction for the reading binder.
 [CertificateVaryingInductive](TimeTravelZF/CertificateVaryingInductive.lean) verifies the inductiveness deduction for a bank at slot zero. The proof generates addresses for the empty and successor cases, sharing the uniform agreement and row equivalence results.
 [CertificateVaryingIndex](TimeTravelZF/CertificateVaryingIndex.lean) discharges ReadAux. It generates the inclusion proof at varying object width, including both instantiations of the least-inductive-set clause, and combines it with the bank index and inductiveness deductions.
+[CertificateVaryingGive](TimeTravelZF/CertificateVaryingGive.lean) completes both binder directions. The minimum argument in [CertificateVaryingRows](TimeTravelZF/CertificateVaryingRows.lean) generates the least-number instruction, its numerical instances and both branches at the current object width. The resulting wrapper works for either direction and an arbitrary recursive child address.
 
 ### Construction history
 
