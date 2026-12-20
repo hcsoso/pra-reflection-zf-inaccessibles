@@ -61,6 +61,26 @@ private def forms (d : Data) (x : Expr) : Search Expr := do
   modify (·.push h.mvarId!)
   return h
 
+private def values (d : Data) (x : Expr) : Search Expr := do
+  let ns := `TimeTravelZF.Arithmetic.Certificate.Varying.Values
+  if !x.containsFVar d.j.fvarId! then return ← mkAppM (.str ns "fixedValue") #[d.env,x]
+  let tgt ← mkAppM ns #[d.env,← mkLambdaFVars #[d.j] x]
+  for g in ← get do
+    if (← g.getType) == tgt then return mkMVar g
+  let h ← mkFreshExprMVar tgt
+  modify (·.push h.mvarId!)
+  return h
+
+private def numbers (d : Data) (x : Expr) : Search Expr := do
+  let ns := `TimeTravelZF.Arithmetic.Certificate.Varying.Numbers
+  if !x.containsFVar d.j.fvarId! then return ← mkAppM (.str ns "fixedNumber") #[d.env,x]
+  let tgt ← mkAppM ns #[d.env,← mkLambdaFVars #[d.j] x]
+  for g in ← get do
+    if (← g.getType) == tgt then return mkMVar g
+  let h ← mkFreshExprMVar tgt
+  modify (·.push h.mvarId!)
+  return h
+
 private partial def context (d : Data) (x : Expr) : Search Expr := do
   let x := x.consumeMData.headBeta
   if !x.containsFVar d.j.fvarId! then return ← mkAppM ``Context.const #[d.env,x]
@@ -84,6 +104,15 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
   let c := x.getAppFn.constName!
   if let some (rule,len) ← shortcut c then
     let lam := fun v => mkLambdaFVars #[d.j] v
+    if (args.extract 2 len).any (·.containsFVar d.j.fvarId!) then
+      let general := rule.appendAfter "At"
+      if (← getEnv).contains general then
+        let inputs ← (args.extract 2 len).mapM fun v => do
+          if ← isDefEq (← inferType v) (mkConst ``Nat) then values d v else numbers d v
+        let rest ← (args.extract (len+1) args.size).mapM (fun v => do lam v)
+        return ← mkAppM general (#[← lam args[0]!,← lam args[1]!] ++ inputs ++
+          #[← context d args[len]!] ++ rest)
+      if let some body ← unfoldDefinition? x then return ← build d body
     let inputs ← (args.extract 2 len).mapM (fun v => do fixed d v)
     let rest ← (args.extract (len+1) args.size).mapM (fun v => do lam v)
     return ← mkAppM rule (#[← lam args[0]!,← lam args[1]!] ++ inputs ++
@@ -131,6 +160,25 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
       ← lam eq,← lam args[3]!,h,← build d args[3]!]
   let child (i : Nat) := build d args[args.size-i]!
   let ns := `TimeTravelZF.Arithmetic.Certificate.Varying.Forms
+  if c == ``Der.instanceN && args[4]!.containsFVar d.j.fvarId! then
+    let p ← forms d args[3]!
+    let i ← numbers d args[4]!
+    let q ← forms d (← mkAppM ``F.instN #[args[3]!,args[4]!])
+    return ← mkAppM (.str ns "atNumber") #[p,i,q,← child 1]
+  if c == ``Der.least && args[4]!.containsFVar d.j.fvarId! then
+    let p ← forms d args[3]!
+    let i ← numbers d args[4]!
+    let q ← forms d (← mkAppM ``F.instN #[args[3]!,args[4]!])
+    let r ← forms d (← mkAppM ``leastNumber #[args[3]!])
+    return ← mkAppM (.str ns "leastAt") #[p,i,q,r]
+  if c == ``Der.instanceAt && args[4]!.containsFVar d.j.fvarId! then
+    let p ← forms d args[3]!
+    let i ← values d args[4]!
+    let q ← forms d (← mkAppM ``F.inst #[args[3]!,args[4]!])
+    return ← mkAppM (.str ns "atIndex") #[p,i,q,← child 1]
+  if [``Der.cover,``Der.commonRoof].contains c &&
+      (args.extract 3 5).any (·.containsFVar d.j.fvarId!) then
+    return ← mkAppM (.str ns c.getString!) #[← values d args[3]!,← values d args[4]!]
   if c == ``Der.least && args[3]!.containsFVar d.j.fvarId! then
     let p := args[3]!
     let i ← fixed d args[4]!
@@ -175,6 +223,12 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
   let treeName := Name.str ``Tree c.getString!
   let arity := (← getConstInfoCtor treeName).numFields
   if [``Der.calculate,``Der.nonzero,``Der.rowEq].contains c then
+    if (args.extract 3 (2+arity)).any (·.containsFVar d.j.fvarId!) then
+      let e ← mkAppM ``Calculation.erase #[args[if c == ``Der.rowEq then 7 else 2+arity]!]
+      let mut inputs := #[← numbers d args[3]!]
+      if c != ``Der.nonzero then inputs := inputs.push (← numbers d args[4]!)
+      if c == ``Der.rowEq then inputs := inputs.push (← values d args[5]!)
+      return ← mkAppM (.str ns c.getString!) (inputs.push (← mkLambdaFVars #[d.j] e))
     let fields ← (args.extract 3 (2+arity)).mapM (fun v => do fixed d v)
     let e ← mkAppM ``Calculation.erase #[args[if c == ``Der.rowEq then 7 else 2+arity]!]
     return ← mkAppM (.str ``UniformTree c.getString!) (#[d.env] ++ fields ++ #[← mkLambdaFVars #[d.j] e])
