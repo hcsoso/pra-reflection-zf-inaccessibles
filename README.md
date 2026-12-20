@@ -451,6 +451,15 @@ no numerical departure. Promotion rechecks the children under the
 outer scanner. The seven fields of `Remaining` record the other cases
 that still require proofs.
 
+[Shared quotation paths](TimeTravelZF/BoundaryTIProvenanceFrozenListed.lean)
+transport the source proof through the controller and handle structural
+steps in the original library, tower, fixed books and matrix book.
+The child proof uses the controller throughout. After structural and set
+cases are eliminated, numerical witnesses still have children. Every
+other remaining quoted site has no child, so the old leaf interface
+applies. The conditional theorem `Registers.resolve` lists outstanding
+cases in `Leaves`.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
