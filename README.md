@@ -143,8 +143,18 @@ in the context. [Rule dispatch](TimeTravelZF/CertificateRows.lean)
 reduces soundness to a local condition at each tag. The local proofs
 cover hypotheses, implication, conjunction, absurdity, Peirce's law,
 universal introduction, existential elimination, reflexivity and the
-successor axioms. Substitution, defining equations and quantifier-free
-induction still require local proofs.
+successor axioms. The remaining rules use
+[capture-avoiding substitution](TimeTravelZF/CertificateSubstitution.lean),
+[defining equations](TimeTravelZF/CertificateEquationCheck.lean) and
+[quantifier-free induction](TimeTravelZF/CertificateInduction.lean).
+
+[Checker exactness](TimeTravelZF/CertificateComplete.lean) now covers all
+18 arithmetic tags and every history-induction rule. The primitive
+recursive checker accepts a number at a specified formula and width
+exactly when it encodes a deduction with empty context. For each valid
+arithmetic code and parameter count, [checkedAt](TimeTravelZF/CertificateChecked.lean)
+constructs such a certificate in Lean. The proof that a primitive
+recursive generator succeeds uniformly inside PRA is still open.
 
 ### Construction history
 
