@@ -251,6 +251,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateTraversalBound](TimeTravelZF/CertificateTraversalBound.lean) gives a primitive recursive stack evaluator for calls whose contexts change on descent. Its correctness proof allows arbitrary suspended calls and pads the run only after the outermost return.
 [CertificateDescendFinal](TimeTravelZF/CertificateDescendFinal.lean) verifies recursive transfer through arbitrary signed formulas given the atomic deductions and the two binder wrappers. Negation reverses direction. Conjunction sends distinct assumptions to the children. Binding lifts both parts of the context and increments the width.
 [CertificateBinderReader](TimeTravelZF/CertificateBinderReader.lean) reconstructs the reading direction of an existential transfer given the address of the member-index deduction. The reconstruction keeps the substituted numerical formula at the instantiation and the actual saved context at each weakening.
+[CertificateBinderWriter](TimeTravelZF/CertificateBinderWriter.lean) verifies the giving direction and combines both directions. It constructs the bank and row supply branches, verifies the reversal of the two context shifts, and leaves three side deductions to generate, namely memberIndex, representedMember and rowRep.
 
 ### Construction history
 
