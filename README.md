@@ -227,6 +227,10 @@ denial under binders, substituting the corresponding numeral for each parameter.
 translated matrix and the tuple script around the inner cut. A forward pass
 saves each context while opening parameters in reverse order. A second pass
 reconstructs the enclosing deductions. Both passes include the empty tuple.
+[CertificateGroupCut](TimeTravelZF/CertificateGroupCut.lean) generates the
+inner cut formula and the deduction from its denial. This includes the
+interpreted matrix, the least inductive set and all parameter representations.
+The other premise of this cut requires the closed book and its specialization.
 
 ### Construction history
 
