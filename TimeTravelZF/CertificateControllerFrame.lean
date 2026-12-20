@@ -10,9 +10,14 @@ open Inaccessible.Induction.Provenance
 open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Transfer.Dest renaming inspect → oldTest, sites → oldSites
 variable (z : Fields) (k : Nat) (P : Ports)
 
+def headPattern (k : Nat) : Fin 29 → Term 2 :=
+  Layout.fields k .zero .zero (.var 0) (.var 1) .zero
+
+def headerWidth (k : Nat) := Slot.maximum (fun i => Slot.termPeak (headPattern k i)) + 1
+
 def frameWidth (k : Nat) :=
   max (Ports.controllerWidth k) (max creditWidth
-    (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (0))))))))
+    (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (headerWidth k))))))))
 
 def frame := (z.bind k P).slots k (frameWidth k)
 

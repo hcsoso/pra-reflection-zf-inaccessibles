@@ -6107,6 +6107,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.carriedSpecialize
 #print axioms Arithmetic.Certificate.Uniform.Fields.carriedHistory
 #print axioms Arithmetic.Certificate.Uniform.Fields.packedHistory
+#print axioms Arithmetic.Certificate.Uniform.Fields.headAgreement
+#print axioms Arithmetic.Certificate.Uniform.Fields.installHeader
+#print axioms Arithmetic.Certificate.Uniform.Fields.cargoHistory
+#print axioms Arithmetic.Certificate.Uniform.Fields.returnFromArchive
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.subReady
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.putReturn
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.takeReturn
