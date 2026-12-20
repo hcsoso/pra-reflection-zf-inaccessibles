@@ -360,6 +360,12 @@ positive length fails to yield a ready legal proper extension, this loop
 exits those four cases with the journal invariants and a live register.
 The hypotheses include that register at the start of the block.
 
+[Loading the rows](TimeTravelZF/BoundaryTIProvenanceFrozenLaunch.lean)
+establishes the full packed row and page checks at clock zero for the
+initial denial and each numerical return. Simultaneous substitution
+changes the budget, pages and board together. The register also needs
+a selected site and a matching queue.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
