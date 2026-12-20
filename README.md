@@ -325,6 +325,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionPulse](TimeTravelZF/CertificateSessionPulse.lean) assembles the full tag-seven transition. It transports the saved scans and the proof tree across both draws, preserves the log and shelf, and reassembles the loaded branch under explicit width hypotheses. Descent to a child is a separate obligation.
 [CertificateSessionExcludeNarrow](TimeTravelZF/CertificateSessionExcludeNarrow.lean) rules out restriction at a maximal checked register under explicit width bounds. Both parallel lists are reindexed by the same subset. The child retains the scanner proof, and the packed time is exactly the successor of the parent time.
 [CertificateSessionWitness](TimeTravelZF/CertificateSessionWitness.lean) and [CertificateSessionUnpack](TimeTravelZF/CertificateSessionUnpack.lean) exclude the two remaining unary rules under explicit bounds. The scanner is still a parameter. Both rules retain the exact child context. Witness introduction extends the live environment with the object read from the selected row and lifts the previous evidence.
+[CertificateSessionCutOrders](TimeTravelZF/CertificateSessionCutOrders.lean) recovers both child scanner proofs and verifies the two successive cut commands and final route. The next obligations concern the physical rows, journal extension and right child.
 
 ### Construction history
 
