@@ -188,9 +188,16 @@ requires a well-formed budget and family, a deduction that the family
 has a member, and a deduction that it has no maximal member. Constructing
 those four inputs uniformly from the source code remains open.
 [The budget generator](TimeTravelZF/CertificateFuelCode.lean) computes
-the exact term used by the reflection proof from the formula code.
+the price for an input at variable zero. The actual seed uses a compiled root.
 [PRA verifies](TimeTravelZF/CertificateFuelPrice.lean) its syntax even
 with symbolic grade. The family, seed and escape deductions remain open.
+[The root-dependent budget](TimeTravelZF/CertificateRootPrice.lean)
+applies the generated price to the root term. The [family compiler](TimeTravelZF/CertificateFamilyPlan.lean)
+uses this same input in the header and the lookup table. Its correctness
+proof covers capture-avoiding substitution through all 29 archive slots.
+The root and three variable components still need uniform generators.
+These components check the saved answers, the available credit and the
+journal. The initial membership and escape proofs also remain open.
 
 ### Construction history
 
