@@ -265,6 +265,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateVaryingTemplate](TimeTravelZF/CertificateVaryingTemplate.lean) generates the transport proof for an interpreted graph relation at arbitrary widths by induction on the source formula.
 [CertificateVaryingGrowth](TimeTravelZF/CertificateVaryingGrowth.lean) supplies uniform proof addresses once the extended graph and old trace are available. The proof separates the old indices from the new boundary and recovers the two coordinates of a presented pair.
 [CertificateVaryingConstruct](TimeTravelZF/CertificateVaryingConstruct.lean) supplies uniform addresses for the full construction of addition and multiplication traces. The two numerical inputs may vary independently. The replay tactic recovers context equalities from the original congruence proofs, and Lean checks each recovered proof against its new goal.
+[CertificateVaryingTerms](TimeTravelZF/CertificateVaryingTerms.lean) closes the arithmetic term traversal. A single primitive recursive program supplies the addresses in both directions for every term, including nested sums and products. This is a component of the reflection generator. Verification of the generated reflection proofs in PRA remains open.
 
 ### Construction history
 
