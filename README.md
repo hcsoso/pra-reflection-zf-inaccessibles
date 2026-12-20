@@ -198,6 +198,12 @@ proof covers capture-avoiding substitution through all 29 archive slots.
 The root and three variable components still need uniform generators.
 These components check the saved answers, the available credit and the
 journal. The initial membership and escape proofs also remain open.
+[The archive compiler](TimeTravelZF/CertificateArchive.lean)
+builds the credit check and the signed answer table from the gate
+and a generator for each individual claim. The table enumerator keeps
+duplicate occurrences and the fold computes their original indices.
+The correctness and syntax proofs still require the gate, claim and
+journal generators and the root term.
 
 ### Construction history
 
