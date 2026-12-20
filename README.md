@@ -187,6 +187,10 @@ is now verified on symbolic budgets and properties. The
 requires a well-formed budget and family, a deduction that the family
 has a member, and a deduction that it has no maximal member. Constructing
 those four inputs uniformly from the source code remains open.
+[The budget generator](TimeTravelZF/CertificateFuelCode.lean) computes
+the exact term used by the reflection proof from the formula code.
+[PRA verifies](TimeTravelZF/CertificateFuelPrice.lean) its syntax even
+with symbolic grade. The family, seed and escape deductions remain open.
 
 ### Construction history
 
