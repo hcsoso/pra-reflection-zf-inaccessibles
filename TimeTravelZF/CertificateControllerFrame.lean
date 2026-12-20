@@ -1,5 +1,5 @@
 
-import TimeTravelZF.CertificateSessionPairLaw
+import TimeTravelZF.CertificateSessionTagStay
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Uniform.Fields
@@ -52,8 +52,16 @@ def retentionWidth (k : Nat) :=
   max (formulaPeak (schema k) + 1)
     (max (formulaPeak (seedSchema k) + 1) (formulaPeak (stepSchema k) + 1))
 
+open Restart.Cutoff.Guarded.TagRun (sameLaw)
+open Restart.Cutoff.Guarded.Dynamic.Session (replyLaw)
+open Restart.Cutoff.Guarded.Dynamic.Landing renaming law → tripLaw
+
+def tripWidth (k : Nat) :=
+  max (formulaPeak (tripLaw k Term.var) + 1)
+    (max (formulaPeak (replyLaw k Term.var) + 1) (formulaPeak (sameLaw k Term.var) + 1))
+
 def frameWidth (k : Nat) :=
-  max (max (max (Ports.controllerWidth k) (formulaPeak (pairLaw k Term.var) + 1)) (retentionWidth k)) (max creditWidth
+  max (max (max (Ports.controllerWidth k) (formulaPeak (pairLaw k Term.var) + 1)) (max (retentionWidth k) (tripWidth k))) (max creditWidth
     (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (max (headerWidth k) (max (formulaPeak (dispatchLaw k) + 1) (formulaPeak (receiverLaw k) + 1))))))))))
 
 def frame := (z.bind k P).slots k (frameWidth k)
@@ -65,7 +73,10 @@ theorem framePair : formulaPeak (pairLaw k Term.var) < frameWidth k :=
   Nat.le_trans (Nat.le_max_right _ _) (Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_left _ _))
 
 theorem frameRetention : retentionWidth k ≤ frameWidth k :=
-  Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _)
+  Nat.le_trans (Nat.le_max_left _ _) (Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _))
+
+theorem frameTrip : tripWidth k ≤ frameWidth k :=
+  Nat.le_trans (Nat.le_max_right _ _) (Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _))
 
 theorem frameCredit : creditWidth ≤ frameWidth k :=
   Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_right _ _)

@@ -1,4 +1,4 @@
-import TimeTravelZF.CertificateSessionCommandState
+import TimeTravelZF.CertificateSessionCallTerm
 
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic

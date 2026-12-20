@@ -1,4 +1,5 @@
 import TimeTravelZF.CertificateSessionOutput
+import TimeTravelZF.CertificateSessionCallTerm
 
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic
@@ -56,9 +57,6 @@ def changeGiven (gt : 3 < slot.arity) {i : Term n}
     simp only [P,Formula.instantiate,subGiven,dropRise,Term.subst,Fin.cases_zero]
   rw [← inst]
   exact Procedure.changeAt gt P eq (by rw [inst]; exact h)
-
-def call (t : Term n) := callState (fst (fst (clauses t))) (fst (snd (clauses t)))
-  (fst (snd (snd (clauses t)))) (fst (papers t)) (snd (snd (localData t)))
 
 def callEntered (gt : 3 < slot.arity) (h : Procedure slot Δ (D.active a table t))
     (nz : Procedure slot Δ (awaiting t).neg) :

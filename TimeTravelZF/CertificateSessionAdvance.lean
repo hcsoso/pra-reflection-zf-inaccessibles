@@ -1,3 +1,4 @@
+import TimeTravelZF.CertificateSessionCommandState
 import TimeTravelZF.CertificateSessionLandLaw
 
 set_option autoImplicit false
