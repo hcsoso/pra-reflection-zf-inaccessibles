@@ -204,6 +204,11 @@ and a generator for each individual claim. The table enumerator keeps
 duplicate occurrences and the fold computes their original indices.
 The correctness and syntax proofs still require the gate, claim and
 journal generators and the root term.
+[The individual claim](TimeTravelZF/CertificateClaimShell.lean)
+has two witnesses. The source symbol generator computes the code of
+the auxiliary quoting program. The slot compiler relates frame lookups
+to successive tuple projections, with a PRA proof for arbitrary arity.
+The remaining claim component interprets the signed formula on that tuple.
 
 ### Construction history
 
