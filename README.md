@@ -404,6 +404,13 @@ tree in place. A grade of at least one suffices on entry. The two new
 moves add to the distance already covered in the block and the final
 history carries a complete arithmetic state.
 
+[Service iteration](TimeTravelZF/BoundaryTIProvenanceFrozenServiceResult.lean)
+reduces the block argument to one transition proof. Given that proof,
+quantifier-free induction yields a long checked prefix or an exit.
+An ordinary exit resumes the proof, and a numerical exit gives strict
+growth from the original tape. The transition parameter still has to
+be discharged for the concrete service commands.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
