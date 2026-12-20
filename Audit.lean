@@ -5788,6 +5788,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.GroupCode.targetEval
 #print axioms Arithmetic.Certificate.GroupCode.treeEq
 #print axioms Arithmetic.Certificate.GroupCode.rootEval
+#print axioms Arithmetic.Certificate.BookCode.rowsEq
+#print axioms Arithmetic.Certificate.BookCode.payloadEq
+#print axioms Arithmetic.Certificate.BookCode.badEq
+#print axioms Arithmetic.Certificate.BookCode.bookEq
+#print axioms Arithmetic.Certificate.BookCode.startEval
+#print axioms Arithmetic.Certificate.BookCode.rootEval
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA

@@ -231,6 +231,10 @@ reconstructs the enclosing deductions. Both passes include the empty tuple.
 inner cut formula and the deduction from its denial. This includes the
 interpreted matrix, the least inductive set and all parameter representations.
 The other premise of this cut requires the closed book and its specialization.
+[CertificateBookInsert](TimeTravelZF/CertificateBookInsert.lean) constructs the
+closed sentence, quotes it as a binary program and opens the specialization
+context. The remaining inputs to the root are the address of the closed
+derivation and the specialization chain.
 
 ### Construction history
 
