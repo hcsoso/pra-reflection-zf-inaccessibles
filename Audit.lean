@@ -5913,6 +5913,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.GateCode.singleGate
 #print axioms Arithmetic.Certificate.GateCode.collectEq
 #print axioms Arithmetic.Certificate.GateCode.fromCatalogue
+#print axioms Arithmetic.Certificate.Quotation.decode
+#print axioms Arithmetic.Certificate.Quotation.loweredEq
+#print axioms Arithmetic.Certificate.Catalogue.readEq
+#print axioms Arithmetic.Certificate.Catalogue.requestsEq
+#print axioms Arithmetic.Certificate.Catalogue.catalogueEq
+#print axioms Arithmetic.Certificate.Catalogue.gateSymbols
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA

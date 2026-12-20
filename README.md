@@ -268,6 +268,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateVaryingTerms](TimeTravelZF/CertificateVaryingTerms.lean) closes the arithmetic term traversal. A single primitive recursive program supplies the addresses in both directions for every term, including nested sums and products. This is a component of the reflection generator. Verification of the generated reflection proofs in PRA remains open.
 [CertificateUniformRoot](TimeTravelZF/CertificateUniformRoot.lean) combines the two atomic comparisons with formula descent and binder handling. For each fixed number of boundaries, a binary primitive recursive term produces the exact specialized root program code from a parameter bound and a formula code. The proof covers all bounds at least the formula arity.
 [CertificateGateChain](TimeTravelZF/CertificateGateChain.lean) constructs the exact gate program from the ordered catalogue of least-number bodies. The compiler preserves repeated occurrences. Generating this catalogue from the translated proof is a separate obligation.
+[CertificateCatalogueGate](TimeTravelZF/CertificateCatalogueGate.lean) discharges that obligation. The decoder handles only the literal, node and pair programs used in proof addresses. Lowering the decoded address before enumerating its requests preserves the branch order of the actual lowered tree. The resulting gate agrees with the reflection engine for every admissible arithmetic input.
 
 ### Construction history
 
