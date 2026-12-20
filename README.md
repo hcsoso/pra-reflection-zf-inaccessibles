@@ -249,6 +249,7 @@ context of the arithmetic transfer deduction and rebuilds the address of every
 surrounding inference. This includes the context lifts at both kinds of
 witness. The address of the transfer deduction itself remains an input.
 [CertificateTraversalBound](TimeTravelZF/CertificateTraversalBound.lean) gives a primitive recursive stack evaluator for calls whose contexts change on descent. Its correctness proof allows arbitrary suspended calls and pads the run only after the outermost return.
+[CertificateDescendFinal](TimeTravelZF/CertificateDescendFinal.lean) verifies recursive transfer through arbitrary signed formulas given the atomic deductions and the two binder wrappers. Negation reverses direction. Conjunction sends distinct assumptions to the children. Binding lifts both parts of the context and increments the width.
 
 ### Construction history
 
