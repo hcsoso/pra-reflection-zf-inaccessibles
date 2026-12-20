@@ -209,41 +209,6 @@ open Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Landing re
 open Inaccessible.Induction.Provenance.Frozen (rowArgs)
 open Arithmetic.Certificate.FamilyCode renaming left → takeL, right → takeR
 
-def itemRows (k : Nat) (g v table t w ctx xs cs : Term n) :=
-  let r := Generate.decode v
-  let N := (History.header g).budget
-  Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.rows (.zero 1) (.zero 3) k
-    (rowArgs N r.log r.board .zero table (snd (papers t)) (fst (localData t))
-      (fst (papers t)) (snd (snd (localData t))) w ctx xs cs)
-
-def itemOutput (k : Nat) (g s table t : Term n) :=
-  let N := (History.header g).budget
-  let args := fst (fst (clauses t))
-  let certs := fst (snd (clauses t))
-  let F := fst (snd (snd (clauses t)))
-  let z := selectedKey args certs F
-  takeR (itemRows k g s table t (Shelf.target args certs F)
-    (TreeScan.push (Shelf.source z) (savedCtx z))
-    (TreeScan.push (valueAt k N args certs F) (savedXs z))
-    (TreeScan.push (Shelf.returnedTree k N args certs F)
-      (savedTrees (snd (snd (localData t))) z)))
-
-def itemLaw (k : Nat) (σ : Fin 5 → Term n) :=
-  let g := σ 0
-  let v := σ 1
-  let s := σ 2
-  let table := σ 3
-  let t := σ 4
-  let args := fst (fst (clauses t))
-  let certs := fst (snd (clauses t))
-  let F := fst (snd (snd (clauses t)))
-  let old := itemRows k g v table t (fst (snd (localData t))) args (snd (fst (clauses t))) certs
-  let file := takeL (takeL (itemRows k g s table t .zero .zero .zero .zero))
-  Formula.imp (takeR old) (.imp (takeL file) (.imp (takeL (takeR (takeR file)))
-    (.imp (.eq (size (snd (papers t))) (size (Generate.decode s).log))
-    (.imp (Travel.mem args (Exit.neg F)) (.imp (Travel.mem args F)
-    (.imp (.conj (secure k g s) (tripArrived k g v s t)) (itemOutput k g s table t)))))))
-
 def itemProof (k : Nat) : Proof [] (itemLaw k Term.var) := by
   let t : Term 5 := .var 4
   refine .impIntro (.impIntro (.impIntro (.impIntro (.impIntro (.impIntro (.impIntro ?_))))))

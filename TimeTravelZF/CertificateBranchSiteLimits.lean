@@ -139,19 +139,6 @@ open Separate
 open Support.Check.Origin (leftHole rightHole)
 
 
-def sourceLimits (t : Term n) :=
-  Formula.conj (WidthScan.valid (Annotation.left t) (size (Env.obj (Annotation.frame t))))
-    (Env.live (Annotation.origin t) (Env.obj (Annotation.frame t)))
-
-def branchLimits (k : Nat) (table t : Term n) (dst : Row n) :=
-  let pc := Term.unary .succ (counter t)
-  let x := Annotation.left t
-  let w := ProofTree.Context.resume t
-  Formula.conj (Placement.part table pc x)
-    (.conj (Ordinary.entry dst.board (Travel.Funding.depth x))
-    (.conj (Env.live (width k dst.board) (Env.obj w))
-    (.conj (WidthScan.valid x (size (Env.obj w))) (Internal.lower dst.grade .one))))
-
 def ordinaryRows {beforeRow afterRow : Row n} (old : Proof Δ (Nested.recovered k (header g).budget table
       (beforeRow).log (beforeRow).board log bound Y f X z))
     (done : Proof Δ (Selected.physicalReturn k g z beforeRow afterRow))

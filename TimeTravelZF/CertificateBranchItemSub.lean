@@ -214,7 +214,7 @@ theorem subItems {m : Nat} (σ : Fin n → Term m) (k : Nat) (g v table t w ctx 
     (itemRows k g v table t w ctx xs cs).subst σ =
       itemRows k (g.subst σ) (v.subst σ) (table.subst σ) (t.subst σ) (w.subst σ)
         (ctx.subst σ) (xs.subst σ) (cs.subst σ) := by
-  simp only [itemRows,subRows,rowSub,Generate.decode,History.header,localData,papers,
+  simp only [itemRows,Inaccessible.Induction.Provenance.Frozen.subRowSpec,rowSub,Generate.decode,History.header,localData,papers,
     fst,snd,Term.subst_zero,Term.subst_unary]
 
 theorem outputSub {m : Nat} (σ : Fin n → Term m) (k : Nat) (g s table t : Term n) :

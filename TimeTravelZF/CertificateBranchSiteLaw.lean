@@ -209,25 +209,6 @@ open Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Landing re
 open Inaccessible.Induction.Provenance.Frozen (rowArgs)
 open Arithmetic.Certificate.FamilyCode renaming left → takeL, right → takeR
 
-def citation (t : Term n) :=
-  let z := keyAt t
-  let r := refAt (fst z)
-  let log := fst (papers t)
-  Formula.conj (Inputs.inRange log (Links.number r))
-    (Travel.slot log (Links.number r) (Links.target (note z) r))
-
-def siteLaw (k : Nat) (σ : Fin 5 → Term n) :=
-  let g := σ 0
-  let v := σ 1
-  let s := σ 2
-  let table := σ 3
-  let t := σ 4
-  let e := note (keyAt t)
-  Formula.imp (tripSource k g v table t)
-    (.imp (.conj (secure k g s) (tripArrived k g v s t))
-      (.conj (citation t) (.imp (nonzeroTerm (Annotation.left e))
-        (.imp (Selected.sourceLimits e) (Selected.branchLimits k table e (Generate.decode s))))))
-
 def siteProof (k : Nat) : Proof [] (siteLaw k Term.var) := by
   let t : Term 5 := .var 4
   let g : Term 5 := .var 0

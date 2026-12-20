@@ -6181,6 +6181,13 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.unpackChecked
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.presentAt
 #print axioms Arithmetic.Certificate.Parameter.Slot.reentryProof
+#print axioms Arithmetic.Certificate.Parameter.Slot.supplyReentry
+#print axioms Arithmetic.Certificate.Uniform.Fields.reentryFits
+#print axioms Arithmetic.Certificate.Uniform.Fields.recoverCases
+#print axioms Arithmetic.Certificate.Uniform.Fields.answerFromRemaining
+#print axioms Arithmetic.Certificate.Uniform.Fields.creditFromRemaining
+#print axioms Arithmetic.Certificate.Parameter.Slot.excludeNext
+#print axioms Arithmetic.Certificate.Parameter.Slot.terminalTrial
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
