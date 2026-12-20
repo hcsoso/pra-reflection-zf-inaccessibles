@@ -223,6 +223,10 @@ The seed and escape certificates remain premises of the uniform checking theorem
 program calculation to generating the inner tuple script. The numerical compiler
 translates arithmetic term syntax to program syntax. A second scan builds the
 denial under binders, substituting the corresponding numeral for each parameter.
+[CertificateTupleScript](TimeTravelZF/CertificateTupleScript.lean) generates the
+translated matrix and the tuple script around the inner cut. A forward pass
+saves each context while opening parameters in reverse order. A second pass
+reconstructs the enclosing deductions. Both passes include the empty tuple.
 
 ### Construction history
 
