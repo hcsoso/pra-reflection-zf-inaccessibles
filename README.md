@@ -156,6 +156,14 @@ arithmetic code and parameter count, [checkedAt](TimeTravelZF/CertificateChecked
 constructs such a certificate in Lean. The proof that a primitive
 recursive generator succeeds uniformly inside PRA is still open.
 
+The [target program](TimeTravelZF/CertificateTarget.lean) computes the
+code of the reflection sentence directly from the number of parameters
+and the signed formula code. [The uniform deduction](TimeTravelZF/CertificateGoal.lean)
+reduces both the two-input version and the unary version at the least
+arity to one open obligation. Given a valid formula code and a parameter
+bound, PRA must check the generated proof of its translated formula in
+the single-hypothesis context containing the set-theoretic proof check.
+
 ### Construction history
 
 [History induction](TimeTravelZF/BoundaryTIInduction.lean) yields induction
