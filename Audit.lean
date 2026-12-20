@@ -6073,6 +6073,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.JournalCode.sitesEval
 #print axioms Arithmetic.Certificate.Uniform.Fields.extraProof
 #print axioms Arithmetic.Certificate.Uniform.Fields.saveLog
+#print axioms Arithmetic.Certificate.Admission.boundedOk
+#print axioms Arithmetic.Certificate.Admission.extendedOk
+#print axioms Arithmetic.Certificate.Admission.extendedEq
+#print axioms Arithmetic.Certificate.Uniform.Fields.admissionLaw
+#print axioms Arithmetic.Certificate.Uniform.Fields.retainedEq
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA
