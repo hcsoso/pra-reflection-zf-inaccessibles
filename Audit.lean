@@ -6063,6 +6063,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.put
 #print axioms Arithmetic.Certificate.Parameter.Slot.take
 #print axioms Arithmetic.Certificate.Parameter.Slot.Ports.launchRows
+#print axioms Arithmetic.Certificate.Parameter.ArithmeticRow.evalUnary
+#print axioms Arithmetic.Certificate.Parameter.ArithmeticRow.evaluate
+#print axioms Arithmetic.Certificate.Parameter.Gates.testLaw
+#print axioms Arithmetic.Certificate.Parameter.Slot.Ports.fromOrdinary
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast
 #print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.ordinaryInPRA
