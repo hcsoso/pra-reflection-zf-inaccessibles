@@ -53,7 +53,7 @@ def advanceTime (room : Space M k slot) (step : Step slot M k init rest fallback
   let x := loop M k cmd a t j
   let y := loop M k cmd a t (.unary .succ j)
   let gt := room.wide
-  have h := (guardAt room.gate j x (Travel.pair a t)).conjLeft.impElim yes
+  have h := (checkService gt M k j x (Travel.pair a t)).conjLeft.impElim yes
   have eq := (casesAt gt room.fields M k cmd a t j).conjLeft.impElim h
   have done := step ih.conjLeft yes
   have time := ih.conjRight
@@ -72,7 +72,7 @@ def holdTime (room : Space M k slot)
       (loop M k cmd a t (.unary .succ j)) t) := by
   let x := loop M k cmd a t j
   let gt := room.wide
-  have h := deny gt (guardAt room.gate j x (Travel.pair a t)).conjRight no
+  have h := deny gt (checkService gt M k j x (Travel.pair a t)).conjRight no
   have eq := (casesAt gt room.fields M k cmd a t j).conjRight.impElim h
   have e := Procedure.symm gt eq
   exact join gt (move gt e ih.conjLeft)

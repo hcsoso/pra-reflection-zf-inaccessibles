@@ -6090,6 +6090,16 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.compiledSites
 #print axioms Arithmetic.Certificate.Uniform.Fields.rootBudget
 #print axioms Arithmetic.Certificate.Parameter.Slot.unpackCost
+#print axioms Arithmetic.Certificate.Parameter.Slot.Ports.serves
+#print axioms Arithmetic.Certificate.Uniform.Fields.compiledCredit
+#print axioms Arithmetic.Certificate.Uniform.Fields.frameReady
+#print axioms Arithmetic.Certificate.Uniform.Fields.frameGrade
+#print axioms Arithmetic.Certificate.Uniform.Fields.frameMoving
+#print axioms Arithmetic.Certificate.Uniform.Fields.framePhysical
+#print axioms Arithmetic.Certificate.Uniform.Fields.framePages
+#print axioms Arithmetic.Certificate.Uniform.Fields.frameChecks
+#print axioms Arithmetic.Certificate.Uniform.Fields.frameSites
+#print axioms Arithmetic.Certificate.Uniform.Fields.frameSolvency
 #print axioms Arithmetic.Certificate.Parameter.Gates.shallowTest
 #print axioms Inaccessible.Induction.Provenance.Frozen.leastPrice
 #print axioms Inaccessible.Induction.Provenance.Frozen.writeLeast

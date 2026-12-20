@@ -1,4 +1,4 @@
-import TimeTravelZF.CertificateServiceMove
+import TimeTravelZF.CertificateServiceGate
 
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Service
@@ -18,7 +18,6 @@ set_option maxHeartbeats 4000000
 structure Space (M : Model) (k : Nat) (slot : Slot 2) : Prop where
   wide : 3 < slot.arity
   fields : Slot.formulaPeak Procedure.fieldSchema < slot.arity
-  gate : Slot.formulaPeak (gateLaw M k) < slot.arity
 
 def Step (slot : Slot 2) (M : Model) (k : Nat) (init : Program 1)
     (rest fallback scanner : Program 3) (cmd : Program 2) :=
@@ -36,7 +35,7 @@ def advance (room : Space M k slot) (step : Step slot M k init rest fallback sca
   let x := loop M k cmd a t j
   let y := loop M k cmd a t (.unary .succ j)
   let gt := room.wide
-  have h := (guardAt room.gate j x (Travel.pair a t)).conjLeft.impElim yes
+  have h := (checkService gt M k j x (Travel.pair a t)).conjLeft.impElim yes
   have eq := (casesAt gt room.fields M k cmd a t j).conjLeft.impElim h
   have done := step ih.conjLeft yes
   have time := ih.conjRight.impElim yes
@@ -55,7 +54,7 @@ def hold (room : Space M k slot)
       (loop M k cmd a t (.unary .succ j)) (.unary .succ j)) := by
   let x := loop M k cmd a t j
   let gt := room.wide
-  have h := deny gt (guardAt room.gate j x (Travel.pair a t)).conjRight no
+  have h := deny gt (checkService gt M k j x (Travel.pair a t)).conjRight no
   have eq := (casesAt gt room.fields M k cmd a t j).conjRight.impElim h
   have e := Procedure.symm gt eq
   have r := noService gt e no
