@@ -323,6 +323,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionPulseArchive](TimeTravelZF/CertificateSessionPulseArchive.lean) proves that both new log cells preserve each old lookup. It transports the store, book and page checks, pads the controller labels twice, and retains the journal and sites. The remaining file checks include security, source tape funding and the proof tree.
 [CertificateSessionPulseFunding](TimeTravelZF/CertificateSessionPulseFunding.lean) and [CertificateSessionPulseFilter](TimeTravelZF/CertificateSessionPulseFilter.lean) discharge funding and the set filter. Quantifier-free induction propagates the presence of page zero from the checked restart row. The certificate uses two blank source entries and preserves the independent site test.
 [CertificateSessionPulse](TimeTravelZF/CertificateSessionPulse.lean) assembles the full tag-seven transition. It transports the saved scans and the proof tree across both draws, preserves the log and shelf, and reassembles the loaded branch under explicit width hypotheses. Descent to a child is a separate obligation.
+[CertificateSessionExcludeNarrow](TimeTravelZF/CertificateSessionExcludeNarrow.lean) rules out restriction at a maximal checked register under explicit width bounds. Both parallel lists are reindexed by the same subset. The child retains the scanner proof, and the packed time is exactly the successor of the parent time.
 
 ### Construction history
 
