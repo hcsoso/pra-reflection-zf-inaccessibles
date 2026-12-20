@@ -105,10 +105,13 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
   if let some (rule,len) ← shortcut c then
     let lam := fun v => mkLambdaFVars #[d.j] v
     if (args.extract 2 len).any (·.containsFVar d.j.fvarId!) then
-      let general := rule.appendAfter "At"
+      let positional := rule.appendAfter "At"
+      let general := if (← getEnv).contains positional then positional else rule.appendAfter "Terms"
       if (← getEnv).contains general then
         let inputs ← (args.extract 2 len).mapM fun v => do
-          if ← isDefEq (← inferType v) (mkConst ``Nat) then values d v else numbers d v
+          if ← isDefEq (← inferType v) (mkConst ``Nat) then
+            if general == positional then values d v else fixed d v
+          else numbers d v
         let rest ← (args.extract (len+1) args.size).mapM (fun v => do lam v)
         return ← mkAppM general (#[← lam args[0]!,← lam args[1]!] ++ inputs ++
           #[← context d args[len]!] ++ rest)
@@ -232,6 +235,11 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
     let fields ← (args.extract 3 (2+arity)).mapM (fun v => do fixed d v)
     let e ← mkAppM ``Calculation.erase #[args[if c == ``Der.rowEq then 7 else 2+arity]!]
     return ← mkAppM (.str ``UniformTree c.getString!) (#[d.env] ++ fields ++ #[← mkLambdaFVars #[d.j] e])
+  if [``Der.bankSupply,``Der.rowDown,``Der.rowUp,``Der.predCases,``Der.makeGap,``Der.readGap].contains c &&
+      (args.extract 3 (3+arity)).any (·.containsFVar d.j.fvarId!) then
+    let args ← (args.extract 3 (3+arity)).mapM fun v => do
+      if ← isDefEq (← inferType v) (mkConst ``Nat) then values d v else numbers d v
+    return ← mkAppM (.str ns c.getString!) args
   let fields ← (args.extract 3 (3+arity)).mapM (fun v => do fixed d v)
   return ← mkAppM ``UniformTree.constant #[d.env,mkAppN (mkConst treeName) fields]
 
