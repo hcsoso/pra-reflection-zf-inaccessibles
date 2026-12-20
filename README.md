@@ -35,9 +35,15 @@ quantification. One primitive recursive program therefore closes both
 the proof and the formula. The [checker](TimeTravelZF/CertificateScan.lean)
 reads the child at a strictly smaller code, checks its width and empty
 context, and removes one free slot. A closed PRA proof verifies this
-operation for any number of binders, including zero. The other checker
-branches are still represented by a program parameter. This result
-preserves acceptance and does not establish checker soundness.
+operation for any number of binders, including zero.
+
+[Implication introduction](TimeTravelZF/CertificateIntro.lean) discharges
+the first hypothesis of the checked child. The PRA proof combines that
+step with closure. For reflection the width is the number of parameters
+plus one for the proof code. [The numerical equivalence](TimeTravelZF/CertificateReflection.lean)
+requires correctness at the open child. The two implemented branches
+preserve this condition. The remaining rules still use a program
+parameter, so correctness of the entire checker remains open.
 
 ### Construction history
 
