@@ -255,6 +255,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateVarying](TimeTravelZF/CertificateVarying.lean) proves that a fixed erased tree can be addressed at every generated context and handles varying saved contexts under weakening. [CertificateVaryingRow](TimeTravelZF/CertificateVaryingRow.lean) reduces rowRep at zero to interpreted reflexivity at zero.
 [CertificateVaryingRefl](TimeTravelZF/CertificateVaryingRefl.lean) discharges that reflexivity obligation and constructs the row address family. The vary_tree tactic follows derivation constructors and leaves the equality of contexts across casts to the kernel-checked proof.
 [CertificateVaryingTransport](TimeTravelZF/CertificateVaryingTransport.lean) proves that erasing raw congruence removes the ambient width and scope bounds. The tactic reuses this result for interpreted equality. [CertificateVaryingTest](TimeTravelZF/CertificateVaryingTest.lean) compiles a conditional on membership in a varying context. The two branches are verified on their respective subtypes. [CertificateVaryingBank](TimeTravelZF/CertificateVaryingBank.lean) gives the bank index deduction for the reading binder.
+[CertificateVaryingInductive](TimeTravelZF/CertificateVaryingInductive.lean) verifies the inductiveness deduction for a bank at slot zero. The proof generates addresses for the empty and successor cases, sharing the uniform agreement and row equivalence results.
 
 ### Construction history
 

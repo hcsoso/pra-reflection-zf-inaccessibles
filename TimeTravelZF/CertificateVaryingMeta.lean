@@ -1,4 +1,4 @@
-import TimeTravelZF.CertificateVaryingTest
+import TimeTravelZF.CertificateVaryingDirect
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Varying
@@ -7,12 +7,26 @@ open Aux
 namespace BuildTree
 open Lean Meta Elab Tactic
 
+private def shortcut (name : Name) : MetaM (Option (Name × Nat)) := do
+  let rules := [
+    (``Der.sameJoin,`generalJoin,5), (``Der.sameRefl,`generalRefl,3),
+    (``Rows.successorLaw,`successorTree,6),
+    (``Relation.encode,`encodeTree,4), (``Agreement.bisim,`bisimTree,2),
+    (``Agreement.forth,`forthTree,2), (``Agreement.back,`backTree,2),
+    (``Agreement.sameOfAgree,`agreeTree,4), (``Rows.ruleOut,`ruleOutTree,5),
+    (``Rows.noFailure,`noFailureTree,3), (``Rows.equivalent,`equivalentTree,5)]
+  for (c,t,k) in rules do
+    if c == name then
+      let rule := `TimeTravelZF.Arithmetic.Certificate.Varying ++ t
+      if (← getEnv).contains rule then return some (rule,k)
+  return none
+
 private partial def head (e : Expr) : MetaM Expr := do
   let e := e.consumeMData.headBeta
   if e.getAppFn.isLambda && e.isApp then return ← head (e.getAppFn.beta e.getAppArgs)
   if e.isLet then return ← head (e.letBody!.instantiate1 e.letValue!)
-  if e.isAppOf ``Der.sameJoin && (← getEnv).contains `TimeTravelZF.Arithmetic.Certificate.Varying.generalJoin then return e
-  if e.isAppOf ``Der.sameRefl && (← getEnv).contains `TimeTravelZF.Arithmetic.Certificate.Varying.generalRefl then return e
+  if let some c := e.getAppFn.constName? then
+    if (← shortcut c).isSome then return e
   if e.isAppOf ``dite && e.getAppArgs[1]!.hasFVar then return e
   if e.isAppOf ``Raw.transportTest then return e
   if e.isAppOf ``Eq.mpr || e.isAppOf ``Eq.mp then return e
@@ -29,6 +43,7 @@ private structure Data where
   env : Expr
   j : Expr
   ctx : Expr
+  direct : Bool
 
 private def fixed (d : Data) (x : Expr) : MetaM Expr := do
   if x.containsFVar d.j.fvarId! then throwError "Varying instruction argument {x}"
@@ -54,11 +69,8 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
   let x ← head e
   let args := x.getAppArgs
   let c := x.getAppFn.constName!
-  if c == ``Der.sameJoin || c == ``Der.sameRefl then
+  if let some (rule,len) ← shortcut c then
     let lam := fun v => mkLambdaFVars #[d.j] v
-    let len := if c == ``Der.sameJoin then 5 else 3
-    let rule := if c == ``Der.sameJoin then `TimeTravelZF.Arithmetic.Certificate.Varying.generalJoin
-      else `TimeTravelZF.Arithmetic.Certificate.Varying.generalRefl
     let inputs ← (args.extract 2 len).mapM (fun v => do fixed d v)
     let rest ← (args.extract (len+1) args.size).mapM (fun v => do lam v)
     return ← mkAppM rule (#[← lam args[0]!,← lam args[1]!] ++ inputs ++
@@ -80,7 +92,7 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
         let val ← mkAppM ``Subtype.val #[z]
         let proof ← mkAppM ``Subtype.property #[z]
         let f := args[if positive then 3 else 4]!.replaceFVar d.j val
-        build ⟨subEnv,z,h⟩ (mkApp f proof)
+        build ⟨subEnv,z,h,d.direct⟩ (mkApp f proof)
     return ← mkAppM ``decideContext #[c,g,← lam pars[0]!,← lam pars[1]!,← lam pars[2]!,
       ← lam args[2]!,← lam args[3]!,← lam args[4]!,← arm true,← arm false]
   if c == ``Raw.transportTest then
@@ -105,6 +117,18 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
     return ← mkAppM ``transport #[← lam a[0]!,← lam a[1]!,← lam a[2]!,← lam b[2]!,
       ← lam eq,← lam args[3]!,h,← build d args[3]!]
   let child (i : Nat) := build d args[args.size-i]!
+  if d.direct && [``Der.keep,``Der.cut,``Der.split,``Der.unpack,``Der.doubleNeg,``Der.instanceAt,
+      ``Der.instanceN,``Der.witness,``Der.witnessN].contains c then
+    let arity := if [``Der.split,``Der.unpack,``Der.instanceAt,``Der.instanceN].contains c then 2 else 1
+    let mut params := #[d.env]
+    for i in [:args.size] do
+      let p ← if i >= 3 && i < 3+arity && c != ``Der.keep then fixed d args[i]!
+              else mkLambdaFVars #[d.j] args[i]!
+      params := params.push p
+    if c == ``Der.keep then params := params.push (← context d args[3]!)
+    if c == ``Der.cut || c == ``Der.split then params := params.push (← child 2)
+    params := params.push (← child 1)
+    return ← mkAppM (.str `TimeTravelZF.Arithmetic.Certificate.Varying.Direct c.getString!) params
   if c == ``Der.keep then
     return ← mkAppM ``UniformTree.keep #[← context d args[3]!,← child 1]
   if c == ``Der.cut then
@@ -125,7 +149,7 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
   let fields ← (args.extract 3 (3+arity)).mapM (fun v => do fixed d v)
   return ← mkAppM ``UniformTree.constant #[d.env,mkAppN (mkConst treeName) fields]
 
-elab "vary_tree " h:ident : tactic => withMainContext do
+private def run (h : Syntax) (direct : Bool) : TacticM Unit := withMainContext do
   let goal ← getMainGoal
   let tgt ← goal.getType
   unless tgt.isAppOf ``UniformTree do throwError "Expected UniformTree"
@@ -134,10 +158,13 @@ elab "vary_tree " h:ident : tactic => withMainContext do
   let (pr,gs) ← withLocalDeclD `j args[1]! fun j => do
     let t := (mkApp args[3]! j).headBeta
     unless t.isAppOf ``Der.erase do throwError "Expected an erasure, got {t.getAppFn}"
-    (build ⟨args[2]!,j,mkFVar ctx⟩ t.appArg!).run #[]
+    (build ⟨args[2]!,j,mkFVar ctx,direct⟩ t.appArg!).run #[]
   unless ← isDefEq (← inferType pr) tgt do throwError "Result mismatch"
   goal.assign pr
   replaceMainGoal gs.toList
+
+elab "vary_tree " h:ident : tactic => run h false
+elab "direct_tree " h:ident : tactic => run h true
 
 end BuildTree
 end TimeTravelZF.Arithmetic.Certificate.Varying
