@@ -181,6 +181,12 @@ success at every smaller address. Two quantifier-free inductions justify
 reading the prefix and extending it. The address decreases even when
 entering a quantifier increases the depth. Both syntax checks are now
 discharged, leaving the construction and PRA verification of the refutation.
+[The history induction rule](TimeTravelZF/CertificateMaximum.lean)
+is now verified on symbolic budgets and properties. The
+[conditional generator](TimeTravelZF/CertificateHistoryPlan.lean)
+requires a well-formed budget and family, a deduction that the family
+has a member, and a deduction that it has no maximal member. Constructing
+those four inputs uniformly from the source code remains open.
 
 ### Construction history
 
