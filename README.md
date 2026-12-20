@@ -387,6 +387,14 @@ selected callers therefore have a nonzero left field, and their
 ordinary records supply the cost bound. New service writes use modes
 3, 4 and 5, below the frozen numerical range.
 
+[The shared dispatcher](TimeTravelZF/BoundaryTIProvenanceFrozenExit.lean)
+can also be entered by invocation and clash. Its service test now requires
+the original admission check as well as a zero left field. If the test
+fails, the selected row either resumes ordinary code or is a numerical
+row belonging to the original journal. Both outcomes preserve the
+checked prefix. The numerical case still needs the return trip to obtain
+a strict extension.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
