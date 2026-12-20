@@ -431,6 +431,12 @@ by the starting clock. For a missed prefix, a call from a structural rule
 or a clash either restarts with a strictly advanced register or gives a
 numerical departure to a proper history extension.
 
+[The inner cutoff](TimeTravelZF/BoundaryTIProvenanceRestartCutoff.lean)
+uses arithmetic induction on histories. If every prefix passed, the
+tapes at all indices of this restarted run would form a nonempty family
+of legal histories with no maximal member. The private index witnesses
+membership, and each successor appends a move.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
