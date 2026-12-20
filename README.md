@@ -29,6 +29,16 @@ signed arithmetic formula `T` with arity at most `m`. The construction
 accepts extra number parameters. Proving in PRA that a single primitive
 recursive function produces these deductions on formula codes remains open.
 
+The [deduction encoding](TimeTravelZF/CertificateProof.lean) assigns the
+same tag to universal introduction with empty context and to universal
+quantification. One primitive recursive program therefore closes both
+the proof and the formula. The [checker](TimeTravelZF/CertificateScan.lean)
+reads the child at a strictly smaller code, checks its width and empty
+context, and removes one free slot. A closed PRA proof verifies this
+operation for any number of binders, including zero. The other checker
+branches are still represented by a program parameter. This result
+preserves acceptance and does not establish checker soundness.
+
 ### Construction history
 
 [History induction](TimeTravelZF/BoundaryTIInduction.lean) yields induction
