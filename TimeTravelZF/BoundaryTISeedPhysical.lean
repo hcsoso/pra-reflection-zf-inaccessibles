@@ -1,4 +1,4 @@
-import TimeTravelZF.BoundaryTISeedPhysicalAdapt
+import TimeTravelZF.BoundaryTISeedBankOnly
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed
 open Arithmetic Arithmetic.Program PRLogic PRA Stopping
@@ -50,7 +50,7 @@ def physical (k : Nat) (p b labels : Term n) :=
     (.conj (Reflexivity.onBoard k p b)
     (.conj (BankTrace.present k b)
     (.conj (Span.state k p b)
-    (.conj (Travel.slot labels BankSeed.two Ledger.bank)
+    (.conj (.conj (Travel.slot labels BankSeed.two Ledger.bank) (BankOnly.holds labels))
       (RowAnchor.state k labels p b)))))
 
 def physicalRoot (M : Funded.Model) (pol : Program 3) (k : Nat) (a : Term n) :
@@ -65,7 +65,7 @@ def physicalRoot (M : Funded.Model) (pol : Program 3) (k : Nat) (a : Term n) :
   have pos := Proof.conjRight (Proof.conjRight span)
   exact .conjIntro (.conjIntro (Capped.beginAt _ _ _ _) (archiveRoot _ _ _ _))
     (.conjIntro (MixedDiagonal.beginAt _ _ _) (.conjIntro (bankRoot M k pol a)
-    (.conjIntro span (.conjIntro (BankTrace.replaceSlot tags (.conjRight align))
+    (.conjIntro span (.conjIntro (.conjIntro (BankTrace.replaceSlot tags (.conjRight align)) (BankOnly.initial tags))
       (RowAnchor.changeLabels tags (.conjIntro (.conjRight h)
         (.conjIntro (extendBound pos (incBound (fitOfGap (zeroAdd _))))
           (.conjIntro (Proof.conjLeft align).symmEq
@@ -102,7 +102,8 @@ def physicalCycle
     (BankTrace.charge (BankTrace.trip _ q (.conjLeft bank))))
     (.conjIntro (.impElim (Span.roofAll _ _ _ _ _)
       (Span.debitState (Span.travel link.past q (.conjLeft extra))))
-    (.conjIntro (Travel.Birth.keep .zero (Travel.Birth.keep .zero (.conjLeft tags)))
+    (.conjIntro (.conjIntro (Travel.Birth.keep .zero (Travel.Birth.keep .zero (.conjLeft (.conjLeft tags))))
+        (BankOnly.cycle (.conjRight (.conjLeft tags))))
       (RowAnchor.changeLabels (blanksTwo labels) (.impElim (RowAnchor.roofAll _ _ _ _ _ _)
         (RowAnchor.debitState (RowAnchor.travel guard (.conjRight tags)))))))
 

@@ -73,7 +73,7 @@ theorem freeTest (k : Nat) (cfg : Header n) (r : Row n) (tags : Term n) :
   .conj (.conj (.eq _ _) (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.free _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _))
     (.conj (.conj (.conj (.eq _ _) (.eq _ _)) (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Zone.qf _ _ _)) (.conj (.eq _ _)
       (.conj (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.free _ _) (.conj (Span.qf _ _ _)
-        (.conj (.eq _ _) (RowAnchor.freeState _ _ _ _))))))
+        (.conj (.conj (.eq _ _) (.eq _ _)) (RowAnchor.freeState _ _ _ _))))))
 
 def transport (eq : Proof Δ (History.matchesRow dst src)) (same : Proof Δ (.eq labels tags))
     (h : Proof Δ (available k cfg src tags)) : Proof Δ (available k cfg dst labels) := by
@@ -90,7 +90,8 @@ def transport (eq : Proof Δ (History.matchesRow dst src)) (same : Proof Δ (.eq
     (.conjIntro (Nested.Reflexivity.matched eq (.conjLeft checks))
     (.conjIntro (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.change b (.conjLeft bank))
     (.conjIntro (Span.replace p b (.conjLeft tail))
-    (.conjIntro (replaceSlot same (.conjLeft sig))
+    (.conjIntro (.conjIntro (replaceSlot same (.conjLeft (.conjLeft sig)))
+      (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.BankOnly.change same (.conjRight (.conjLeft sig))))
       (RowAnchor.changeLabels same (RowAnchor.matched eq (.conjRight sig))))))))
 
 def parcel (g : Term n) := snd (snd g)
@@ -103,7 +104,7 @@ theorem subTest (σ : Fin n → Term m) (k : Nat) (g : Term n) :
     (admission k g).subst σ = admission k (g.subst σ) := by
   simp only [admission,available,Formula.subst,subReady,subHeader,subRow,History.header,
     Generate.decode,rowCode,tagCode,parcel]
-  subst_formulas TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.physical TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Zone.substState History.dots0
+  subst_formulas TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.physical TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.BankOnly.holds TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Zone.substState History.dots0
     History.graph0 History.marks0 History.fuel0 History.pin0 chargedBody fst snd
 
 def check (k : Nat) : Program 1 := Inputs.Test.code (admission k (.var 0))

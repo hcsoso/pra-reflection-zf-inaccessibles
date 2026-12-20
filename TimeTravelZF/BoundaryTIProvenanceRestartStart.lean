@@ -92,7 +92,8 @@ def fallback (k : Nat) (pol : Program 3) (c a : Term n) :
   exact .conjIntro (.conjLeft h) (.conjIntro (.conjIntro (Capped.beginAt _ _ _ _)
     (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.archiveRoot _ _ _ _))
     (.conjIntro (Nested.MixedDiagonal.beginAt _ _ _) (.conjIntro mark
-    (.conjIntro span (.conjIntro (replaceSlot tags (.conjRight align))
+    (.conjIntro span (.conjIntro (.conjIntro (replaceSlot tags (.conjRight align))
+      (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.BankOnly.initial tags))
       (RowAnchor.changeLabels tags (.conjIntro (.conjRight h)
         (.conjIntro (extendBound pos (incBound (fitOfGap (zeroAdd _))))
           (.conjIntro (Proof.conjLeft align).symmEq

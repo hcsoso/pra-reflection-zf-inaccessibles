@@ -85,6 +85,31 @@ open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.H
 open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.RowAnchor renaming inductionProof → advance4
 variable {init : Program 1} {emit decide : Program 3}
 
+
+open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace renaming uniqueStep → uniqueNext
+open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.BankOnly renaming holds → uniqueTags, build → certifyTags, read → readTag
+
+def bankBase (k : Nat) (init : Program 1) (emit decide : Program 3) (c a : Term n) :
+    let g := Launch.root k c a
+    let L := initial k (strategyAt k init emit decide) g
+    Proof Δ (.conj (Travel.slot L BankSeed.two Ledger.bank) (uniqueTags L)) := by
+  have h := start (Δ := Δ) k (strategyAt k init emit decide) c a
+  iterate 5 replace h := Proof.conjRight h
+  exact .conjLeft h
+
+def bankUnique (k : Nat) (init : Program 1) (emit decide : Program 3) (c a i t : Term n) :
+    Proof Δ (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.unique (tagTape k init emit decide (Launch.root k c a) i) t) := by
+  let g := Launch.root k c a
+  let A := TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.unique (tagTape k init emit decide (rise g) (.var 0)) (rise t)
+  have all : Proof Δ (.all A) := by
+    refine .induction A (.imp (.eq _ _) (.eq _ _)) ?_ ?_
+    · simp only [A,Formula.instantiate,substUnique,tagTape,Term.subst_binary,Term.subst,dropRise,Fin.cases_zero]
+      exact TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.relocate (startTape _ _ _ _ _) (readTag (.conjRight (bankBase _ _ _ _ _ _)) t)
+    · simp only [A,atSuccessor,substUnique,tagTape,Term.subst_binary,Term.subst,stepRise,Fin.cases_zero]
+      exact .impIntro (uniqueNext (k := k) (init := init) (emit := emit) (decide := decide) (g := rise g) (i := .var 0) (.logical (.premise .zero)))
+  simpa only [A,Formula.instantiate,substUnique,tagTape,Term.subst_binary,Term.subst,dropRise,Fin.cases_zero]
+    using Proof.allElim i all
+
 def retained (steps : Proof Δ (Inputs.passes (checks k (strategyAt k init emit decide))
     idx (Launch.root k c a))) :
     let g := Launch.root k c a
@@ -98,6 +123,9 @@ def retained (steps : Proof Δ (Inputs.passes (checks k (strategyAt k init emit 
   have span := Proof.conjRight bank
   have anchor := Proof.conjRight span
   have e := startTape (Δ := Δ) k init emit decide g
+  have anchorNext := Proof.impElim (Proof.impElim (advance4 k init emit decide g idx)
+    (.conjIntro (replaceSlot e (.conjLeft (.conjLeft anchor)))
+      (RowAnchor.changeLabels e (.conjRight anchor)))) steps
   exact .conjIntro (.conjLeft (.conjLeft (reached steps)))
     (.conjIntro (.conjIntro (.impElim (.impElim (advance0 k policy g idx) (.conjLeft (.conjLeft geom))) steps)
       (.impElim (.impElim (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.Zone.inductionProof k policy g idx)
@@ -105,9 +133,8 @@ def retained (steps : Proof Δ (Inputs.passes (checks k (strategyAt k init emit 
     (.conjIntro (.impElim (.impElim (advance1 k policy g idx) (.conjLeft diag)) steps)
     (.conjIntro (.impElim (.impElim (advance2 k policy g idx) (.conjLeft bank)) steps)
     (.conjIntro (.impElim (.impElim (advance3 k policy g idx) (.conjLeft span)) steps)
-      (.impElim (.impElim (advance4 k init emit decide g idx)
-        (.conjIntro (replaceSlot e (.conjLeft anchor))
-          (RowAnchor.changeLabels e (.conjRight anchor)))) steps)))))
+      (.conjIntro (.conjIntro (.conjLeft anchorNext)
+        (certifyTags (bankUnique k init emit decide c a idx))) (.conjRight anchorNext))))))
 
 end Restart
 

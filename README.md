@@ -468,6 +468,13 @@ one step before entering service. The witness passes its child to the
 outer scanner. The reduction works over any verified base reply table
 and leaves the cases listed in `OtherCases`.
 
+[Bank-label uniqueness](TimeTravelZF/BoundaryTISeedBankOnly.lean)
+adds a bounded scan to the restart invariant. A bank label may occur
+only at slot two. This converse is needed when a supply request names
+an arbitrary labelled point. The scan survives both the arithmetic
+cycle and ordinary tape updates. [Board handlers](TimeTravelZF/BoundaryTIProvenanceFrozenRowTable.lean)
+use it to justify supply, including after a restart.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive

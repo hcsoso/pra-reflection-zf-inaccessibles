@@ -162,7 +162,19 @@ def anchor {init : Program 1} {decide emit : Program 3} (steps : Proof Δ (Input
     Proof Δ (TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.RowAnchor.atTime k init emit decide (SourceBudget.input k a) i) := by
   have h := retained steps
   iterate 5 replace h := Proof.conjRight h
-  exact h
+  exact .conjIntro (.conjLeft (.conjLeft h)) (.conjRight h)
+
+
+def firstTag (k : Nat) (init : Program 1) (emit decide : Program 3) (a : Term n) :
+    Proof Δ (Travel.slot (Restart.tagTape k init emit decide (SourceBudget.input k a) .zero)
+      BankSeed.two Ledger.bank) :=
+  TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.replaceSlot (Restart.startTape _ _ _ _ _)
+    (.conjLeft (Restart.bankBase k init emit decide (.unary (SourceBudget.fuel k) a) a))
+
+def only (k : Nat) (init : Program 1) (emit decide : Program 3) (a i t : Term n) :
+    Proof Δ (TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.BankTrace.unique
+      (Restart.tagTape k init emit decide (SourceBudget.input k a) i) t) :=
+  Restart.bankUnique k init emit decide (.unary (SourceBudget.fuel k) a) a i t
 
 end Restart.Inspect
 end TimeTravelZF.Inaccessible.Induction.Provenance
