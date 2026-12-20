@@ -341,6 +341,16 @@ and the two scans on the output. The gate excludes new exceptions at
 object heads and negated object heads. Plumbing both scans through the
 ordinary dispatcher remains open.
 
+The saved page and the pivot have different credits. For numerical
+entries `Frozen.creditAt` uses a bound by the fixed grade of the arithmetic
+sentence and the budget inequality. For legacy entries it uses the
+pivot credit. `Frozen.sourceInPRA` transports every source-log check
+through the change of fuel program in both directions.
+`Frozen.mountSeedInPRA` and `Frozen.mountReturnInPRA` install the actual
+ordinary record predicate with the enlarged gate and the frozen journal
+check at time zero. The remaining dispatcher work includes preserving
+this check on each branch and mounting the complete control register.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
