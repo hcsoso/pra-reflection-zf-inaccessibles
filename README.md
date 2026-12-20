@@ -214,6 +214,11 @@ Under d binders the translator keeps indices below d bound and reads the other
 indices from the packed tuple at slot d. Lean checks exactness on signed formulas
 and a PRA deduction of syntactic validity at every positive width, including
 the fallback to falsity for malformed input.
+[CertificateGuardedPlan](TimeTravelZF/CertificateGuardedPlan.lean) constructs the
+history plan from three numerical inputs for the root program, gate and journal.
+The budget and family have PRA syntax proofs for all inputs. Exact inputs recover
+the funded root under each binder and the corresponding budget and history property.
+The seed and escape certificates remain premises of the uniform checking theorem.
 
 ### Construction history
 
