@@ -283,6 +283,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateRecoverEndpoints](TimeTravelZF/CertificateRecoverEndpoints.lean) now discharges the existential elimination in the escape proof. At the last history the arithmetic checker accepts both the saved property and the denial of further extension. The conditional generator theorem Fields.fromRows still needs arithmetic certificates for a first extension and a contradiction at that last history.
 [CertificateRecoverStop](TimeTravelZF/CertificateRecoverStop.lean) transports legality from the launch header to the induction budget under both history binders. The last history now rules out a departure at the launch price. The controller must still supply the first departure and prove a contradiction using the saved property and this denial.
 [CertificateControllerCases](TimeTravelZF/CertificateControllerCases.lean) permits both controller refutations to use arithmetic induction on histories, as in the source deduction. The checker verifies generalization and elimination of an existential witness even when the branch uses history induction. Fields.fromController is conditional on the launch and return refutations.
+[CertificateControllerUse](TimeTravelZF/CertificateControllerUse.lean) opens the saved witness, retains the denial of departure, and extracts the nine conjuncts of the saved record. The 29 interpreted variables support transfer of fixed arithmetic deductions. The proofs depending on the variable controller and its answer list remain open.
 
 ### Construction history
 
