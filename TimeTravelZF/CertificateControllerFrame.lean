@@ -45,16 +45,26 @@ def headerWidth (k : Nat) := max (Slot.maximum (fun i => Slot.termPeak (headPatt
 
 open Restart.Cutoff.Guarded.Dynamic.Session (pairLaw)
 
+open Restart.Cutoff.Guarded.Geometry (seedSchema stepSchema)
+open Restart.Cutoff.Guarded.TagRun (schema)
+
+def retentionWidth (k : Nat) :=
+  max (formulaPeak (schema k) + 1)
+    (max (formulaPeak (seedSchema k) + 1) (formulaPeak (stepSchema k) + 1))
+
 def frameWidth (k : Nat) :=
-  max (max (Ports.controllerWidth k) (formulaPeak (pairLaw k Term.var) + 1)) (max creditWidth
+  max (max (max (Ports.controllerWidth k) (formulaPeak (pairLaw k Term.var) + 1)) (retentionWidth k)) (max creditWidth
     (max (formulaPeak (ready k) + 1) (max (formulaPeak (grade k) + 1) (max (formulaPeak (moving k) + 1) (max (formulaPeak (physical k) + 1) (max (formulaPeak (pages k) + 1) (max (formulaPeak (checks k) + 1) (max (headerWidth k) (max (formulaPeak (dispatchLaw k) + 1) (formulaPeak (receiverLaw k) + 1))))))))))
 
 def frame := (z.bind k P).slots k (frameWidth k)
 
 theorem frameController : Ports.controllerWidth k ≤ frameWidth k :=
-  Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_left _ _)
+  Nat.le_trans (Nat.le_max_left _ _) (Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_left _ _))
 
 theorem framePair : formulaPeak (pairLaw k Term.var) < frameWidth k :=
+  Nat.le_trans (Nat.le_max_right _ _) (Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_left _ _))
+
+theorem frameRetention : retentionWidth k ≤ frameWidth k :=
   Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _)
 
 theorem frameCredit : creditWidth ≤ frameWidth k :=
