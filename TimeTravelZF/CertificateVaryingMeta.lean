@@ -21,12 +21,21 @@ private def shortcut (name : Name) : MetaM (Option (Name × Nat)) := do
       if (← getEnv).contains rule then return some (rule,k)
   return none
 
+/-- Additional rules mirror the namespaces below Aux. A rule consumes the
+environment, varying widths, fixed indices, coded numerical terms and
+contexts, then the proof families in the source declaration's order. -/
+private def specialized (c : Name) : MetaM (Option Name) := do
+  unless (`TimeTravelZF.Aux).isPrefixOf c do return none
+  let rule := c.replacePrefix `TimeTravelZF.Aux
+    `TimeTravelZF.Arithmetic.Certificate.Varying.TraceRules
+  return if (← getEnv).contains rule then some rule else none
+
 private partial def head (e : Expr) : MetaM Expr := do
   let e := e.consumeMData.headBeta
   if e.getAppFn.isLambda && e.isApp then return ← head (e.getAppFn.beta e.getAppArgs)
   if e.isLet then return ← head (e.letBody!.instantiate1 e.letValue!)
   if let some c := e.getAppFn.constName? then
-    if (← shortcut c).isSome then return e
+    if (← specialized c).isSome || (← shortcut c).isSome then return e
   if e.isAppOf ``dite && e.getAppArgs[1]!.hasFVar then return e
   if e.isAppOf ``Raw.transportTest then return e
   if e.isAppOf ``Eq.mpr || e.isAppOf ``Eq.mp then return e
@@ -102,6 +111,26 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
   let x ← head e
   let args := x.getAppArgs
   let c := x.getAppFn.constName!
+  if let some rule ← specialized c then
+    let mut ty := (← getConstInfo c).type
+    let mut out := #[d.env]
+    for arg in args do
+      if !ty.isForall then ty ← whnf ty
+      unless ty.isForall do throwError "Invalid argument of {c}"
+      let dom := ty.bindingDomain!
+      let nm := ty.bindingName!
+      ty := ty.bindingBody!.instantiate1 arg
+      if dom.isConstOf ``Ctx then
+        out := out.push (← context d arg)
+      else if dom.isConstOf ``Num || dom.isConstOf ``Signed.Term then
+        out := out.push (← numbers d arg)
+      else if dom.isAppOf ``Der then
+        out := (out.push (← mkLambdaFVars #[d.j] arg)).push (← build d arg)
+      else if (dom.isConstOf ``Nat && [`n,`m].contains nm) || (← isProp dom) then
+        out := out.push (← mkLambdaFVars #[d.j] arg)
+      else
+        out := out.push (← fixed d arg)
+    return ← mkAppM rule out
   if let some (rule,len) ← shortcut c then
     let lam := fun v => mkLambdaFVars #[d.j] v
     if (args.extract 2 len).any (·.containsFVar d.j.fvarId!) then
@@ -122,7 +151,7 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
       #[← context d args[len]!] ++ rest)
   if c == ``dite then
     let prop := args[1]!
-    unless prop.isAppOf ``Membership.mem do throwError "Unexpected conditional {prop.getAppFn}"
+    unless prop.isAppOf ``Membership.mem do throwError "Unexpected conditional {prop}"
     let c ← fixed d prop.appArg!
     let g ← context d prop.appFn!.appArg!
     let ty ← whnf args[0]!
@@ -245,7 +274,7 @@ private partial def build (d : Data) (e : Expr) : Search Expr := do
 
 private def run (h : Syntax) (direct : Bool) : TacticM Unit := withMainContext do
   let goal ← getMainGoal
-  let tgt ← goal.getType
+  let tgt ← instantiateMVars (← goal.getType)
   unless tgt.isAppOf ``UniformTree do throwError "Expected UniformTree"
   let args := tgt.getAppArgs
   let ctx ← getFVarId h
