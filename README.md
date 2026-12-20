@@ -419,6 +419,12 @@ regularity writes preserve the numerical mask. The closed PRA proof
 has no transition parameter. The zero-boundary case and the surrounding
 proof interpreter remain separate obligations.
 
+[Dispatch for every count](TimeTravelZF/BoundaryTIProvenanceFrozenAllDispatch.lean)
+includes zero. Each of the four boundary services would require a slot
+strictly below zero. The first two read it from the selected request,
+and the other two read it from the saved page. The zero program therefore
+uses only the ordinary services and the unchanged empty board.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
