@@ -330,6 +330,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionJournalInsert](TimeTravelZF/CertificateSessionJournalInsert.lean) verifies ordinary insertion for both variable journal tests. Prefix induction preserves each old entry. The scanner check rules out a zero proof address. Cut still requires the specialized source facts and right child.
 [CertificateSessionCutSave](TimeTravelZF/CertificateSessionCutSave.lean) derives the left premise bounds at the intermediate board and checks both journals after inserting the exact memo and reference. The physical book extension and right branch remain open.
 [CertificateSessionCutBookUpdate](TimeTravelZF/CertificateSessionCutBookUpdate.lean) checks the store, book, page and set tests after saving the left proof. [CertificateSessionCutGuardUpdate](TimeTravelZF/CertificateSessionCutGuardUpdate.lean) also checks the intermediate snapshot, reserve, new proof pointer and extended proof tree. The right site and controller queue still need reconstruction.
+[CertificateSessionCutExclude](TimeTravelZF/CertificateSessionCutExclude.lean) completes the cut case under the explicit formula width bounds in RightRoom. The controller saves the left premise, decodes the right queue, and produces a checked register two moves later. Maximality rules this out. Instantiation of the width bounds in the final generator remains open.
 
 ### Construction history
 
