@@ -235,6 +235,10 @@ The other premise of this cut requires the closed book and its specialization.
 closed sentence, quotes it as a binary program and opens the specialization
 context. The remaining inputs to the root are the address of the closed
 derivation and the specialization chain.
+[CertificateChainBack](TimeTravelZF/CertificateChainBack.lean) generates all
+number specializations. A scan through auxiliary formulas tracks the number
+of bound variables and shifts the free parameters to their current slots.
+The chain now needs the refutation under the object quantifiers.
 
 ### Construction history
 
