@@ -163,6 +163,11 @@ reduces both the two-input version and the unary version at the least
 arity to one open obligation. Given a valid formula code and a parameter
 bound, PRA must check the generated proof of its translated formula in
 the single-hypothesis context containing the set-theoretic proof check.
+[Classical restoration](TimeTravelZF/CertificateRestore.lean) builds this
+deduction from a refutation with the negated conclusion added. The
+[compiler](TimeTravelZF/CertificateReduction.lean) converts the resulting
+symbolic proof term into a binary primitive recursive program. The
+refutation and the two syntax checks remain obligations inside PRA.
 
 ### Construction history
 
