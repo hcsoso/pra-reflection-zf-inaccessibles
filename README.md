@@ -137,6 +137,15 @@ rebuilds the full instance from its budget and property, shifting past
 the new history when testing extensions. Its correctness and the context
 comparison reduce checker exactness to the arithmetic proof checker.
 
+Every arithmetic node now records the full sequent so the
+[bottom-up checker](TimeTravelZF/CertificateGuard.lean) can verify changes
+in the context. [Rule dispatch](TimeTravelZF/CertificateRows.lean)
+reduces soundness to a local condition at each tag. The local proofs
+cover hypotheses, implication, conjunction, absurdity, Peirce's law,
+universal introduction, existential elimination, reflexivity and the
+successor axioms. Substitution, defining equations and quantifier-free
+induction still require local proofs.
+
 ### Construction history
 
 [History induction](TimeTravelZF/BoundaryTIInduction.lean) yields induction

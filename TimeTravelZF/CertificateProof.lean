@@ -3,8 +3,8 @@ import TimeTravelZF.Closure
 import TimeTravelZF.ProgramEval
 
 /-! Codes for deductions checked against an expected sequent. In arithmetic
-subtrees each node supplies its conclusion, so elimination rules need no
-search for an intermediate formula. The context follows from the parent. -/
+subtrees each node supplies its full sequent. This permits bottom-up
+checking even when the context grows under a hypothetical deduction. -/
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate
@@ -15,17 +15,24 @@ def position : {Δ : List (Formula n)} → Position Δ A → Nat
   | _, .zero => 0
   | _, .succ i => (position i).succ
 
-def annotated (A : Formula n) (rule data : Nat) := node (formula A) (node rule data)
+def context : List (Formula n) → Nat
+  | [] => 0
+  | B :: Γ => node (formula B) (context Γ)
+
+def sequent (Γ : List (Formula n)) (B : Formula n) :=
+  node n (node (context Γ) (formula B))
+
+def annotated (Γ : List (Formula n)) (A : Formula n) (rule data : Nat) := node (sequent Γ A) (node rule data)
 
 def logic : {n : Nat} → {Δ : List (Formula n)} → {A : Formula n} → Derivation Δ A → Nat
-  | _, _, X@_, .premise i => annotated X 0 (position i)
-  | _, _, X@_, .impIntro h => annotated X 1 (logic h)
-  | _, _, X@_, .impElim h a => annotated X 2 (node (logic h) (logic a))
-  | _, _, X@_, .conjLeft h => annotated X 3 (logic h)
-  | _, _, X@_, .conjRight h => annotated X 4 (logic h)
-  | _, _, X@_, .allIntro h => annotated X 5 (logic h)
-  | _, _, _, .allElim (A := B) x h => annotated (B.instantiate x) 6 (node (term x) (logic h))
-  | _, _, X@_, .exElim h a => annotated X 7 (node (logic h) (logic a))
+  | _, Γ@_, X@_, .premise i => annotated Γ X 0 (position i)
+  | _, Γ@_, X@_, .impIntro h => annotated Γ X 1 (logic h)
+  | _, Γ@_, X@_, .impElim h a => annotated Γ X 2 (node (logic h) (logic a))
+  | _, Γ@_, X@_, .conjLeft h => annotated Γ X 3 (logic h)
+  | _, Γ@_, X@_, .conjRight h => annotated Γ X 4 (logic h)
+  | _, Γ@_, X@_, .allIntro h => annotated Γ X 5 (logic h)
+  | _, Γ@_, _, .allElim (A := B) x h => annotated Γ (B.instantiate x) 6 (node (term x) (logic h))
+  | _, Γ@_, X@_, .exElim h a => annotated Γ X 7 (node (logic h) (logic a))
 
 def equation : PRA.Equation A → Nat
   | .zero _ => 0
@@ -36,32 +43,25 @@ def equation : PRA.Equation A → Nat
 
 def arithmetic : {n : Nat} → {Δ : List (Formula n)} → {A : Formula n} → PRA.Proof Δ A → Nat
   | _, _, _, .logical h => logic h
-  | _, _, X@_, .equation e => annotated X 8 (equation e)
-  | _, _, X@_, .impIntro h => annotated X 1 (arithmetic h)
-  | _, _, X@_, .impElim h a => annotated X 2 (node (arithmetic h) (arithmetic a))
-  | _, _, X@_, .absurd h => annotated X 9 (arithmetic h)
-  | _, _, X@_, .peirce => annotated X 10 0
-  | _, _, X@_, .conjIntro h a => annotated X 11 (node (arithmetic h) (arithmetic a))
-  | _, _, X@_, .conjLeft h => annotated X 3 (arithmetic h)
-  | _, _, X@_, .conjRight h => annotated X 4 (arithmetic h)
-  | _, _, X@_, .allIntro h => annotated X 5 (arithmetic h)
-  | _, _, _, .allElim (A := B) x h => annotated (B.instantiate x) 6 (node (term x) (arithmetic h))
-  | _, _, X@_, .exIntro x h => annotated X 12 (node (term x) (arithmetic h))
-  | _, _, X@_, .exElim h a => annotated X 7 (node (arithmetic h) (arithmetic a))
-  | _, _, X@_, .refl _ => annotated X 13 0
-  | _, _, _, .replace (y := y) B h a => annotated (B.instantiate y) 14 (node (formula B) (node (arithmetic h) (arithmetic a)))
-  | _, _, X@_, .succNotZero _ => annotated X 15 0
-  | _, _, X@_, .succInj _ _ => annotated X 16 0
-  | _, _, X@_, .induction _ _ h a => annotated X 17 (node (arithmetic h) (arithmetic a))
+  | _, Γ@_, X@_, .equation e => annotated Γ X 8 (equation e)
+  | _, Γ@_, X@_, .impIntro h => annotated Γ X 1 (arithmetic h)
+  | _, Γ@_, X@_, .impElim h a => annotated Γ X 2 (node (arithmetic h) (arithmetic a))
+  | _, Γ@_, X@_, .absurd h => annotated Γ X 9 (arithmetic h)
+  | _, Γ@_, X@_, .peirce => annotated Γ X 10 0
+  | _, Γ@_, X@_, .conjIntro h a => annotated Γ X 11 (node (arithmetic h) (arithmetic a))
+  | _, Γ@_, X@_, .conjLeft h => annotated Γ X 3 (arithmetic h)
+  | _, Γ@_, X@_, .conjRight h => annotated Γ X 4 (arithmetic h)
+  | _, Γ@_, X@_, .allIntro h => annotated Γ X 5 (arithmetic h)
+  | _, Γ@_, _, .allElim (A := B) x h => annotated Γ (B.instantiate x) 6 (node (term x) (arithmetic h))
+  | _, Γ@_, X@_, .exIntro x h => annotated Γ X 12 (node (term x) (arithmetic h))
+  | _, Γ@_, X@_, .exElim h a => annotated Γ X 7 (node (arithmetic h) (arithmetic a))
+  | _, Γ@_, X@_, .refl _ => annotated Γ X 13 0
+  | _, Γ@_, _, .replace (y := y) B h a => annotated Γ (B.instantiate y) 14 (node (formula B) (node (arithmetic h) (arithmetic a)))
+  | _, Γ@_, X@_, .succNotZero _ => annotated Γ X 15 0
+  | _, Γ@_, X@_, .succInj _ _ => annotated Γ X 16 0
+  | _, Γ@_, X@_, .induction _ _ h a => annotated Γ X 17 (node (arithmetic h) (arithmetic a))
 
 variable {L : HistoryInduction.Language}
-
-def context : List (Formula n) → Nat
-  | [] => 0
-  | B :: Γ => node (formula B) (context Γ)
-
-def sequent (Γ : List (Formula n)) (B : Formula n) :=
-  node n (node (context Γ) (formula B))
 
 def generalization (Γ : List (Formula n)) (child : Nat) :=
   match Γ with
