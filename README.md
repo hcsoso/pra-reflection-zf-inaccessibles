@@ -444,6 +444,13 @@ induction would produce a register above every bound. Its prefix check
 would then contradict the cutoff. This argument does not require
 determinism or an upper bound on register codes.
 
+[Scanner case reduction](TimeTravelZF/BoundaryTIProvenanceFrozenClassify.lean)
+eliminates the two restriction rules, unpack, witness, clash, cut,
+split and instantiation at a greatest clock under a failed prefix and
+no numerical departure. Promotion rechecks the children under the
+outer scanner. The seven fields of `Remaining` record the other cases
+that still require proofs.
+
 ## ZF and the game with zero permanent boundaries
 
 [BoundaryBase](TimeTravelZF/BoundaryBase.lean) defines the primitive recursive
