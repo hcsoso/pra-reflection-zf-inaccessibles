@@ -337,6 +337,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionSetFirst](TimeTravelZF/CertificateSessionSetFirst.lean) verifies the first physical insertion given the corresponding command. The insertion leaf uses the domain itself. Collection uses the domain at height zero and the predecessor of the height otherwise. Both cases check the debited board and recover the complete successor row.
 [CertificateSessionRouteLink](TimeTravelZF/CertificateSessionRouteLink.lean) derives the exact initial link packet from either enabled leaf and the controller queue, preserving the saved register and shelf.
 [CertificateSessionLinkStart](TimeTravelZF/CertificateSessionLinkStart.lean) checks the four commands for each set leaf, including the exact call argument extracted at tag 13. It verifies the first physical move without a separate command hypothesis.
+[CertificateSessionLinkRoofs](TimeTravelZF/CertificateSessionLinkRoofs.lean) proves legality and the exact row equations for both following pair moves. The insertion consumes one unit of the three guaranteed by the original entry. The first pair leaves enough fuel for the second.
 
 ### Construction history
 
