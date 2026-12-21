@@ -355,6 +355,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionScannedRows](TimeTravelZF/CertificateSessionScannedRows.lean) preserves the stored checks through seven new pages, restores the saved caller and constructs the complete ArithmeticSeed.rows proof for each set reply.
 [CertificateSessionSetPayment](TimeTravelZF/CertificateSessionSetPayment.lean) preserves the reserve and both tape checks through the seven new pages. The mode four service obtains its credit from the entry budget and the first pair expenditure.
 [CertificateSessionCollectLog](TimeTravelZF/CertificateSessionCollectLog.lean) registers both insertion services and the collection service. Each append preserves the checked journal, screened site condition and set filter at the returned board.
+[CertificateSessionExcludeSets](TimeTravelZF/CertificateSessionExcludeSets.lean) verifies the label tape and queue on the four moves, reconstructs the full resumed branch, and excludes both set rules at a maximal register under the width and admission hypotheses.
 
 ### Construction history
 
