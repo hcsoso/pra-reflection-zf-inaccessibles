@@ -415,6 +415,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateReplyAllowance](TimeTravelZF/CertificateReplyAllowance.lean) now checks the variable-key shelf update and the composition of positive replies. Issuing a denial writes the log and appends one empty auxiliary shelf. Payment uses the actual saved page and a separate bound on the global budget. Supplying the initial budget, preserving the arithmetic claims, and compiling recursive dispatch remain open.
 [CertificateRouteCostPosition](TimeTravelZF/CertificateRouteCostPosition.lean) proves in PRA that every valid formula at a catalogue position has negation depth bounded by that of the source. This uses induction on the actual route, including both branches of a conjunction. Relating depth to the runtime denial rank remains open.
 [CertificateRouteCostFunding](TimeTravelZF/CertificateRouteCostFunding.lean) identifies the actual allowance program at a permitted site with the numeral program for the local depth plus two and the unused depth. The zero and successor equations let a certificate consume the unused depth by induction.
+[CertificateNumeralPayment](TimeTravelZF/CertificateNumeralPayment.lean) constructs a checked proof that the allowance applied to any well-formed argument covers the numeral for the local depth plus two. Two primitive recursive proof generators handle evaluation and numeral comparison. Both compile their base and step deductions with Row.runAt. The runtime rank comparison still needs the formula constructors.
 
 ### Construction history
 
