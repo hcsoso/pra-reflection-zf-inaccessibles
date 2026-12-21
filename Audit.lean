@@ -6620,6 +6620,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.negativeCase
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.pairCase
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.binderCase
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.Build.verified
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.Build.certificate
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.charge
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
