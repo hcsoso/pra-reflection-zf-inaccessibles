@@ -401,6 +401,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificatePathScanCorrect](TimeTravelZF/CertificatePathScanCorrect.lean) proves in object-level PRA that for every well-scoped arithmetic term, both directions of the traversal emit a checked equality proof and both endpoints are valid expressions. The induction uses the original term code and allows arbitrary depth, ambient context and witness and tuple expressions.
 [CertificatePathFormulaInvariant](TimeTravelZF/CertificatePathFormulaInvariant.lean) establishes the implication generator for every well-scoped equality and strict inequality. The two endpoint formulas are well formed independently of context validity, so their use in a larger context can be justified before invoking the proof checker there.
 [CertificatePathLogicalSteps](TimeTravelZF/CertificatePathLogicalSteps.lean) verifies the implication proof codes at negation, conjunction and existential quantification from child certificates in the exact enlarged contexts. Negation reverses the direction. Existential introduction uses the same fresh witness after shifting the target.
+[CertificateFoldEngine](TimeTravelZF/CertificateFoldEngine.lean) reuses the path induction and fold of checkpoint 180. A local proof can request the checked output of either child once its measure decreases. The whole frame may grow, including its proof context. The exported theorem verifies the root checker in PRA under this local obligation.
 
 ### Construction history
 
