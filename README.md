@@ -392,6 +392,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateQuoteLiteralCorrect](TimeTravelZF/CertificateQuoteLiteralCorrect.lean) converts that application into the numeral of the variable index. A primitive recursive generator emits equation and replacement rows. Quantifier-free induction proves that the checker accepts the output for every index in every valid environment.
 [CertificatePathStable](TimeTravelZF/CertificatePathStable.lean) verifies projection of arbitrary tuple entries under shift and substitution. The generated inner proofs read the new value at index zero and recover each old entry at its successor.
 [CertificatePathReverse](TimeTravelZF/CertificatePathReverse.lean) checks both directions of equality between reading a variable from the packed tuple and instantiating its projected syntax first with the old tuple under one binder and then with the new witness. The proof code branches on the actual index.
+[CertificatePathFusion](TimeTravelZF/CertificatePathFusion.lean) proves by quantifier-free induction that raising through any number of binders adds the depth to variable indices and distributes over applications, vectors and packed pairs.
 
 ### Construction history
 
