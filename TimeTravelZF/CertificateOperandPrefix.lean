@@ -81,7 +81,7 @@ def outputEq (e : Term n) (h : Proof Δ (.eq a b)) :
     (mapTwo .nodeCode (.refl (.numeral (program numberValue)))
       (mapTwo .nodeCode left (.refl (cons (firstArg e) .zero)))))
   have r := Template.Root.congr (.inst (lastArg e)) .zero (mapTwo Projected.termP h (.refl .zero))
-  exact pairMove 1 l r
+  exact pairMove 2 (pairMove 1 l r) (closeMove (firstArg e) h)
 
 def move (h : Proof Δ (.eq a b)) (v : Proof Δ (result b e)) : Proof Δ (result a e) :=
   codeEq (mapTwo (scan step) h (.refl e))

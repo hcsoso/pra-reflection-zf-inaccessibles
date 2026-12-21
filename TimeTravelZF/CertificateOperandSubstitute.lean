@@ -48,9 +48,13 @@ theorem subGoal {m : Nat} (σ : Fin n → Term m) :
     Walk.left,Walk.value,Action.mode,Walk.parameter,Term.subst_binary,Term.subst_unary,
     Term.subst_ternary,numberSubst,Term.subst_one,Term.subst_zero]
 
+theorem subJoint {m : Nat} (σ : Fin n → Term m) :
+    (joint a f y).subst σ = joint (a.subst σ) (f.subst σ) (y.subst σ) := by
+  simp only [joint,Assembly.conj,cons,Term.subst_binary,numberSubst,subGoal,subConclusion]
+
 theorem subOutput {m : Nat} (σ : Fin n → Term m) :
     (output a e).subst σ = output (a.subst σ) (e.subst σ) := by
-  simp only [output,subGoal,firstArg,lastArg,fst,snd,Term.subst_unary]
+  simp only [output,subJoint,firstArg,lastArg,fst,snd,Term.subst_unary]
 
 theorem subDone {m : Nat} (σ : Fin n → Term m) :
     (done e a p).subst σ = done (e.subst σ) (a.subst σ) (p.subst σ) := by

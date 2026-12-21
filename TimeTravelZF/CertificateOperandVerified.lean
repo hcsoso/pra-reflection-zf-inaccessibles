@@ -64,7 +64,7 @@ def verified (a s : Term n) : Proof Δ (law a s) :=
   decode (Prefix.run _ inductionStep _ _)
 
 def request (w g i p f y a q : Term n) :=
-  Formula.imp (.conj (available w g i p f y) (inTerm i a)) (checked q w g (goal a f y))
+  Formula.imp (.conj (available w g i p f y) (inTerm i a)) (checked q w g (joint a f y))
 
 def full := request (.var (n := 8) 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6) (.var 7)
 
@@ -78,7 +78,7 @@ def inputs (w g i p f y a q : Term n) : Fin 8 → Term n :=
 theorem subFull (w g i p f y a q : Term n) :
     full.subst (inputs w g i p f y a q) = request w g i p f y a q := by
   simp only [full,request,available,checked,seq,cons,expression,envOk,Matching.linksAt,
-    inTerm,Bounds.valid,Bounds.fitsWidth,nonzeroTerm,Formula.neg,scopeValue,subGoal,
+    inTerm,Bounds.valid,Bounds.fitsWidth,nonzeroTerm,Formula.neg,scopeValue,subJoint,
     Formula.subst,Term.subst_ternary,Term.subst_binary,Term.subst_unary,Term.subst_one,
     Term.subst_zero,Term.subst]
   rfl

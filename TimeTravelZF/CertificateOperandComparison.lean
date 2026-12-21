@@ -43,14 +43,14 @@ variable {e s q : Term n}
 
 def pack (w g i p f y : Term n) := pair (pair w g) (pair (pair i p) (pair f y))
 
-def emit (w g i p f y a : Term n) := run a (pack w g i p f y)
+def emitBoth (w g i p f y a : Term n) := run a (pack w g i p f y)
 
 def extract (a s : Term n) :=
   inputs (Path.ArithmeticRead.Traverse.base s) (Path.ArithmeticRead.Traverse.context s)
     (index s) (ticket s) (firstArg s) (lastArg s) a (run a s)
 
 def readPack (w g i p f y a : Term n) (j : Fin 8) :
-    Proof Δ (.eq (extract a (pack w g i p f y) j) (inputs w g i p f y a (emit w g i p f y a) j)) := by
+    Proof Δ (.eq (extract a (pack w g i p f y) j) (inputs w g i p f y a (emitBoth w g i p f y a) j)) := by
   have l := pairFields.left (Γ := Δ) (pair w g) (pair (pair i p) (pair f y))
   have r := pairFields.right (Γ := Δ) (pair w g) (pair (pair i p) (pair f y))
   have k := (mapOne .leftCode r).eqTrans (pairFields.left (pair i p) (pair f y))
@@ -64,8 +64,8 @@ def readPack (w g i p f y a : Term n) (j : Fin 8) :
   refine Fin.cases (.refl a) (fun j => ?_) j
   exact Fin.cases (.refl _) (fun k => Fin.elim0 k) j
 
-def complete (w g i p f y a : Term n) :
-    Proof Δ (request w g i p f y a (emit w g i p f y a)) := by
+def completeBoth (w g i p f y a : Term n) :
+    Proof Δ (request w g i p f y a (emitBoth w g i p f y a)) := by
   let s := pack w g i p f y
   have h : Proof Δ (full.subst (extract a s)) := by
     unfold extract
@@ -75,13 +75,27 @@ def complete (w g i p f y a : Term n) :
   exact AnswerCode.Route.Compiler.transport free (readPack w g i p f y a) h
 
 /-- From a certificate matching the numerical frame to the tuple, compute
-a certificate comparing the two readings of an arbitrary arithmetic term. -/
+certificates for the two readings and for the corresponding closure. -/
+def certifyBoth (ctx : Proof Δ (envOk w g)) (hf : Proof Δ (expression w f))
+    (hy : Proof Δ (expression w y)) (ok : Proof Δ (inTerm i a))
+    (links : Proof Δ (checked p w g (Matching.linksAt f y i))) :
+    Proof Δ (checked (emitBoth w g i p f y a) w g (joint a f y)) :=
+  (completeBoth _ _ _ _ _ _ _).impElim
+    (.conjIntro (.conjIntro ctx (.conjIntro hf (.conjIntro hy links))) ok)
+
+def emit (w g i p f y a : Term n) := row w g (goal a f y) 3 (emitBoth w g i p f y a)
+
 def certify (ctx : Proof Δ (envOk w g)) (hf : Proof Δ (expression w f))
     (hy : Proof Δ (expression w y)) (ok : Proof Δ (inTerm i a))
     (links : Proof Δ (checked p w g (Matching.linksAt f y i))) :
     Proof Δ (checked (emit w g i p f y a) w g (goal a f y)) :=
-  (complete _ _ _ _ _ _ _).impElim
-    (.conjIntro (.conjIntro ctx (.conjIntro hf (.conjIntro hy links))) ok)
+  leftRow ctx (goalOk hf hy ok) (certifyBoth ctx hf hy ok links)
+
+def closure (ctx : Proof Δ (envOk w g)) (hf : Proof Δ (expression w f))
+    (hy : Proof Δ (expression w y)) (ok : Proof Δ (inTerm i a))
+    (links : Row Δ w g (Matching.linksAt f y i)) :
+    Row Δ w g (Closure.conclusion a f) :=
+  ⟨_,rightRow ctx (Closure.conclusionOk hf ok) (certifyBoth ctx hf hy ok links.check)⟩
 
 def comparison (ctx : Proof Δ (envOk w g)) (hf : Proof Δ (expression w f))
     (hy : Proof Δ (expression w y)) (ok : Proof Δ (inTerm i a))

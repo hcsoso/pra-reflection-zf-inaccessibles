@@ -6553,6 +6553,17 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Compare.Input.smallerRows
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Compare.denySame
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Compare.denySmaller
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Compute.certifyBoth
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Compute.closure
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.protect
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.compareAt
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.sameRead
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.sameWrite
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.smallerRead
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.smallerWrite
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.readLinked
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.refuteSame
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.refuteSmaller
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof

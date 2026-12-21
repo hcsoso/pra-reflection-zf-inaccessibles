@@ -1,4 +1,4 @@
-import TimeTravelZF.CertificateOperandBinary
+import TimeTravelZF.CertificateClosureJoint
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.ClaimCode
@@ -48,7 +48,7 @@ def available (w g i p f y : Term n) :=
     (checked p w g (Matching.linksAt f y i))))
 def ready (e : Term n) :=
   available (Path.ArithmeticRead.Traverse.base e) (Path.ArithmeticRead.Traverse.context e) (index e) (ticket e) (firstArg e) (lastArg e)
-def output (a e : Term n) := goal a (firstArg e) (lastArg e)
+def output (a e : Term n)  := joint a (firstArg e) (lastArg e)
 def done (e a p : Term n) := checked p (Path.ArithmeticRead.Traverse.base e) (Path.ArithmeticRead.Traverse.context e) (output a e)
 def Guard (e a : Term n) := Formula.conj (ready e) (inTerm (index e) a)
 
@@ -59,30 +59,31 @@ def single (e a p : Term n) :=
 def double (j : Nat) (e a p b q : Term n) :=
   Formula.conj (Guard e (split (.numeral j) a b)) (.conj (done e a p) (done e b q))
 
+def scope (h : Proof Δ (ready e)) :
+    Scope Δ (Path.ArithmeticRead.Traverse.base e) (Path.ArithmeticRead.Traverse.context e)
+      (firstArg e) (lastArg e) :=
+  ⟨h.conjLeft,h.conjRight.conjLeft,h.conjRight.conjRight.conjLeft⟩
+
 def leafRow (h : Proof Δ (leaf e x)) :
     Row Δ (Path.ArithmeticRead.Traverse.base e) (Path.ArithmeticRead.Traverse.context e) (output (cons .zero x) e) :=
-  Operand.varRow h.conjLeft.conjLeft h.conjLeft.conjRight.conjLeft
-    h.conjLeft.conjRight.conjRight.conjLeft h.conjRight ⟨_,h.conjLeft.conjRight.conjRight.conjRight⟩
+  (scope h.conjLeft).slot h.conjRight ⟨_,h.conjLeft.conjRight.conjRight.conjRight⟩
 
 def constantRow (h : Proof Δ (constant e)) :
     Row Δ (Path.ArithmeticRead.Traverse.base e) (Path.ArithmeticRead.Traverse.context e) (output (cons .one .zero) e) :=
-  Operand.zeroRow h.conjLeft.conjLeft h.conjLeft.conjRight.conjLeft h.conjRight _
+  (scope h.conjLeft).literal h.conjRight
 
 def singleRow (h : Proof Δ (single e a p)) :
     Row Δ (Path.ArithmeticRead.Traverse.base e) (Path.ArithmeticRead.Traverse.context e) (output (cons (.numeral 2) a) e) :=
-  Operand.succRow h.conjLeft.conjLeft.conjLeft h.conjLeft.conjLeft.conjRight.conjLeft
-    h.conjLeft.conjLeft.conjRight.conjRight.conjLeft h.conjLeft.conjRight ⟨_,h.conjRight⟩
+  (scope h.conjLeft.conjLeft).successor h.conjLeft.conjRight ⟨_,h.conjRight⟩
 
 def addRow (h : Proof Δ (double 3 e a p b q)) :
     Row Δ (Path.ArithmeticRead.Traverse.base e) (Path.ArithmeticRead.Traverse.context e) (output (split (.numeral 3) a b) e) :=
-  Operand.addRow h.conjLeft.conjLeft.conjLeft h.conjLeft.conjLeft.conjRight.conjLeft
-    h.conjLeft.conjLeft.conjRight.conjRight.conjLeft h.conjLeft.conjRight
+  (scope h.conjLeft.conjLeft).add h.conjLeft.conjRight
     ⟨_,h.conjRight.conjLeft⟩ ⟨_,h.conjRight.conjRight⟩
 
 def mulRow (h : Proof Δ (double 4 e a p b q)) :
     Row Δ (Path.ArithmeticRead.Traverse.base e) (Path.ArithmeticRead.Traverse.context e) (output (split (.numeral 4) a b) e) :=
-  Operand.mulRow h.conjLeft.conjLeft.conjLeft h.conjLeft.conjLeft.conjRight.conjLeft
-    h.conjLeft.conjLeft.conjRight.conjRight.conjLeft h.conjLeft.conjRight
+  (scope h.conjLeft.conjLeft).mul h.conjLeft.conjRight
     ⟨_,h.conjRight.conjLeft⟩ ⟨_,h.conjRight.conjRight⟩
 
 end Compute
