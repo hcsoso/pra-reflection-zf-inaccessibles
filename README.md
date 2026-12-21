@@ -437,6 +437,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateBundleCarry](TimeTravelZF/CertificateBundleCarry.lean) checks a continuation with four fresh numbers for the log, shelf, value and tree. The universal continuation can be instantiated at concrete expressions or proved by discharging a contradiction under the four binders. The construction includes the shift of the carried premise. The controller instance, recursive calls and full reflection generator remain open.
 [CertificateBundleServe](TimeTravelZF/CertificateBundleServe.lean) instantiates the continuation with log growth, inventory, screened sites, the answer log and the physical output. The child can have different inputs from the parent. The compiler still needs the recursive cases and the full reflection generator.
 [CertificateBundlePair](TimeTravelZF/CertificateBundlePair.lean) closes the comparison branches and checks how to pass a completed witness or pair to the parent. For a pair the second child starts at the first log, and the two growth proofs compose. Producing the child calls, the negative branch and the uniform reflection generator remain open.
+[CertificateBundleControl](TimeTravelZF/CertificateBundleControl.lean) checks the negative branch from the positive assertion, account and control premise. The same saved record gives the extended log, new shelf, inventory, screened sites, answer log and physical output. Producing recursive calls and the uniform reflection generator remains open.
 
 ### Construction history
 

@@ -6738,6 +6738,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.lessCase
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.witnessCase
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.pairCase
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.renew
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.refill
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.negativeReturn
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.negativeCase
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
