@@ -6685,6 +6685,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.sameLog
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.capacity
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.save
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.signed
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.admit
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.sites
+#print axioms Arithmetic.Certificate.Uniform.Fields.serviceGate
+#print axioms Arithmetic.Certificate.Uniform.Fields.responseRoom
+#print axioms Arithmetic.Certificate.Uniform.Fields.updateReplySites
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
