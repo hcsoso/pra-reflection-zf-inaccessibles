@@ -347,6 +347,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionStoredRows](TimeTravelZF/CertificateSessionStoredRows.lean) discharges the stored caller premise for both leaves. It reconstructs the original context on the final board and verifies the formula match for the new proof.
 [CertificateSessionSetSite](TimeTravelZF/CertificateSessionSetSite.lean) reads the source deduction from the original journal. Under the screened admission rule it proves both resumed sites with the original scanner and fuel.
 [CertificateSessionSetThaw](TimeTravelZF/CertificateSessionSetThaw.lean) proves the seven-page clock equation, extends the label and shelf checks, and restores the saved tail of the proof context for insertion and collection.
+[CertificateSessionSetPrices](TimeTravelZF/CertificateSessionSetPrices.lean) recovers both insertion endpoints and proves the budget bounds for insertion and collection. The live receiver supplies the original budget through the saved caller record.
 
 ### Construction history
 
