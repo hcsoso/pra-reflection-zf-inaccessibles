@@ -333,6 +333,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionCutExclude](TimeTravelZF/CertificateSessionCutExclude.lean) completes the cut case under the explicit formula width bounds in RightRoom. The controller saves the left premise, decodes the right queue, and produces a checked register two moves later. Maximality rules this out. Instantiation of the width bounds in the final generator remains open.
 [CertificateSessionReadSetKeys](TimeTravelZF/CertificateSessionReadSetKeys.lean) changes the two recursive answers independently at any leaf and derives insertion and collection keys with the level bound for the first object. The insertion bound uses the stored edge. Collection uses the live environment.
 [CertificateSessionSiteAgreement](TimeTravelZF/CertificateSessionSiteAgreement.lean) proves that the more explicit test gives the same admission decision on every input word for the intended model. [CertificateSessionSetReceiverLive](TimeTravelZF/CertificateSessionSetReceiverLive.lean) uses it to exclude zero receivers for insertion and collection. The generator still needs to compile the test.
+[CertificateSessionServiceWrite](TimeTravelZF/CertificateSessionServiceWrite.lean) checks both dynamic journals on a low service write. [CertificateSessionSiteMiss](TimeTravelZF/CertificateSessionSiteMiss.lean) proves that an admitted row missed by ordinary dispatch has zero address, satisfies both sign guards and occurs in the original journal when the provenance guard holds.
 
 ### Construction history
 
