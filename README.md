@@ -374,6 +374,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateRouteEvidence](TimeTravelZF/CertificateRouteEvidence.lean) opens the two witnesses of the actual claim in each controller context. The five checked projections give the selected key, compatibility, agreement, matching and denial. The remaining local proof must refute these data using the controller.
 [CertificateRouteAddresses](TimeTravelZF/CertificateRouteAddresses.lean) verifies the packed controller interpretations for both branches. [CertificateRouteProcedures](TimeTravelZF/CertificateRouteProcedures.lean) transfers checked arithmetic and induction rows to the two-witness context. The slot proof treats marked compositions and unary recursion separately.
 [CertificateSessionReturnProper](TimeTravelZF/CertificateSessionReturnProper.lean) transfers the two-move proper-extension proof to a checked history row. It accepts the previous distance or derives it from the numerical session and the destination tape identity.
+[CertificateRouteSupply](TimeTravelZF/CertificateRouteSupply.lean) compiles a negated answer under extra hypotheses and discharges them before applying the existing history proofs in their original context. [CertificateRouteUseFiles](TimeTravelZF/CertificateRouteUseFiles.lean) recovers payment, solvency and archive under the two witnesses and the screened payment on direct return.
 
 ### Construction history
 

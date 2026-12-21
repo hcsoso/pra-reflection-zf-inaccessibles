@@ -6378,6 +6378,14 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.numericalAddress
 #print axioms Arithmetic.Certificate.Parameter.Slot.returnDistance
 #print axioms Arithmetic.Certificate.Parameter.Slot.departureProperRow
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Supply.finish
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Supply.access
+#print axioms Arithmetic.Certificate.Uniform.Fields.paymentInside
+#print axioms Arithmetic.Certificate.Uniform.Fields.balanceInside
+#print axioms Arithmetic.Certificate.Uniform.Fields.archiveInside
+#print axioms Arithmetic.Certificate.Uniform.Fields.screenInside
+#print axioms Arithmetic.Certificate.Uniform.Fields.exitUseFiles
+#print axioms Arithmetic.Certificate.Uniform.Fields.screenUseFiles
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
