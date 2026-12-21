@@ -350,6 +350,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionSetPrices](TimeTravelZF/CertificateSessionSetPrices.lean) recovers both insertion endpoints and proves the budget bounds for insertion and collection. The live receiver supplies the original budget through the saved caller record.
 [CertificateSessionInsertDelivery](TimeTravelZF/CertificateSessionInsertDelivery.lean) transports both insertion witnesses, verifies the interval between the copied endpoints and checks the returned proof tree and its labels under the screened controller.
 [CertificateSessionCollectionDelivery](TimeTravelZF/CertificateSessionCollectionDelivery.lean) verifies the collection witness at the second pair, its copied proof and the direct return code with seven padded labels.
+[CertificateSessionReturnHeads](TimeTravelZF/CertificateSessionReturnHeads.lean) rebuilds the proof head in the saved caller frame in both cases, extends physical and label alignment, and restores arithmetic checks.
 
 ### Construction history
 
