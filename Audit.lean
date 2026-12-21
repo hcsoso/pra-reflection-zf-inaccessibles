@@ -6328,6 +6328,14 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.splitEq
 #print axioms Arithmetic.Certificate.AnswerCode.Route.stopOk
 #print axioms Arithmetic.Certificate.AnswerCode.Route.mergeOk
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.runNil
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.runCons
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.checked
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.certify
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.count
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.insertBoth
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.recover
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.rejectAnswer
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
