@@ -6392,6 +6392,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.chargeFits
 #print axioms Arithmetic.Certificate.Uniform.Fields.paidExit
 #print axioms Arithmetic.Certificate.Uniform.Fields.paidScreen
+#print axioms Inaccessible.Induction.Provenance.restoredPinOffset
+#print axioms Inaccessible.Induction.Provenance.restoredFuelDynamic
+#print axioms Inaccessible.Induction.Provenance.Frozen.awakenDynamic
+#print axioms Inaccessible.Induction.Provenance.Frozen.travelProcedure
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
