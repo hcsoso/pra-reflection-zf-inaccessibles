@@ -6809,6 +6809,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Template.Bundle.Family.transportHistory
 #print axioms Arithmetic.Certificate.Template.Bundle.Family.showExtension
 #print axioms Arithmetic.Certificate.Template.Bundle.Family.assembleData
+#print axioms Arithmetic.Certificate.Uniform.Fields.savedAgreement
+#print axioms Arithmetic.Certificate.Uniform.Fields.contentsAgreement
+#print axioms Arithmetic.Certificate.Uniform.Fields.skipProperty
+#print axioms Arithmetic.Certificate.Uniform.Fields.denialAgreement
+#print axioms Arithmetic.Certificate.Uniform.Fields.noExtension
+#print axioms Arithmetic.Certificate.Uniform.Fields.excludeComponents
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
