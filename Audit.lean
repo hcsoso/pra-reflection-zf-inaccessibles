@@ -6459,6 +6459,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.mulRow
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.varRow
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.zeroRow
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.Literal.sourceNext
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.Literal.advanceOk
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.Literal.correctRow
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.Literal.variableRow
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
