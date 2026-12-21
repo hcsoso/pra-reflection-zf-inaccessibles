@@ -340,6 +340,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionLinkRoofs](TimeTravelZF/CertificateSessionLinkRoofs.lean) proves legality and the exact row equations for both following pair moves. The insertion consumes one unit of the three guaranteed by the original entry. The first pair leaves enough fuel for the second.
 [CertificateSessionPreserveLink](TimeTravelZF/CertificateSessionPreserveLink.lean) carries the grade bound and all ten parameters of the linked data from the original row through insertion and both pair moves.
 [CertificateSessionSetReturn](TimeTravelZF/CertificateSessionSetReturn.lean) derives the fourth legal move from the enabled insertion or collection leaf. Shelf membership provides the linked data and two units of credit. The resulting register satisfies the log, board, grade and tape equations for the return.
+[CertificateSessionResumeLink](TimeTravelZF/CertificateSessionResumeLink.lean) checks the continuation at the fourth successor. The tag 14 callback reads all four saved registers and the packet flag selects the insertion or collection continuation.
 
 ### Construction history
 
