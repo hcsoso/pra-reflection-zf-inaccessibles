@@ -6509,6 +6509,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Atomic.run
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Atomic.certify
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.atAtom
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.negativeStep
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.andStep
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.exStep
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
