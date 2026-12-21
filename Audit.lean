@@ -6696,6 +6696,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Introduction.numbering
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Introduction.introduce
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.answer
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Packing.testsEq
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Packing.bundleEq
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Packing.produce
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.savedLink
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.claim
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.lookup
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
