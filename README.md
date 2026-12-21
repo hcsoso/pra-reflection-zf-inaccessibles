@@ -381,6 +381,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateRouteNumerals](TimeTravelZF/CertificateRouteNumerals.lean) proves by quantifier-free induction that shifting and substitution preserve the code of every numeral. [CertificateRouteKeyLarge](TimeTravelZF/CertificateRouteKeyLarge.lean) decodes the actual selector under both witnesses and obtains a double successor at the selected address.
 [CertificateRouteTrip](TimeTravelZF/CertificateRouteTrip.lean) applies the checked travel rule to that selector and the recovered payment. [CertificateRouteTripSlots](TimeTravelZF/CertificateRouteTripSlots.lean) fills the last three slots from the selected occurrence, preserving the receiver address. The controller must still supply the source row and destination proof.
 [CertificateRouteTripFrame](TimeTravelZF/CertificateRouteTripFrame.lean) proves that the three new bindings preserve all source data. [CertificateRouteTripScreen](TimeTravelZF/CertificateRouteTripScreen.lean) recovers those data from the direct controller frame using grade equality and the moving record.
+[CertificateRouteDirectArrival](TimeTravelZF/CertificateRouteDirectArrival.lean) applies travel to the screened controller using its actual three frame projections and credit. The resulting certificate includes arrival, a cleared pin, positive width and adequate fuel. Its hypotheses include the screened contract cases.
 
 ### Construction history
 
