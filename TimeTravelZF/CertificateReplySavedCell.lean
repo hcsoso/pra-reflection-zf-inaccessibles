@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateReplyCorrect
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -56,17 +58,17 @@ theorem outputBound (cap : Space k S) : Slot.formulaPeak (validAt k) < S.arity :
   have q := lowerRight (lowerRight (lowerRight (lowerRight e)))
   exact Nat.lt_of_le_of_lt (Nat.le_max_right _ _) q
 
-def Saved.physical (h : Saved S k test fuel scanner z w g v a d i y t)
-    (cap : Space k S) (u : Admissible localInputs (slots v a d t) w) :
-    Row localInputs w g (cell k (image (slots v a d t) (saved k))) := by
+def Saved.physical (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (cap : Space k S) (u : Admissible Ξ₀ (slots v a d t) w) :
+    Row Ξ₀ w g (cell k (image (slots v a d t) (saved k))) := by
   let r := h.output.cast (S.staticForm _ _ (outputBound cap)).symmEq
   rw [savedBody] at r
   exact r.cast (visible u (saved k) k)
 
-def Saved.correct (h : Saved S k test fuel scanner z w g v a d i y t)
-    (cap : Space k S) (u : Admissible localInputs (slots v a d t) w)
-    (valid : Proof localInputs (Bounds.inForm i (cons .one a))) :
-    Row localInputs w g (cell k (image (direct (withSource
+def Saved.correct (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (cap : Space k S) (u : Admissible Ξ₀ (slots v a d t) w)
+    (valid : Proof Ξ₀ (Bounds.inForm i (cons .one a))) :
+    Row Ξ₀ w g (cell k (image (direct (withSource
       (image (slots v a d t) (saved k)) (value (cons .one a)))) corrected)) :=
   ReplyAssembly.retag h.challenge.ctx ((u.plug (saved k)).valid 0) (valueOk _ _)
     (negRow (fromEnv h.challenge.ctx) (needLive valid)) (h.physical cap u)

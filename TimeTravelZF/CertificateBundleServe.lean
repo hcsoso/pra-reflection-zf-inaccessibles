@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleReceive
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,23 +59,23 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 /-- The parent and child can have different formulas, frames and log positions. -/
-def serve (B : Family localInputs 17)
+def serve (B : Family Ξ₀ 17)
     {parent : Fin 8 → Term 2} {b e : Term 2} {tail : Fin 7 → Term 2}
-    (hp : ∀ j, Proof localInputs (expression w (parent j)))
-    (hq : ∀ j, Proof localInputs (expression w (tail j)))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (ctx : Proof localInputs (envOk w (cons (B.atArgs (args parent b e tail)) g)))
+    (hp : ∀ j, Proof Ξ₀ (expression w (parent j)))
+    (hq : ∀ j, Proof Ξ₀ (expression w (tail j)))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (ctx : Proof Ξ₀ (envOk w (cons (B.atArgs (args parent b e tail)) g)))
     (body :
       let γ := D.packet.inside (args v a d t) (B.atArgs (args parent b e tail)) g
-      Proof localInputs (envOk (fourWidth w) γ) →
-      Row localInputs (fourWidth w) γ (B.atArgs (args (lift4 parent) b e (lift4 tail))) →
+      Proof Ξ₀ (envOk (fourWidth w) γ) →
+      Row Ξ₀ (fourWidth w) γ (B.atArgs (args (lift4 parent) b e (lift4 tail))) →
       Received D (fourWidth w) γ (lift4 v) a d (lift4 t) newLog newShelf newValue fresh →
-      HistoryRow L localInputs (fourWidth w) γ bottom) :
-    HistoryRow L localInputs w (cons (B.atArgs (args parent b e tail)) g)
+      HistoryRow L Ξ₀ (fourWidth w) γ bottom) :
+    HistoryRow L Ξ₀ w (cons (B.atArgs (args parent b e tail)) g)
       (D.continuation.atArgs (args v a d t)) := by
   have u := inputsOk hv a d ht
   let carry := D.packet.carried B u (inputsOk hp b e hq) ctx

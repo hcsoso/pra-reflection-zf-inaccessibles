@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleWitnessControl
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -70,16 +72,16 @@ open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (freshOk localTuple)
 open AnswerCode.Route.Plan (catalogue)
 
 
-def shiftInput (B : Family localInputs 17)
-    (hv : ∀ j, Proof localInputs (expression w (v j))) (a d : Term 2)
-    (ht : ∀ j, Proof localInputs (expression w (t j))) :
-    Proof localInputs (.eq (raisedGoal (B.atArgs (args v a d t)))
+def shiftInput (B : Family Ξ₀ 17)
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j))) (a d : Term 2)
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j))) :
+    Proof Ξ₀ (.eq (raisedGoal (B.atArgs (args v a d t)))
       (B.atArgs (args (shifted v) a d (shifted t)))) := by
   have u := inputsOk hv a d ht
   have next := inputsOk (shiftOk hv) a d (shiftOk ht)
   apply (B.raise u).eqTrans
   apply B.align (directValid (shiftOk u)).stable (directValid next).stable
-  change ∀ j, Proof localInputs (.eq (shifted (args v a d t) j) (args (shifted v) a d (shifted t) j))
+  change ∀ j, Proof Ξ₀ (.eq (shifted (args v a d t) j) (args (shifted v) a d (shifted t) j))
   intro j
   unfold shifted args
   split
@@ -99,12 +101,12 @@ def binderCall (g : Term 2) (v : Fin 8 → Term 2) (a d : Term 2) (t : Fin 7 →
     (reshelf (shifted t) (shifted t 5)) (localTuple y) (.unary .succ i)
 
 def witnessStep (room : SiteRoom k D.slot)
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (p : Positive localInputs w g (v 3) source d (v 7) y i (cons (.numeral 3) a))
-    (control : Row localInputs w g (D.control.atArgs (args v (cons (.numeral 3) a) d t)))
-    (child : HistoryRow L localInputs (.unary .succ w) (D.binderCall g v a d t y i) bottom) :
-    HistoryRow L localInputs w g bottom := by
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (p : Positive Ξ₀ w g (v 3) source d (v 7) y i (cons (.numeral 3) a))
+    (control : Row Ξ₀ w g (D.control.atArgs (args v (cons (.numeral 3) a) d t)))
+    (child : HistoryRow L Ξ₀ (.unary .succ w) (D.binderCall g v a d t y i) bottom) :
+    HistoryRow L Ξ₀ w g bottom := by
   have hc := D.control.valid (directValid (inputsOk hv (cons (.numeral 3) a) d ht))
   let inside := p.openBinder hc
   let h := inside.2.cast (shiftInput D.control hv (cons (.numeral 3) a) d ht)

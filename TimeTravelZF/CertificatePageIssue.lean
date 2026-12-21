@@ -2,6 +2,8 @@ import TimeTravelZF.CertificatePageKey
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Assembly Parameter
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction Inaccessible.Induction.Provenance
@@ -68,18 +70,18 @@ def fillOk {τ : Fin 8 → Term 2} (args : ∀ j, Proof Δ (expression w (τ j))
     · exact valueOk f w
     · exact numeralOk w _
 
-structure Accepted (z : Uniform.Fields) (w g r f d : Term 2) where
-  expr : Proof localInputs (expression w r)
-  accepted : Row localInputs w g (yes (z.admission.subst ρ) r)
-  sourceField : Row localInputs w g (equals (sourceAt r) (value f))
-  keyField : Row localInputs w g (equals (keyAt r) (target (issuedKey (descend d))))
+structure Accepted (Ξ₀ : List (Formula 2)) (z : Uniform.Fields) (w g r f d : Term 2) where
+  expr : Proof Ξ₀ (expression w r)
+  accepted : Row Ξ₀ w g (yes (z.admission.subst ρ) r)
+  sourceField : Row Ξ₀ w g (equals (sourceAt r) (value f))
+  keyField : Row Ξ₀ w g (equals (keyAt r) (target (issuedKey (descend d))))
 
-def issue (z : Uniform.Fields) (k : Nat) {τ : Fin 8 → Term 2}
-    (ctx : Proof localInputs (envOk w g)) (args : ∀ j, Proof localInputs (expression w (τ j)))
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one f)))
-    (valid : Proof localInputs (Bounds.inForm i (cons .one f)))
-    (page : Row localInputs w g (covers (τ 3) (cons .one f))) :
-    Accepted z w g (entry k (fill τ f d)) f d := by
+def issue [Rooted Ξ₀] (z : Uniform.Fields) (k : Nat) {τ : Fin 8 → Term 2}
+    (ctx : Proof Ξ₀ (envOk w g)) (args : ∀ j, Proof Ξ₀ (expression w (τ j)))
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one f)))
+    (valid : Proof Ξ₀ (Bounds.inForm i (cons .one f)))
+    (page : Row Ξ₀ w g (covers (τ 3) (cons .one f))) :
+    Accepted Ξ₀ z w g (entry k (fill τ f d)) f d := by
   have h := fillOk args f d
   exact ⟨Pattern.exprProof _ h _, negativeAdmission z k ctx h rfl pos valid page,
     sourceRow k ctx h, keyRow k ctx h rfl⟩

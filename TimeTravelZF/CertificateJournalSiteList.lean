@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateJournalScreen
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -46,12 +48,12 @@ variable {z : Uniform.Fields} {raw gate : Program 1}
 
 def siteList (k : Nat) (raw gate : Program 1) (l : Term 17) := oldSites (site k raw gate) l
 
-def Saved.sites (h : Saved S k test fuel scanner z w g v a d i y t)
-    (room : SiteRoom k S) (ok : S.Good localInputs)
-    (valid : Admissible localInputs (slots v a d t) w)
-    (code : Slot.compiled S localInputs (z.admission.subst ρ) gate)
-    (old : Row localInputs w g (S.form (slots v a d t) (siteList k raw gate (.var 6)))) :
-    Row localInputs w g (S.form (slots v a d t) (siteList k raw gate (nextLog k))) := by
+def Saved.sites (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (room : SiteRoom k S) (ok : S.Good Ξ₀)
+    (valid : Admissible Ξ₀ (slots v a d t) w)
+    (code : Slot.compiled S Ξ₀ (z.admission.subst ρ) gate)
+    (old : Row Ξ₀ w g (S.form (slots v a d t) (siteList k raw gate (.var 6)))) :
+    Row Ξ₀ w g (S.form (slots v a d t) (siteList k raw gate (nextLog k))) := by
   let ctx := h.challenge.ctx
   let law := (updateSites room.space.reply.seed room.identify raw gate).run ok valid (fromEnv ctx)
   let out := S.formulaOk ok valid (siteList k raw gate (nextLog k))

@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleLeaf
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,19 +59,19 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Operand.Compare (same smaller)
 open ClaimCode.Operand (quoteOk)
 variable {b : Term 2}
 
 def equalCase
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (p : Positive localInputs w g (v 3) source d (v 7) y i (same a b))
-    (h : Row localInputs w g (D.reserve.atArgs (args v (same a b) d t)))
-    (receiver : Row localInputs w g (D.continuation.atArgs (args v (same a b) d t))) :
-    HistoryRow L localInputs w g bottom := by
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (p : Positive Ξ₀ w g (v 3) source d (v 7) y i (same a b))
+    (h : Row Ξ₀ w g (D.reserve.atArgs (args v (same a b) d t)))
+    (receiver : Row Ξ₀ w g (D.continuation.atArgs (args v (same a b) d t))) :
+    HistoryRow L Ξ₀ w g bottom := by
   have u := Bounds.transport (Bounds.atomicArity _) p.scope
   have q := Bounds.splitAt (Bounds.sameArity a b) u
   exact D.leaf p.ctx hv ht h receiver 6
@@ -77,12 +79,12 @@ def equalCase
     (p.equality k (resourceOk hv ht) (hv 6))
 
 def lessCase
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (p : Positive localInputs w g (v 3) source d (v 7) y i (smaller a b))
-    (h : Row localInputs w g (D.reserve.atArgs (args v (smaller a b) d t)))
-    (receiver : Row localInputs w g (D.continuation.atArgs (args v (smaller a b) d t))) :
-    HistoryRow L localInputs w g bottom := by
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (p : Positive Ξ₀ w g (v 3) source d (v 7) y i (smaller a b))
+    (h : Row Ξ₀ w g (D.reserve.atArgs (args v (smaller a b) d t)))
+    (receiver : Row Ξ₀ w g (D.continuation.atArgs (args v (smaller a b) d t))) :
+    HistoryRow L Ξ₀ w g bottom := by
   have u := Bounds.transport (Bounds.atomicArity _) p.scope
   have q := Bounds.splitAt (Bounds.lessArity a b) u
   exact D.leaf p.ctx hv ht h receiver 7

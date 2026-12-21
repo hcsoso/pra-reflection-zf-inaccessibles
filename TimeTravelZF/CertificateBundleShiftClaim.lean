@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleRunning
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -75,42 +77,42 @@ open Template (extendShift)
 local notation "claim" => ClaimCode.Path.ArithmeticRead.Logic.Machine.truth
 variable {m q h : Term 2}
 
-def upGoal {a b : Term 2} (eq : Proof localInputs (.eq a b)) :
-    Proof localInputs (.eq (raisedGoal a) (raisedGoal b)) :=
+def upGoal {a b : Term 2} (eq : Proof Ξ₀ (.eq a b)) :
+    Proof Ξ₀ (.eq (raisedGoal a) (raisedGoal b)) :=
   mapTwo Shift.form eq (.refl .zero)
 
 def fourCons (a g : Term 2) :
-    Proof localInputs (.eq (fourTail (cons a g)) (cons (fourGoal a) (fourTail g))) := by
-  have e := extendShift (Δ := localInputs) a g
+    Proof Ξ₀ (.eq (fourTail (cons a g)) (cons (fourGoal a) (fourTail g))) := by
+  have e := extendShift (Δ := Ξ₀) a g
   have r := (mapOne Shift.liftContext e).eqTrans (extendShift _ _)
   have q := (mapOne Shift.liftContext r).eqTrans (extendShift _ _)
   exact (mapOne Shift.liftContext q).eqTrans (extendShift _ _)
 
-def fourWell (ok : Proof localInputs (well w a)) :
-    Proof localInputs (well (fourWidth w) (fourGoal a)) :=
+def fourWell (ok : Proof Ξ₀ (well w a)) :
+    Proof Ξ₀ (well (fourWidth w) (fourGoal a)) :=
   Lifting.weaken (Lifting.weaken (Lifting.weaken (Lifting.weaken ok)))
 
-def copyClaim (a : Term 2) (ok : Proof localInputs (expression w y)) :
-    Proof localInputs (.eq (raisedGoal (claim a y)) (claim a (up y))) :=
+def copyClaim (a : Term 2) (ok : Proof Ξ₀ (expression w y)) :
+    Proof Ξ₀ (.eq (raisedGoal (claim a y)) (claim a (up y))) :=
   (Exchange.commute (ClaimCode.truthOk w a) ok).eqTrans
     (mapTwo Substitution.instantiate (Inert.fixedForm .shift (ClaimCode.truthOk .zero a)) (.refl _))
 
-def fourClaim (a : Term 2) (ok : Proof localInputs (expression w y)) :
-    Proof localInputs (.eq (fourGoal (claim a y)) (claim a (up4 y))) := by
+def fourClaim (a : Term 2) (ok : Proof Ξ₀ (expression w y)) :
+    Proof Ξ₀ (.eq (fourGoal (claim a y)) (claim a (up4 y))) := by
   have r := (upGoal (copyClaim a ok)).eqTrans (copyClaim a (Instancing.shiftOk ok))
   have q := (upGoal r).eqTrans (copyClaim a (Instancing.shiftOk (Instancing.shiftOk ok)))
   exact (upGoal q).eqTrans (copyClaim a (Instancing.shiftOk (Instancing.shiftOk (Instancing.shiftOk ok))))
 
 def fourMatch (x y i : Term 2) :
-    Proof localInputs (.eq (fourGoal (linksAt (numbers x) y i))
+    Proof Ξ₀ (.eq (fourGoal (linksAt (numbers x) y i))
       (linksAt (numbers (up4 x)) (up4 y) i)) := by
-  have r := (upGoal (Positive.copyMatching x y i)).eqTrans (Positive.copyMatching (up x) (up y) i)
+  have r := (upGoal (Ξ₀ := Ξ₀) (Positive.copyMatching x y i)).eqTrans (Positive.copyMatching (up x) (up y) i)
   have q := (upGoal r).eqTrans (Positive.copyMatching (up (up x)) (up (up y)) i)
   exact (upGoal q).eqTrans (Positive.copyMatching (up (up (up x))) (up (up (up y))) i)
 
 def fourPay (x a : Term 2) :
-    Proof localInputs (.eq (fourGoal (covers x a)) (covers (up4 x) a)) := by
-  have r := (upGoal (Positive.copyCoverage x a)).eqTrans (Positive.copyCoverage (up x) a)
+    Proof Ξ₀ (.eq (fourGoal (covers x a)) (covers (up4 x) a)) := by
+  have r := (upGoal (Ξ₀ := Ξ₀) (Positive.copyCoverage x a)).eqTrans (Positive.copyCoverage (up x) a)
   have q := (upGoal r).eqTrans (Positive.copyCoverage (up (up x)) a)
   exact (upGoal q).eqTrans (Positive.copyCoverage (up (up (up x))) a)
 

@@ -72,7 +72,7 @@ def updateReplySites
     (h : let w := z.catalogFields k P
          let Q := (fullPorts k P).guarded
          let D := w.screenedService k Q rest fallback cmd
-         Saved (z.serviceSlot k P) k D.test D.fuel D.scanner w width context v a d i y t)
+         Saved localInputs (z.serviceSlot k P) k D.test D.fuel D.scanner w width context v a d i y t)
     (old : let w := z.catalogFields k P
            let Q := (fullPorts k P).guarded
            Row localInputs width context ((z.serviceSlot k P).form (Admission.Verify.Issue.Journal.slots v a d t)

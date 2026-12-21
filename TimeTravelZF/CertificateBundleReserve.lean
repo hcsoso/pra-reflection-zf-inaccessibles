@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleIndices
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -53,32 +55,32 @@ namespace Return
 variable {L : HistoryInduction.Language} {p l s x c : Term 2} {u : Fin 17 → Term 2}
 set_option maxHeartbeats 1800000
 
-structure Spec (k : Nat) where
+structure Spec (Ξ₀ : List (Formula 2)) (k : Nat) where
   slot : Slot 2
-  good : slot.Good localInputs
+  good : slot.Good Ξ₀
   test : Program 1
   fuel : Program 1
   scanner : Program 3
   raw : Program 1
   gate : Program 1
   guard : Term 2
-  valid : ∀ u, Proof localInputs (well (.unary .succ u) guard)
+  valid : ∀ u, Proof Ξ₀ (well (.unary .succ u) guard)
 
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
-def inventory : Family localInputs 17 :=
+def inventory : Family Ξ₀ 17 :=
   Family.marked D.good (stockAt k D.test D.fuel D.scanner)
 
-def screened : Family localInputs 17 :=
+def screened : Family Ξ₀ 17 :=
   Family.marked D.good (siteList k D.raw D.gate (.var 6))
 
-def ledger : Family localInputs 17 :=
+def ledger : Family Ξ₀ 17 :=
   (Family.records D.valid (fun w => AnswerCode.answerSafe ClaimCode.safe w source)).select
     (fun _ => 6)
 
-def ledgerAt (v : ∀ j, Proof localInputs (expression w (u j))) :
-    Proof localInputs (.eq (D.ledger.atArgs u) (book (u 6) D.guard answerTable)) := by
+def ledgerAt (v : ∀ j, Proof Ξ₀ (expression w (u j))) :
+    Proof Ξ₀ (.eq (D.ledger.atArgs u) (book (u 6) D.guard answerTable)) := by
   unfold ledger
   rw [Family.selectAt]
   exact Family.recordsAt D.valid (fun w => AnswerCode.answerSafe ClaimCode.safe w source)
@@ -86,16 +88,16 @@ def ledgerAt (v : ∀ j, Proof localInputs (expression w (u j))) :
 
 def reserve := D.inventory.pair (D.screened.pair D.ledger)
 def packet := growth.pair ((D.reserve.select replaceIndex).pair (result k))
-def continuation : Family localInputs 17 := D.packet.consumer
+def continuation : Family Ξ₀ 17 := D.packet.consumer
 
 theorem reserveAt (u : Fin 17 → Term 2) (l s x c : Term 2) :
     (D.reserve.select replaceIndex).atArgs (Family.fill u l s x c) =
       D.reserve.atArgs (replace u l s) := by
   rw [Family.selectAt,replaceEq]
 
-def replaceOk (v : ∀ j, Proof localInputs (expression w (u j)))
-    (hl : Proof localInputs (expression w l)) (hs : Proof localInputs (expression w s)) :
-    ∀ j, Proof localInputs (expression w (replace u l s j)) := by
+def replaceOk (v : ∀ j, Proof Ξ₀ (expression w (u j)))
+    (hl : Proof Ξ₀ (expression w l)) (hs : Proof Ξ₀ (expression w s)) :
+    ∀ j, Proof Ξ₀ (expression w (replace u l s j)) := by
   intro j
   unfold replace
   split
@@ -104,20 +106,20 @@ def replaceOk (v : ∀ j, Proof localInputs (expression w (u j)))
   · exact hs
   · exact v _
 
-def reserveIntro (ctx : Proof localInputs (envOk w g))
-    (v : ∀ j, Proof localInputs (expression w (u j)))
-    (h : HistoryRow L localInputs w g (D.inventory.atArgs u))
-    (r : HistoryRow L localInputs w g (D.screened.atArgs u))
-    (b : HistoryRow L localInputs w g (book (u 6) D.guard answerTable)) :
-    HistoryRow L localInputs w g (D.reserve.atArgs u) :=
+def reserveIntro (ctx : Proof Ξ₀ (envOk w g))
+    (v : ∀ j, Proof Ξ₀ (expression w (u j)))
+    (h : HistoryRow L Ξ₀ w g (D.inventory.atArgs u))
+    (r : HistoryRow L Ξ₀ w g (D.screened.atArgs u))
+    (b : HistoryRow L Ξ₀ w g (book (u 6) D.guard answerTable)) :
+    HistoryRow L Ξ₀ w g (D.reserve.atArgs u) :=
   D.inventory.join _ ctx v h (D.screened.join D.ledger ctx v r (b.cast (D.ledgerAt v).symmEq))
 
-def reserveParts (ctx : Proof localInputs (envOk w g))
-    (v : ∀ j, Proof localInputs (expression w (u j)))
-    (h : Row localInputs w g (D.reserve.atArgs u)) :
-    Row localInputs w g (D.inventory.atArgs u) ×
-    Row localInputs w g (D.screened.atArgs u) ×
-    Row localInputs w g (book (u 6) D.guard answerTable) := by
+def reserveParts (ctx : Proof Ξ₀ (envOk w g))
+    (v : ∀ j, Proof Ξ₀ (expression w (u j)))
+    (h : Row Ξ₀ w g (D.reserve.atArgs u)) :
+    Row Ξ₀ w g (D.inventory.atArgs u) ×
+    Row Ξ₀ w g (D.screened.atArgs u) ×
+    Row Ξ₀ w g (book (u 6) D.guard answerTable) := by
   let q := D.inventory.parts (D.screened.pair D.ledger) ctx v h
   let r := D.screened.parts D.ledger ctx v q.2
   exact ⟨q.1,r.1,r.2.cast (D.ledgerAt v)⟩

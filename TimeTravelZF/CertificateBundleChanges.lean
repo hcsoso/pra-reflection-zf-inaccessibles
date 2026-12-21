@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleCompare
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 def change (v : Fin 8 → Term 2) (l f : Term 2) (j : Fin 8) :=
   if j = 6 then l else if j = 7 then f else v j
@@ -67,9 +69,9 @@ def reshelf (t : Fin 7 → Term 2) (s : Term 2) (j : Fin 7) :=
 
 variable {f b e m q : Term 2}
 
-def changeOk (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (hl : Proof localInputs (expression w l)) (hf : Proof localInputs (expression w f)) :
-    ∀ j, Proof localInputs (expression w (change v l f j)) := by
+def changeOk (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (hl : Proof Ξ₀ (expression w l)) (hf : Proof Ξ₀ (expression w f)) :
+    ∀ j, Proof Ξ₀ (expression w (change v l f j)) := by
   intro j
   unfold change
   split
@@ -78,9 +80,9 @@ def changeOk (hv : ∀ j, Proof localInputs (expression w (v j)))
   · exact hf
   · exact hv _
 
-def reshelfOk (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (hs : Proof localInputs (expression w s)) :
-    ∀ j, Proof localInputs (expression w (reshelf t s j)) := by
+def reshelfOk (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (hs : Proof Ξ₀ (expression w s)) :
+    ∀ j, Proof Ξ₀ (expression w (reshelf t s j)) := by
   intro j
   unfold reshelf
   split

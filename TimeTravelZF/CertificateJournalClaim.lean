@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateEvidenceLink
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -49,17 +51,17 @@ open AnswerCode.Route.Plan (catalogue)
 open AnswerCode (answers)
 open ClaimCode (generator)
 
-def Saved.claim (h : Saved S k test fuel scanner z w g v a d i y t)
-    (args : ∀ j, Proof localInputs (expression w (v j))) :
-    Row localInputs w g (instanceOf (.unary generator a) (entry k (fill v a d))) :=
+def Saved.claim (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (args : ∀ j, Proof Ξ₀ (expression w (v j))) :
+    Row Ξ₀ w g (instanceOf (.unary generator a) (entry k (fill v a d))) :=
   produce h.approved.expr h.challenge.trim
     (checkedLink k h.challenge.ctx args a d)
 
-def Saved.lookup (h : Saved S k test fuel scanner z w g v a d i y t)
-    (args : ∀ j, Proof localInputs (expression w (v j)))
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position
+def Saved.lookup (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (args : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position
       (catalogue source) d (cons .one a))) :
-    Row localInputs w g (instanceOf (.unary (answers generator) source)
+    Row Ξ₀ w g (instanceOf (.unary (answers generator) source)
       (entry k (fill v a d))) :=
   h.answer pos (h.claim args)
 

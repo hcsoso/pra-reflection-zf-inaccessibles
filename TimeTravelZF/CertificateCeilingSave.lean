@@ -1,6 +1,8 @@
 import TimeTravelZF.CertificateCeilingShift
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Scan.MP Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal TreeScan Library
 open TreeScan.Travel TreeScan.Travel.Agreement Script.Scan
@@ -54,15 +56,15 @@ namespace Positive
 
 variable {pages board input : Term 2} {τ : Fin 8 → Term 2}
 
-def fundedSave (h : Positive localInputs w g (τ 3) source pos (τ 7) y i (cons .one a))
+def fundedSave [Rooted Ξ₀] (h : Positive Ξ₀ w g (τ 3) source pos (τ 7) y i (cons .one a))
     (fields : Uniform.Fields) (k : Nat)
-    (args : ∀ j, Proof localInputs (expression w (τ j)))
-    (hp : Proof localInputs (expression w pages)) (hb : Proof localInputs (expression w board))
-    (header : HeaderBound localInputs k w (τ 0) input) :
-    Challenge localInputs w g (τ 7) y i a ×
-    Accepted fields w g (Admission.Verify.Issue.entry k (fill τ a pos)) a pos ×
-    Row localInputs w g (cleanAt (screen k pages board) (fill τ a pos) a) ×
-    Row localInputs w g (bound (τ 0) (due a)) :=
+    (args : ∀ j, Proof Ξ₀ (expression w (τ j)))
+    (hp : Proof Ξ₀ (expression w pages)) (hb : Proof Ξ₀ (expression w board))
+    (header : HeaderBound Ξ₀ k w (τ 0) input) :
+    Challenge Ξ₀ w g (τ 7) y i a ×
+    Accepted Ξ₀ fields w g (Admission.Verify.Issue.entry k (fill τ a pos)) a pos ×
+    Row Ξ₀ w g (cleanAt (screen k pages board) (fill τ a pos) a) ×
+    Row Ξ₀ w g (bound (τ 0) (due a)) :=
   ⟨h.challenge,Admission.Verify.Ceiling.certify fields k h.ctx args hp hb h.located h.scope h.fuel
     header.valid (header.pay h.ctx)⟩
 

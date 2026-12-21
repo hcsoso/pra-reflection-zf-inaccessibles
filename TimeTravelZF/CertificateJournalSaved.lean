@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateJournalSpace
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -40,26 +42,26 @@ open Parameter (Capacity)
 def slots (v : Fin 8 → Term 2) (a d : Term 2) (t : Fin 7 → Term 2) :=
   direct (args v a d t)
 
-structure Saved (S : Slot 2) (k : Nat) (test fuel : Program 1) (scanner : Program 3)
+structure Saved (Ξ₀ : List (Formula 2)) (S : Slot 2) (k : Nat) (test fuel : Program 1) (scanner : Program 3)
     (z : Uniform.Fields) (w g : Term 2) (v : Fin 8 → Term 2)
     (a d i y : Term 2) (t : Fin 7 → Term 2) where
-  challenge : Challenge localInputs w g (v 7) y i a
-  approved : Accepted z w g (entry k (fill v a d)) a d
-  recordEq : Proof localInputs (.eq (entry k (fill v a d)) (S.expr (args v a d t) (item k)))
-  logEq : Proof localInputs (.eq (S.expr (args v a d t) (nextLog k))
+  challenge : Challenge Ξ₀ w g (v 7) y i a
+  approved : Accepted Ξ₀ z w g (entry k (fill v a d)) a d
+  recordEq : Proof Ξ₀ (.eq (entry k (fill v a d)) (S.expr (args v a d t) (item k)))
+  logEq : Proof Ξ₀ (.eq (S.expr (args v a d t) (nextLog k))
     (freshLog (v 6) (entry k (fill v a d))))
-  growth : Row localInputs w g (S.form (slots v a d t) (extendsLog (.var 6) (nextLog k)))
-  updated : Row localInputs w g (S.form (slots v a d t) (renewed k test fuel scanner))
-  output : Row localInputs w g (S.form (slots v a d t) (validAt k))
+  growth : Row Ξ₀ w g (S.form (slots v a d t) (extendsLog (.var 6) (nextLog k)))
+  updated : Row Ξ₀ w g (S.form (slots v a d t) (renewed k test fuel scanner))
+  output : Row Ξ₀ w g (S.form (slots v a d t) (validAt k))
 
-def save (cap : Space k S) (ok : S.Good localInputs)
-    (account : Account k w input v (t 1) (t 2)) (z : Uniform.Fields)
-    (p : Positive localInputs w g (v 3) source d (v 7) y i (cons .one a))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (old : Row localInputs w g (S.form (slots v a d t) (stockAt k test fuel scanner)))
-    (data : Row localInputs w g (S.form (slots v a d t) (replyRequest.ready (world k))))
-    (env : Row localInputs w g (S.form (slots v a d t) live)) :
-    Saved S k test fuel scanner z w g v a d i y t := by
+def save [Rooted Ξ₀] (cap : Space k S) (ok : S.Good Ξ₀)
+    (account : Account Ξ₀ k w input v (t 1) (t 2)) (z : Uniform.Fields)
+    (p : Positive Ξ₀ w g (v 3) source d (v 7) y i (cons .one a))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (old : Row Ξ₀ w g (S.form (slots v a d t) (stockAt k test fuel scanner)))
+    (data : Row Ξ₀ w g (S.form (slots v a d t) (replyRequest.ready (world k))))
+    (env : Row Ξ₀ w g (S.form (slots v a d t) live)) :
+    Saved Ξ₀ S k test fuel scanner z w g v a d i y t := by
   let h := issueReply cap.reply ok account z p ht old data env
   let q := split ok (admissible account.valid a d ht) p.ctx h.2.2
   exact ⟨h.1,h.2.1,sameRecord cap.itemFits,sameLog cap,q.1,q.2.1,q.2.2⟩

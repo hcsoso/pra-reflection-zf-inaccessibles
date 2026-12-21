@@ -100,7 +100,7 @@ def Resources.issueAt (r : Resources S k σ) (z : Uniform.Fields)
     (pos : Proof localInputs (Enumeration.position (catalogue source) d (cons .one a)))
     (scope : Proof localInputs (Bounds.inForm i (cons .one a)))
     (pay : S.fact (covers (page k σ) (cons .one a))) :
-    Accepted z (layer B) (S.inside.tail 0) (Admission.Verify.Issue.entry k (Admission.Verify.Issue.fill (bank k σ log frame) a d)) a d :=
+    Accepted localInputs z (layer B) (S.inside.tail 0) (Admission.Verify.Issue.entry k (Admission.Verify.Issue.fill (bank k σ log frame) a d)) a d :=
   Admission.Verify.Issue.issue z k (S.inside.valid 0)
     (bankOk (B := B) r.valid.valid hl hf k) pos scope pay
 

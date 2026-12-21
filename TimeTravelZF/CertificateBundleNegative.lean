@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleRecode
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,23 +59,23 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.NumericalReply.Checked renaming output → payload
 set_option maxHeartbeats 380000 in
 def negativeReturn (room : SiteRoom k D.slot)
-    (code : Slot.compiled D.slot localInputs (z.admission.subst ρ) D.gate)
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (pos : Proof localInputs (locatedChild d a))
-    (scope : Proof localInputs (Bounds.inForm i (cons .one a)))
-    (saved : Saved D.slot k D.test D.fuel D.scanner z w g v a d i y t)
-    (old : Row localInputs w g (D.reserve.atArgs (args v a d t)))
-    (receiver : Row localInputs w g (D.continuation.atArgs (args v (cons .one a) d t))) :
-    HistoryRow L localInputs w g bottom := by
+    (code : Slot.compiled D.slot Ξ₀ (z.admission.subst ρ) D.gate)
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (pos : Proof Ξ₀ (locatedChild d a))
+    (scope : Proof Ξ₀ (Bounds.inForm i (cons .one a)))
+    (saved : Saved Ξ₀ D.slot k D.test D.fuel D.scanner z w g v a d i y t)
+    (old : Row Ξ₀ w g (D.reserve.atArgs (args v a d t)))
+    (receiver : Row Ξ₀ w g (D.continuation.atArgs (args v (cons .one a) d t))) :
+    HistoryRow L Ξ₀ w g bottom := by
   have u := inputsOk hv a d ht
-  have hl : Proof localInputs (expression w (freshLog (v 6) (entry k (fill v a d)))) := JournalExtension.appendedOk (hv 6) saved.approved.expr
-  have hs : Proof localInputs (expression w (shelf D.slot (args v a d t))) := D.slot.exprOk D.good (args v a d t) u (snoc (.var 15) .zero)
+  have hl : Proof Ξ₀ (expression w (freshLog (v 6) (entry k (fill v a d)))) := JournalExtension.appendedOk (hv 6) saved.approved.expr
+  have hs : Proof Ξ₀ (expression w (shelf D.slot (args v a d t))) := D.slot.exprOk D.good (args v a d t) u (snoc (.var 15) .zero)
   have next := D.refill (L := L) room code hv ht pos saved old hl
   rw [D.recodeNext v a (cons .one a) d d t] at next
   let result := saved.reply room.space (directValid u) scope

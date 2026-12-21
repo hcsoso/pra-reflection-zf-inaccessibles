@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleWitnessLive
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -74,20 +76,20 @@ def premises (g : Term 2) (v : Fin 8 → Term 2) (a d : Term 2) (t : Fin 7 → T
   cons (D.control.atArgs (args v a d t))
     (cons (linksAt (numbers (v 7)) y i) (cons (ClaimCode.Path.ArithmeticRead.Logic.Machine.truth a y) (cons (covers (v 3) a) g)))
 
-def invoke (p : Positive localInputs w g (v 3) source d (v 7) y i a)
-    (control : HistoryRow L localInputs w g (D.control.atArgs (args v a d t)))
-    (child : HistoryRow L localInputs w (D.premises g v a d t y i) bottom) :
-    HistoryRow L localInputs w g bottom := by
+def invoke (p : Positive Ξ₀ w g (v 3) source d (v 7) y i a)
+    (control : HistoryRow L Ξ₀ w g (D.control.atArgs (args v a d t)))
+    (child : HistoryRow L Ξ₀ w (D.premises g v a d t y i) bottom) :
+    HistoryRow L Ξ₀ w g bottom := by
   let r := child.discharge.discharge.discharge.discharge
   exact (((r.apply (p.fuel.history L)).apply (p.asserted.history L)).apply
     (p.matching.history L)).apply control
 
-def enter (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (p : Positive localInputs w g (v 3) source d (v 7) y i a) :
+def enter (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (p : Positive Ξ₀ w g (v 3) source d (v 7) y i a) :
     let γ := D.premises g v a d t y i
-    Positive localInputs w γ (v 3) source d (v 7) y i a ×
-      Row localInputs w γ (D.control.atArgs (args v a d t)) := by
+    Positive Ξ₀ w γ (v 3) source d (v 7) y i a ×
+      Row Ξ₀ w γ (D.control.atArgs (args v a d t)) := by
   let M := linksAt (numbers (v 7)) y i
   let T := ClaimCode.Path.ArithmeticRead.Logic.Machine.truth a y
   let A := covers (v 3) a

@@ -2,6 +2,8 @@ import TimeTravelZF.CertificatePageAllowance
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Assembly Parameter
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction Inaccessible.Induction.Provenance
@@ -70,12 +72,12 @@ def underPair (ctx : Proof Δ (envOk w g)) (hv : Proof Δ (expression w v))
   exact (⟨_,applyRow ctx aOk (applyRow ctx (arrowOk current aOk) left.check premise.check) p.check⟩,
     ⟨_,applyRow ctx bOk (applyRow ctx (arrowOk current bOk) right.check premise.check) p.check⟩)
 
-def negativeAdmission (z : Uniform.Fields) (k : Nat) (ctx : Proof localInputs (envOk w g))
-    (args : ∀ j, Proof localInputs (expression w (σ j))) (src : σ 8 = value f)
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one f)))
-    (valid : Proof localInputs (Bounds.inForm i (cons .one f)))
-    (page : Row localInputs w g (covers (σ 3) (cons .one f))) :
-    Row localInputs w g (yes (z.admission.subst ρ) (entry k σ)) := by
+def negativeAdmission [Rooted Ξ₀] (z : Uniform.Fields) (k : Nat) (ctx : Proof Ξ₀ (envOk w g))
+    (args : ∀ j, Proof Ξ₀ (expression w (σ j))) (src : σ 8 = value f)
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one f)))
+    (valid : Proof Ξ₀ (Bounds.inForm i (cons .one f)))
+    (page : Row Ξ₀ w g (covers (σ 3) (cons .one f))) :
+    Row Ξ₀ w g (yes (z.admission.subst ρ) (entry k σ)) := by
   have pay := reserveChild ctx (args 3) valid page
   have child := AnswerCode.Route.Enumeration.child pos (AnswerCode.Route.Enumeration.negative f)
   refine verifyIssued z k ctx args src child (Bounds.transport (Bounds.negativeArity f) valid) ?_

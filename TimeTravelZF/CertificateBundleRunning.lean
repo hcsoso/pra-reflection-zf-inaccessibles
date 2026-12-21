@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleWitnessStep
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -70,15 +72,15 @@ open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (freshOk localTuple)
 open AnswerCode.Route.Plan (catalogue)
 
 
-structure Running (D : Spec k) (w g input : Term 2) (v : Fin 8 → Term 2)
+structure Running (D : Spec Ξ₀ k) (w g input : Term 2) (v : Fin 8 → Term 2)
     (a d : Term 2) (t : Fin 7 → Term 2) (y i : Term 2) where
-  account : Account k w input v (t 1) (t 2)
-  argsOk : ∀ j, Proof localInputs (expression w (t j))
-  positive : Positive localInputs w g (v 3) source d (v 7) y i a
-  control : Row localInputs w g (D.control.atArgs (args v a d t))
+  account : Account Ξ₀ k w input v (t 1) (t 2)
+  argsOk : ∀ j, Proof Ξ₀ (expression w (t j))
+  positive : Positive Ξ₀ w g (v 3) source d (v 7) y i a
+  control : Row Ξ₀ w g (D.control.atArgs (args v a d t))
 
 namespace Running
-variable {D : Spec k}
+variable {D : Spec Ξ₀ k}
 
 def binder (h : Running D w g input v (cons (.numeral 3) a) d t y i) :
     Running D (.unary .succ w) (D.binderCall g v a d t y i) (up input)
@@ -96,20 +98,20 @@ def binder (h : Running D w g input v (cons (.numeral 3) a) d t y i) :
 
 def bindStep (h : Running D w g input v (cons (.numeral 3) a) d t y i)
     (room : SiteRoom k D.slot)
-    (child : HistoryRow L localInputs (.unary .succ w) (D.binderCall g v a d t y i) bottom) :
-    HistoryRow L localInputs w g bottom :=
+    (child : HistoryRow L Ξ₀ (.unary .succ w) (D.binderCall g v a d t y i) bottom) :
+    HistoryRow L Ξ₀ w g bottom :=
   D.witnessStep room h.account.valid h.argsOk h.positive h.control child
 
-def negative (h : Running D w g input v (cons .one a) d t y i)
+def negative [Rooted Ξ₀] (h : Running D w g input v (cons .one a) d t y i)
     (room : SiteRoom k D.slot)
-    (code : Slot.compiled D.slot localInputs (z.admission.subst ρ) D.gate) :
-    HistoryRow L localInputs w g bottom :=
+    (code : Slot.compiled D.slot Ξ₀ (z.admission.subst ρ) D.gate) :
+    HistoryRow L Ξ₀ w g bottom :=
   D.negativeCase room code h.account h.argsOk h.positive h.control
 
 open ClaimCode.Operand.Compare (same smaller)
 
 def equal (h : Running D w g input v (same a b) d t y i) :
-    HistoryRow L localInputs w g bottom := by
+    HistoryRow L Ξ₀ w g bottom := by
   let u := inputsOk h.account.valid (same a b) d h.argsOk
   let pair := D.ready.pair D.active
   let p := D.continuation.parts (D.reserve.pair pair) h.positive.ctx u h.control
@@ -117,7 +119,7 @@ def equal (h : Running D w g input v (same a b) d t y i) :
     (D.reserve.parts pair h.positive.ctx u p.2).1 p.1
 
 def less (h : Running D w g input v (smaller a b) d t y i) :
-    HistoryRow L localInputs w g bottom := by
+    HistoryRow L Ξ₀ w g bottom := by
   let u := inputsOk h.account.valid (smaller a b) d h.argsOk
   let pair := D.ready.pair D.active
   let p := D.continuation.parts (D.reserve.pair pair) h.positive.ctx u h.control

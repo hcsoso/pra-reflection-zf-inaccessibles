@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleServe
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.ReplyAssembly
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Template (Row HistoryRow pairMove)

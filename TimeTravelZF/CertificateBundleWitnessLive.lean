@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleWitnessContinuation
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -79,12 +81,12 @@ theorem liveAfter (v : Fin 8 → Term 2) (r a e : Term 2) (t : Fin 7 → Term 2)
     Pattern.form (direct (liveArgs v r)) numberLiveAt =
       Pattern.form (slots (opened v r) a e (reshelf t (t 5))) live := by rfl
 
-def openActive (room : SiteRoom k D.slot) (ctx : Proof localInputs (envOk w g))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (hr : Proof localInputs (expression w r))
-    (old : Row localInputs w g (D.active.atArgs (args v b d t))) :
-    Row localInputs w g (D.active.atArgs (args (opened v r) a e (reshelf t (t 5)))) := by
-  have valid : ∀ j, Proof localInputs (expression w (liveArgs v r j)) :=
+def openActive (room : SiteRoom k D.slot) (ctx : Proof Ξ₀ (envOk w g))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (hr : Proof Ξ₀ (expression w r))
+    (old : Row Ξ₀ w g (D.active.atArgs (args v b d t))) :
+    Row Ξ₀ w g (D.active.atArgs (args (opened v r) a e (reshelf t (t 5)))) := by
+  have valid : ∀ j, Proof Ξ₀ (expression w (liveArgs v r j)) :=
     fun j => Fin.cases (hv 1) (Fin.cases (hv 7) (fun _ => hr)) j
   have law : Proof [] (Formula.imp objectLive numberLiveAt) :=
     .impIntro (TreeScan.Env.numberLive (.var 2) (.logical (.premise .zero)))
@@ -94,7 +96,7 @@ def openActive (room : SiteRoom k D.slot) (ctx : Proof localInputs (envOk w g))
   let h := Template.Standard.applyFixed u (fromEnv ctx) law
   have p := old.cast (D.slot.staticForm (slots v b d t) live wide).symmEq
   rw [← liveBefore v r] at p
-  have q : Row localInputs w g (Pattern.form (direct (liveArgs v r)) numberLiveAt) :=
+  have q : Row Ξ₀ w g (Pattern.form (direct (liveArgs v r)) numberLiveAt) :=
     ⟨_,applyRow ctx (Pattern.formProof u.valid numberLiveAt) h.check p.check⟩
   rw [liveAfter v r a e t] at q
   exact q.cast (D.slot.staticForm _ live wide)

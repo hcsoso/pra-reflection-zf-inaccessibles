@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateCeilingBudget
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Assembly Parameter
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction Inaccessible.Induction.Provenance
@@ -48,16 +50,16 @@ def transfer (ctx : Proof Δ (envOk w g)) (ha : Proof Δ (expression w a))
   have out := boundOk ha hc
   exact ⟨_,applyRow ctx out (applyRow ctx (arrowOk (boundOk hb hc) out) law.check eq.check) p.check⟩
 
-def certify (z : Uniform.Fields) (k : Nat)
-    (ctx : Proof localInputs (envOk w g)) (args : ∀ j, Proof localInputs (expression w (τ j)))
-    (hp : Proof localInputs (expression w pages)) (hb : Proof localInputs (expression w board))
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one f)))
-    (valid : Proof localInputs (Bounds.inForm i (cons .one f)))
-    (page : Row localInputs w g (Admission.Verify.Issue.covers (τ 3) (cons .one f)))
-    (hr : Proof localInputs (expression w r)) (e : Row localInputs w g (bound (τ 0) (amountAt k r))) :
-    Accepted z w g (Admission.Verify.Issue.entry k (fill τ f d)) f d ×
-    Row localInputs w g (cleanAt (screen k pages board) (fill τ f d) f) ×
-    Row localInputs w g (bound (τ 0) (due f)) := by
+def certify [Rooted Ξ₀] (z : Uniform.Fields) (k : Nat)
+    (ctx : Proof Ξ₀ (envOk w g)) (args : ∀ j, Proof Ξ₀ (expression w (τ j)))
+    (hp : Proof Ξ₀ (expression w pages)) (hb : Proof Ξ₀ (expression w board))
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one f)))
+    (valid : Proof Ξ₀ (Bounds.inForm i (cons .one f)))
+    (page : Row Ξ₀ w g (Admission.Verify.Issue.covers (τ 3) (cons .one f)))
+    (hr : Proof Ξ₀ (expression w r)) (e : Row Ξ₀ w g (bound (τ 0) (amountAt k r))) :
+    Accepted Ξ₀ z w g (Admission.Verify.Issue.entry k (fill τ f d)) f d ×
+    Row Ξ₀ w g (cleanAt (screen k pages board) (fill τ f d) f) ×
+    Row Ξ₀ w g (bound (τ 0) (due f)) := by
   let p := prepare z k ctx args hp hb pos valid page
   have child := AnswerCode.Route.Enumeration.child pos (AnswerCode.Route.Enumeration.negative f)
   let cost := cover k ctx hr child (Bounds.transport (Bounds.negativeArity f) valid)

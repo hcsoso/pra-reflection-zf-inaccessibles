@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleRightContinuation
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -84,15 +86,15 @@ theorem atUpdated (v : Fin 8 → Term 2) (a b d e : Term 2) (t : Fin 7 → Term 
   rw [h] at u
   exact u
 
-def rightControl (ctx : Proof localInputs (envOk w g))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (hm : Proof localInputs (expression w m)) (hq : Proof localInputs (expression w q))
-    (hr : Proof localInputs (expression w r)) (hh : Proof localInputs (expression w h))
-    (scope : Proof localInputs (Bounds.inForm i (bothCode a b)))
-    (parent : Row localInputs w g (D.control.atArgs (args v (bothCode a b) d t)))
-    (left : Row localInputs w g (D.packet.atArgs (Family.fill (args v a (descend d) t) m q r h))) :
-    HistoryRow L localInputs w g (D.control.atArgs
+def rightControl (ctx : Proof Ξ₀ (envOk w g))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (hm : Proof Ξ₀ (expression w m)) (hq : Proof Ξ₀ (expression w q))
+    (hr : Proof Ξ₀ (expression w r)) (hh : Proof Ξ₀ (expression w h))
+    (scope : Proof Ξ₀ (Bounds.inForm i (bothCode a b)))
+    (parent : Row Ξ₀ w g (D.control.atArgs (args v (bothCode a b) d t)))
+    (left : Row Ξ₀ w g (D.packet.atArgs (Family.fill (args v a (descend d) t) m q r h))) :
+    HistoryRow L Ξ₀ w g (D.control.atArgs
       (args (change v m (v 7)) b (later a d) (reshelf t q))) := by
   have u := inputsOk hv (bothCode a b) d ht
   have next := inputsOk (changeOk hv hm (hv 7)) b (later a d) (reshelfOk ht hq)
@@ -109,12 +111,12 @@ def rightControl (ctx : Proof localInputs (envOk w g))
     rw [D.accessEq v b (bothCode a b) (later a d) d]
     exact old.2.history L
 
-def leftControl (ctx : Proof localInputs (envOk w g))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (parent : Row localInputs w g (D.control.atArgs (args v (bothCode a b) d t)))
-    (next : HistoryRow L localInputs w g (D.continuation.atArgs (args v a (descend d) t))) :
-    HistoryRow L localInputs w g (D.control.atArgs (args v a (descend d) t)) := by
+def leftControl (ctx : Proof Ξ₀ (envOk w g))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (parent : Row Ξ₀ w g (D.control.atArgs (args v (bothCode a b) d t)))
+    (next : HistoryRow L Ξ₀ w g (D.continuation.atArgs (args v a (descend d) t))) :
+    HistoryRow L Ξ₀ w g (D.control.atArgs (args v a (descend d) t)) := by
   have u := inputsOk hv (bothCode a b) d ht
   have child := inputsOk hv a (descend d) ht
   let pair := D.ready.pair D.active

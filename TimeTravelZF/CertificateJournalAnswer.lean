@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateLookupIntroduce
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -51,11 +53,11 @@ open ClaimCode (generator)
 
 /-- The saved entry selects the negative sign of the child occurrence.
 The claim itself still has to be produced at this same entry. -/
-def Saved.answer (h : Saved S k test fuel scanner z w g v a d i y t)
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position
+def Saved.answer (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position
       (catalogue source) d (cons .one a)))
-    (claim : Row localInputs w g (instanceOf (.unary generator a) (entry k (fill v a d)))) :
-    Row localInputs w g (instanceOf (.unary (answers generator) source)
+    (claim : Row Ξ₀ w g (instanceOf (.unary generator a) (entry k (fill v a d)))) :
+    Row Ξ₀ w g (instanceOf (.unary (answers generator) source)
       (entry k (fill v a d))) :=
   AnswerCode.Route.Introduction.introduce ClaimCode.safe h.challenge.ctx h.approved.expr
     (child pos (negative a)) h.challenge.scope h.approved.keyField claim

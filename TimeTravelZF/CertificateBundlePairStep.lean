@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundlePairCalls
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -76,11 +78,11 @@ local notation "claim" => ClaimCode.Path.ArithmeticRead.Logic.Machine.truth
 variable {m q h : Term 2}
 
 namespace Running
-variable {D : Spec k}
+variable {D : Spec Ξ₀ k}
 
 def resumeRight (run : Running D w g input v (bothCode a b) d t y i)
-    (rightProof : HistoryRow L localInputs (fourWidth w) (D.rightCall g v a b d t y i) bottom) :
-    HistoryRow L localInputs (fourWidth w) (D.pairEnv g v a b d t y i) bottom := by
+    (rightProof : HistoryRow L Ξ₀ (fourWidth w) (D.rightCall g v a b d t y i) bottom) :
+    HistoryRow L Ξ₀ (fourWidth w) (D.pairEnv g v a b d t y i) bottom := by
   have hv := run.account.valid
   have ht := run.argsOk
   have hp := inputsOk hv (bothCode a b) d ht
@@ -96,8 +98,8 @@ def resumeRight (run : Running D w g input v (bothCode a b) d t y i)
   exact D.invoke (v := afterLeft v) (t := tailAfter t) restored.both.2 next rightProof
 
 def leftContinuation (run : Running D w g input v (bothCode a b) d t y i)
-    (rightProof : HistoryRow L localInputs (fourWidth w) (D.rightCall g v a b d t y i) bottom) :
-    HistoryRow L localInputs w g (D.continuation.atArgs (args v a (descend d) t)) := by
+    (rightProof : HistoryRow L Ξ₀ (fourWidth w) (D.rightCall g v a b d t y i) bottom) :
+    HistoryRow L Ξ₀ w g (D.continuation.atArgs (args v a (descend d) t)) := by
   let p := run.positive
   let start := D.enter (v := v) run.account.valid run.argsOk p
   let r := D.packet.provide (inputsOk run.account.valid a (descend d) run.argsOk)
@@ -107,9 +109,9 @@ def leftContinuation (run : Running D w g input v (bothCode a b) d t y i)
     (p.matching.history L)).apply (run.control.history L)
 
 def pairStep (run : Running D w g input v (bothCode a b) d t y i)
-    (leftProof : HistoryRow L localInputs w (D.leftCall g v a d t y i) bottom)
-    (rightProof : HistoryRow L localInputs (fourWidth w) (D.rightCall g v a b d t y i) bottom) :
-    HistoryRow L localInputs w g bottom := by
+    (leftProof : HistoryRow L Ξ₀ w (D.leftCall g v a d t y i) bottom)
+    (rightProof : HistoryRow L Ξ₀ (fourWidth w) (D.rightCall g v a b d t y i) bottom) :
+    HistoryRow L Ξ₀ w g bottom := by
   let ready := D.leftControl run.positive.ctx run.account.valid run.argsOk run.control
     (run.leftContinuation rightProof)
   exact D.invoke (v := v) (t := t) run.positive.both.1 ready leftProof

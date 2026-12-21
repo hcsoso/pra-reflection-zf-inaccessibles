@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleWitness
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,24 +59,24 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.NumericalReply.Physical (joined)
 variable {e b m q r h : Term 2}
 
-def pairCase (ctx : Proof localInputs (envOk w g))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (hm : Proof localInputs (expression w m)) (hr : Proof localInputs (expression w r))
-    (hh : Proof localInputs (expression w h))
-    (hl : Proof localInputs (expression w l)) (hs : Proof localInputs (expression w s))
-    (hx : Proof localInputs (expression w x)) (hc : Proof localInputs (expression w c))
-    (scope : Proof localInputs (Bounds.inForm i (Translation.split (.numeral 2) a b)))
-    (receiver : Row localInputs w g (D.continuation.atArgs (args v (Translation.split (.numeral 2) a b) d t)))
-    (growth : Row localInputs w g (grow (v 6) m))
-    (left : Row localInputs w g (ReplyAssembly.output k (resources v t) m (v 7) a r h))
+def pairCase (ctx : Proof Ξ₀ (envOk w g))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (hm : Proof Ξ₀ (expression w m)) (hr : Proof Ξ₀ (expression w r))
+    (hh : Proof Ξ₀ (expression w h))
+    (hl : Proof Ξ₀ (expression w l)) (hs : Proof Ξ₀ (expression w s))
+    (hx : Proof Ξ₀ (expression w x)) (hc : Proof Ξ₀ (expression w c))
+    (scope : Proof Ξ₀ (Bounds.inForm i (Translation.split (.numeral 2) a b)))
+    (receiver : Row Ξ₀ w g (D.continuation.atArgs (args v (Translation.split (.numeral 2) a b) d t)))
+    (growth : Row Ξ₀ w g (grow (v 6) m))
+    (left : Row Ξ₀ w g (ReplyAssembly.output k (resources v t) m (v 7) a r h))
     (right : Received D w g (change v m (v 7)) b e (reshelf t q) l s x c) :
-    HistoryRow L localInputs w g bottom := by
+    HistoryRow L Ξ₀ w g bottom := by
   have good := resourceOk hv ht
   have ok := ReplyAssembly.pairEnvOk good hm hl (hv 7) hr hh hx hc a b
   have out := right.out

@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleReserve
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,17 +59,17 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
-def finish (ctx : Proof localInputs (envOk w g))
-    (hu : ∀ j, Proof localInputs (expression w (args v a d t j)))
-    (hl : Proof localInputs (expression w l)) (hs : Proof localInputs (expression w s))
-    (hx : Proof localInputs (expression w x)) (hc : Proof localInputs (expression w c))
-    (receiver : Row localInputs w g (D.continuation.atArgs (args v a d t)))
-    (longer : HistoryRow L localInputs w g (grow (v 6) l))
-    (next : HistoryRow L localInputs w g (D.reserve.atArgs (replace (args v a d t) l s)))
-    (out : HistoryRow L localInputs w g (ReplyAssembly.output k (resources v t) l (v 7) a x c)) :
-    HistoryRow L localInputs w g bottom := by
+def finish (ctx : Proof Ξ₀ (envOk w g))
+    (hu : ∀ j, Proof Ξ₀ (expression w (args v a d t j)))
+    (hl : Proof Ξ₀ (expression w l)) (hs : Proof Ξ₀ (expression w s))
+    (hx : Proof Ξ₀ (expression w x)) (hc : Proof Ξ₀ (expression w c))
+    (receiver : Row Ξ₀ w g (D.continuation.atArgs (args v a d t)))
+    (longer : HistoryRow L Ξ₀ w g (grow (v 6) l))
+    (next : HistoryRow L Ξ₀ w g (D.reserve.atArgs (replace (args v a d t) l s)))
+    (out : HistoryRow L Ξ₀ w g (ReplyAssembly.output k (resources v t) l (v 7) a x c)) :
+    HistoryRow L Ξ₀ w g bottom := by
   let q := Family.fillOk hu hl hs hx hc
   apply D.packet.consume ctx hu hl hs hx hc receiver
   apply growth.join ((D.reserve.select replaceIndex).pair (result k)) ctx q
@@ -79,17 +81,17 @@ def finish (ctx : Proof localInputs (envOk w g))
   · rw [resultAt]
     exact out
 
-structure Received (D : Spec k) (w g : Term 2) (v : Fin 8 → Term 2)
+structure Received (D : Spec Ξ₀ k) (w g : Term 2) (v : Fin 8 → Term 2)
     (a d : Term 2) (t : Fin 7 → Term 2) (l s x c : Term 2) where
-  longer : Row localInputs w g (grow (v 6) l)
-  next : Row localInputs w g (D.reserve.atArgs (replace (args v a d t) l s))
-  out : Row localInputs w g (ReplyAssembly.output k (resources v t) l (v 7) a x c)
+  longer : Row Ξ₀ w g (grow (v 6) l)
+  next : Row Ξ₀ w g (D.reserve.atArgs (replace (args v a d t) l s))
+  out : Row Ξ₀ w g (ReplyAssembly.output k (resources v t) l (v 7) a x c)
 
-def unpack (ctx : Proof localInputs (envOk w g))
-    (hu : ∀ j, Proof localInputs (expression w (args v a d t j)))
-    (hl : Proof localInputs (expression w l)) (hs : Proof localInputs (expression w s))
-    (hx : Proof localInputs (expression w x)) (hc : Proof localInputs (expression w c))
-    (data : Row localInputs w g (D.packet.atArgs (Family.fill (args v a d t) l s x c))) :
+def unpack (ctx : Proof Ξ₀ (envOk w g))
+    (hu : ∀ j, Proof Ξ₀ (expression w (args v a d t j)))
+    (hl : Proof Ξ₀ (expression w l)) (hs : Proof Ξ₀ (expression w s))
+    (hx : Proof Ξ₀ (expression w x)) (hc : Proof Ξ₀ (expression w c))
+    (data : Row Ξ₀ w g (D.packet.atArgs (Family.fill (args v a d t) l s x c))) :
     Received D w g v a d t l s x c := by
   let q := Family.fillOk hu hl hs hx hc
   let r := growth.parts ((D.reserve.select replaceIndex).pair (result k)) ctx q data

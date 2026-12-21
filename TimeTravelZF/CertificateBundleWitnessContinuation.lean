@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleOpenFrame
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -66,14 +68,14 @@ variable {r e b : Term 2}
 
 variable {v' : Fin 8 → Term 2} {t' : Fin 7 → Term 2}
 
-def receiveAs (hu : ∀ j, Proof localInputs (expression w (u j)))
-    (ctx : Proof localInputs (envOk w (cons p g)))
-    (ok : ∀ j, Proof localInputs (expression (fourWidth w) (args v' a e t' j)))
-    (eq : ∀ j, Proof localInputs (.eq (lift4 u j) (args v' a e t' j))) :
+def receiveAs (hu : ∀ j, Proof Ξ₀ (expression w (u j)))
+    (ctx : Proof Ξ₀ (envOk w (cons p g)))
+    (ok : ∀ j, Proof Ξ₀ (expression (fourWidth w) (args v' a e t' j)))
+    (eq : ∀ j, Proof Ξ₀ (.eq (lift4 u j) (args v' a e t' j))) :
     Received D (fourWidth w) (D.packet.inside u p g)
       v' a e t' newLog newShelf newValue fresh := by
   let q := Family.fillOk ok (newLogOk w) (newShelfOk w) (newValueOk w) (newTreeOk w)
-  have h : ∀ j, Proof localInputs (.eq (fourArgs u j)
+  have h : ∀ j, Proof Ξ₀ (.eq (fourArgs u j)
       (Family.fill (args v' a e t') newLog newShelf newValue fresh j)) := by
     rw [fourEq]
     intro j
@@ -85,13 +87,13 @@ def receiveAs (hu : ∀ j, Proof localInputs (expression w (u j)))
   exact D.unpack (D.packet.insideOk hu ctx) ok (newLogOk w) (newShelfOk w)
     (newValueOk w) (newTreeOk w) ((D.packet.delivered hu ctx).cast cast)
 
-def witnessContinuation (ctx : Proof localInputs (envOk w g))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (hr : Proof localInputs (expression w r))
-    (scope : Proof localInputs (Bounds.inForm i (cons (.numeral 3) a)))
-    (receiver : Row localInputs w g (D.continuation.atArgs (args v (cons (.numeral 3) a) d t))) :
-    HistoryRow L localInputs w g
+def witnessContinuation (ctx : Proof Ξ₀ (envOk w g))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (hr : Proof Ξ₀ (expression w r))
+    (scope : Proof Ξ₀ (Bounds.inForm i (cons (.numeral 3) a)))
+    (receiver : Row Ξ₀ w g (D.continuation.atArgs (args v (cons (.numeral 3) a) d t))) :
+    HistoryRow L Ξ₀ w g
       (D.continuation.atArgs (args (opened v r) a (descend d) (reshelf t (t 5)))) := by
   have hp := inputsOk hv (cons (.numeral 3) a) d ht
   have hc := inputsOk (openedOk hv hr) a (descend d) (reshelfOk ht (ht 5))

@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundlePairControl
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -89,9 +91,9 @@ def tailAfter (t : Fin 7 → Term 2) := reshelf (lift4 t) newShelf
 def rightCall (g : Term 2) (v : Fin 8 → Term 2) (a b d : Term 2) (t : Fin 7 → Term 2) (y i : Term 2) :=
   D.premises (D.pairEnv g v a b d t y i) (afterLeft v) b (later a d) (tailAfter t) (up4 y) i
 
-def parentAgain (p : Positive localInputs w g (v 3) source d (v 7) y i (bothCode a b))
-    (ctx : Proof localInputs (envOk (fourWidth w) (D.pairEnv g v a b d t y i))) :
-    Positive localInputs (fourWidth w) (D.pairEnv g v a b d t y i)
+def parentAgain (p : Positive Ξ₀ w g (v 3) source d (v 7) y i (bothCode a b))
+    (ctx : Proof Ξ₀ (envOk (fourWidth w) (D.pairEnv g v a b d t y i))) :
+    Positive Ξ₀ (fourWidth w) (D.pairEnv g v a b d t y i)
       (up4 (v 3)) source d (up4 (v 7)) (up4 y) i (bothCode a b) := by
   have hm := ClaimCode.Matching.linksOk i (ClaimCode.Matching.ready p.frame p.tuple)
   let rows := recoverThree ctx hm (truthValid (a := bothCode a b) p.tuple) (coversOk p.pageOk (bothCode a b))
@@ -99,7 +101,7 @@ def parentAgain (p : Positive localInputs w g (v 3) source d (v 7) y i (bothCode
     rows.2.1.cast (fourClaim _ p.tuple),up4Ok p.pageOk,rows.2.2.cast (fourPay _ _),p.located⟩
 
 namespace Running
-variable {D : Spec k}
+variable {D : Spec Ξ₀ k}
 
 def left (run : Running D w g input v (bothCode a b) d t y i) :
     Running D w (D.leftCall g v a d t y i) input v a (descend d) t y i := by
@@ -107,7 +109,7 @@ def left (run : Running D w g input v (bothCode a b) d t y i) :
   exact ⟨run.account,run.argsOk,p.1,p.2⟩
 
 def rightEnv (run : Running D w g input v (bothCode a b) d t y i) :
-    Proof localInputs (envOk (fourWidth w) (D.pairEnv g v a b d t y i)) := by
+    Proof Ξ₀ (envOk (fourWidth w) (D.pairEnv g v a b d t y i)) := by
   let p := D.enter (v := v) run.account.valid run.argsOk run.positive
   exact D.packet.insideOk (inputsOk run.account.valid a (descend d) run.argsOk) p.1.ctx
 

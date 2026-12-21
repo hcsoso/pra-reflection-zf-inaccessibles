@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleGrowth
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,14 +59,14 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.NumericalReply.Physical (witness)
 open SourceProgram (valueOk)
 
-def resourceOk (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j))) :
-    ∀ j, Proof localInputs (expression w (resources v t j)) := by
+def resourceOk (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j))) :
+    ∀ j, Proof Ξ₀ (expression w (resources v t j)) := by
   intro j
   unfold resources
   split
@@ -82,14 +84,14 @@ theorem unchanged (u : Fin 17 → Term 2) : replace u (u 6) (u 15) = u := by
     rfl
   · rfl
 
-def leaf (ctx : Proof localInputs (envOk w g))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (h : Row localInputs w g (D.reserve.atArgs (args v a d t)))
-    (receiver : Row localInputs w g (D.continuation.atArgs (args v a d t)))
-    (j : Nat) (hx : Proof localInputs (expression w x))
-    (entry : Row localInputs w g (Positive.replyAtom k j (resources v t) (v 6) (v 7) (value a) x)) :
-    HistoryRow L localInputs w g bottom := by
+def leaf (ctx : Proof Ξ₀ (envOk w g))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (h : Row Ξ₀ w g (D.reserve.atArgs (args v a d t)))
+    (receiver : Row Ξ₀ w g (D.continuation.atArgs (args v a d t)))
+    (j : Nat) (hx : Proof Ξ₀ (expression w x))
+    (entry : Row Ξ₀ w g (Positive.replyAtom k j (resources v t) (v 6) (v 7) (value a) x)) :
+    HistoryRow L Ξ₀ w g bottom := by
   have hr := resourceOk hv ht
   have ok := Positive.layoutOk hr (hv 6) (hv 7) (valueOk a w) hx
   let out := Positive.atComparison (a := a) k j hr (hv 6) (hv 7) hx entry

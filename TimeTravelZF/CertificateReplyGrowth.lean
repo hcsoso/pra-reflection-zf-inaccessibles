@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateReplyNegation
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -70,13 +72,13 @@ theorem logSlots (v : Fin 8 → Term 2) (a d : Term 2) (t : Fin 7 → Term 2) (k
   funext j
   exact Fin.cases rfl (Fin.cases rfl (fun i => Fin.elim0 i)) j
 
-def Saved.extendsAt (h : Saved S k test fuel scanner z w g v a d i y t)
-    (cap : Space k S) (u : Admissible localInputs (slots v a d t) w) :
-    Row localInputs w g (grow (v 6) (freshLog (v 6) (entry k (fill v a d)))) := by
+def Saved.extendsAt (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (cap : Space k S) (u : Admissible Ξ₀ (slots v a d t) w) :
+    Row Ξ₀ w g (grow (v 6) (freshLog (v 6) (entry k (fill v a d)))) := by
   let r := h.growth.cast (S.staticForm _ _ (growthBound cap)).symmEq
   rw [logChange] at r
   have eq := specializePlain u (logTerms k) (extendsLog (.var (n := 2) 0) (.var 1))
-  change Proof localInputs (.eq _ (Pattern.form
+  change Proof Ξ₀ (.eq _ (Pattern.form
     (direct (fun j => Pattern.expr (args v a d t) (logTerms k j))) _)) at eq
   rw [logSlots] at eq
   exact r.cast eq

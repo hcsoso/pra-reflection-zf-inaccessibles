@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleControl
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -66,13 +68,13 @@ variable {r e b : Term 2}
 
 def up4 (x : Term 2) := up (up (up (up x)))
 
-def up4Ok (h : Proof localInputs (expression w r)) :
-    Proof localInputs (expression (fourWidth w) (up4 r)) :=
+def up4Ok (h : Proof Ξ₀ (expression w r)) :
+    Proof Ξ₀ (expression (fourWidth w) (up4 r)) :=
   Instancing.shiftOk (Instancing.shiftOk (Instancing.shiftOk (Instancing.shiftOk h)))
 
 def shiftFrame (x r : Term 2) :
-    Proof localInputs (.eq (up (extend x r)) (extend (up x) (up r))) := by
-  have h : ∀ i, Proof localInputs (.eq (Walk.Action.term .shift .zero (two x r i))
+    Proof Ξ₀ (.eq (up (extend x r)) (extend (up x) (up r))) := by
+  have h : ∀ i, Proof Ξ₀ (.eq (Walk.Action.term .shift .zero (two x r i))
       (two (up x) (up r) i)) :=
     fun i => Fin.cases (Walk.Action.shiftTerm _ _).symmEq
       (Fin.cases (Walk.Action.shiftTerm _ _).symmEq (fun j => Fin.elim0 j)) i
@@ -80,21 +82,21 @@ def shiftFrame (x r : Term 2) :
     (Template.Standard.copyExpr .shift .zero _ _ h (.binary (extendFrame true) (.var 0) (.var 1)))
 
 def liftFrame (x r : Term 2) :
-    Proof localInputs (.eq (up4 (extend x r)) (extend (up4 x) (up4 r))) := by
-  have h := (mapTwo Shift.expr (shiftFrame x r) (.refl .zero)).eqTrans (shiftFrame (up x) (up r))
+    Proof Ξ₀ (.eq (up4 (extend x r)) (extend (up4 x) (up4 r))) := by
+  have h := (mapTwo Shift.expr (shiftFrame (Ξ₀ := Ξ₀) x r) (.refl .zero)).eqTrans (shiftFrame (up x) (up r))
   have q := (mapTwo Shift.expr h (.refl .zero)).eqTrans (shiftFrame (up (up x)) (up (up r)))
   exact (mapTwo Shift.expr q (.refl .zero)).eqTrans
     (shiftFrame (up (up (up x))) (up (up (up r))))
 
 def opened (v : Fin 8 → Term 2) (r : Term 2) := change v (v 6) (extend (v 7) r)
 
-def openedOk (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (hr : Proof localInputs (expression w r)) :
-    ∀ j, Proof localInputs (expression w (opened v r j)) :=
+def openedOk (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (hr : Proof Ξ₀ (expression w r)) :
+    ∀ j, Proof Ξ₀ (expression w (opened v r j)) :=
   changeOk hv (hv 6) (ClaimCode.Matching.extendedOk (hv 7) hr)
 
 def liftOpened (v : Fin 8 → Term 2) (r a e : Term 2) (t : Fin 7 → Term 2) :
-    ∀ j, Proof localInputs (.eq (lift4 (args (opened v r) a e (reshelf t (t 5))) j)
+    ∀ j, Proof Ξ₀ (.eq (lift4 (args (opened v r) a e (reshelf t (t 5))) j)
       (args (opened (lift4 v) (up4 r)) a e (reshelf (lift4 t) (lift4 t 5)) j)) := by
   rw [reshelfSelf,reshelfSelf]
   intro j

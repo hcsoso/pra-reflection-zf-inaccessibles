@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleFinish
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,28 +59,28 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 def lift4 {m : Nat} (u : Fin m → Term 2) := shifted (shifted (shifted (shifted u)))
 
-def liftValid {m : Nat} {u : Fin m → Term 2} (h : ∀ j, Proof localInputs (expression w (u j))) :
-    ∀ j, Proof localInputs (expression (fourWidth w) (lift4 u j)) :=
+def liftValid {m : Nat} {u : Fin m → Term 2} (h : ∀ j, Proof Ξ₀ (expression w (u j))) :
+    ∀ j, Proof Ξ₀ (expression (fourWidth w) (lift4 u j)) :=
   shiftOk (shiftOk (shiftOk (shiftOk h)))
 
-def liftClosed {b : Term 2} (ok : Proof localInputs (expression .zero b)) :
-    Proof localInputs (.eq (up (up (up (up b)))) b) := by
+def liftClosed {b : Term 2} (ok : Proof Ξ₀ (expression .zero b)) :
+    Proof Ξ₀ (.eq (up (up (up (up b)))) b) := by
   have e := (Walk.Action.shiftTerm .zero b).eqTrans (Inert.fixedTerm .shift ok)
   have r := (mapTwo Shift.expr e (.refl .zero)).eqTrans e
   have q := (mapTwo Shift.expr r (.refl .zero)).eqTrans e
   exact (mapTwo Shift.expr q (.refl .zero)).eqTrans e
 
-def inputsOk (hv : ∀ j, Proof localInputs (expression w (v j))) (a d : Term 2)
-    (ht : ∀ j, Proof localInputs (expression w (t j))) :
-    ∀ j, Proof localInputs (expression w (args v a d t j)) :=
+def inputsOk (hv : ∀ j, Proof Ξ₀ (expression w (v j))) (a d : Term 2)
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j))) :
+    ∀ j, Proof Ξ₀ (expression w (args v a d t j)) :=
   (admissible hv a d ht).valid 0
 
 def liftInputs (v : Fin 8 → Term 2) (a d : Term 2) (t : Fin 7 → Term 2) :
-    ∀ j, Proof localInputs (.eq (lift4 (args v a d t) j) (args (lift4 v) a d (lift4 t) j)) := by
+    ∀ j, Proof Ξ₀ (.eq (lift4 (args v a d t) j) (args (lift4 v) a d (lift4 t) j)) := by
   intro j
   unfold lift4 shifted args
   split
@@ -90,10 +92,10 @@ def liftInputs (v : Fin 8 → Term 2) (a d : Term 2) (t : Fin 7 → Term 2) :
     · exact liftClosed (numeralOk _ _)
   · exact .refl _
 
-def alignInput (B : Family localInputs 17)
-    (hv : ∀ j, Proof localInputs (expression w (v j))) (a d : Term 2)
-    (ht : ∀ j, Proof localInputs (expression w (t j))) :
-    Proof localInputs (.eq (B.atArgs (lift4 (args v a d t)))
+def alignInput (B : Family Ξ₀ 17)
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j))) (a d : Term 2)
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j))) :
+    Proof Ξ₀ (.eq (B.atArgs (lift4 (args v a d t)))
       (B.atArgs (args (lift4 v) a d (lift4 t)))) :=
   B.align (directValid (liftValid (inputsOk hv a d ht))).stable
     (admissible (liftValid hv) a d (liftValid ht)).stable (liftInputs v a d t)

@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleChanges
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,22 +59,22 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.NumericalReply.Physical (enclosed joined)
 open ClaimCode.Matching (extend)
 variable {e b m q r h : Term 2}
 
-def witnessCase (ctx : Proof localInputs (envOk w g))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (hl : Proof localInputs (expression w l)) (hs : Proof localInputs (expression w s))
-    (hx : Proof localInputs (expression w x)) (hc : Proof localInputs (expression w c))
-    (hr : Proof localInputs (expression w r))
-    (scope : Proof localInputs (Bounds.inForm i (cons (.numeral 3) a)))
-    (receiver : Row localInputs w g (D.continuation.atArgs (args v (cons (.numeral 3) a) d t)))
+def witnessCase (ctx : Proof Ξ₀ (envOk w g))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (hl : Proof Ξ₀ (expression w l)) (hs : Proof Ξ₀ (expression w s))
+    (hx : Proof Ξ₀ (expression w x)) (hc : Proof Ξ₀ (expression w c))
+    (hr : Proof Ξ₀ (expression w r))
+    (scope : Proof Ξ₀ (Bounds.inForm i (cons (.numeral 3) a)))
+    (receiver : Row Ξ₀ w g (D.continuation.atArgs (args v (cons (.numeral 3) a) d t)))
     (child : Received D w g (change v (v 6) (extend (v 7) r)) a e (reshelf t (t 5)) l s x c) :
-    HistoryRow L localInputs w g bottom := by
+    HistoryRow L Ξ₀ w g bottom := by
   have good := resourceOk hv ht
   have ok := ReplyAssembly.witnessEnvOk good hl (hv 7) hr hx hc a
   have out := child.out

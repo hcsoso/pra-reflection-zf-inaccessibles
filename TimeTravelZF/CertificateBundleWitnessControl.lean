@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleCall
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -85,13 +87,13 @@ theorem reserveFrame (v : Fin 8 → Term 2) (r a b d e : Term 2) (t : Fin 7 → 
   rw [left,right] at h
   exact h
 
-def witnessControl (room : SiteRoom k D.slot) (ctx : Proof localInputs (envOk w g))
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (hr : Proof localInputs (expression w r))
-    (scope : Proof localInputs (Bounds.inForm i (cons (.numeral 3) a)))
-    (h : Row localInputs w g (D.control.atArgs (args v (cons (.numeral 3) a) d t))) :
-    HistoryRow L localInputs w g (D.control.atArgs
+def witnessControl (room : SiteRoom k D.slot) (ctx : Proof Ξ₀ (envOk w g))
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (hr : Proof Ξ₀ (expression w r))
+    (scope : Proof Ξ₀ (Bounds.inForm i (cons (.numeral 3) a)))
+    (h : Row Ξ₀ w g (D.control.atArgs (args v (cons (.numeral 3) a) d t))) :
+    HistoryRow L Ξ₀ w g (D.control.atArgs
       (args (opened v r) a (descend d) (reshelf t (t 5)))) := by
   have u := inputsOk hv (cons (.numeral 3) a) d ht
   have next := inputsOk (openedOk hv hr) a (descend d) (reshelfOk ht (ht 5))

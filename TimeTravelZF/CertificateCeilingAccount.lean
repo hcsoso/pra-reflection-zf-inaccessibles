@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateCeilingActive
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.AnswerCode
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Template (Row HistoryRow pairMove)
@@ -70,17 +72,17 @@ open ClaimCode.Operand.Closure.Archive.Descent (Positive)
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 variable {w g input pos y i a : Term 2}
 
-structure Account (k : Nat) (w input : Term 2) (v : Fin 8 → Term 2) (pages board : Term 2) where
-  header : HeaderBound localInputs k w (v 0) input
-  valid : ∀ j, Proof localInputs (expression w (v j))
-  pagesOk : Proof localInputs (expression w pages)
-  boardOk : Proof localInputs (expression w board)
+structure Account (Ξ₀ : List (Formula 2)) (k : Nat) (w input : Term 2) (v : Fin 8 → Term 2) (pages board : Term 2) where
+  header : HeaderBound Ξ₀ k w (v 0) input
+  valid : ∀ j, Proof Ξ₀ (expression w (v j))
+  pagesOk : Proof Ξ₀ (expression w pages)
+  boardOk : Proof Ξ₀ (expression w board)
 
 def Resources.account (res : Resources S k σ)
     (bound : HeaderBound localInputs k (layer B) (σ 0 0) input)
     {log frame : Term 2} (hl : Proof localInputs (expression (layer B) log))
     (hf : Proof localInputs (expression (layer B) frame)) :
-    Account k (layer B) input (bank k σ log frame)
+    Account localInputs k (layer B) input (bank k σ log frame)
       (Pattern.expr (σ 0) (destination k).pages) (Pattern.expr (σ 0) (destination k).board) :=
   ⟨bound,bankOk (B := B) res.valid.valid hl hf k,
     Pattern.exprProof (σ 0) (res.valid.valid 0) _,Pattern.exprProof (σ 0) (res.valid.valid 0) _⟩
@@ -88,17 +90,17 @@ def Resources.account (res : Resources S k σ)
 namespace Account
 variable {v : Fin 8 → Term 2} {pages board : Term 2}
 
-def shift (h : Account k w input v pages board) :
-    Account k (.unary .succ w) (up input) (fun j => up (v j)) (up pages) (up board) :=
+def shift (h : Account Ξ₀ k w input v pages board) :
+    Account Ξ₀ k (.unary .succ w) (up input) (fun j => up (v j)) (up pages) (up board) :=
   ⟨h.header.shift,fun j => Instancing.shiftOk (h.valid j),Instancing.shiftOk h.pagesOk,
     Instancing.shiftOk h.boardOk⟩
 
 def revise (v : Fin 8 → Term 2) (log frame : Term 2) (j : Fin 8) :=
   if j = 6 then log else if j = 7 then frame else v j
 
-def update (h : Account k w input v pages board) {log frame : Term 2}
-    (hl : Proof localInputs (expression w log)) (hf : Proof localInputs (expression w frame)) :
-    Account k w input (revise v log frame) pages board := by
+def update (h : Account Ξ₀ k w input v pages board) {log frame : Term 2}
+    (hl : Proof Ξ₀ (expression w log)) (hf : Proof Ξ₀ (expression w frame)) :
+    Account Ξ₀ k w input (revise v log frame) pages board := by
   refine ⟨h.header,?_,h.pagesOk,h.boardOk⟩
   intro j
   unfold revise
@@ -108,8 +110,8 @@ def update (h : Account k w input v pages board) {log frame : Term 2}
     · exact hf
     · exact h.valid j
 
-def save (h : Account k w input v pages board) (z : Uniform.Fields)
-    (p : Positive localInputs w g (v 3) source pos (v 7) y i (cons .one a)) :=
+def save [Rooted Ξ₀] (h : Account Ξ₀ k w input v pages board) (z : Uniform.Fields)
+    (p : Positive Ξ₀ w g (v 3) source pos (v 7) y i (cons .one a)) :=
   (p.fundedSave z k h.valid h.pagesOk h.boardOk h.header,
     Admission.Verify.Issue.reserveChild p.ctx p.pageOk p.scope p.fuel)
 

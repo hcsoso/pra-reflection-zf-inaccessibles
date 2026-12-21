@@ -1,7 +1,23 @@
 import TimeTravelZF.CertificateAdmissionPosition
 
 set_option autoImplicit false
+namespace TimeTravelZF.Arithmetic.Certificate
+open PRLogic PRA
+open AnswerCode.Route.Service (rootWidth source localData)
+open AnswerCode.Route.Compiler.Layout (localInputs)
+
+/-- Recursive requests retain the source and width. No assumption about
+the interpretation of the second variable is part of this interface. -/
+class Rooted (Ξ₀ : List (Formula 2)) where
+  valid : Proof Ξ₀ (Uniform.admissible rootWidth source)
+
+instance : Rooted localInputs := ⟨localData.conjLeft⟩
+
+end TimeTravelZF.Arithmetic.Certificate
+
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Assembly Parameter
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction Inaccessible.Induction.Provenance
@@ -41,17 +57,17 @@ open AnswerCode.Route.Service (source ρ localData)
 variable {σ : Fin 10 → Term 2} {d : Term 2}
 
 /-- The active formula can lie strictly below the claim that opened the service. -/
-def descendant (z : Uniform.Fields) (k : Nat) (ctx : Proof localInputs (envOk w g))
-    (args : ∀ j, Proof localInputs (expression w (σ j))) (src : σ 8 = value f)
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position (catalogue source) d f))
-    (valid : Proof localInputs (Bounds.inForm i f))
-    (pay : Row localInputs w g (fits σ)) (tag : Row localInputs w g (typed σ)) :
-    Row localInputs w g (yes (z.admission.subst ρ) (entry k σ)) := by
+def descendant [Rooted Ξ₀] (z : Uniform.Fields) (k : Nat) (ctx : Proof Ξ₀ (envOk w g))
+    (args : ∀ j, Proof Ξ₀ (expression w (σ j))) (src : σ 8 = value f)
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position (catalogue source) d f))
+    (valid : Proof Ξ₀ (Bounds.inForm i f))
+    (pay : Row Ξ₀ w g (fits σ)) (tag : Row Ξ₀ w g (typed σ)) :
+    Row Ξ₀ w g (yes (z.admission.subst ρ) (entry k σ)) := by
   have h := sourceRow k ctx args
   rw [src] at h
   rw [localGate]
   exact admitAt ctx (Pattern.exprProof σ args _) (RootCode.gateOk _)
-    (permittedAt localData.conjLeft pos valid) h (lateRow k ctx args) (priceRow k ctx args pay tag)
+    (permittedAt (Rooted.valid (Ξ₀ := Ξ₀)) pos valid) h (lateRow k ctx args) (priceRow k ctx args pay tag)
 
 end Issue
 

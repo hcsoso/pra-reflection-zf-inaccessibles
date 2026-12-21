@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateJournalSites
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -50,18 +52,18 @@ structure SiteRoom (k : Nat) (S : Slot 2) : Prop where
 
 def siteCapacity (k : Nat) : Capacity (SiteRoom k) := by derive_capacity
 
-def Saved.signed (h : Saved S k test fuel scanner z w g v a d i y t)
-    (room : SiteRoom k S) : Row localInputs w g (S.form (slots v a d t) sign) := by
+def Saved.signed (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (room : SiteRoom k S) : Row Ξ₀ w g (S.form (slots v a d t) sign) := by
   have bound : Slot.formulaPeak sign < S.arity := lowerLeft room.identify
   have eq : Pattern.form (slots v a d t) sign = typed (fill v a d) := by rfl
   let p := certifiedSigns (σ := fill v a d) h.challenge.ctx rfl h.challenge.scope
   rw [← eq] at p
   exact p.cast (S.staticForm _ _ bound)
 
-def Saved.admit (h : Saved S k test fuel scanner z w g v a d i y t)
-    (room : SiteRoom k S) (code : Slot.compiled S localInputs (z.admission.subst ρ) gate) :
-    Row localInputs w g (S.form (slots v a d t) (.eq (.unary gate (item k)) .one)) := by
-  have e : Proof localInputs (.eq (SourceProgram.Checked.AllowanceRead.call
+def Saved.admit (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (room : SiteRoom k S) (code : Slot.compiled S Ξ₀ (z.admission.subst ρ) gate) :
+    Row Ξ₀ w g (S.form (slots v a d t) (.eq (.unary gate (item k)) .one)) := by
+  have e : Proof Ξ₀ (.eq (SourceProgram.Checked.AllowanceRead.call
       (z.admission.subst ρ) (entry k (fill v a d))) (S.expr (args v a d t) (.unary gate (item k)))) :=
     mapTwo .nodeCode (.refl _) (mapTwo .nodeCode (.refl _)
       (mapTwo .nodeCode code (mapTwo .nodeCode h.recordEq (.refl _))))

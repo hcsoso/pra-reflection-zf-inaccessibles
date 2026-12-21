@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleRenewal
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,13 +59,13 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
-def renew (ok : ∀ j, Proof localInputs (expression w (u j)))
-    (hl : Proof localInputs (expression w l))
-    (h : Proof localInputs (.eq (D.slot.expr u (nextLog k)) l))
+def renew (ok : ∀ j, Proof Ξ₀ (expression w (u j)))
+    (hl : Proof Ξ₀ (expression w l))
+    (h : Proof Ξ₀ (.eq (D.slot.expr u (nextLog k)) l))
     (A : Formula 17) :
-    Proof localInputs (.eq (D.slot.form (direct u) (A.subst (renewal k)))
+    Proof Ξ₀ (.eq (D.slot.form (direct u) (A.subst (renewal k)))
       (D.slot.form (direct (replace u l (shelf D.slot u))) A)) := by
   have v := directValid ok
   have q := D.slot.plugOk D.good v (renewal k)
@@ -73,14 +75,14 @@ def renew (ok : ∀ j, Proof localInputs (expression w (u j)))
       (directValid (replaceOk ok hl hs)).stable (renewalEq D.slot u k h) A)
 
 def refill (room : SiteRoom k D.slot)
-    (code : Slot.compiled D.slot localInputs (z.admission.subst ρ) D.gate)
-    (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (pos : Proof localInputs (locatedChild d a))
-    (saved : Saved D.slot k D.test D.fuel D.scanner z w g v a d i y t)
-    (old : Row localInputs w g (D.reserve.atArgs (args v a d t)))
-    (hl : Proof localInputs (expression w (freshLog (v 6) (entry k (fill v a d))))) :
-    HistoryRow L localInputs w g (D.reserve.atArgs (replace (args v a d t)
+    (code : Slot.compiled D.slot Ξ₀ (z.admission.subst ρ) D.gate)
+    (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (pos : Proof Ξ₀ (locatedChild d a))
+    (saved : Saved Ξ₀ D.slot k D.test D.fuel D.scanner z w g v a d i y t)
+    (old : Row Ξ₀ w g (D.reserve.atArgs (args v a d t)))
+    (hl : Proof Ξ₀ (expression w (freshLog (v 6) (entry k (fill v a d))))) :
+    HistoryRow L Ξ₀ w g (D.reserve.atArgs (replace (args v a d t)
       (freshLog (v 6) (entry k (fill v a d))) (shelf D.slot (args v a d t)))) := by
   have ctx := saved.challenge.ctx
   have u := inputsOk hv a d ht

@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleLift
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,36 +59,36 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 def newLog : Term 2 := up (up (up fresh))
 def newShelf : Term 2 := up (up fresh)
 def newValue : Term 2 := up fresh
 
-def newLogOk (w : Term 2) : Proof localInputs (expression (fourWidth w) newLog) :=
+def newLogOk (w : Term 2) : Proof Ξ₀ (expression (fourWidth w) newLog) :=
   Instancing.shiftOk (Instancing.shiftOk (Instancing.shiftOk
     (ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.freshOk w)))
 
-def newShelfOk (w : Term 2) : Proof localInputs (expression (fourWidth w) newShelf) :=
+def newShelfOk (w : Term 2) : Proof Ξ₀ (expression (fourWidth w) newShelf) :=
   Instancing.shiftOk (Instancing.shiftOk
     (ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.freshOk (.unary .succ w)))
 
-def newValueOk (w : Term 2) : Proof localInputs (expression (fourWidth w) newValue) :=
+def newValueOk (w : Term 2) : Proof Ξ₀ (expression (fourWidth w) newValue) :=
   Instancing.shiftOk (ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.freshOk
     (.unary .succ (.unary .succ w)))
 
-def newTreeOk (w : Term 2) : Proof localInputs (expression (fourWidth w) fresh) :=
+def newTreeOk (w : Term 2) : Proof Ξ₀ (expression (fourWidth w) fresh) :=
   ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.freshOk _
 
-def alignFour (hv : ∀ j, Proof localInputs (expression w (v j))) (a d : Term 2)
-    (ht : ∀ j, Proof localInputs (expression w (t j))) :
-    Proof localInputs (.eq (D.packet.atArgs (fourArgs (args v a d t)))
+def alignFour (hv : ∀ j, Proof Ξ₀ (expression w (v j))) (a d : Term 2)
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j))) :
+    Proof Ξ₀ (.eq (D.packet.atArgs (fourArgs (args v a d t)))
       (D.packet.atArgs (Family.fill (args (lift4 v) a d (lift4 t)) newLog newShelf newValue fresh))) := by
   have u := inputsOk hv a d ht
   have b := inputsOk (liftValid hv) a d (liftValid ht)
   have q := Family.fillOk b (newLogOk w) (newShelfOk w) (newValueOk w) (newTreeOk w)
   apply D.packet.align (directValid (fourValid u)).stable (directValid q).stable
-  change ∀ j, Proof localInputs (.eq (fourArgs (args v a d t) j)
+  change ∀ j, Proof Ξ₀ (.eq (fourArgs (args v a d t) j)
     (Family.fill (args (lift4 v) a d (lift4 t)) newLog newShelf newValue fresh j))
   rw [fourEq]
   intro j
@@ -95,9 +97,9 @@ def alignFour (hv : ∀ j, Proof localInputs (expression w (v j))) (a d : Term 2
   refine Fin.cases (.refl _) (fun j => ?_) j
   exact Fin.cases (.refl _) (liftInputs v a d t) j
 
-def receive (hv : ∀ j, Proof localInputs (expression w (v j))) (a d : Term 2)
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (ctx : Proof localInputs (envOk w (cons p g))) :
+def receive (hv : ∀ j, Proof Ξ₀ (expression w (v j))) (a d : Term 2)
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (ctx : Proof Ξ₀ (envOk w (cons p g))) :
     Received D (fourWidth w) (D.packet.inside (args v a d t) p g)
       (lift4 v) a d (lift4 t) newLog newShelf newValue fresh :=
   D.unpack (D.packet.insideOk (inputsOk hv a d ht) ctx)

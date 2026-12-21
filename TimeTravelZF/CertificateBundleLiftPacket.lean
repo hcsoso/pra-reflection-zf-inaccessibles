@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundlePrior
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -87,18 +89,18 @@ theorem liftShelf (t : Fin 7 → Term 2) (q : Term 2) :
   unfold lift4 shifted reshelf
   split <;> rfl
 
-def liftedPacket (hv : ∀ j, Proof localInputs (expression w (v j)))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (hm : Proof localInputs (expression w m)) (hq : Proof localInputs (expression w q))
-    (hr : Proof localInputs (expression w r)) (hh : Proof localInputs (expression w h))
-    (row : Row localInputs (fourWidth w) g
+def liftedPacket (hv : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (hm : Proof Ξ₀ (expression w m)) (hq : Proof Ξ₀ (expression w q))
+    (hr : Proof Ξ₀ (expression w r)) (hh : Proof Ξ₀ (expression w h))
+    (row : Row Ξ₀ (fourWidth w) g
       (D.packet.atArgs (lift4 (Family.fill (args v a d t) m q r h))))
-    (ctx : Proof localInputs (envOk (fourWidth w) g)) :
+    (ctx : Proof Ξ₀ (envOk (fourWidth w) g)) :
     Received D (fourWidth w) g (lift4 v) a d (lift4 t) (up4 m) (up4 q) (up4 r) (up4 h) := by
   have old := liftValid (Family.fillOk (inputsOk hv a d ht) hm hq hr hh)
   have next := inputsOk (liftValid hv) a d (liftValid ht)
   have new := Family.fillOk next (up4Ok hm) (up4Ok hq) (up4Ok hr) (up4Ok hh)
-  have eq : ∀ j, Proof localInputs (.eq (lift4 (Family.fill (args v a d t) m q r h) j)
+  have eq : ∀ j, Proof Ξ₀ (.eq (lift4 (Family.fill (args v a d t) m q r h) j)
       (Family.fill (args (lift4 v) a d (lift4 t)) (up4 m) (up4 q) (up4 r) (up4 h) j)) := by
     intro j
     refine Fin.cases (.refl _) (fun j => ?_) j

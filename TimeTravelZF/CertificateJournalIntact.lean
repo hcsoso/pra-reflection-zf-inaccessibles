@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateJournalLogCast
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -49,28 +51,28 @@ open JournalExtension (atLog atNext guardOk)
 open Template (HistoryRow)
 variable {τ ν : Pattern.Slots 2 29} {r : Term 2} {L : HistoryInduction.Language}
 
-def Saved.intact (h : Saved S k test fuel scanner z w g v a d i y t)
-    (args : ∀ j, Proof localInputs (expression w (v j)))
-    (pos : Proof localInputs (locatedChild d a))
-    (before : Admissible localInputs τ w) (after : Admissible localInputs ν w)
-    (gate : Proof localInputs (symbolOk .one r))
-    (log : Proof localInputs (.eq (τ 0 10) (v 6)))
-    (next : Proof localInputs (.eq (ν 0 10) (S.expr (Journal.args v a d t) (nextLog k))))
-    (old : Row localInputs w g (logged τ r answerTable)) :
-    Row localInputs w g (logged ν r answerTable) :=
+def Saved.intact (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (args : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (pos : Proof Ξ₀ (locatedChild d a))
+    (before : Admissible Ξ₀ τ w) (after : Admissible Ξ₀ ν w)
+    (gate : Proof Ξ₀ (symbolOk .one r))
+    (log : Proof Ξ₀ (.eq (τ 0 10) (v 6)))
+    (next : Proof Ξ₀ (.eq (ν 0 10) (S.expr (Journal.args v a d t) (nextLog k))))
+    (old : Row Ξ₀ w g (logged τ r answerTable)) :
+    Row Ξ₀ w g (logged ν r answerTable) :=
   (h.preserve args pos (guardOk before gate)
     (old.cast (atLog before r answerTable log))).cast
       (atNext after τ r answerTable (next.eqTrans h.logEq))
 
-def Saved.intactHistory (h : Saved S k test fuel scanner z w g v a d i y t)
-    (args : ∀ j, Proof localInputs (expression w (v j)))
-    (pos : Proof localInputs (locatedChild d a))
-    (before : Admissible localInputs τ w) (after : Admissible localInputs ν w)
-    (gate : Proof localInputs (symbolOk .one r))
-    (log : Proof localInputs (.eq (τ 0 10) (v 6)))
-    (next : Proof localInputs (.eq (ν 0 10) (S.expr (Journal.args v a d t) (nextLog k))))
-    (old : HistoryRow L localInputs w g (logged τ r answerTable)) :
-    HistoryRow L localInputs w g (logged ν r answerTable) :=
+def Saved.intactHistory (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (args : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (pos : Proof Ξ₀ (locatedChild d a))
+    (before : Admissible Ξ₀ τ w) (after : Admissible Ξ₀ ν w)
+    (gate : Proof Ξ₀ (symbolOk .one r))
+    (log : Proof Ξ₀ (.eq (τ 0 10) (v 6)))
+    (next : Proof Ξ₀ (.eq (ν 0 10) (S.expr (Journal.args v a d t) (nextLog k))))
+    (old : HistoryRow L Ξ₀ w g (logged τ r answerTable)) :
+    HistoryRow L Ξ₀ w g (logged ν r answerTable) :=
   (h.preserveHistory args pos (guardOk before gate)
     (old.cast (atLog before r answerTable log))).cast
       (atNext after τ r answerTable (next.eqTrans h.logEq))

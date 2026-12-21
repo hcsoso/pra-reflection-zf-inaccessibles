@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateSignVerified
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Assembly Parameter
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction Inaccessible.Induction.Provenance
@@ -49,12 +51,12 @@ def certifiedSigns (ctx : Proof Δ (envOk w g)) (src : σ 8 = value f)
   exact SourceProgram.Checked.SignRead.Build.certificate ctx valid
 
 /-- The active formula can lie strictly below the claim that opened the service. -/
-def verifyIssued (z : Uniform.Fields) (k : Nat) (ctx : Proof localInputs (envOk w g))
-    (args : ∀ j, Proof localInputs (expression w (σ j))) (src : σ 8 = value f)
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position (catalogue source) d f))
-    (valid : Proof localInputs (Bounds.inForm i f))
-    (pay : Row localInputs w g (fits σ)) :
-    Row localInputs w g (yes (z.admission.subst ρ) (entry k σ)) := by
+def verifyIssued [Rooted Ξ₀] (z : Uniform.Fields) (k : Nat) (ctx : Proof Ξ₀ (envOk w g))
+    (args : ∀ j, Proof Ξ₀ (expression w (σ j))) (src : σ 8 = value f)
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position (catalogue source) d f))
+    (valid : Proof Ξ₀ (Bounds.inForm i f))
+    (pay : Row Ξ₀ w g (fits σ)) :
+    Row Ξ₀ w g (yes (z.admission.subst ρ) (entry k σ)) := by
   exact descendant z k ctx args src pos valid pay (certifiedSigns ctx src valid)
 
 end Issue

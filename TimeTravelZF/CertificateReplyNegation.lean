@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateReplyLeafCell
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -61,11 +63,11 @@ theorem correctedAt (v : Fin 8 → Term 2) (a d : Term 2) (t : Fin 7 → Term 2)
   rw [← logEq k v a d t]
   exact eleven rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
 
-def Saved.reply (h : Saved S k test fuel scanner z w g v a d i y t)
-    (cap : Space k S) (u : Admissible localInputs (slots v a d t) w)
-    (valid : Proof localInputs (Bounds.inForm i (cons .one a))) :
+def Saved.reply (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (cap : Space k S) (u : Admissible Ξ₀ (slots v a d t) w)
+    (valid : Proof Ξ₀ (Bounds.inForm i (cons .one a))) :
     let s := args v a d t
-    Row localInputs w g (ReplyAssembly.output k (resources v t)
+    Row Ξ₀ w g (ReplyAssembly.output k (resources v t)
       (freshLog (v 6) (entry k (fill v a d))) (v 7) (cons .one a)
       (Pattern.expr s (payload k).value) (Pattern.expr s (payload k).tree)) := by
   have r := h.correct cap u valid

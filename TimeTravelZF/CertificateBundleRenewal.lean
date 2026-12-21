@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundlePair
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -79,8 +81,8 @@ def shelf (S : Slot 2) (u : Fin 17 → Term 2) :=
   S.expr u (snoc (.var 15) .zero)
 
 def renewalEq (S : Slot 2) (u : Fin 17 → Term 2) (k : Nat)
-    (h : Proof localInputs (.eq (S.expr u (nextLog k)) l)) :
-    ∀ j, Proof localInputs (.eq (S.expr u (renewal k j)) (replace u l (shelf S u) j)) := by
+    (h : Proof Ξ₀ (.eq (S.expr u (nextLog k)) l)) :
+    ∀ j, Proof Ξ₀ (.eq (S.expr u (renewal k j)) (replace u l (shelf S u) j)) := by
   intro j
   unfold renewal replace
   split

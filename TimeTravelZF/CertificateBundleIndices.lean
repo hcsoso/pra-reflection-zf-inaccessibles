@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleRecords
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -66,12 +68,12 @@ theorem replaceEq (u : Fin 17 → Term 2) (l s x c : Term 2) :
   unfold replaceIndex replace
   split <;> first | rfl | split <;> rfl
 
-def growth : Family localInputs 21 :=
+def growth : Family Ξ₀ 21 :=
   (Family.plain (extendsLog (.var (n := 2) 0) (.var 1))).select
     (fun j => if j = 0 then 10 else 3)
 
 theorem growthAt (u : Fin 17 → Term 2) (l s x c : Term 2) :
-    growth.atArgs (Family.fill u l s x c) = grow (u 6) l := by
+    (growth (Ξ₀ := Ξ₀)).atArgs (Family.fill u l s x c) = grow (u 6) l := by
   unfold growth
   rw [Family.selectAt]
   have e : (fun j : Fin 2 => Family.fill u l s x c (if j = 0 then 10 else 3)) =
@@ -86,11 +88,11 @@ def outputIndex (j : Fin 11) : Fin 21 :=
   else if j = 6 then 3 else if j = 7 then 11 else if j = 8 then 12
   else if j = 9 then 1 else 0
 
-def result (k : Nat) : Family localInputs 21 :=
+def result (k : Nat) : Family Ξ₀ 21 :=
   (Family.plain (body k)).select outputIndex
 
 theorem resultAt (k : Nat) (v : Fin 8 → Term 2) (t : Fin 7 → Term 2) (a d l s x c : Term 2) :
-    (result k).atArgs (Family.fill (args v a d t) l s x c) =
+    (result (Ξ₀ := Ξ₀) k).atArgs (Family.fill (args v a d t) l s x c) =
       ReplyAssembly.output k (resources v t) l (v 7) a x c := by
   unfold result
   rw [Family.selectAt]

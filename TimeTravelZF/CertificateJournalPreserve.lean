@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateJournalAppendLaw
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -56,21 +58,21 @@ def answerTable := Term.unary (answers generator) source
 def locatedChild (d a : Term 2) :=
   AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one a)
 
-def Saved.preserve (h : Saved S k test fuel scanner z w g v a d i y t)
-    (args : ∀ j, Proof localInputs (expression w (v j)))
-    (pos : Proof localInputs (locatedChild d a))
-    (hp : Proof localInputs (well (.unary .succ w) p))
-    (old : Row localInputs w g (book (v 6) p answerTable)) :
-    Row localInputs w g (book (freshLog (v 6) (entry k (fill v a d))) p answerTable) :=
+def Saved.preserve (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (args : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (pos : Proof Ξ₀ (locatedChild d a))
+    (hp : Proof Ξ₀ (well (.unary .succ w) p))
+    (old : Row Ξ₀ w g (book (v 6) p answerTable)) :
+    Row Ξ₀ w g (book (freshLog (v 6) (entry k (fill v a d))) p answerTable) :=
   JournalExtension.append h.challenge.ctx (args 6) h.approved.expr hp
     (answerSafe ClaimCode.safe w source) old (h.lookup args pos)
 
-def Saved.preserveHistory (h : Saved S k test fuel scanner z w g v a d i y t)
-    (args : ∀ j, Proof localInputs (expression w (v j)))
-    (pos : Proof localInputs (locatedChild d a))
-    (hp : Proof localInputs (well (.unary .succ w) p))
-    (old : HistoryRow L localInputs w g (book (v 6) p answerTable)) :
-    HistoryRow L localInputs w g (book (freshLog (v 6) (entry k (fill v a d))) p answerTable) :=
+def Saved.preserveHistory (h : Saved Ξ₀ S k test fuel scanner z w g v a d i y t)
+    (args : ∀ j, Proof Ξ₀ (expression w (v j)))
+    (pos : Proof Ξ₀ (locatedChild d a))
+    (hp : Proof Ξ₀ (well (.unary .succ w) p))
+    (old : HistoryRow L Ξ₀ w g (book (v 6) p answerTable)) :
+    HistoryRow L Ξ₀ w g (book (freshLog (v 6) (entry k (fill v a d))) p answerTable) :=
   appendHistory h.challenge.ctx (args 6) h.approved.expr hp
     (answerSafe ClaimCode.safe w source) old ((h.lookup args pos).history L)
 

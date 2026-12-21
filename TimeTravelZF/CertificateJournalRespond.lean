@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateJournalPayments
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -40,16 +42,16 @@ def sameRecord (room : Slot.termPeak (item k) < S.arity) :
   rw [← recordEq k v a d t]
   exact S.staticTerm _ _ room
 
-def issueReply (cap : ReplyRoom k S) (ok : S.Good localInputs)
-    (account : Account k w input v (t 1) (t 2)) (z : Uniform.Fields)
-    (p : Positive localInputs w g (v 3) source d (v 7) y i (cons .one a))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (old : Row localInputs w g (S.form (direct (args v a d t)) (stockAt k test fuel scanner)))
-    (data : Row localInputs w g (S.form (direct (args v a d t)) (replyRequest.ready (world k))))
-    (env : Row localInputs w g (S.form (direct (args v a d t)) live)) :
-    Challenge localInputs w g (v 7) y i a ×
-    Accepted z w g (entry k (fill v a d)) a d ×
-    Row localInputs w g (S.form (direct (args v a d t)) (replyResult k test fuel scanner)) := by
+def issueReply [Rooted Ξ₀] (cap : ReplyRoom k S) (ok : S.Good Ξ₀)
+    (account : Account Ξ₀ k w input v (t 1) (t 2)) (z : Uniform.Fields)
+    (p : Positive Ξ₀ w g (v 3) source d (v 7) y i (cons .one a))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (old : Row Ξ₀ w g (S.form (direct (args v a d t)) (stockAt k test fuel scanner)))
+    (data : Row Ξ₀ w g (S.form (direct (args v a d t)) (replyRequest.ready (world k))))
+    (env : Row Ξ₀ w g (S.form (direct (args v a d t)) live)) :
+    Challenge Ξ₀ w g (v 7) y i a ×
+    Accepted Ξ₀ z w g (entry k (fill v a d)) a d ×
+    Row Ξ₀ w g (S.form (direct (args v a d t)) (replyResult k test fuel scanner)) := by
   let pair := account.save z p
   let fields := pair.1.2
   let h := admissible account.valid a d ht

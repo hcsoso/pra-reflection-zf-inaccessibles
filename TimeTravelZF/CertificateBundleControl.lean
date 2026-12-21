@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleAccess
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,16 +59,16 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 set_option maxHeartbeats 350000 in
-def negativeCase (room : SiteRoom k D.slot)
-    (code : Slot.compiled D.slot localInputs (z.admission.subst ρ) D.gate)
-    (account : Account k w input v (t 1) (t 2))
-    (ht : ∀ j, Proof localInputs (expression w (t j)))
-    (p : Positive localInputs w g (v 3) source d (v 7) y i (cons .one a))
-    (control : Row localInputs w g (D.control.atArgs (args v (cons .one a) d t))) :
-    HistoryRow L localInputs w g bottom := by
+def negativeCase [Rooted Ξ₀] (room : SiteRoom k D.slot)
+    (code : Slot.compiled D.slot Ξ₀ (z.admission.subst ρ) D.gate)
+    (account : Account Ξ₀ k w input v (t 1) (t 2))
+    (ht : ∀ j, Proof Ξ₀ (expression w (t j)))
+    (p : Positive Ξ₀ w g (v 3) source d (v 7) y i (cons .one a))
+    (control : Row Ξ₀ w g (D.control.atArgs (args v (cons .one a) d t))) :
+    HistoryRow L Ξ₀ w g bottom := by
   have u := inputsOk account.valid (cons .one a) d ht
   let both := D.continuation.parts (D.reserve.pair (D.ready.pair D.active)) p.ctx u control
   let state := D.reserve.parts (D.ready.pair D.active) p.ctx u both.2

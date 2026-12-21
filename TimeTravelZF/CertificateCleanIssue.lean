@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateCleanCertificate
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Assembly Parameter
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction Inaccessible.Induction.Provenance
@@ -83,14 +85,14 @@ def screenOk {pages board : Term 2} (k : Nat) (p : Proof Δ (expression w pages)
 
 variable {pages board : Term 2} {τ : Fin 8 → Term 2}
 
-def prepare (z : Uniform.Fields) (k : Nat)
-    (ctx : Proof localInputs (envOk w g)) (args : ∀ j, Proof localInputs (expression w (τ j)))
-    (hp : Proof localInputs (expression w pages)) (hb : Proof localInputs (expression w board))
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one f)))
-    (valid : Proof localInputs (Bounds.inForm i (cons .one f)))
-    (page : Row localInputs w g (covers (τ 3) (cons .one f))) :
-    Accepted z w g (entry k (fill τ f d)) f d ×
-    Row localInputs w g (cleanAt (screen k pages board) (fill τ f d) f) :=
+def prepare [Rooted Ξ₀] (z : Uniform.Fields) (k : Nat)
+    (ctx : Proof Ξ₀ (envOk w g)) (args : ∀ j, Proof Ξ₀ (expression w (τ j)))
+    (hp : Proof Ξ₀ (expression w pages)) (hb : Proof Ξ₀ (expression w board))
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position (catalogue source) d (cons .one f)))
+    (valid : Proof Ξ₀ (Bounds.inForm i (cons .one f)))
+    (page : Row Ξ₀ w g (covers (τ 3) (cons .one f))) :
+    Accepted Ξ₀ z w g (entry k (fill τ f d)) f d ×
+    Row Ξ₀ w g (cleanAt (screen k pages board) (fill τ f d) f) :=
   ⟨issue z k ctx args pos valid page,
     cleanRow ctx (fillOk args f d) (screenOk k hp hb) (Bounds.transport (Bounds.negativeArity f) valid)⟩
 

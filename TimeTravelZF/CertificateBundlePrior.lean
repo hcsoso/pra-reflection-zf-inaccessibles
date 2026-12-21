@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateBundleShiftClaim
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify.Issue
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program PRLogic PRA Scan Assembly
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction
@@ -57,7 +59,7 @@ open Template.Bundle (fourWidth fourArgs fourGoal fourTail shifted shiftOk fourV
 open ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen (up)
 open Recover (fresh)
 namespace Spec
-variable (D : Spec k)
+variable (D : Spec Ξ₀ k)
 
 open ClaimCode.Matching (extend)
 open AnswerCode.Route.Enumeration (descend)
@@ -75,15 +77,15 @@ open Template (extendShift)
 local notation "claim" => ClaimCode.Path.ArithmeticRead.Logic.Machine.truth
 variable {m q h : Term 2}
 
-def pushHead (a : Term 2) {b c : Term 2} (e : Proof localInputs (.eq b c)) :
-    Proof localInputs (.eq (cons a b) (cons a c)) := mapTwo .nodeCode (.refl _) e
+def pushHead (a : Term 2) {b c : Term 2} (e : Proof Ξ₀ (.eq b c)) :
+    Proof Ξ₀ (.eq (cons a b) (cons a c)) := mapTwo .nodeCode (.refl _) e
 
 def secondPremise {P C A : Term 2}
-    (ctx : Proof localInputs (envOk (fourWidth w)
+    (ctx : Proof Ξ₀ (envOk (fourWidth w)
       (cons P (cons (fourGoal C) (fourTail (cons A g))))))
-    (ok : Proof localInputs (well w A)) :
-    Row localInputs (fourWidth w) (cons P (cons (fourGoal C) (fourTail (cons A g)))) (fourGoal A) := by
-  have e := pushHead P (pushHead (fourGoal C) (fourCons A g))
+    (ok : Proof Ξ₀ (well w A)) :
+    Row Ξ₀ (fourWidth w) (cons P (cons (fourGoal C) (fourTail (cons A g)))) (fourGoal A) := by
+  have e := pushHead (Ξ₀ := Ξ₀) P (pushHead (fourGoal C) (fourCons A g))
   have h := (mapTwo Context.valid e.symmEq (.refl _)).eqTrans ctx
   exact Row.context ⟨_,underPrefix (g := fourTail g) [P,fourGoal C] h (fourWell ok)⟩ e.symmEq
 
@@ -91,14 +93,14 @@ def priorContext (P C M T F g : Term 2) :=
   cons P (cons (fourGoal C) (fourTail (cons M (cons T (cons F g)))))
 
 def recoverThree {P C M T F : Term 2}
-    (ctx : Proof localInputs (envOk (fourWidth w) (priorContext P C M T F g)))
-    (hm : Proof localInputs (well w M)) (ht : Proof localInputs (well w T))
-    (hf : Proof localInputs (well w F)) :
+    (ctx : Proof Ξ₀ (envOk (fourWidth w) (priorContext P C M T F g)))
+    (hm : Proof Ξ₀ (well w M)) (ht : Proof Ξ₀ (well w T))
+    (hf : Proof Ξ₀ (well w F)) :
     let γ := priorContext P C M T F g
-    Row localInputs (fourWidth w) γ (fourGoal M) ×
-    Row localInputs (fourWidth w) γ (fourGoal T) ×
-    Row localInputs (fourWidth w) γ (fourGoal F) := by
-  have e := pushHead P (pushHead (fourGoal C) ((fourCons M (cons T (cons F g))).eqTrans
+    Row Ξ₀ (fourWidth w) γ (fourGoal M) ×
+    Row Ξ₀ (fourWidth w) γ (fourGoal T) ×
+    Row Ξ₀ (fourWidth w) γ (fourGoal F) := by
+  have e := pushHead (Ξ₀ := Ξ₀) P (pushHead (fourGoal C) ((fourCons M (cons T (cons F g))).eqTrans
     (pushHead (fourGoal M) ((fourCons T (cons F g)).eqTrans (pushHead (fourGoal T) (fourCons F g))))))
   have h := (mapTwo Context.valid e.symmEq (.refl _)).eqTrans ctx
   let t := underPrefix (g := cons (fourGoal F) (fourTail g)) [P,fourGoal C,fourGoal M] h (fourWell ht)

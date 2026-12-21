@@ -2,6 +2,8 @@ import TimeTravelZF.CertificateCeilingExtract
 
 set_option autoImplicit false
 namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify
+open PRLogic PRA
+variable {Ξ₀ : List (Formula 2)}
 open Program Stopping Coding PRLogic PRA Scan Assembly Parameter
 open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
 open Inaccessible.Induction Inaccessible.Induction.Provenance
@@ -67,13 +69,13 @@ def due (f : Term 2) := successorCode (successorCode (grade (value f)))
 def dueOk (w f : Term 2) : Proof Δ (expression w (due f)) :=
   appOne .succ (appOne .succ (appOne gradeCode (valueOk _ _)))
 
-def cover (k : Nat) (ctx : Proof localInputs (envOk w g))
-    (hr : Proof localInputs (expression w r))
-    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position (catalogue source) d f))
-    (ok : Proof localInputs (Bounds.inForm i f)) :
-    Row localInputs w g (bound (amountAt k r) (due f)) :=
+def cover [Rooted Ξ₀] (k : Nat) (ctx : Proof Ξ₀ (envOk w g))
+    (hr : Proof Ξ₀ (expression w r))
+    (pos : Proof Ξ₀ (AnswerCode.Route.Enumeration.position (catalogue source) d f))
+    (ok : Proof Ξ₀ (Bounds.inForm i f)) :
+    Row Ξ₀ w g (bound (amountAt k r) (due f)) :=
   chain ctx (amountValid k hr) (callOk (Fuel.allowanceOk rootWidth source) hr) (dueOk w f)
-    (projection k ctx hr) (charge ctx hr (permittedAt localData.conjLeft pos ok))
+    (projection k ctx hr) (charge ctx hr (permittedAt (Rooted.valid (Ξ₀ := Ξ₀)) pos ok))
 
 end Ceiling
 end TimeTravelZF.Arithmetic.Certificate.Admission.Verify
