@@ -448,6 +448,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificatePageRequests](TimeTravelZF/CertificatePageRequests.lean) recovers the five archive premises from their extended context. The binder case uses the archived witness and discharges the child premises. The comparison of distinct compatible formulas, enclosing controller, launch and the full reflection generator remain open.
 [CertificateMixedCaller](TimeTravelZF/CertificateMixedCaller.lean) proves a checked comparison for every compatible caller by universally quantifying its code inside the arithmetic certificate. The archived pointer is preserved on the change of target. Combining this destination with the new reply, the enclosing controller, launch and the full reflection generator remain open.
 [CertificateMixedAnswer](TimeTravelZF/CertificateMixedAnswer.lean) transports the original caller through log growth and joins it to the new archive. A denied negation with the five service deductions reduces to a continuation on the resulting moving state. Deriving those service deductions during archive descent, closing the continuation, launch and the full reflection generator remain open.
+[CertificateMixedStored](TimeTravelZF/CertificateMixedStored.lean) reconstructs the five service deductions from a single store. The store survives opening the archived numerical witness. The archive recursion, closing the continuation, launch and the full reflection generator remain open.
 
 ### Construction history
 
