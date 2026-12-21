@@ -352,6 +352,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionCollectionDelivery](TimeTravelZF/CertificateSessionCollectionDelivery.lean) verifies the collection witness at the second pair, its copied proof and the direct return code with seven padded labels.
 [CertificateSessionReturnHeads](TimeTravelZF/CertificateSessionReturnHeads.lean) rebuilds the proof head in the saved caller frame in both cases, extends physical and label alignment, and restores arithmetic checks.
 [CertificateSessionCollectGuard](TimeTravelZF/CertificateSessionCollectGuard.lean) verifies both packet checks on each direct set answer. Insertion preserves the marked pair and collection derives its reserved page from the original level bound and entry credit.
+[CertificateSessionScannedRows](TimeTravelZF/CertificateSessionScannedRows.lean) preserves the stored checks through seven new pages, restores the saved caller and constructs the complete ArithmeticSeed.rows proof for each set reply.
 
 ### Construction history
 
