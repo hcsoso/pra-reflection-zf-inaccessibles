@@ -397,6 +397,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificatePathNestedRead](TimeTravelZF/CertificatePathNestedRead.lean) emits checked equality rows in both directions at arbitrary depth and variable index. Variables below the depth stay bound, the index at the depth reads the witness, and larger indices read the corresponding entries in the saved tuple.
 [CertificatePathGenerator](TimeTravelZF/CertificatePathGenerator.lean) compiles the two directions into six-input primitive recursive programs and proves the checker equations in PRA. The context input only has to pass the environment test. Quantifier-free list induction derives validity under repeated lifting.
 [CertificatePathTermCases](TimeTravelZF/CertificatePathTermCases.lean) verifies both expression endpoints and assembles equality proofs for zero, variables, successor and binary arithmetic operations from the corresponding child proofs.
+[CertificatePathTermScan](TimeTravelZF/CertificatePathTermScan.lean) defines a single primitive recursive traversal for each direction. Its equations call the checked successor and binary programs with proof codes fetched at the child addresses.
 
 ### Construction history
 
