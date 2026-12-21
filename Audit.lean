@@ -6405,6 +6405,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.travel
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.patchOk
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.assemble
+#print axioms Inaccessible.Induction.Provenance.Frozen.Transit.screenEq
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.preserve
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.fromFrame
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.screen
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
