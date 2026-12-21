@@ -403,6 +403,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificatePathLogicalSteps](TimeTravelZF/CertificatePathLogicalSteps.lean) verifies the implication proof codes at negation, conjunction and existential quantification from child certificates in the exact enlarged contexts. Negation reverses the direction. Existential introduction uses the same fresh witness after shifting the target.
 [CertificateFoldEngine](TimeTravelZF/CertificateFoldEngine.lean) reuses the path induction and fold of checkpoint 180. A local proof can request the checked output of either child once its measure decreases. The whole frame may grow, including its proof context. The exported theorem verifies the root checker in PRA under this local obligation.
 [CertificateFoldTruth](TimeTravelZF/CertificateFoldTruth.lean) discharges that obligation for arbitrary well-scoped arithmetic formula codes. It verifies the two primitive recursive implication generators between instantiating an existential body at a witness and evaluating its truth formula on the tuple extended by that witness. The forward and reverse deductions work in every valid proof context.
+[CertificateWitnessOpen](TimeTravelZF/CertificateWitnessOpen.lean) proves that opening a shifted tuple at the fresh variable recovers the original binder body, including below nested binders. It produces a checked truth row on the extended tuple directly from the premise of existential elimination.
 
 ### Construction history
 

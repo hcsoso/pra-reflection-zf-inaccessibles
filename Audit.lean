@@ -6522,6 +6522,15 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.fromPacked
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.repack
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.reopen
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.truthNeg
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.truthAnd
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.bodyValid
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.fixRead
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.formProof
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.openFresh
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.extendTruth
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.recoverTruth
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Eigen.fromPremise
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
