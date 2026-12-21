@@ -27,12 +27,14 @@ structure Ports where
   ticket : Term 2
   reply : Term 2
   unary : Nat → Term 2 := fun _ => .zero
+  /-- Leave space for fixed deductions selected after the controller is defined. -/
+  minimumArity : Nat := 0
 
 namespace Ports
 variable (P : Ports) (k d : Nat)
 
 def slots : Slot 2 :=
-  ⟨max (capacity k) d, (fun
+  ⟨max (max (capacity k) P.minimumArity) d, (fun
     | 0 => P.scan
     | 1 => P.ticket
     | _ => P.reply), P.unary⟩
