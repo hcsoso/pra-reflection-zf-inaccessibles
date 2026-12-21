@@ -6767,6 +6767,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.PathFold.Packed.Rename.Profile.binderDispatch
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.pairChildren
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.binderChild
+#print axioms Arithmetic.Certificate.PathFold.Packed.selectRow
+#print axioms Arithmetic.Certificate.PathFold.Packed.Table.generated
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.Support.step
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
