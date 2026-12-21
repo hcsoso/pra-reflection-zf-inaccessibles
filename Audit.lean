@@ -6515,6 +6515,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.PathFold.Engine.get
 #print axioms Arithmetic.Certificate.PathFold.Engine.step
 #print axioms Arithmetic.Certificate.PathFold.Engine.correct
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.localStep
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.certify
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.readExists
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.toPacked
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.fromPacked
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.repack
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.reopen
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
