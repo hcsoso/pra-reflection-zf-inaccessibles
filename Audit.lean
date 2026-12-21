@@ -6705,6 +6705,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Exchange.reference
 #print axioms Arithmetic.Certificate.Exchange.localStep
 #print axioms Arithmetic.Certificate.Exchange.commute
+#print axioms Arithmetic.Certificate.JournalExtension.force
+#print axioms Arithmetic.Certificate.JournalExtension.reopen
+#print axioms Arithmetic.Certificate.JournalExtension.transport
+#print axioms Arithmetic.Certificate.JournalExtension.extendLaw
+#print axioms Arithmetic.Certificate.JournalExtension.appendLaw
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.intact
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.intactHistory
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
