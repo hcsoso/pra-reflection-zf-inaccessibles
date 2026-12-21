@@ -445,6 +445,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificatePackedBranches](TimeTravelZF/CertificatePackedBranches.lean) computes child requests by a primitive recursive branch program. Both calls of a conjunction and the call under a number binder use checked strict decreases and reproduce the exact contexts of their parent proofs. Assembling the step for arbitrary formula tags, launch and the full reflection generator remain open.
 [CertificatePackedStep](TimeTravelZF/CertificatePackedStep.lean) derives the local step uniformly on formula codes given the slot, guard and gate checks in `Blueprint.Support`. The compiler selects checked deductions by primitive recursive tests. Instantiating those checks, launch and the full reflection generator remain open.
 [CertificatePackedRespond](TimeTravelZF/CertificatePackedRespond.lean) supplies the actual service slot, gate and archive test. The checked recursion now accepts a positive formula with its continuation, inventory, sites, answer book, readiness and activity deductions. Connecting these inputs to the enclosing controller, launch and the full reflection generator remain open.
+[CertificatePageRequests](TimeTravelZF/CertificatePageRequests.lean) recovers the five archive premises from their extended context. The binder case uses the archived witness and discharges the child premises. The comparison of distinct compatible formulas, enclosing controller, launch and the full reflection generator remain open.
 
 ### Construction history
 
