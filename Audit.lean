@@ -6386,6 +6386,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.screenInside
 #print axioms Arithmetic.Certificate.Uniform.Fields.exitUseFiles
 #print axioms Arithmetic.Certificate.Uniform.Fields.screenUseFiles
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.bring
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.paidAt
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.withPayment
+#print axioms Arithmetic.Certificate.Uniform.Fields.chargeFits
+#print axioms Arithmetic.Certificate.Uniform.Fields.paidExit
+#print axioms Arithmetic.Certificate.Uniform.Fields.paidScreen
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof

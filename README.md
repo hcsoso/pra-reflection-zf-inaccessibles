@@ -375,6 +375,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateRouteAddresses](TimeTravelZF/CertificateRouteAddresses.lean) verifies the packed controller interpretations for both branches. [CertificateRouteProcedures](TimeTravelZF/CertificateRouteProcedures.lean) transfers checked arithmetic and induction rows to the two-witness context. The slot proof treats marked compositions and unary recursion separately.
 [CertificateSessionReturnProper](TimeTravelZF/CertificateSessionReturnProper.lean) transfers the two-move proper-extension proof to a checked history row. It accepts the previous distance or derives it from the numerical session and the destination tape identity.
 [CertificateRouteSupply](TimeTravelZF/CertificateRouteSupply.lean) compiles a negated answer under extra hypotheses and discharges them before applying the existing history proofs in their original context. [CertificateRouteUseFiles](TimeTravelZF/CertificateRouteUseFiles.lean) recovers payment, solvency and archive under the two witnesses and the screened payment on direct return.
+[CertificateRouteCharge](TimeTravelZF/CertificateRouteCharge.lean) transfers the saved credit to the required price of the selected formula. [CertificateRouteScreenPrice](TimeTravelZF/CertificateRouteScreenPrice.lean) and [CertificateRouteExitPrice](TimeTravelZF/CertificateRouteExitPrice.lean) instantiate this procedure in both service contexts.
 
 ### Construction history
 
