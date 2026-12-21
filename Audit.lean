@@ -6564,6 +6564,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.readLinked
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.refuteSame
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.refuteSmaller
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.read
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.useSaved
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Address.aligned
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Address.rejectSame
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Address.rejectSmaller
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
