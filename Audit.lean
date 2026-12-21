@@ -6478,6 +6478,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Path.raiseApp
 #print axioms Arithmetic.Certificate.ClaimCode.Path.raiseRef
 #print axioms Arithmetic.Certificate.ClaimCode.Path.raisePair
+#print axioms Arithmetic.Certificate.ClaimCode.Path.Fusion.run
+#print axioms Arithmetic.Certificate.ClaimCode.Path.Fusion.shift
+#print axioms Arithmetic.Certificate.ClaimCode.Path.Fusion.cancel
+#print axioms Arithmetic.Certificate.ClaimCode.Path.Fusion.admissible
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof

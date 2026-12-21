@@ -393,6 +393,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificatePathStable](TimeTravelZF/CertificatePathStable.lean) verifies projection of arbitrary tuple entries under shift and substitution. The generated inner proofs read the new value at index zero and recover each old entry at its successor.
 [CertificatePathReverse](TimeTravelZF/CertificatePathReverse.lean) checks both directions of equality between reading a variable from the packed tuple and instantiating its projected syntax first with the old tuple under one binder and then with the new witness. The proof code branches on the actual index.
 [CertificatePathFusion](TimeTravelZF/CertificatePathFusion.lean) proves by quantifier-free induction that raising through any number of binders adds the depth to variable indices and distributes over applications, vectors and packed pairs.
+[CertificatePathActionSlots](TimeTravelZF/CertificatePathActionSlots.lean) gives admissible slots at any depth from arbitrary valid expressions. A simultaneous quantifier-free induction on the original term and argument vector codes proves both shift stability and cancellation of one raise by substitution, for every cutoff at most the depth.
 
 ### Construction history
 
