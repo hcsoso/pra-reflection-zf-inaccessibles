@@ -357,6 +357,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionCollectLog](TimeTravelZF/CertificateSessionCollectLog.lean) registers both insertion services and the collection service. Each append preserves the checked journal, screened site condition and set filter at the returned board.
 [CertificateSessionExcludeSets](TimeTravelZF/CertificateSessionExcludeSets.lean) verifies the label tape and queue on the four moves, reconstructs the full resumed branch, and excludes both set rules at a maximal register under the width and admission hypotheses.
 [CertificateSessionCapacity](TimeTravelZF/CertificateSessionCapacity.lean) derives a sufficient arity from the proof requirements of the session and installs it in the guarded frame. [CertificateSessionDisabledTrial](TimeTravelZF/CertificateSessionDisabledTrial.lean) transfers the exclusion of all six direct rules at the maximal register into the history proof under the screened admission hypothesis.
+[CertificateScreenJournal](TimeTravelZF/CertificateScreenJournal.lean) compiles screened admission and gives the initial journal check and direct exclusions for a controller with explicit tests. The transition proof for the catalogue remains open.
 
 ### Construction history
 
