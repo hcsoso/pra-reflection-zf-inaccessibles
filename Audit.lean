@@ -6490,6 +6490,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Path.fromEnv
 #print axioms Arithmetic.Certificate.ClaimCode.Path.Generator.derivation
 #print axioms Arithmetic.Certificate.ClaimCode.Path.Generator.run
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.directValid
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.binaryRow
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.validAt
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.start
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.successor
+#print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.join
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof

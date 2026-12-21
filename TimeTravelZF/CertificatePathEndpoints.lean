@@ -1,0 +1,85 @@
+import TimeTravelZF.CertificatePathBinary
+
+set_option autoImplicit false
+namespace TimeTravelZF.Arithmetic.Certificate.ClaimCode.Path
+open Program Stopping Coding PRLogic PRA Scan Scan.MP Assembly
+open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
+open Inaccessible.Induction
+open Indexed (W X fetch scan atKey evalScan)
+open Target (choice choose previous previousL previousR cEq wrapEq pairEq)
+variable {n : Nat} {Δ : List (Formula n)} {w x y a b d i : Term n}
+
+open TreeScan.Travel.Inputs.Archive.Links (compatible sourceF)
+open TreeScan.Travel.Inputs.Archive.Links.Cert.Vault.Correspondence (agreement)
+open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Store (frameOf)
+open Pattern (index up)
+open Inaccessible.Induction.NumericBridge (quoted)
+
+open TreeScan.Travel (fst snd)
+open Target (unaryEq binaryEq)
+
+
+open TreeScan.Travel.Agreement hiding project
+open Walk (Action)
+variable {t z : Term n}
+
+open Template (Row Ambient pairMove)
+open Template.Standard (Admissible)
+variable {σ : Pattern.Slots n 2}
+
+open Recover (ref)
+open TreeScan (incBound withinFromSub extendBound)
+
+open Fusion (admissible lifted)
+open Script.Scan (nonzeroTerm liveEq)
+
+open Inaccessible.Deduction.Permanent.Merge.Reserve.History (numberSubst)
+open TreeScan.Travel.Inputs
+variable {g : Term n}
+
+namespace ArithmeticRead
+variable {m : Nat} {xs : Fin m → Term n} {p q u v : Term n}
+open TupleSyntax (bin)
+
+def readTerm (back : Bool) (d x y a : Term n) : Term n :=
+  if back then Action.term (.inst x) d
+    (Action.term (.inst y) (.unary .succ d) (TupleSyntax.arithmetic a (.unary .succ d)))
+  else Action.term (.inst (packed x y)) d (TupleSyntax.arithmetic a d)
+
+def sides (back : Bool) (d x y a : Term n) :=
+  equals (readTerm back d x y a) (readTerm (!back) d x y a)
+
+theorem varGoal (back : Bool) (d i x y : Term n) :
+    Generator.goal back d i x y = sides back d x y (ref i) := by
+  cases back <;> rfl
+
+def zeroRead (back : Bool) (d x y : Term n) :
+    Proof Δ (.eq (readTerm back d x y (cons .one .zero)) zeroCode) := by
+  have h := fun (t j : Term n) => (Template.Root.congr (Δ := Δ) (.inst t) j
+    (TupleSyntax.zeroEq j)).eqTrans (Template.Root.fixedZero _ _)
+  cases back with
+  | false => exact h _ _
+  | true => exact (Template.Root.congr (.inst x) d (h _ _)).eqTrans (Template.Root.fixedZero _ _)
+
+def succRead (back : Bool) (d x y a : Term n) :
+    Proof Δ (.eq (readTerm back d x y (cons (.numeral 2) a))
+      (unary .succ (readTerm back d x y a))) := by
+  have h := fun (t j : Term n) => (Template.Root.congr (Δ := Δ) (.inst t) j
+    (TupleSyntax.succEq a j)).eqTrans (unaryAction .succ _ (.refl _))
+  cases back with
+  | false => exact h _ _
+  | true => exact (Template.Root.congr (.inst x) d (h _ _)).eqTrans (unaryAction .succ _ (.refl _))
+
+def binaryRead (back : Bool) (d x y a b t : Term n) (f : Program 2)
+    (e : ∀ j, Proof Δ (.eq (TupleSyntax.arithmetic t j) (bin (program f) (TupleSyntax.arithmetic a j) (TupleSyntax.arithmetic b j)))) :
+    Proof Δ (.eq (readTerm back d x y t)
+      (bin (program f) (readTerm back d x y a) (readTerm back d x y b))) := by
+  have h := fun (v j : Term n) => (Template.Root.congr (.inst v) j (e j)).eqTrans
+    (binAction _ _ (.refl _) (.refl _))
+  cases back with
+  | false => exact h _ _
+  | true => exact (Template.Root.congr (.inst x) d (h _ _)).eqTrans (binAction _ _ (.refl _) (.refl _))
+
+end ArithmeticRead
+
+end TimeTravelZF.Arithmetic.Certificate.ClaimCode.Path
