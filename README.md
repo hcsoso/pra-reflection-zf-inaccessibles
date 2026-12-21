@@ -450,6 +450,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateMixedAnswer](TimeTravelZF/CertificateMixedAnswer.lean) transports the original caller through log growth and joins it to the new archive. A denied negation with the five service deductions reduces to a continuation on the resulting moving state. Deriving those service deductions during archive descent, closing the continuation, launch and the full reflection generator remain open.
 [CertificateMixedStored](TimeTravelZF/CertificateMixedStored.lean) reconstructs the five service deductions from a single store. The store survives opening the archived numerical witness. The archive recursion, closing the continuation, launch and the full reflection generator remain open.
 [CertificateArchiveDispatchCases](TimeTravelZF/CertificateArchiveDispatchCases.lean) checks 27-field archive requests and the two atomic cases, conjunction and archived witness. A fixed continuation survives the witness update. Constructing that continuation, compiling the archive recursion, launch and the full reflection generator remain open.
+[CertificateArchiveDenied](TimeTravelZF/CertificateArchiveDenied.lean) closes a denied negation through the positive interpreter using a fixed eight-argument continuation. The archive context assumes that continuation. Deriving it from maximality, compiling archive recursion, launch and the full reflection generator remain open.
 
 ### Construction history
 
