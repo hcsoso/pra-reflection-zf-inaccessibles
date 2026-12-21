@@ -399,6 +399,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificatePathTermCases](TimeTravelZF/CertificatePathTermCases.lean) verifies both expression endpoints and assembles equality proofs for zero, variables, successor and binary arithmetic operations from the corresponding child proofs.
 [CertificatePathTermScan](TimeTravelZF/CertificatePathTermScan.lean) defines a single primitive recursive traversal for each direction. Its equations call the checked successor and binary programs with proof codes fetched at the child addresses.
 [CertificatePathScanCorrect](TimeTravelZF/CertificatePathScanCorrect.lean) proves in object-level PRA that for every well-scoped arithmetic term, both directions of the traversal emit a checked equality proof and both endpoints are valid expressions. The induction uses the original term code and allows arbitrary depth, ambient context and witness and tuple expressions.
+[CertificatePathFormulaInvariant](TimeTravelZF/CertificatePathFormulaInvariant.lean) establishes the implication generator for every well-scoped equality and strict inequality. The two endpoint formulas are well formed independently of context validity, so their use in a larger context can be justified before invoking the proof checker there.
 
 ### Construction history
 
