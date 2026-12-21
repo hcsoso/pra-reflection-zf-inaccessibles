@@ -6691,6 +6691,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.serviceGate
 #print axioms Arithmetic.Certificate.Uniform.Fields.responseRoom
 #print axioms Arithmetic.Certificate.Uniform.Fields.updateReplySites
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Introduction.verify
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Introduction.select
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Introduction.numbering
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Introduction.introduce
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.answer
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
