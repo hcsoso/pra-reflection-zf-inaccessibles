@@ -6305,6 +6305,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.screenEval
 #print axioms Arithmetic.Certificate.Uniform.Fields.guardedScreenSites
 #print axioms Arithmetic.Certificate.Uniform.Fields.screenedExclusion
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.useContract
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.Relative.respond
+#print axioms Arithmetic.Certificate.Parameter.Slot.ruleOutContract
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
