@@ -416,6 +416,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateRouteCostPosition](TimeTravelZF/CertificateRouteCostPosition.lean) proves in PRA that every valid formula at a catalogue position has negation depth bounded by that of the source. This uses induction on the actual route, including both branches of a conjunction. Relating depth to the runtime denial rank remains open.
 [CertificateRouteCostFunding](TimeTravelZF/CertificateRouteCostFunding.lean) identifies the actual allowance program at a permitted site with the numeral program for the local depth plus two and the unused depth. The zero and successor equations let a certificate consume the unused depth by induction.
 [CertificateNumeralPayment](TimeTravelZF/CertificateNumeralPayment.lean) constructs a checked proof that the allowance applied to any well-formed argument covers the numeral for the local depth plus two. Two primitive recursive proof generators handle evaluation and numeral comparison. Both compile their base and step deductions with Row.runAt. The runtime rank comparison still needs the formula constructors.
+[CertificateRankAtoms](TimeTravelZF/CertificateRankAtoms.lean) and [CertificateRankConnectives](TimeTravelZF/CertificateRankConnectives.lean) now give checked rank bounds for both atomic forms and all three logical constructors. The conjunction step widens both children to the same bound before applying the maximum rule. Assembling the constructor rows into one recursive certificate is pending.
 
 ### Construction history
 

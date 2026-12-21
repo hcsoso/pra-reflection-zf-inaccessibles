@@ -6615,6 +6615,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.AllowanceRead.bodyRow
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.NumeralOrder.liftBound
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.NumeralOrder.pay
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.equalCase
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.lessCase
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.negativeCase
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.pairCase
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.binderCase
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
