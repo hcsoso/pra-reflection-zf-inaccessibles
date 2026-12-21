@@ -6623,6 +6623,14 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.Build.verified
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.Build.certificate
 #print axioms Arithmetic.Certificate.SourceProgram.Checked.RankRead.charge
+#print axioms Arithmetic.Certificate.Admission.Verify.admit
+#print axioms Arithmetic.Certificate.Admission.Verify.acceptCode
+#print axioms Arithmetic.Certificate.Admission.Verify.deduction
+#print axioms Arithmetic.Certificate.Admission.Verify.admitAt
+#print axioms Arithmetic.Certificate.Admission.Verify.localAdmission
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.admitted
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.descendant
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
