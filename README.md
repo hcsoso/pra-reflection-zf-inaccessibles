@@ -366,6 +366,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateExitRestore](TimeTravelZF/CertificateExitRestore.lean) proves the universal answer and credit assertions for the whole destination log. For any entry that fails ordinary inspection, a checked slot search and the two journal scans recover its membership in the original log.
 [CertificateRouteMerge](TimeTravelZF/CertificateRouteMerge.lean) checks the empty and successor proofs for refuting a list of answers. The successor combines two proofs in the same context, after either direct instantiation or instantiation under the trial binder.
 [CertificateRouteInduction](TimeTravelZF/CertificateRouteInduction.lean) verifies the recursive proof assembler by quantifier-free list induction in PRA. [CertificateRoutePosition](TimeTravelZF/CertificateRoutePosition.lean) checks the index of each occurrence against the fixed seed, including repeated bodies. [CertificateRouteArchive](TimeTravelZF/CertificateRouteArchive.lean) combines the assembled refutation with the archive answer given verified branches. The concrete branch certificates remain open.
+[CertificateRouteSigns](TimeTravelZF/CertificateRouteSigns.lean) automatically discharges every positive entry and reduces each pair to a single negative service at its successor index. [CertificateRouteExit](TimeTravelZF/CertificateRouteExit.lean) applies the compiled test to the numerical exit in the actual controller context. Proving acceptance for a concrete service program remains open.
 
 ### Construction history
 

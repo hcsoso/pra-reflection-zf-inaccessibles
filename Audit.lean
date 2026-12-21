@@ -6336,6 +6336,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.insertBoth
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.recover
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.rejectAnswer
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.routePair
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.serviceNecessary
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Concrete.Data.refute
+#print axioms Arithmetic.Certificate.Uniform.Fields.exitRefutation
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
