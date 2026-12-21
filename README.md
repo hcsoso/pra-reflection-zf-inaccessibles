@@ -395,6 +395,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificatePathFusion](TimeTravelZF/CertificatePathFusion.lean) proves by quantifier-free induction that raising through any number of binders adds the depth to variable indices and distributes over applications, vectors and packed pairs.
 [CertificatePathActionSlots](TimeTravelZF/CertificatePathActionSlots.lean) gives admissible slots at any depth from arbitrary valid expressions. A simultaneous quantifier-free induction on the original term and argument vector codes proves both shift stability and cancellation of one raise by substitution, for every cutoff at most the depth.
 [CertificatePathNestedRead](TimeTravelZF/CertificatePathNestedRead.lean) emits checked equality rows in both directions at arbitrary depth and variable index. Variables below the depth stay bound, the index at the depth reads the witness, and larger indices read the corresponding entries in the saved tuple.
+[CertificatePathGenerator](TimeTravelZF/CertificatePathGenerator.lean) compiles the two directions into six-input primitive recursive programs and proves the checker equations in PRA. The context input only has to pass the environment test. Quantifier-free list induction derives validity under repeated lifting.
 
 ### Construction history
 
