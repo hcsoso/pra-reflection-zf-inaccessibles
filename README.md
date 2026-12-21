@@ -335,6 +335,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionSiteAgreement](TimeTravelZF/CertificateSessionSiteAgreement.lean) proves that the more explicit test gives the same admission decision on every input word for the intended model. [CertificateSessionSetReceiverLive](TimeTravelZF/CertificateSessionSetReceiverLive.lean) uses it to exclude zero receivers for insertion and collection. The generator still needs to compile the test.
 [CertificateSessionServiceWrite](TimeTravelZF/CertificateSessionServiceWrite.lean) checks both dynamic journals on a low service write. [CertificateSessionSiteMiss](TimeTravelZF/CertificateSessionSiteMiss.lean) proves that an admitted row missed by ordinary dispatch has zero address, satisfies both sign guards and occurs in the original journal when the provenance guard holds.
 [CertificateSessionSetFirst](TimeTravelZF/CertificateSessionSetFirst.lean) verifies the first physical insertion given the corresponding command. The insertion leaf uses the domain itself. Collection uses the domain at height zero and the predecessor of the height otherwise. Both cases check the debited board and recover the complete successor row.
+[CertificateSessionRouteLink](TimeTravelZF/CertificateSessionRouteLink.lean) derives the exact initial link packet from either enabled leaf and the controller queue, preserving the saved register and shelf.
 
 ### Construction history
 
