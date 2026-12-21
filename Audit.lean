@@ -6729,6 +6729,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Template.Bundle.Family.provide
 #print axioms Arithmetic.Certificate.Template.Bundle.Family.withAnswer
 #print axioms Arithmetic.Certificate.Template.Bundle.Family.carried
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.reserveParts
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.finish
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.receive
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.serve
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
