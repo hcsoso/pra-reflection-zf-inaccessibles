@@ -6660,6 +6660,14 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.copyMatching
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.openBinder
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.closeBinder
+#print axioms Arithmetic.Certificate.Admission.Verify.Ceiling.addition
+#print axioms Arithmetic.Certificate.Admission.Verify.Ceiling.extract
+#print axioms Arithmetic.Certificate.Admission.Verify.Ceiling.cover
+#print axioms Arithmetic.Certificate.Admission.Verify.Ceiling.certify
+#print axioms Arithmetic.Certificate.Admission.Verify.Ceiling.fromHeader
+#print axioms Arithmetic.Certificate.Admission.Verify.Ceiling.HeaderBound.direct
+#print axioms Arithmetic.Certificate.Admission.Verify.Ceiling.HeaderBound.shift
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.fundedSave
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
