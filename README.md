@@ -332,6 +332,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionCutBookUpdate](TimeTravelZF/CertificateSessionCutBookUpdate.lean) checks the store, book, page and set tests after saving the left proof. [CertificateSessionCutGuardUpdate](TimeTravelZF/CertificateSessionCutGuardUpdate.lean) also checks the intermediate snapshot, reserve, new proof pointer and extended proof tree. The right site and controller queue still need reconstruction.
 [CertificateSessionCutExclude](TimeTravelZF/CertificateSessionCutExclude.lean) completes the cut case under the explicit formula width bounds in RightRoom. The controller saves the left premise, decodes the right queue, and produces a checked register two moves later. Maximality rules this out. Instantiation of the width bounds in the final generator remains open.
 [CertificateSessionReadSetKeys](TimeTravelZF/CertificateSessionReadSetKeys.lean) changes the two recursive answers independently at any leaf and derives insertion and collection keys with the level bound for the first object. The insertion bound uses the stored edge. Collection uses the live environment.
+[CertificateSessionSiteAgreement](TimeTravelZF/CertificateSessionSiteAgreement.lean) proves that the more explicit test gives the same admission decision on every input word for the intended model. [CertificateSessionSetReceiverLive](TimeTravelZF/CertificateSessionSetReceiverLive.lean) uses it to exclude zero receivers for insertion and collection. The generator still needs to compile the test.
 
 ### Construction history
 
