@@ -1,0 +1,62 @@
+import TimeTravelZF.CertificateSignVerified
+
+set_option autoImplicit false
+namespace TimeTravelZF.Arithmetic.Certificate.Admission.Verify
+open Program Stopping Coding PRLogic PRA Scan Assembly Parameter
+open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
+open Inaccessible.Induction Inaccessible.Induction.Provenance
+open TreeScan.Travel.Inputs
+open TreeScan.Travel.Funding (required)
+open Archive.Links (sourceF)
+open Parameter.Gates
+open Template (Row)
+variable {n : Nat} {Γ : List (Formula n)} {S : Slot 2}
+variable {p q : Program 1} {t x y z : Term n}
+set_option maxHeartbeats 1200000
+
+open Template (pairMove)
+open SourceProgram.Checked.AllowanceRead (call)
+open SourceProgram.Checked.NumeralOrder (bound)
+open ClaimCode.Path.ArithmeticRead (direct directValid)
+open ClaimCode.Path (fromEnv)
+open Slot (compiled peak)
+variable {Δ : List (Formula 2)} {a b c w g r u : Term 2}
+
+open AnswerCode.Route.Compiler (permitted)
+open SourceProgram.Checked.NumeralOrder (boundOk)
+open SourceProgram.Checked.RankRead (grade charge)
+open SourceProgram (value valueOk)
+variable {i m f : Term 2}
+
+open Inaccessible.Induction.NumericBridge.Tower (Site PairData)
+open Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Frame (fuel)
+open Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.NumericalReply (issuedRow issuedKey)
+namespace Issue
+variable {k : Nat}
+
+open AnswerCode.Route.Enumeration (position permittedAt)
+open AnswerCode.Route.Plan (catalogue)
+open AnswerCode.Route.Compiler.Layout (localInputs)
+open AnswerCode.Route.Service (source ρ localData)
+variable {σ : Fin 10 → Term 2} {d : Term 2}
+
+
+open SourceProgram.Checked.SignRead (signed goal Build.certificate)
+def certifiedSigns (ctx : Proof Δ (envOk w g)) (src : σ 8 = value f)
+    (valid : Proof Δ (Bounds.inForm i f)) : Row Δ w g (typed σ) := by
+  have eq : typed σ = signed (σ 8) := by rfl
+  rw [eq,src]
+  exact SourceProgram.Checked.SignRead.Build.certificate ctx valid
+
+/-- The active formula can lie strictly below the claim that opened the service. -/
+def verifyIssued (z : Uniform.Fields) (k : Nat) (ctx : Proof localInputs (envOk w g))
+    (args : ∀ j, Proof localInputs (expression w (σ j))) (src : σ 8 = value f)
+    (pos : Proof localInputs (AnswerCode.Route.Enumeration.position (catalogue source) d f))
+    (valid : Proof localInputs (Bounds.inForm i f))
+    (pay : Row localInputs w g (fits σ)) :
+    Row localInputs w g (yes (z.admission.subst ρ) (entry k σ)) := by
+  exact descendant z k ctx args src pos valid pay (certifiedSigns ctx src valid)
+
+end Issue
+
+end TimeTravelZF.Arithmetic.Certificate.Admission.Verify
