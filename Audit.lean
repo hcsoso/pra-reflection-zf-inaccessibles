@@ -6718,6 +6718,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.buildAtom
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.equality
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.inequality
+#print axioms Arithmetic.Certificate.Template.Alignment.specialize
+#print axioms Arithmetic.Certificate.Template.Alignment.specializePlain
+#print axioms Arithmetic.Certificate.ReplyAssembly.conjunction
+#print axioms Arithmetic.Certificate.ReplyAssembly.existential
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.atComparison
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.reply
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.extendsAt
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
