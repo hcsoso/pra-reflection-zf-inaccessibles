@@ -40,6 +40,9 @@ def ρ := slots rootWidth source
 def localData : Proof localInputs (permitted rootWidth source body key) :=
   .logical (.premise .zero)
 
+def localKey : Proof localInputs (.eq key (.binary .add (.numeral 10) (.unary .succ (Compiler.origin key)))) :=
+  localData.conjRight.conjRight.conjRight
+
 def liftProof {A : Formula 2} (h : Proof hypotheses A) : Proof localInputs (A.subst ρ) :=
   (closed ρ (show Proof [] (.imp (Uniform.admissible (.var 0) (.var 1)) A)
     from .impIntro h)).impElim (by

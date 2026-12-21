@@ -38,7 +38,8 @@ def origin (i : Term n) := Term.unary .pred (relative i)
 def limit (w x i : Term n) := Plan.flagAt (endState x w (relative i))
 def permitted (w x a i : Term n) :=
   Formula.conj (Uniform.admissible w x)
-    (.conj (Enumeration.position (Plan.catalogue x) (origin i) a) (inForm (limit w x i) a))
+    (.conj (Enumeration.position (Plan.catalogue x) (origin i) a)
+      (.conj (inForm (limit w x i) a) (.eq i (plus (.numeral 10) (.unary .succ (origin i))))))
 
 namespace Layout
 variable (B : Layout)
@@ -60,7 +61,7 @@ def law (w x a i c : Term n) := Formula.imp (permitted w x a i) (B.valid w x a i
 def schema := B.law (.var (n := 5) 0) (.var 1) (.var 2) (.var 3) (.var 4)
 
 theorem free : QuantifierFree B.schema :=
-  .imp (.conj (.eq _ _) (.conj (.eq _ _) (.imp (.eq _ _) .falsum))) (.eq _ _)
+  .imp (.conj (.eq _ _) (.conj (.eq _ _) (.conj (.imp (.eq _ _) .falsum) (.eq _ _)))) (.eq _ _)
 
 theorem templateSub (σ : Fin n → Term m) (t : Term 2) (w x : Term n) :
     (t.subst (slots w x)).subst σ = t.subst (slots (w.subst σ) (x.subst σ)) := by
@@ -73,7 +74,7 @@ theorem subLaw (σ : Fin n → Term m) (w x a i c : Term n) :
     (B.law w x a i c).subst σ =
       B.law (w.subst σ) (x.subst σ) (a.subst σ) (i.subst σ) (c.subst σ) := by
   simp only [law,permitted,Uniform.admissible,Enumeration.position,Enumeration.after,
-    TreeScan.Travel.drop,TreeScan.Travel.cat,origin,relative,diff,extent,Plan.sizeOfList,
+    TreeScan.Travel.drop,TreeScan.Travel.cat,origin,relative,diff,plus,extent,Plan.sizeOfList,
     Plan.catalogue,inForm,Bounds.valid,Bounds.fitsWidth,nonzeroTerm,scopeValue,limit,endState,
     travel,frame,Plan.pack,Plan.flagAt,rest,valid,Rules.ok,Scan.read,seq,Assembly.neg,arrow,
     bottom,clauseAt,Assembly.conj,Plan.subAddress,equals,contextAt,address,widthAt,Plan.subWidth,

@@ -46,7 +46,8 @@ def recoverInputs (D : Concrete.Data)
   have d := (mapOne .pred off).eqTrans (predSucc _)
   have bound := limitMove (.var 0) (.var 1) (off.eqTrans eq.symmEq)
   exact .conjIntro ok (.conjIntro (positionMove (.refl _) d.symmEq pos)
-    (Descent.widen bound.symmEq valid))
+    (.conjIntro (Descent.widen bound.symmEq valid)
+      (mapTwo .add (.refl (.numeral 10)) (mapOne .succ d.symmEq))))
 
 namespace Layout
 variable (B : Layout)
