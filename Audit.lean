@@ -6712,6 +6712,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.JournalExtension.appendLaw
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.intact
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Saved.intactHistory
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.NumericalReply.Physical.start
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.NumericalReply.Physical.combine
+#print axioms Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Cross.Vault.Outer.SetBirth.Loaded.ArithmeticSeed.NumericalReply.Physical.enclose
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.buildAtom
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.equality
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Positive.inequality
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
