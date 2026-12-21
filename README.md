@@ -345,6 +345,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateSessionSavedData](TimeTravelZF/CertificateSessionSavedData.lean) preserves the saved arithmetic checks, the reference to the original caller and its formula through the new journal entries. Given the returned shelf row, it restores arithmetic alignment for the extended context.
 [CertificateSessionSetArrivalRows](TimeTravelZF/CertificateSessionSetArrivalRows.lean) transports the selected denial across the physical insertion and two pairs. The return equations then give the branch bounds from the source limits and a live receiver, and recover the context from the stored caller.
 [CertificateSessionStoredRows](TimeTravelZF/CertificateSessionStoredRows.lean) discharges the stored caller premise for both leaves. It reconstructs the original context on the final board and verifies the formula match for the new proof.
+[CertificateSessionSetSite](TimeTravelZF/CertificateSessionSetSite.lean) reads the source deduction from the original journal. Under the screened admission rule it proves both resumed sites with the original scanner and fuel.
 
 ### Construction history
 
