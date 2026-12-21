@@ -6397,6 +6397,10 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.Frozen.awakenDynamic
 #print axioms Inaccessible.Induction.Provenance.Frozen.travelProcedure
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.localKey
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.fixedNumeral
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.keyDouble
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Address.keyValid
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Address.largeKey
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof

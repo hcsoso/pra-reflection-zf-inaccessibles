@@ -378,6 +378,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateRouteCharge](TimeTravelZF/CertificateRouteCharge.lean) transfers the saved credit to the required price of the selected formula. [CertificateRouteScreenPrice](TimeTravelZF/CertificateRouteScreenPrice.lean) and [CertificateRouteExitPrice](TimeTravelZF/CertificateRouteExitPrice.lean) instantiate this procedure in both service contexts.
 [CertificateRouteTravelLaw](TimeTravelZF/CertificateRouteTravelLaw.lean) supplies a checked travel procedure with variable key offset and price. It derives arrival, cleared pin, positive width and fuel from readiness, the grade floor, destination, key and payment.
 [CertificateRouteFinish](TimeTravelZF/CertificateRouteFinish.lean) preserves the exact equation relating the key to the recovered occurrence. This excludes spurious keys below 11 in the service context.
+[CertificateRouteNumerals](TimeTravelZF/CertificateRouteNumerals.lean) proves by quantifier-free induction that shifting and substitution preserve the code of every numeral. [CertificateRouteKeyLarge](TimeTravelZF/CertificateRouteKeyLarge.lean) decodes the actual selector under both witnesses and obtains a double successor at the selected address.
 
 ### Construction history
 
