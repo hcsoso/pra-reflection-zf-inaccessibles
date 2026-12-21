@@ -373,6 +373,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateRouteSchema](TimeTravelZF/CertificateRouteSchema.lean) generates the branch program from a checked history proof with two packed parameters. The proof is constructed independently of the failure search. [CertificateRouteApply](TimeTravelZF/CertificateRouteApply.lean) applies this compiler to the numerical exit and screened answer. The local history proof and the screened cases are still required.
 [CertificateRouteEvidence](TimeTravelZF/CertificateRouteEvidence.lean) opens the two witnesses of the actual claim in each controller context. The five checked projections give the selected key, compatibility, agreement, matching and denial. The remaining local proof must refute these data using the controller.
 [CertificateRouteAddresses](TimeTravelZF/CertificateRouteAddresses.lean) verifies the packed controller interpretations for both branches. [CertificateRouteProcedures](TimeTravelZF/CertificateRouteProcedures.lean) transfers checked arithmetic and induction rows to the two-witness context. The slot proof treats marked compositions and unary recursion separately.
+[CertificateSessionReturnProper](TimeTravelZF/CertificateSessionReturnProper.lean) transfers the two-move proper-extension proof to a checked history row. It accepts the previous distance or derives it from the numerical session and the destination tape identity.
 
 ### Construction history
 
