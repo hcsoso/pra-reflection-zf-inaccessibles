@@ -6639,6 +6639,16 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.negativeAdmission
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.keyRow
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.issue
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.resources
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.issueAt
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.beginReady
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.left
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.right
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.combine
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.child
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.negative
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.cast
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.trim
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
