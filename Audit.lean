@@ -6340,6 +6340,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.serviceNecessary
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Concrete.Data.refute
 #print axioms Arithmetic.Certificate.Uniform.Fields.exitRefutation
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.findFault
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.locateFailure
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Plan.isolate
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Concrete.Data.certify
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
