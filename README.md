@@ -452,6 +452,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateArchiveDispatchCases](TimeTravelZF/CertificateArchiveDispatchCases.lean) checks 27-field archive requests and the two atomic cases, conjunction and archived witness. A fixed continuation survives the witness update. Constructing that continuation, compiling the archive recursion, launch and the full reflection generator remain open.
 [CertificateArchiveDenied](TimeTravelZF/CertificateArchiveDenied.lean) closes a denied negation through the positive interpreter using a fixed eight-argument continuation. The archive context assumes that continuation. Deriving it from maximality, compiling archive recursion, launch and the full reflection generator remain open.
 [CertificateArchiveResume](TimeTravelZF/CertificateArchiveResume.lean) compiles the five archive cases into a recursive procedure and discharges the local assumptions. Its caller supplies a funded record and the exclusion certificate. Deriving exclusion from maximality, launch and the full reflection generator remain open.
+[CertificatePayloadInduction](TimeTravelZF/CertificatePayloadInduction.lean) packs twenty fields into one witness and constructs a proper legal extension for any marked 29-slot formula given the destination facts. Connecting this formula to the controller property, proving those facts, launch and the full reflection generator remain open.
 
 ### Construction history
 

@@ -6799,6 +6799,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.archiveQuant
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.archiveStep
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.resumeArchive
+#print axioms Arithmetic.Certificate.Parameter.Procedure.payloadProjection
+#print axioms Arithmetic.Certificate.Parameter.Procedure.packDestination
+#print axioms Arithmetic.Certificate.Parameter.Procedure.introduceHistory
+#print axioms Arithmetic.Certificate.Parameter.Procedure.introduceFurther
+#print axioms Arithmetic.Certificate.Parameter.Procedure.extensionRow
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
