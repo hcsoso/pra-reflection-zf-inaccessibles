@@ -390,6 +390,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateQuoteFormCheck](TimeTravelZF/CertificateQuoteFormCheck.lean) proves in PRA that every valid variable formula code generates a valid binary quotation symbol. The checked generator therefore selects the raw symbol. The scan equations cover every constructor, including existential bodies at unchanged quotation depth.
 [CertificateQuoteRun](TimeTravelZF/CertificateQuoteRun.lean) checks the inner composition equation on variable binary programs. [CertificateQuoteConstructors](TimeTravelZF/CertificateQuoteConstructors.lean), [CertificateQuoteArithmetic](TimeTravelZF/CertificateQuoteArithmetic.lean) and [CertificateQuoteZero](TimeTravelZF/CertificateQuoteZero.lean) emit proof rows for all constructors. Variable indices still use the literal program applied to two zeros.
 [CertificateQuoteLiteralCorrect](TimeTravelZF/CertificateQuoteLiteralCorrect.lean) converts that application into the numeral of the variable index. A primitive recursive generator emits equation and replacement rows. Quantifier-free induction proves that the checker accepts the output for every index in every valid environment.
+[CertificatePathStable](TimeTravelZF/CertificatePathStable.lean) verifies projection of arbitrary tuple entries under shift and substitution. The generated inner proofs read the new value at index zero and recover each old entry at its successor.
 
 ### Construction history
 
