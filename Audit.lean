@@ -6441,6 +6441,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.trialCopy
 #print axioms Arithmetic.Certificate.Uniform.Fields.forwardScreen
 #print axioms Arithmetic.Certificate.Uniform.Fields.forwardTrial
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.literalOk
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.termProof
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.atomProof
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.formProof
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.expand
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
