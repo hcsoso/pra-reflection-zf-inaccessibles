@@ -6414,6 +6414,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.sourceSupply
 #print axioms Arithmetic.Certificate.Uniform.Fields.transitFits
 #print axioms Arithmetic.Certificate.Uniform.Fields.directArrival
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.transitOf
+#print axioms Arithmetic.Certificate.Parameter.Slot.trialTransit
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.arriveTrial
+#print axioms Arithmetic.Certificate.Uniform.Fields.numericalArrival
+#print axioms Arithmetic.Certificate.Uniform.Fields.useNumericalArrival
+#print axioms Arithmetic.Certificate.Uniform.Fields.useDirectArrival
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
