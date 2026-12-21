@@ -6580,6 +6580,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.State.child
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.State.cast
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.State.trim
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.reconnect
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.extract
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Address.activate
+#print axioms Arithmetic.Certificate.Uniform.Fields.activeScreen
+#print axioms Arithmetic.Certificate.Uniform.Fields.activeTrial
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
