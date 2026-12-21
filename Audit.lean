@@ -6420,6 +6420,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.numericalArrival
 #print axioms Arithmetic.Certificate.Uniform.Fields.useNumericalArrival
 #print axioms Arithmetic.Certificate.Uniform.Fields.useDirectArrival
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Cycle.proof
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Cycle.transfer
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Cycle.screen
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof

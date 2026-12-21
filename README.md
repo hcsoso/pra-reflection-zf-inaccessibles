@@ -383,6 +383,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateRouteTripFrame](TimeTravelZF/CertificateRouteTripFrame.lean) proves that the three new bindings preserve all source data. [CertificateRouteTripScreen](TimeTravelZF/CertificateRouteTripScreen.lean) recovers those data from the direct controller frame using grade equality and the moving record.
 [CertificateRouteDirectArrival](TimeTravelZF/CertificateRouteDirectArrival.lean) applies travel to the screened controller using its actual three frame projections and credit. The resulting certificate includes arrival, a cleared pin, positive width and adequate fuel. Its hypotheses include the screened contract cases.
 [CertificateRouteNumericalArrival](TimeTravelZF/CertificateRouteNumericalArrival.lean) obtains the same travel certificate at a numerical return from the actual session certificate, with its own row, tape and receiver. [CertificateRouteUseTrip](TimeTravelZF/CertificateRouteUseTrip.lean) discharges the supplied files in either branch given a local contradiction after arrival.
+[CertificateRouteCargoLaw](TimeTravelZF/CertificateRouteCargoLaw.lean) checks the transfer of physical records, stored entries, vault and funding through travel and two draws. The journal is passed separately, so the arity bound is independent of the source fuel and scanner. [CertificateRouteCargoScreen](TimeTravelZF/CertificateRouteCargoScreen.lean) specializes the procedure to the controller frame.
 
 ### Construction history
 
