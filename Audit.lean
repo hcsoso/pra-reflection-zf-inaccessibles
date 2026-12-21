@@ -6786,6 +6786,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.openStore
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.openRecord
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.answerStored
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.fromAddress
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.useBinder
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.usePair
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.useEq
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.useLt
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
