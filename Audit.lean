@@ -6482,6 +6482,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Path.Fusion.shift
 #print axioms Arithmetic.Certificate.ClaimCode.Path.Fusion.cancel
 #print axioms Arithmetic.Certificate.ClaimCode.Path.Fusion.admissible
+#print axioms Arithmetic.Certificate.ClaimCode.Path.projectPlus
+#print axioms Arithmetic.Certificate.ClaimCode.Path.insidePlus
+#print axioms Arithmetic.Certificate.ClaimCode.Path.bindForward
+#print axioms Arithmetic.Certificate.ClaimCode.Path.bindReverse
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
