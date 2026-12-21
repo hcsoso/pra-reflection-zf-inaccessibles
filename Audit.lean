@@ -6350,6 +6350,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.leftChild
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.rightChild
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.identify
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.classify
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.preserve
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.allSteps
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.arrive
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.locate
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Concrete.Data.admit
+#print axioms Arithmetic.Certificate.Uniform.Fields.exitWithService
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
