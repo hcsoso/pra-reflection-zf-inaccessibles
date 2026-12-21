@@ -6776,6 +6776,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Request.start
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.resume
 #print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Request.binder
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.MixedRead.Build.verified
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.MixedRead.Build.certificate
+#print axioms Arithmetic.Certificate.SourceProgram.Checked.MixedRead.Build.specialize
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Closure.Archive.Descent.Funded.oldCaller
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
