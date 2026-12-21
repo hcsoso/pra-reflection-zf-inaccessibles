@@ -362,6 +362,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateScreenCases](TimeTravelZF/CertificateScreenCases.lean) derives the negation of dispatch in the screened journal from those three checked rows. Preparation, cargo, admission, reentry, width and frame validity are supplied internally.
 [CertificateScreenAnswer](TimeTravelZF/CertificateScreenAnswer.lean) derives the arithmetic answer and receiver credit from the same three rows. The controller and the archive use the same catalogue test. The compiled inspection at the archive marker agrees with the explicit controller test.
 [CertificateSessionResultAccess](TimeTravelZF/CertificateSessionResultAccess.lean) recovers the numerical address in the original archive and the failure of ordinary inspection. The proof reads the admission and provenance tests at the same index. [CertificateArchiveUnder](TimeTravelZF/CertificateArchiveUnder.lean) extracts the shifted archive and credit rows under the trial binder.
+[CertificateExitAnswer](TimeTravelZF/CertificateExitAnswer.lean) specializes both rows to the computed return address. The answer body shifts at depth one, leaving its own argument bound. The resulting answer and credit are checked in the numerical exit context without assuming any of the three controller cases.
 
 ### Construction history
 
