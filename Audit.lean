@@ -6823,6 +6823,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.stockMap
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.restoreTarget
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.finishTarget
+#print axioms Arithmetic.Certificate.Template.Bundle.Destination.ignoreReply
+#print axioms Arithmetic.Certificate.Template.Bundle.Destination.raisedHeader
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.Boundary.agreesAt
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.refuteReturn
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.exclusionAt
+#print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.closeArchive
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
