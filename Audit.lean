@@ -6469,6 +6469,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Path.first
 #print axioms Arithmetic.Certificate.ClaimCode.Path.later
 #print axioms Arithmetic.Certificate.ClaimCode.Path.projections
+#print axioms Arithmetic.Certificate.ClaimCode.Path.rootRead
+#print axioms Arithmetic.Certificate.ClaimCode.Path.newest
+#print axioms Arithmetic.Certificate.ClaimCode.Path.previousRead
+#print axioms Arithmetic.Certificate.ClaimCode.Path.coherent
+#print axioms Arithmetic.Certificate.ClaimCode.Path.coherentBack
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
