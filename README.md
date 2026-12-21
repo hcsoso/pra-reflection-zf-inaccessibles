@@ -459,6 +459,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateDestinationClose](TimeTravelZF/CertificateDestinationClose.lean) constructs the eight-argument exclusion under the controller premises and discharges it through the recursive archive. Both routes still need to provide the fixed physical facts, legality and properness, the denial, and a funded archive entry. Launch and the reflection generator remain open.
 [CertificateDestinationIssued](TimeTravelZF/CertificateDestinationIssued.lean) now takes readiness, grade and legality from the issued row and matches the archive arguments to the destination. The direct edge follows from source agreement. Remaining work includes the trial edge, physical and header facts, the denial and record, launch and uniform reflection.
 [CertificateDestinationTransition](TimeTravelZF/CertificateDestinationTransition.lean) derives the proper extension for the numerical route using the departure and the subsequent return. Only transit fields 16 and 22 determine the final tape. Wiring these fields, physical validity, header alignment, the denial and funded record, launch and uniform reflection remain open.
+[CertificateDestinationRoutes](TimeTravelZF/CertificateDestinationRoutes.lean) now proves both implications for the patched transit slots, including the trial extension from the original history. Application still requires the physical row, denial, original inputs and numerical trial facts, and the funded record. Launch and uniform reflection remain open.
 
 ### Construction history
 

@@ -6843,6 +6843,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.alignedTape
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.issueBounds
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.trialTransition
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.trialMapEdge
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.screenHeader
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.transitHeader
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.screenPremises
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.trialPremises
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
