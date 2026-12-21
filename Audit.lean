@@ -6608,6 +6608,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.costStep
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.costTravel
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.costAtPosition
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.atNext
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.fundingAt
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.localFunding
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
