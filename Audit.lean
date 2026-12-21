@@ -6310,6 +6310,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.ruleOutContract
 #print axioms Arithmetic.Certificate.Uniform.Fields.screenFromArchive
 #print axioms Arithmetic.Certificate.Uniform.Fields.rejectDispatch
+#print axioms Arithmetic.Certificate.Uniform.Fields.catalogInspection
+#print axioms Arithmetic.Certificate.Uniform.Fields.screenAbsent
+#print axioms Arithmetic.Certificate.Uniform.Fields.screenCredit
+#print axioms Arithmetic.Certificate.Uniform.Fields.screenAnswer
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof

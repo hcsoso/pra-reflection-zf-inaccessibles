@@ -360,6 +360,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateScreenJournal](TimeTravelZF/CertificateScreenJournal.lean) compiles screened admission and gives the initial journal check and direct exclusions for a controller with explicit tests. The transition proof for the catalogue remains open.
 [CertificateSessionContractTrial](TimeTravelZF/CertificateSessionContractTrial.lean) accepts a checked transition proof inside the trial context. It uses that premise in the successor steps of both quantifier-free inductions and combines the resulting response with reentry and the maximal register argument. The generator must still produce the transition proof and discharge the numerical and maximal cases.
 [CertificateScreenCases](TimeTravelZF/CertificateScreenCases.lean) derives the negation of dispatch in the screened journal from those three checked rows. Preparation, cargo, admission, reentry, width and frame validity are supplied internally.
+[CertificateScreenAnswer](TimeTravelZF/CertificateScreenAnswer.lean) derives the arithmetic answer and receiver credit from the same three rows. The controller and the archive use the same catalogue test. The compiled inspection at the archive marker agrees with the explicit controller test.
 
 ### Construction history
 
