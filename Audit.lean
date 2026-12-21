@@ -6829,6 +6829,14 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.refuteReturn
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Spec.exclusionAt
 #print axioms Arithmetic.Certificate.Admission.Verify.Issue.Journal.Return.Blueprint.closeArchive
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.progress
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.postReady
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.postFacts
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.fixedFacts
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.legal
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.directPremises
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.cargoAgreement
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.closeIssued
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
