@@ -6547,6 +6547,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Denied.Challenge.trim
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Denied.Challenge.combine
 #print axioms Arithmetic.Certificate.ClaimCode.Path.ArithmeticRead.Logic.Machine.Denied.Challenge.positive
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Compute.verified
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Compute.certify
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Compare.Input.sameRows
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Compare.Input.smallerRows
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Compare.denySame
+#print axioms Arithmetic.Certificate.ClaimCode.Operand.Compare.denySmaller
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.receiverProof
