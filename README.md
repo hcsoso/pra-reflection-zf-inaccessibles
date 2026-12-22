@@ -497,6 +497,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [Roof cargo](TimeTravelZF/CertificateSessionRoofCargo.lean) transports the complete file, page tests and funding across a roof draw. The first archived page is independent of the selected level. The collection pair preserves the reserves of the old journal.
 [The roof arm](TimeTravelZF/CertificateSessionRoofReturn.lean) now advances the actual controller from the active state, dispatch and mode-six test under the stated program equations and slot capacities. The stored denial, geometry and ownership of the rebuilt tree are proved internally.
 [Graph and counter records](TimeTravelZF/CertificateSessionCallbackRecord.lean) derive both callback moves, the exact padded labels and the two intermediate queues. The graph queue already contains the final message under tag nineteen. The counter queue retains its caller under tag eighteen.
+[Collection return](TimeTravelZF/CertificateSessionCollectionReturnAt.lean) constructs the graph callback, verifies its journal entry, and restores both proof inputs after the paired draw. The remaining numeric premise is the price of the callback formula in the packed budget.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
