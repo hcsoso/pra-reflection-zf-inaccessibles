@@ -6888,6 +6888,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.bookTrial
 #print axioms Arithmetic.Certificate.Uniform.Fields.checkedBook
 #print axioms Arithmetic.Certificate.Parameter.Slot.literalTrial
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.tailAt
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.back
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.read
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.root
+#print axioms Arithmetic.Certificate.Parameter.Slot.scannerTrial
+#print axioms Arithmetic.Certificate.Uniform.Fields.checkedScanRoot
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
