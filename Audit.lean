@@ -6848,6 +6848,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.transitHeader
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.screenPremises
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.trialPremises
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.advanceLog
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.advanceBoard
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.trialSync
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.Resources.fromCycle
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.directFromScreen
+#print axioms Arithmetic.Certificate.AnswerCode.Route.Service.Site.Trip.Issued.trialFromCertificate
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
