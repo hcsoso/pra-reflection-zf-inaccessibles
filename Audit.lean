@@ -6963,6 +6963,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.assembleRestart
 #print axioms Arithmetic.Certificate.Uniform.Fields.modeRoom
 #print axioms Arithmetic.Certificate.Uniform.Fields.nineModeProof
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.counterItems
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.specialTables
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.counterReturn
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.specialReturns
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.assembleBranches
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.advanceWord
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.regularAdvance
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.graphAllocated

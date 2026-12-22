@@ -504,6 +504,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [Graph return assembly](TimeTravelZF/CertificateSessionGraphReturnAt.lean) checks the positive item and the transported denial given the graph allocation facts. Counter travel preserves the labels and transports the file and page checks, leaving the two returned items to supply.
 [The graph branch](TimeTravelZF/CertificateSessionGraphReturn.lean) derives allocation, the live frame and the reserve from the waiting record. The graph and collection branches now share the compiled price channel.
 [The regular command](TimeTravelZF/CertificateSessionRegularProgram.lean) evaluates with the dynamic fuel and restart policy. Its checked arithmetic row and three clock increments reduce advancement to readiness of the newly written register.
+[All four special cases](TimeTravelZF/CertificateSessionSpecialReturns.lean) now derive their complete return rows. The dispatch tables preserve the ordinary handlers, and the counter case derives both items from the saved witness and the copied board.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
