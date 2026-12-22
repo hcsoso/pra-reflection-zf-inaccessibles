@@ -506,6 +506,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [The regular command](TimeTravelZF/CertificateSessionRegularProgram.lean) evaluates with the dynamic fuel and restart policy. Its checked arithmetic row and three clock increments reduce advancement to readiness of the newly written register.
 [All four special cases](TimeTravelZF/CertificateSessionSpecialReturns.lean) now derive their complete return rows. The dispatch tables preserve the ordinary handlers, and the counter case derives both items from the saved witness and the copied board.
 [The regular trace](TimeTravelZF/CertificateSessionRegularTrace.lean) recovers the overlap, checks the reset, and uses its fresh fuel to draw the pair. It proves the queued response, both register transitions and label synchronization.
+[The complete regular arm](TimeTravelZF/CertificateSessionRegularArm.lean) now proves advancement from active state, dispatch, skipped special cases and mode 1. It derives the new journal, both archived dependencies and the conflicting witness after the reset and pair.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
