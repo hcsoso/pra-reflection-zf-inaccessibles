@@ -6894,6 +6894,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.root
 #print axioms Arithmetic.Certificate.Parameter.Slot.scannerTrial
 #print axioms Arithmetic.Certificate.Uniform.Fields.checkedScanRoot
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.promote
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.descend
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedBook.checked
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedBook.removeBooks
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedBook.classificationProof
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
