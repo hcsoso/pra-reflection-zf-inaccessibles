@@ -489,6 +489,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [The first service trip](TimeTravelZF/CertificateSessionWaitingReload.lean) now recovers the waiting queue, landing row, labels and reloaded proof data for direct and redirected calls.
 [The second service step](TimeTravelZF/CertificateSessionOfferStep.lean) selects both commands from the actual stored request. The reply receives the post-step register and retains the pre-step register inside the request.
 [Direct replies](TimeTravelZF/CertificateSessionDirectReplies.lean) identify the roof and collection queues with the exact messages expected by the controller. The four output programs read the restart register, including the handle used in the graph case.
+[Direct dispatch](TimeTravelZF/CertificateSessionDirectDispatch.lean) derives both the instruction and the exact queue for modes six and seven from the active state and dispatch test. The four special instructions share one checked certificate.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
