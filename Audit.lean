@@ -6916,6 +6916,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.directSets
 #print axioms Arithmetic.Certificate.Parameter.Slot.filteredTrial
 #print axioms Arithmetic.Certificate.Uniform.Fields.checkedFiltered
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.ordinaryTerminal
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.keysCovered
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.reduceNumbers
+#print axioms Arithmetic.Certificate.Uniform.Fields.checkedOrdinary
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
