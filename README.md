@@ -493,6 +493,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [Indexed travel](TimeTravelZF/CertificateSessionIndexedTravel.lean) advances the restart register for a draw or a pair at any legal level. Given live fuel and the level bound, both procedures preserve grade one and compute the log, board, tape and credit change.
 [Approved moves](TimeTravelZF/CertificateSessionApprovedMove.lean) recover live fuel from the saved page and the physical return. A boundary approval then supplies all prerequisites for the roof and collection transitions.
 [Direct records](TimeTravelZF/CertificateSessionDirectRecord.lean) derive the actual approval, instruction, reply, live fuel, level bound and graded successor from each screened direct dispatch. Both callback classifications use the same saved occurrence.
+[Direct return rows](TimeTravelZF/CertificateSessionDirectRows.lean) combine the new tag tape and matching log length with the checked grade and queue. The roof case reuses its original journal. The collection case requires a checked extension.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
