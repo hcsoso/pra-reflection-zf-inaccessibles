@@ -486,6 +486,7 @@ The initial claim allows arbitrary unused object bindings. [Resetting the receiv
 The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests modes 6–9, then 1–4. [The fallback context](TimeTravelZF/CertificateSessionModeResidual.lean) recovers the input and negative tests for mode 5. The individual state changes remain to be proved.
 [Mode five](TimeTravelZF/CertificateSessionFifthLive.lean) follows from the eight negative tests and the original call. The address cannot be a catalogue entry because the second mode test failed. [The object proof](TimeTravelZF/CertificateSessionModeCapacity.lean) explicitly reserves the fifth-mode law in the slot bound.
 [Four dynamic return machines](TimeTravelZF/CertificateSessionDynamicOutput.lean) compile to binary terms. [Their branch proofs](TimeTravelZF/CertificateSessionOutputBranches.lean) verify the clock increments and both membership tests given the updated pages, grade and queue.
+[The first service trip](TimeTravelZF/CertificateSessionWaitingReload.lean) now recovers the waiting queue, landing row, labels and reloaded proof data for direct and redirected calls.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
