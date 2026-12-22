@@ -6970,6 +6970,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Ticket.Prefix.prepend
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.admitAt
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.siteCharges
+#print axioms Arithmetic.Certificate.RowIteration.finish
+#print axioms Arithmetic.Certificate.NumberSaved.Action.Stage.iterate
+#print axioms Arithmetic.Certificate.NumberSaved.Action.readBack
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.Joint.Stock.cover
 #print axioms Arithmetic.Certificate.NumberSaved.Prefix.savedAt
 #print axioms Arithmetic.Certificate.NumberSaved.Action.act
