@@ -108,7 +108,7 @@ def dispatchCommands (room : LoadRoom D.k slot)
         gt room.fields (.logical (.premise .zero)))
   · refine .impElim (.impIntro (.impIntro ?_)) r
     exact (waitingResolve (D := D) room (.zero 3) (.zero 3) a t).impElim
-      (.conjRight (.impElim (.logical (.premise (.succ .zero))) (.logical (.premise .zero))))
+      (.impElim (.logical (.premise (.succ .zero))) (.logical (.premise .zero)))
 
 end Session
 

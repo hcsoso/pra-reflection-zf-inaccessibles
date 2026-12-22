@@ -81,7 +81,7 @@ def agree (gt : 3 < slot.arity) (h : Procedure slot Δ (D.routed a table t)) :
       (.impElim (.logical (.premise (.succ .zero))) (.logical (.premise .zero)))
   · refine .impElim (.impIntro (.impIntro ?_)) r
     exact (resolve gt D (.zero 3) (.zero 3) a t).impElim
-      (.conjRight (.impElim (.logical (.premise (.succ .zero))) (.logical (.premise .zero))))
+      (.impElim (.logical (.premise (.succ .zero))) (.logical (.premise .zero)))
 
 end Session
 

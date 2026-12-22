@@ -41,11 +41,11 @@ def qAt (D : Session) (a i : Term n) :=
   queued D.k D.init (runAt D.k D.send) (replyAt D.k D.reply) (packed D.fuel D.k a) i
 
 def given (D : Session) (a i q : Term n) :=
-  supplied D.k D.init D.send D.reply (packed D.fuel D.k a) i q
+  observedSupply D.k D.init D.send D.reply (packed D.fuel D.k a) i q
 
 theorem subGiven {m : Nat} (σ : Fin n → Term m) (D : Session) (a i q : Term n) :
     (D.given a i q).subst σ = D.given (a.subst σ) (i.subst σ) (q.subst σ) := by
-  simp only [given,supplied,redirectOutputs,mixedAction,Formula.neg,Term.subst_ternary,
+  simp only [given,observedSupply,subR,redirectOutputs,mixedAction,Formula.neg,Term.subst_ternary,
     queued,savedAt,runControl,mixedReg,snd,packedSub,Travel.pair,Formula.subst,Term.subst_binary,
     Term.subst_unary]
 

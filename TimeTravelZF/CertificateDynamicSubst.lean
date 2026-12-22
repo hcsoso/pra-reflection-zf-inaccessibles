@@ -92,7 +92,7 @@ theorem subReady (σ : Fin n → Term m) (f site : Program 1) (k : Nat) (init : 
       (certs.subst σ) (φ.subst σ) (origin.subst σ) := by
   simp only [readyAt,loadedAt,subL,subR,subRows,rowSub,Entries.Variable.checked,
     Inputs.Archive.Entries.allAt,Inputs.passes,Inputs.bad,oldSites,tagTape,
-    supplied,redirectOutputs,mixedAction,Formula.neg,Term.subst_ternary,substRequest,queued,savedAt,runControl,mixedReg,
+    observedSupply,redirectOutputs,mixedAction,Formula.neg,Term.subst_ternary,substRequest,queued,savedAt,runControl,mixedReg,
     now,Generate.decode,reg,History.header,packedSub,Internal.lower,Travel.mem,Exit.neg,TreeScan.push,
     size,Travel.pair,fst,snd,Formula.subst,Term.subst_binary,Term.subst_unary,Term.subst_one,Term.subst_zero,numberSubst]
 

@@ -518,6 +518,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [The synchronized catalogue](TimeTravelZF/CertificateSessionMinimumGateExact.lean) computes the exact legacy gate and the underlying unary search together, using the ordering of the input catalogue.
 [The frame decoder](TimeTravelZF/CertificateSessionMinimumFrameTransfer.lean) protects the width-dependent context and arguments and proves that decoding the packed launch preserves every formula under all binder shifts. [Search ports](TimeTravelZF/CertificateSessionMinimumSearchPorts.lean) give the three program equations in PRA.
 [The shared-channel tactic](TimeTravelZF/CertificateSessionMinimumDerive.lean) constructs explicit sufficient widths and proofs that changing the temporary channels preserves the rendered program. It covers the [active controller state](TimeTravelZF/CertificateSessionMinimumDeriveState.lean), physical supply, policy, selected ticket and update.
+[The per-entry restart](TimeTravelZF/CertificateSessionMinimumRestartEntry.lean) derives the next active state directly from the physical ticket and update equations. The old fixed catalogue still supplies both observations by projection.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history

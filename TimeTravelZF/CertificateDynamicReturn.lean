@@ -53,6 +53,21 @@ open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.H
 open Guarded.Return (Room members supply firstPair command commandSchema)
 variable {φ : Term n}
 
+open TimeTravelZF.RestartEngine.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Controller.Labels.Active.Edges.Source.Selected.Tail.Book.Collection.Redirect renaming outputs → redirectOutputs
+
+/-- A virtual request is justified by its two physical observations. The
+    first component of Redirect.outputs is a selector equality. Neither
+    command consumer uses that component, so the selector is immaterial. -/
+def observedSupply (k : Nat) (init : Program 1) (rest fallback : Program 3) (g i q : Term n) :=
+  Formula.imp (.neg (.eq (queueAt k init (runAt k rest) (replyAt k fallback) g i) q))
+    (takeR (redirectOutputs k init rest fallback (.zero 3) g i q))
+
+def observeSupplied {i q : Term n} (gt : 3 < slot.arity)
+    (h : Procedure slot Δ (supplied k init rest back g i q)) :
+    Procedure slot Δ (observedSupply k init rest back g i q) :=
+  .impElim (.small gt (.impIntro (.impIntro
+    (.conjRight (.impElim (.logical (.premise (.succ .zero))) (.logical (.premise .zero))))))) h
+
 def readyAt (f site : Program 1) (k : Nat) (init : Program 1) (rest fallback scanner : Program 3)
     (a i table log labels tape w shelf args vals certs φ origin : Term n) :=
   let run := runAt k rest
@@ -63,7 +78,7 @@ def readyAt (f site : Program 1) (k : Nat) (init : Program 1) (rest fallback sca
   Formula.conj (takeL load) (.conj (takeR (takeR load))
     (.conj (Internal.lower (now k pol h i).grade .one)
     (.conj (Travel.mem args (Exit.neg φ)) (.conj (Travel.mem args φ)
-      (supplied k init rest fallback h i (requestWord args certs φ log shelf origin))))))
+      (observedSupply k init rest fallback h i (requestWord args certs φ log shelf origin))))))
 
 def resumeAt (f site : Program 1) (k : Nat) (rest fallback scanner : Program 3)
     (p : Term n) (src : Row n) (tab g labels tape w shelf vs certs φ orig : Term n) :=
