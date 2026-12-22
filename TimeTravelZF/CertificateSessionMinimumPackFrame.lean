@@ -24,6 +24,7 @@ structure Data (m : Nat) where
   context : Program 2
   argument : Fin m → Program 2
   scan : Program 2
+  extra : Fin 4 → Program 2
 
 variable (k : Nat) (C : Codes) (F : Data m)
 
@@ -47,7 +48,7 @@ def portEq (f : Program 2) :
     numberSubst,Term.subst] at e
   exact e
 
-def symbols : Fin 9 → Program 2 := fun i => match i.val with
+def symbols : Fin 13 → Program 2 := fun i => match i.val with
   | 0 => guarded (price k)
   | 1 => F.scan
   | 2 => port (symbol k C.nextSearch.machine)
@@ -56,7 +57,11 @@ def symbols : Fin 9 → Program 2 := fun i => match i.val with
   | 5 => admission k C
   | 6 => ordinary k C
   | 7 => raw k C
-  | _ => inner k C
+  | 8 => inner k C
+  | 9 => F.extra 0
+  | 10 => F.extra 1
+  | 11 => F.extra 2
+  | _ => F.extra 3
 
 def frame : Fin (m+3) → Program 2 :=
   Fin.cases F.width (Fin.cases F.context (Fin.cases (bundle (symbols k C F)) F.argument))
@@ -71,9 +76,11 @@ structure Provides (Δ : List (Formula 2)) (xs : Term 2) (F : Data m)
   context : Represents Δ xs F.context g
   argument : ∀ i, Represents Δ xs (F.argument i) (σ 0 i)
   scan : Represents Δ xs F.scan P.scan
+  extra : ∀ i, Represents Δ xs (F.extra i) (P.unary (i.val+2))
 
 def symbolsEq (h : Installed k P (data C xs (fuel k))) (test : z.test = ordinaryCode k P)
-    (scan : Represents Δ xs F.scan P.scan) :
+    (scan : Represents Δ xs F.scan P.scan)
+    (extra : ∀ i, Represents Δ xs (F.extra i) (P.unary (i.val+2))) :
     ∀ i, Represents Δ xs (symbols k C F i)
       (AmbientData.FramePack.vector (z.frame k P) (fuel k) i) := by
   have r : Represents Δ xs (raw k C) (P.unary 0) := by
@@ -84,7 +91,7 @@ def symbolsEq (h : Installed k P (data C xs (fuel k))) (test : z.test = ordinary
     exact serviceEq k P r
   intro i
   refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_
-    (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))))))))) i
+    (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))))))))))))) i
   · exact guardEq (readEq _)
   · exact scan
   · change Represents Δ xs _ P.ticket
@@ -100,6 +107,10 @@ def symbolsEq (h : Installed k P (data C xs (fuel k))) (test : z.test = ordinary
   · change Represents Δ xs _ (P.unary 1)
     rw [h.inner]
     exact symbolEq _ _
+  · exact extra 0
+  · exact extra 1
+  · exact extra 2
+  · exact extra 3
 
 def equation (h : Installed k P (data C xs (fuel k))) (test : z.test = ordinaryCode k P)
     (v : Provides Δ xs F P w g σ) :
@@ -107,6 +118,6 @@ def equation (h : Installed k P (data C xs (fuel k))) (test : z.test = ordinaryC
   apply bundleEq
   intro i
   exact Fin.cases v.width (Fin.cases v.context
-    (Fin.cases (bundleEq (symbolsEq (F := F) h test v.scan)) v.argument)) i
+    (Fin.cases (bundleEq (symbolsEq (F := F) h test v.scan v.extra)) v.argument)) i
 
 end TimeTravelZF.Arithmetic.Certificate.MinimumFold.Pack

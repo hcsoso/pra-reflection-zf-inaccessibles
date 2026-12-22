@@ -73,7 +73,7 @@ theorem template (s : Expressible scan) :
       trialWidth (trialContext k C P z scan rest back orig xs) (trialSlots k z) := by
   obtain ⟨u,r⟩ := expressContext k C P z scan rest back orig s
   obtain ⟨v,t⟩ := s.three
-  exact ⟨⟨lift trialWidth,u,fun i => lift (trialSlots k z 0 i),v⟩,
-    fun xs => ⟨liftEq _ _,r xs,fun _ => liftEq _ _,t xs⟩⟩
+  exact ⟨⟨lift trialWidth,u,fun i => lift (trialSlots k z 0 i),v,fun i => lift (P.unary (i.val+2))⟩,
+    fun xs => ⟨liftEq _ _,r xs,fun _ => liftEq _ _,t xs,fun _ => liftEq _ _⟩⟩
 
 end TimeTravelZF.Arithmetic.Certificate.MinimumFold.Pack

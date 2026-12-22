@@ -30,7 +30,7 @@ open Inaccessible.Induction (language)
 variable (R : Program 2) (F : OpenData 33) (raw : Term 2)
 
 def minimumRow
-    (empty : ∀ j, P.unary (j+2) = .zero)
+    (empty : ∀ j, P.unary (j+6) = .zero)
     (space : (capacity k rest back).width ≤ P.minimumArity)
     (provide : ∀ xs, Instantiates F xs (channelsAt k C P scan xs)
       trialWidth (trialContext k C P z scan rest back orig xs) (trialSlots k z)) :
@@ -72,7 +72,7 @@ theorem prepare (e : Expressible code) :
   template k C P z _ rest back orig (candidateScan k C P z _ _ orig u code e)
 
 def launch
-    (empty : ∀ j, P.unary (j+2) = .zero)
+    (empty : ∀ j, P.unary (j+6) = .zero)
     (space : (capacity k rest back).width ≤ P.minimumArity)
     (pack : Prepared k C P z rest back orig F u code) :
     let xs := picked k C P z rest back R F raw

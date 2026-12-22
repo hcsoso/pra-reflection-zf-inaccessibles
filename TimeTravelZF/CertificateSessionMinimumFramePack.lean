@@ -20,7 +20,7 @@ open Pattern (Slots)
 open Parameter
 namespace FramePack
 
-def vector (S : Slot n) (z : Term n) : Fin 9 → Term n :=
+def vector (S : Slot n) (z : Term n) : Fin 13 → Term n :=
   fun i => match i.val with
   | 0 => z
   | 1 => S.symbols 0
@@ -31,16 +31,16 @@ def vector (S : Slot n) (z : Term n) : Fin 9 → Term n :=
 def inputs (w g z : Term n) (σ : Slots n m) (S : Slot n) :=
   packed w g (pack (vector S z)) σ
 
-def field (m : Nat) (i : Fin 9) (p : Term n) :=
+def field (m : Nat) (i : Fin 13) (p : Term n) :=
   Term.unary (programFor (.var i)) (.unary (payload m) p)
 
-def ternary (i : Nat) : Fin 9 := match i with
+def ternary (i : Nat) : Fin 13 := match i with
   | 0 => 1
   | 1 => 2
   | _ => 3
 
 def unary (m : Nat) (p : Term n) (i : Nat) : Term n :=
-  if h : i < 5 then field m ⟨i+4,by omega⟩ p else .zero
+  if h : i < 9 then field m ⟨i+4,by omega⟩ p else .zero
 
 def readSlot (m d : Nat) (p : Term n) : Slot n :=
   ⟨d,fun i => RootCode.guardThree (field m (ternary i) p), unary m p⟩
@@ -48,17 +48,17 @@ def readSlot (m d : Nat) (p : Term n) : Slot n :=
 def good (m d : Nat) (p : Term n) : (readSlot m d p).Good Δ :=
   fun _ => RootCode.guardThreeOk _
 
-theorem fieldSub (m : Nat) (i : Fin 9) (p : Term n) (ρ : Fin n → Term 2) :
+theorem fieldSub (m : Nat) (i : Fin 13) (p : Term n) (ρ : Fin n → Term 2) :
     (field m i p).subst ρ = field m i (p.subst ρ) := by
   simp only [field,Term.subst_unary]
 
 structure Layout (S : Slot n) : Prop where
   repeatLast : ∀ i, S.symbols (i+2) = S.symbols 2
-  unused : ∀ i, 5 ≤ i → S.unarySymbols i = .zero
+  unused : ∀ i, 9 ≤ i → S.unarySymbols i = .zero
 
 variable {w g z p : Term n} {σ : Slots n m} {S : Slot n}
 
-def fieldEq (e : Proof Δ (.eq p (inputs w g z σ S))) (i : Fin 9) :
+def fieldEq (e : Proof Δ (.eq p (inputs w g z σ S))) (i : Fin 13) :
     Proof Δ (.eq (field m i p) (vector S z i)) := by
   have x := (mapOne (payload m) e).eqTrans (payloadEq w g (pack (vector S z)) σ)
   exact (mapOne (programFor (.var i)) x).eqTrans

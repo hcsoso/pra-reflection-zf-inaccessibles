@@ -13,6 +13,7 @@ variable {n m j d : Nat} {S T : Slot n}
 structure Shared (S T : Slot n) : Prop where
   arity : S.arity = T.arity
   three : ∀ i, i < 3 → S.symbols i = T.symbols i
+  physical : ∀ i, 7 ≤ i → i < 9 → S.unarySymbols i = T.unarySymbols i
   one : ∀ i, i < 5 → S.unarySymbols i = T.unarySymbols i
 
 namespace Shared

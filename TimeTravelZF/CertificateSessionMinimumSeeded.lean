@@ -45,7 +45,7 @@ open Pattern (Slots)
 variable {m : Nat} {S : Slot 2} {σ : Slots 2 m} {Ξ : List (Formula 2)}
 variable {xs p b w g : Term 2} {s : Tail} {C : Codes}
 
-def seed (m : Nat) := (programFor (.var (n := 9) 0)).apply₁ (AmbientData.payload m)
+def seed (m : Nat) := (programFor (.var (n := 13) 0)).apply₁ (AmbientData.payload m)
 
 def seeded (C : Codes) (m : Nat) : Codes :=
   ⟨C.gate,Search.pull (seed m) C.check,Search.pull (seed m) C.physical,
@@ -53,7 +53,7 @@ def seeded (C : Codes) (m : Nat) : Codes :=
 
 def recover (e : Proof Ξ (.eq p (inputs w g b σ S))) :
     Proof Ξ (.eq (.unary (seed m) p) b) :=
-  (Aux.Replay.Numeric.unaryComp (programFor (.var (n := 9) 0)) (AmbientData.payload m)
+  (Aux.Replay.Numeric.unaryComp (programFor (.var (n := 13) 0)) (AmbientData.payload m)
     (Fin.cases p Fin.elim0) (.refl _)).eqTrans (fieldEq e 0)
 
 def seededTail (e : Proof Ξ (.eq p (inputs w g b σ S))) (h : C.AtTail S Ξ xs b s) :

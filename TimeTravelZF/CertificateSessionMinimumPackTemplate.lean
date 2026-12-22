@@ -25,6 +25,7 @@ structure OpenData (m : Nat) where
   context : Term 3
   argument : Fin m → Term 3
   scan : Term 3
+  extra : Fin 4 → Term 3
 
 def bind (xs : Term 2) := Search.triple (.var 0) (.var 1) xs
 
@@ -37,7 +38,7 @@ def compileEq (u : Term 3) : Represents Δ xs (compile u) (u.subst (bind xs)) :=
     (Test.termEq (bind xs) u)
 
 def OpenData.build (G : OpenData m) : Data m :=
-  ⟨compile G.width,compile G.context,fun i => compile (G.argument i),compile G.scan⟩
+  ⟨compile G.width,compile G.context,fun i => compile (G.argument i),compile G.scan,fun i => compile (G.extra i)⟩
 
 variable {G : OpenData m} {w g : Term 2} {P : Slot.Ports} {σ : Slots 2 m}
 
@@ -47,12 +48,14 @@ structure Instantiates (G : OpenData m) (xs : Term 2) (P : Slot.Ports)
   context : G.context.subst (bind xs) = g
   argument : ∀ i, (G.argument i).subst (bind xs) = σ 0 i
   scan : G.scan.subst (bind xs) = P.scan
+  extra : ∀ i, (G.extra i).subst (bind xs) = P.unary (i.val+2)
 
 def Instantiates.provides (h : Instantiates G xs P w g σ) :
     Provides Δ xs G.build P w g σ where
   width := by rw [← h.width]; exact compileEq _
   context := by rw [← h.context]; exact compileEq _
   argument i := by rw [← h.argument i]; exact compileEq _
+  extra i := by rw [← h.extra i]; exact compileEq _
   scan := by rw [← h.scan]; exact compileEq _
 
 def lift (u : Term 2) := u.subst (Fin.cases (.var (n := 3) 0) (Fin.cases (.var 1) Fin.elim0))

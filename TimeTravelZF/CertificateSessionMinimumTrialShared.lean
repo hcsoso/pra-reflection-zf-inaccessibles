@@ -13,6 +13,10 @@ theorem shared : Shared (extend C x y p S) S where
     match i with
     | 0 | 1 | 2 => rfl
     | i+3 => omega
+  physical i lo hi := by
+    obtain rfl | rfl : i = 7 ∨ i = 8 := by omega
+    · rfl
+    · rfl
   one i h := by
     match i with
     | 0 | 1 | 2 | 3 | 4 => rfl

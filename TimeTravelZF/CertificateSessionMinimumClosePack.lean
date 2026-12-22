@@ -44,7 +44,7 @@ def close
     (room : BranchRoom k (z.frame k P))
     (bound : Slot.formulaPeak (MinimumRoute.law Mode.baseline k Term.var) < (z.frame k P).arity)
     (sr : ScreenRoom k (z.frame k P))
-    (empty : ∀ j, P.unary (j+2) = .zero)
+    (empty : ∀ j, P.unary (j+6) = .zero)
     (ok : (z.frame k P).Good hypotheses)
     (v : Admissible hypotheses σ w) (G : Ambient hypotheses w) (pop : Populated G)
     (test : z.test = ordinaryCode k P)

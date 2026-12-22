@@ -30,7 +30,7 @@ def chosen (d : Nat) (D : Session) (a table t : Term m) (C : Codes)
     (MinimumFold.Candidate.check (Context.program d D a table t (C.seeded m) L) R)
     (MinimumFold.Pack.program k C F) raw MinimumFold.Pack.input
 
-theorem layout (empty : ∀ j, P.unary (j+2) = .zero) :
+theorem layout (empty : ∀ j, P.unary (j+6) = .zero) :
     MinimumFold.AmbientData.FramePack.Layout (z.frame k P) where
   repeatLast _ := rfl
   unused i h := by
@@ -43,7 +43,7 @@ def catalogue
     (lt : Slot.peak GateCode.fallback < (z.frame k P).arity)
     (common : (Context.canonical (z.frame k P).arity D a table t MinimumBody.Opaque.Compile.p).Fixed
       (Context.trial (C.seeded m) m (z.frame k P).arity))
-    (empty : ∀ j, P.unary (j+2) = .zero)
+    (empty : ∀ j, P.unary (j+6) = .zero)
     (ok : (z.frame k P).Good hypotheses)
     (v : Admissible hypotheses σ w) (G : Ambient hypotheses w)
     (test : z.test = ordinaryCode k P)
