@@ -513,6 +513,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [Mode 4](TimeTravelZF/CertificateSessionPairModeArm.lean) now has a checked ordinary arm under capacity, site and table hypotheses. [Mode 3](TimeTravelZF/CertificateSessionPairLeftOpen.lean) can recover the completed travel request from the saved mark and the checked waiting data.
 [The mode 3 transition](TimeTravelZF/CertificateSessionPairLeftMove.lean) reads the selected reserve row and proves the travel guard, prefix extension, grade bound, and next register equations.
 [The eight fixed services](TimeTravelZF/CertificateSessionFixedServices.lean) now assemble directly from the site and controller equations, fuel channel and capacity bounds. For a finite catalogue, the remaining mode requires its gate equation and per-entry restart certificates.
+[The fixed controller](TimeTravelZF/CertificateSessionWidthServices.lean) needs a single width bound. [The catalogue induction](TimeTravelZF/CertificateSessionMinimumHistory.lean) reduces the variable case to checked template and code equations. [Scanner launch](TimeTravelZF/CertificateSessionHistoryStartRouted.lean) isolates the remaining scanner cases.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
