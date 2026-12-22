@@ -462,6 +462,7 @@ witness. The address of the transfer deduction itself remains an input.
 [CertificateDestinationRoutes](TimeTravelZF/CertificateDestinationRoutes.lean) now proves both implications for the patched transit slots, including the trial extension from the original history. Application still requires the physical row, denial, original inputs and numerical trial facts, and the funded record. Launch and uniform reflection remain open.
 [CertificateDestinationTrialCase](TimeTravelZF/CertificateDestinationTrialCase.lean) derives the physical row on both routes. It uses the old cargo and movement on the direct route, and the numerical certificate on the trial route. The actual service data, denial, funded record, launch and uniform reflection still need to be connected.
 [Direct](TimeTravelZF/CertificateRelocateScreenFinish.lean) and [trial](TimeTravelZF/CertificateRelocateExitFinish.lean) premises now use the actual service contexts. The controller certificate already contains the distance from the original tape, so the trial route can use it directly. The funded archive record, final application to the routes, launch and uniform reflection remain open.
+[Both routes](TimeTravelZF/CertificateRecordRoutes.lean) recover the saved copy in their controller contexts. [The archive proof](TimeTravelZF/CertificateRecordClose.lean) identifies the six fields of the saved world and accepts a separate history proof of the store. The store derivation, route applications, launch and uniform reflection remain open.
 
 ### Construction history
 
