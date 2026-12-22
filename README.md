@@ -509,6 +509,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [The complete regular arm](TimeTravelZF/CertificateSessionRegularArm.lean) now proves advancement from active state, dispatch, skipped special cases and mode 1. It derives the new journal, both archived dependencies and the conflicting witness after the reset and pair.
 [Pair dispatch](TimeTravelZF/CertificateSessionPairDispatch.lean) checks the left travel command and the right pair command, together with the two distinct queued responses. Both branches use the same restored insertion evidence.
 [The controller tables](TimeTravelZF/CertificateSessionControllerTables.lean) use one search for both minimum outputs. [The branch assembly](TimeTravelZF/CertificateSessionControllerBranches.lean) separates the minimum certificate from the fixed branches. For a given finite list, minimum selection still needs a restart proof at every matching entry.
+[The left travel rule](TimeTravelZF/CertificateSessionPairLeft.lean) checks the guard and the four physical outputs from a completed request. [The restart reduction](TimeTravelZF/CertificateSessionHistoryStartController.lean) permits the final return to occur at or after the recorded clock.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
