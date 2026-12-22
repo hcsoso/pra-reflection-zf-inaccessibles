@@ -6979,6 +6979,10 @@ open TimeTravelZF
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Path.Retain.Related.Instantiation.concrete
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.ChoiceCode.LibraryCheck.denies
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.books
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Opening.Specialize.numberStep
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Opening.Specialize.objectStep
+#print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Path.Retain.Related.Instantiation.Numerals.Discharge.discharge
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Shape.derive
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.reduceBody
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.fromScheme
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithDirect.fromMenu
