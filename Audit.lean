@@ -6982,6 +6982,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Opening.Specialize.numberStep
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Opening.Specialize.objectStep
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Path.Retain.Related.Instantiation.Numerals.Discharge.discharge
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Restore.cancel
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Terms.casesFor
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Shell.certified
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Bind.certified
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Width.runs
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.reduceWidth
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Shape.derive
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.reduceBody
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.fromScheme
