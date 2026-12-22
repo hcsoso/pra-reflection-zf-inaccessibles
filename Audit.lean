@@ -6963,6 +6963,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.assembleRestart
 #print axioms Arithmetic.Certificate.Uniform.Fields.modeRoom
 #print axioms Arithmetic.Certificate.Uniform.Fields.nineModeProof
+#print axioms Arithmetic.Certificate.MinimumFold.unlock
+#print axioms Arithmetic.Certificate.Uniform.Fields.LaunchLog.firstLocked
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.secureExpr
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.seedRow
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.sameScanner
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.both
 #print axioms Arithmetic.Certificate.MinimumFold.jointLeft
 #print axioms Arithmetic.Certificate.MinimumFold.jointRight
 #print axioms Arithmetic.Certificate.Uniform.Fields.LaunchLog.simultaneous
