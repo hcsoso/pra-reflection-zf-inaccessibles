@@ -204,13 +204,13 @@ open TimeTravelZF.Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynam
 open TimeTravelZF.Arithmetic.Certificate.Parameter
 
 /-- The fuel and the running policy are independent program parameters.
-    All four machines use the packed input of this very session. -/
+    All four machines read the restart register, including the handle used by the graph response. -/
 def successor (d₀ : Case) (k : Nat) (fuel : Program 1) (pol : Program 3)
     (a i log labels tape shelf args certs f : Term n) : Output n :=
   let g := TimeTravelZF.Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.packed fuel k a
   let N := (header g).budget
   let m := Term.unary .succ i
-  let src := Batch.Mixed.now k pol g m
+  let src := TimeTravelZF.Inaccessible.Induction.Provenance.Restart.now k pol g m
   let t := note (selectedKey args certs f)
   let x := valueAt k N args certs f
   let c := Shelf.returnedTree k N args certs f
@@ -227,9 +227,9 @@ def successor (d₀ : Case) (k : Nat) (fuel : Program 1) (pol : Program 3)
       z, snoc shelf .zero, GraphReply.goal, GraphReply.valuesAt k N log z x src,
       GraphReply.certsAt k N log z c src⟩
   | .graph =>
-    let q := LocalPair.upper k pol g m (pt u .one)
+    let q := Series.handle k N src.log (debit src.board) (pt u .one) 1
     let z := Env.extended false v q
-    let mid := Batch.Mixed.now k pol g (Ordinary.bump 2 i)
+    let mid := TimeTravelZF.Inaccessible.Induction.Provenance.Restart.now k pol g (Ordinary.bump 2 i)
     ⟨Ordinary.bump 3 i, LocalPair.journal k N log z mid, padLabels (padLabels labels 2) 2,
       padLabels (padLabels tape 2) 2, v, snoc shelf .zero, LocalPair.goal,
       LocalPair.valuesAt k N log v q x mid, LocalPair.certsAt k N log v q c mid⟩
@@ -254,7 +254,7 @@ theorem roofSubst (k : Nat) (fuel : Program 1) (pol : Program 3) (a t : Term n) 
       compute .roof k fuel pol a t := by
   have oneArg : (Fin.cases (motive := fun _ : Fin 2 => Term n) a (fun i => Fin.cases t Fin.elim0 i) 1) = t := rfl
   simp only [oneArg,compute,successor,Output.encode,Left.Register.pack,clock,papers,localData,clauses,
-    packedSub,Batch.Mixed.now,Batch.Mixed.reg,Ordinary.bump,padLabels,Path.binaryArgs,nextVals,
+    packedSub,TimeTravelZF.Inaccessible.Induction.Provenance.Restart.now,TimeTravelZF.Inaccessible.Induction.Provenance.Restart.reg,Ordinary.bump,padLabels,Path.binaryArgs,nextVals,
     Service.Least.Output.substRequest,Service.Least.two,nextCtx,nextCerts,goalAt,valueAt,receiverFrame,
     proofOfRoof,Item.bothAt,Item.packAt,pairTree,objectTree,atomic,orderAtom,roofItem,Depth.atom,
     Cert.Vault.pathArg,joinCode,ClosedUse.form,evidencePair,TreeScan.node,Cert.header,Exit.neg,
@@ -283,7 +283,7 @@ theorem collectionSubst (k : Nat) (fuel : Program 1) (pol : Program 3) (a t : Te
       compute .collection k fuel pol a t := by
   have oneArg : (Fin.cases (motive := fun _ : Fin 2 => Term n) a (fun i => Fin.cases t Fin.elim0 i) 1) = t := rfl
   simp only [oneArg,compute,successor,Output.encode,Left.Register.pack,clock,papers,localData,clauses,
-    packedSub,Batch.Mixed.now,Batch.Mixed.reg,Ordinary.bump,padLabels,Path.binaryArgs,GraphReply.valuesAt,
+    packedSub,TimeTravelZF.Inaccessible.Induction.Provenance.Restart.now,TimeTravelZF.Inaccessible.Induction.Provenance.Restart.reg,Ordinary.bump,padLabels,Path.binaryArgs,GraphReply.valuesAt,
     GraphReply.goal,question,frameAt,certsAt,item,journal,firstPage,Callback.logAt,Callback.itemAt,Callback.index,
     entryAt,logged,Loaded.stamp,Loaded.pointer,denialTree,field,Service.Least.Initial.memo,
     Service.Least.Initial.token,Service.Least.Initial.newLog,Service.Least.Output.substRequest,
@@ -314,8 +314,8 @@ theorem graphSubst (k : Nat) (fuel : Program 1) (pol : Program 3) (a t : Term n)
       compute .graph k fuel pol a t := by
   have oneArg : (Fin.cases (motive := fun _ : Fin 2 => Term n) a (fun i => Fin.cases t Fin.elim0 i) 1) = t := rfl
   simp only [oneArg,compute,successor,Output.encode,Left.Register.pack,clock,papers,localData,clauses,
-    packedSub,Batch.Mixed.now,Batch.Mixed.reg,Ordinary.bump,padLabels,Path.binaryArgs,LocalPair.valuesAt,
-    LocalPair.upper,tagged,pt,boundItem,Callback.source,counterBody,Aux.Boundary.rawQ,LocalPair.goal,
+    packedSub,TimeTravelZF.Inaccessible.Induction.Provenance.Restart.now,TimeTravelZF.Inaccessible.Induction.Provenance.Restart.reg,Ordinary.bump,padLabels,Path.binaryArgs,LocalPair.valuesAt,
+    tagged,pt,boundItem,Callback.source,counterBody,Aux.Boundary.rawQ,LocalPair.goal,
     question,frameAt,certsAt,item,journal,firstPage,Callback.logAt,Callback.itemAt,Callback.index,
     entryAt,logged,Loaded.stamp,Loaded.pointer,denialTree,field,Service.Least.Initial.memo,
     Service.Least.Initial.token,Service.Least.Initial.newLog,Service.Least.Output.substRequest,
@@ -346,7 +346,7 @@ theorem counterSubst (k : Nat) (fuel : Program 1) (pol : Program 3) (a t : Term 
       compute .counter k fuel pol a t := by
   have oneArg : (Fin.cases (motive := fun _ : Fin 2 => Term n) a (fun i => Fin.cases t Fin.elim0 i) 1) = t := rfl
   simp only [oneArg,compute,successor,Output.encode,Left.Register.pack,clock,papers,localData,clauses,
-    packedSub,Batch.Mixed.now,Batch.Mixed.reg,Ordinary.bump,padLabels,Path.binaryArgs,CounterReturn.valuesAt,
+    packedSub,TimeTravelZF.Inaccessible.Induction.Provenance.Restart.now,TimeTravelZF.Inaccessible.Induction.Provenance.Restart.reg,Ordinary.bump,padLabels,Path.binaryArgs,CounterReturn.valuesAt,
     Travel.snoc,Travel.denial,Env.frozen,Travel.mapped,Support.Check.rep,Service.Least.Output.substRequest,CounterReturn.certsAt,Service.Least.two,CounterReturn.positive,
     CounterReturn.refutation,CounterReturn.copyAt,CounterReturn.recipient,CounterReturn.params,CounterReturn.negative,pointX,pointY,failCert,certGraph,witnessGraph,
     CounterReturn.graphItem,CounterReturn.memberItem,CounterReturn.graphFrame,Answer.member,Seal.Back.roofFormula,Depth.atom,TreeScan.node,
