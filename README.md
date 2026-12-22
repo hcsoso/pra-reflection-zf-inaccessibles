@@ -511,6 +511,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [The controller tables](TimeTravelZF/CertificateSessionControllerTables.lean) use one search for both minimum outputs. [The branch assembly](TimeTravelZF/CertificateSessionControllerBranches.lean) separates the minimum certificate from the fixed branches. For a given finite list, minimum selection still needs a restart proof at every matching entry.
 [The left travel rule](TimeTravelZF/CertificateSessionPairLeft.lean) checks the guard and the four physical outputs from a completed request. [The restart reduction](TimeTravelZF/CertificateSessionHistoryStartController.lean) permits the final return to occur at or after the recorded clock.
 [Mode 4](TimeTravelZF/CertificateSessionPairModeArm.lean) now has a checked ordinary arm under capacity, site and table hypotheses. [Mode 3](TimeTravelZF/CertificateSessionPairLeftOpen.lean) can recover the completed travel request from the saved mark and the checked waiting data.
+[The mode 3 transition](TimeTravelZF/CertificateSessionPairLeftMove.lean) reads the selected reserve row and proves the travel guard, prefix extension, grade bound, and next register equations.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
