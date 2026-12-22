@@ -6970,6 +6970,11 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Admission.Verify.Ticket.Prefix.prepend
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.admitAt
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.siteCharges
+#print axioms Arithmetic.Certificate.MinimumFold.Selection.retained
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.fixedRows
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.chosenCanonical
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.withCatalogue
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.PhysicalLaunch.NumberSite.DynamicSite.Callback.joined
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.PhysicalLaunch.Sheet.verifyAt
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.PhysicalLaunch.Sheet.verifyStock
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.PhysicalLaunch.SupplyStock.reject
