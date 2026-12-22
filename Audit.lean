@@ -6963,6 +6963,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.assembleRestart
 #print axioms Arithmetic.Certificate.Uniform.Fields.modeRoom
 #print axioms Arithmetic.Certificate.Uniform.Fields.nineModeProof
+#print axioms Arithmetic.Certificate.Uniform.Fields.buildEntry
+#print axioms Arithmetic.Certificate.Uniform.Fields.launchValid
+#print axioms Arithmetic.Certificate.Uniform.Fields.newEdge
+#print axioms Arithmetic.Certificate.Uniform.Fields.firstAlignment
 #print axioms Arithmetic.Certificate.Uniform.Fields.firstEdgeMatch
 #print axioms Arithmetic.Certificate.Uniform.Fields.startAgreement
 #print axioms Arithmetic.Certificate.Uniform.Fields.actualInitial
