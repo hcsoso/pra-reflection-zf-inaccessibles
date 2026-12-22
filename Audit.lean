@@ -7611,3 +7611,8 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.uniformReflection
 #print axioms Arithmetic.Certificate.reflectionCertificates
 #print axioms Arithmetic.Certificate.reflectionGenerator
+#print axioms Arithmetic.Certificate.Uniform.narrowAt
+#print axioms Arithmetic.Certificate.Uniform.fixedTarget
+#print axioms Arithmetic.Certificate.outputOfResults
+#print axioms Arithmetic.Certificate.reflectionAtCount
+#print axioms Arithmetic.Certificate.reflectionOutput
