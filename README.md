@@ -499,6 +499,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [Graph and counter records](TimeTravelZF/CertificateSessionCallbackRecord.lean) derive both callback moves, the exact padded labels and the two intermediate queues. The graph queue already contains the final message under tag nineteen. The counter queue retains its caller under tag eighteen.
 [Collection return](TimeTravelZF/CertificateSessionCollectionReturnAt.lean) constructs the graph callback, verifies its journal entry, and restores both proof inputs after the paired draw. The remaining numeric premise is the price of the callback formula in the packed budget.
 [The collection arm](TimeTravelZF/CertificateSessionCollectionReturn.lean) pays for the graph callback from the compiled fuel channel, including at zero boundaries. The graph path also checks its third command, remaining fuel and final grade.
+[Graph returns](TimeTravelZF/CertificateSessionGraphRows.lean) now carry the old journal and page funding across both pairs, register the counter callback, and assemble a return given the remaining file and item evidence. The counter path also checks its next command and reply.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
