@@ -6974,6 +6974,8 @@ open TimeTravelZF
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.PhysicalLaunch.RawBind.reject
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.ChoiceCode.RawNumber.denies
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.ChoiceCode.full
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.Joint.Stock.DirectGate.miss
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithDirect.fromMenu
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithPrefix.fromTree
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithPrefix.conclude
 #print axioms Aux.Replay.Numeric.Internal.TreeScan.Travel.Agreement.ProofTree.Path.Retain.Related.NumberFormula.protectedSlot
