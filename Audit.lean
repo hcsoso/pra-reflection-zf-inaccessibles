@@ -6952,6 +6952,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.terminalLaw
 #print axioms Arithmetic.Certificate.Parameter.Slot.allReplies
 #print axioms Arithmetic.Certificate.Parameter.Slot.fromIdle
+#print axioms Arithmetic.Certificate.Parameter.Slot.replyLaw
+#print axioms Arithmetic.Certificate.Parameter.Slot.shieldDeparture
+#print axioms Arithmetic.Certificate.Parameter.Slot.fromFree
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
