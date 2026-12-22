@@ -483,6 +483,7 @@ The initial claim allows arbitrary unused object bindings. [Resetting the receiv
 [One certificate for all replies](TimeTravelZF/CertificateSessionFreeConsequence.lean) reduces both numerical cases to a single contradiction at an arbitrary state. The remaining checks are that contradiction, the transition and the last-register restart.
 [The arbitrary reply contradiction](TimeTravelZF/CertificateFreeReply.lean) is checked in the lifted context with only the reply certificate added. Run `node generate-free-reply.mjs` from the repository root to regenerate the ordinary Lean declarations.
 [Controller reduction](TimeTravelZF/CertificateRestartController.lean) now requires exactly two controller premises in `RestartCases`. The proof of `rejectInitial` uses `numericalContradictionFree`, and `restartContradiction` applies the direct screen to this rejection.
+The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests modes 6–9, then 1–4. [The fallback context](TimeTravelZF/CertificateSessionModeResidual.lean) recovers the input and negative tests for mode 5. The individual state changes remain to be proved.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
