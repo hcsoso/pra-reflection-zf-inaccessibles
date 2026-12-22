@@ -6879,6 +6879,12 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Uniform.Fields.trialResult
 #print axioms Arithmetic.Certificate.Uniform.Fields.bookAcross
 #print axioms Arithmetic.Certificate.Uniform.Fields.trialLogEq
+#print axioms Arithmetic.Certificate.Uniform.Fields.screenFinish
+#print axioms Arithmetic.Certificate.Uniform.Fields.trialFinish
+#print axioms Arithmetic.Certificate.Parameter.Slot.useNumerical
+#print axioms Arithmetic.Certificate.Uniform.Fields.numericalContradiction
+#print axioms Arithmetic.Certificate.Uniform.Fields.contractCases
+#print axioms Arithmetic.Certificate.Uniform.Fields.screenedContradiction
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
