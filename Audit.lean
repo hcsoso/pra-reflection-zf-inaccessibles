@@ -6963,6 +6963,9 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.Slot.assembleRestart
 #print axioms Arithmetic.Certificate.Uniform.Fields.modeRoom
 #print axioms Arithmetic.Certificate.Uniform.Fields.nineModeProof
+#print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.MinimumBody.certifyEntries
+#print axioms Arithmetic.Certificate.Parameter.Slot.generatedLaunch
+#print axioms Arithmetic.Certificate.Uniform.Fields.serviceRestart
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.observeSupplied
 #print axioms Inaccessible.Induction.Provenance.Restart.Cutoff.Guarded.Dynamic.Session.MinimumBody.restartEntry
 #print axioms Arithmetic.Certificate.Parameter.Slot.Shared.activeState
