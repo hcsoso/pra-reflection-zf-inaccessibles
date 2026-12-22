@@ -6930,6 +6930,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.quotedHit
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.installed
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.eliminateRows
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.registeredTruth
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.stockAt
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.nonzeroHit
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.arithmeticAbsent
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.actual
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.removeSites
+#print axioms Arithmetic.Certificate.Uniform.Fields.checkedResolved
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial

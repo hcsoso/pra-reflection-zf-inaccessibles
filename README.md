@@ -476,6 +476,7 @@ The initial claim allows arbitrary unused object bindings. [Resetting the receiv
 [CertificateScanTableOrdinary](TimeTravelZF/CertificateScanTableOrdinary.lean) separates numerical witnesses and instances from ordinary terminal leaves. Each required key belongs to the actual menu. The witness child check transfers to the full scanner. Proving that the reply excludes these tests and handling the remaining leaves are still open.
 [CertificateScanTableReply](TimeTravelZF/CertificateScanTableReply.lean) turns one disabled combined gate into exclusion of the fixed numerical cases and a disabled underlying gate. The reflected program equals the key of the controller table. The actual disabled gate, ordinary cases and remaining controller obligations are open.
 [CertificateScanTableGateElim](TimeTravelZF/CertificateScanTableGateElim.lean) locates the tests for 18 terminal constructors in the controller and pulls their exclusions through ten stages and the arithmetic table. The remaining fixed addresses require arithmetic handling. The combined gate must still be proved disabled.
+[CertificateScanTableResolved](TimeTravelZF/CertificateScanTableResolved.lean) eliminates the full fixed address list under the combined gate exclusion. Calculation and row equality use their table tests. The nonzero case follows from the registered numerical equations. The controller supplies the required paths under the catalogue identity. The gate exclusion, four other rules, outer lookup, residual scanner and service step remain open.
 
 ### Construction history
 
