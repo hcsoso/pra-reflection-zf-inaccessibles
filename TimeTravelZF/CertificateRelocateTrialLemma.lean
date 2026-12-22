@@ -1,0 +1,93 @@
+import TimeTravelZF.CertificateRelocateTrialSupply
+
+set_option autoImplicit false
+namespace TimeTravelZF.Arithmetic.Certificate.Uniform.Fields
+open Program PRLogic PRA Scan Assembly Parameter
+open Aux.Replay.Numeric Aux.Replay.Numeric.Internal
+open Slot (Ports formulaPeak)
+open FamilyCode (ready grade moving physical pages checks)
+open Inaccessible.Induction.Provenance
+open TimeTravelZF.Inaccessible.Deduction.Permanent.Merge.Reserve.History.Generate.Command.Launch.BankSeed.Numerals.Batch.Supply.Physical.Opening.Birth.OrdinaryCall.TableCopy.Nested.Shelf.Fresh.Dispatch.Decode.SourceLog.Schedule.Transfer.Dest renaming inspect → oldTest, sites → oldSites
+variable (z : Fields) (k : Nat) (P : Ports)
+
+
+open Inaccessible.Deduction.Permanent.Merge.Reserve
+open History.Generate.Command
+open Restart.Cutoff.Guarded
+variable {m n j : Nat}
+set_option maxHeartbeats 450000
+
+open Template (HistoryRow Row pairMove)
+open FamilyCode (presence inner)
+open Walk (Action)
+open Inaccessible.Induction (language)
+open TreeScan.Travel (mem)
+
+
+open Template.Standard (skip)
+open Pattern (extend)
+open PRA.Specialize
+open Inaccessible.Induction (Stored.valid Stored.wkValid)
+variable {g : Term 2}
+
+variable (rest fallback : Program 3) (cmd : Program 2) (orig : Term 29)
+
+
+
+
+open AnswerCode.Route.Service (Site)
+
+open AnswerCode.Route.Service.Site (Supply)
+
+
+open AnswerCode.Route.Service (chargeLaw needed values body packedFrame ρ)
+open AnswerCode.Route.Service.Site (Address)
+
+
+open AnswerCode.Route.Service.Site
+
+
+
+open Template.Standard (Admissible)
+open AnswerCode.Route.Compiler.Layout (localInputs)
+open AnswerCode.Route.Service (relocate)
+open AnswerCode.Route.Service.Site.Trip (twice twiceOk across)
+
+open Admission.Verify.Issue.Journal.Return (Blueprint)
+open Admission.Verify.Issue.Journal.Return.Blueprint
+open AnswerCode.Route.Service.Site.Trip.Issued
+
+set_option maxHeartbeats 300000
+set_option pp.maxSteps 380
+
+def runTrialPremise {B : AnswerCode.Route.Compiler.Layout} {S : Site B}
+    {s : Slot 2} {v : Pattern.Slots 2 30} {q : Fin 4 → Term 2}
+    (D : Dynamic.Session) (plan : Admission.Verify.Issue.Journal.Return.Spec localInputs D.k)
+    (paid : S.Paid s) (ok : Admissible localInputs v (layer B))
+    (gt : 3 < s.arity)
+    (room : formulaPeak (Frozen.Transit.issueLaw D.k) < s.arity)
+    (headroom : headerWidth D.k ≤ s.arity)
+    (bound : formulaPeak (Dynamic.Cycle.law D.k) < s.arity)
+    (cert : S.fact (s.form v (Slot.resultAt D (.var 20) (.var 17) baseState.log (requestData orig)
+      (.var 27) (requestState orig) baseState.current)))
+    (valid : ∀ i, Proof localInputs (expression (layer B) (q i)))
+    (start : Proof localInputs (.eq (v 0 29) (q 0)))
+    (input : Proof localInputs (.eq (v 0 21) (q 1)))
+    (price : Proof localInputs (.eq (s.expr (v 0) (.unary D.fuel (.var 21))) (q 2)))
+    (tab : Proof localInputs (.eq (v 0 28) (q 3)))
+    (no : S.fact (plan.denial.atArgs q)) :
+    let x := rise (Restart.payload (.var 20) baseState.current (.var 17)
+      (TreeScan.Travel.pair baseState.log (requestData orig)))
+    let last := D.loop x (rise (requestState orig)) (.var 0)
+    let slots := Trip.patch paid (s.plug v (D.transitMap (.var 21) x (.var 28) last))
+    let data := s.plug v (D.cycleMap (.var 21) x (.var 28) last)
+    let u := arrived D.k slots (padded data 17) (padded data 18) (q 1)
+    Resources S D.k slots →
+    HistoryRow (language D.k) localInputs (layer B) (S.inside.tail 0) (plan.premiseAt q u) := by
+  intro x last slots data u res
+  exact certifiedPremises D plan paid gt room headroom bound ok (.var 21)
+    (rise baseState.log) x (.var 28) last (.var 29) start input price tab valid cert
+    (Row.history no (language D.k)) res
+
+
+end TimeTravelZF.Arithmetic.Certificate.Uniform.Fields
