@@ -7606,3 +7606,8 @@ open TimeTravelZF
 #print axioms Mahlo.below_key
 #print axioms Mahlo.parameters
 #print axioms Mahlo.lower_match
+
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.PRAEvidence.checkerIff
+#print axioms Arithmetic.Certificate.uniformReflection
+#print axioms Arithmetic.Certificate.reflectionCertificates
+#print axioms Arithmetic.Certificate.reflectionGenerator

@@ -1,3 +1,4 @@
+import TimeTravelZF.CertificateSessionMinimumSeedProposalBookTermsVariable
 import TimeTravelZF.BoundaryTITransferAll
 set_option autoImplicit false
 namespace TimeTravelZF.Inaccessible.Induction.Transfer
@@ -40,6 +41,6 @@ def construct (o : Op) (run : o.Construct) : Book := by
 def traces := [extract .plus Op.extractAddition, construct .plus Op.addition,
   extract .times Op.extractMultiplication, construct .times Op.multiplication]
 
-def transferBooks := catalogue ++ traces
+def transferBooks := catalogue ++ traces ++ [variableRead, variableGive]
 
 end TimeTravelZF.Inaccessible.Induction.Transfer
