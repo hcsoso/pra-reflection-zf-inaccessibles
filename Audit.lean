@@ -6937,6 +6937,13 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.actual
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.removeSites
 #print axioms Arithmetic.Certificate.Uniform.Fields.checkedResolved
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.LiteralPass.inspect
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.LiteralPass.actualPaths
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.LiteralPass.skip
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.LiteralPass.MatrixRead.reject
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.LiteralPass.removeTable
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.LiteralPass.toTower
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.FixedLookup.NumberGate.LiteralPass.routeProof
 #print axioms Arithmetic.Certificate.AnswerCode.Route.Enumeration.permittedAt
 #print axioms Arithmetic.Certificate.Uniform.Fields.answerAfterDenial
 #print axioms Arithmetic.Certificate.Uniform.Fields.creditAfterDenial
