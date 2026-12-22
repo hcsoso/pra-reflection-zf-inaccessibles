@@ -481,6 +481,7 @@ The initial claim allows arbitrary unused object bindings. [Resetting the receiv
 [CertificateSessionFinalTrial](TimeTravelZF/CertificateSessionFinalTrial.lean) proves that any active service starting at the last register clock must deliver a certified numerical answer under the transition contract. Returning would put a later occurrence in the register. Applying numerical rejection to arbitrary answers and constructing the service starts remain open.
 [CertificateSessionIdleConsequence](TimeTravelZF/CertificateSessionIdleConsequence.lean) eliminates both local witnesses before using the numerical exclusion for an arbitrary answering state. This retains the transition contract in its original scope. The new exclusion must still be constructed, along with the transition and the proof that a service can start at the last register.
 [One certificate for all replies](TimeTravelZF/CertificateSessionFreeConsequence.lean) reduces both numerical cases to a single contradiction at an arbitrary state. The remaining checks are that contradiction, the transition and the last-register restart.
+[The arbitrary reply contradiction](TimeTravelZF/CertificateFreeReply.lean) is checked in the lifted context with only the reply certificate added. Run `node generate-free-reply.mjs` from the repository root to regenerate the ordinary Lean declarations.
 
 ### Construction history
 
