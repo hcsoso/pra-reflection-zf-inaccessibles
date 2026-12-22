@@ -6987,6 +6987,10 @@ open TimeTravelZF
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Shell.certified
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Bind.certified
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Width.runs
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Terms.checked
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Width.binderValid
+#print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Width.AtomicProof.certified
+#print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.reduceEntries
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.reduceWidth
 #print axioms Arithmetic.Certificate.Parameter.ScanTable.LaunchCode.ForEngine.Outer.Descent.Shape.derive
 #print axioms Arithmetic.Certificate.MinimumFold.Pack.Physical.Setup.Restricted.WithParts.reduceBody
