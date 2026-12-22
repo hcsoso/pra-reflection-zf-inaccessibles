@@ -515,6 +515,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [The eight fixed services](TimeTravelZF/CertificateSessionFixedServices.lean) now assemble directly from the site and controller equations, fuel channel and capacity bounds. For a finite catalogue, the remaining mode requires its gate equation and per-entry restart certificates.
 [The fixed controller](TimeTravelZF/CertificateSessionWidthServices.lean) needs a single width bound. [The catalogue induction](TimeTravelZF/CertificateSessionMinimumHistory.lean) reduces the variable case to checked template and code equations. [Scanner launch](TimeTravelZF/CertificateSessionHistoryStartRouted.lean) isolates the remaining scanner cases.
 [Catalogue agreement](TimeTravelZF/CertificateSessionMinimumGateBind.lean) compiles the funded gate from a separate inner search channel. [Proposal validation](TimeTravelZF/CertificateSessionMinimumProposal.lean) checks the complete candidate sequent and requires an independent proof on the empty branch.
+[The synchronized catalogue](TimeTravelZF/CertificateSessionMinimumGateExact.lean) computes the exact legacy gate and the underlying unary search together, using the ordering of the input catalogue.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
