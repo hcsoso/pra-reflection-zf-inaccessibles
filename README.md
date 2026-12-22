@@ -490,6 +490,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [The second service step](TimeTravelZF/CertificateSessionOfferStep.lean) selects both commands from the actual stored request. The reply receives the post-step register and retains the pre-step register inside the request.
 [Direct replies](TimeTravelZF/CertificateSessionDirectReplies.lean) identify the roof and collection queues with the exact messages expected by the controller. The four output programs read the restart register, including the handle used in the graph case.
 [Direct dispatch](TimeTravelZF/CertificateSessionDirectDispatch.lean) derives both the instruction and the exact queue for modes six and seven from the active state and dispatch test. The four special instructions share one checked certificate.
+[Indexed travel](TimeTravelZF/CertificateSessionIndexedTravel.lean) advances the restart register for a draw or a pair at any legal level. Given live fuel and the level bound, both procedures preserve grade one and compute the log, board, tape and credit change.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
