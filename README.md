@@ -502,6 +502,7 @@ The [nine-way selector](TimeTravelZF/CertificateSessionDispatchAll.lean) tests m
 [Graph returns](TimeTravelZF/CertificateSessionGraphRows.lean) now carry the old journal and page funding across both pairs, register the counter callback, and assemble a return given the remaining file and item evidence. The counter path also checks its next command and reply.
 [Counter travel](TimeTravelZF/CertificateSessionCounterLast.lean) uses the saved reserve and the actual draw to prove legality and recover the pasted board, archive, grade and tape. The graph file now transfers across both pairs given its allocation facts.
 [Graph return assembly](TimeTravelZF/CertificateSessionGraphReturnAt.lean) checks the positive item and the transported denial given the graph allocation facts. Counter travel preserves the labels and transports the file and page checks, leaving the two returned items to supply.
+[The graph branch](TimeTravelZF/CertificateSessionGraphReturn.lean) derives allocation, the live frame and the reserve from the waiting record. The graph and collection branches now share the compiled price channel.
 [Command assembly](TimeTravelZF/CertificateSessionCommandProof.lean) combines checked conditional branches and closes a transition derivation on three variables. [Restart assembly](TimeTravelZF/CertificateSessionRestartData.lean) extracts the final register, disabled rules, missed bound and source availability.
 
 ### Construction history
