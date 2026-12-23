@@ -187,6 +187,80 @@ also when $n=0$. No identification with the earlier ZF game's
 history tree is assumed. Neither reduction proves that the histories
 are well-founded or determines their ordinal ranks.
 
+## How do these definitions compare with other Lean libraries?
+
+The reduction depends on three choices. What counts as reflection?
+Which induction rules may the outer proof use? Which set-theoretic
+deductions does the proof checker recognize?
+
+### Uniform reflection
+
+FormalizedFormalLogic’s [uniform reflection schema](https://github.com/FormalizedFormalLogic/Foundation/blob/9167f2d0e383d5ab6bd2ff4af6d00a4eca893de5/Foundation/FirstOrder/Incompleteness/Reflection/Uniform.lean)
+applies to arithmetic theories and formulas with any finite number of
+parameters. Its theorem `models_uniformReflectionSchema_iff` says that
+for every tuple of values, provability after numeral substitution implies
+that the formula holds at that tuple.
+
+Our [reflection_iff](TimeTravelZF/BoundaryTheoryReflection.lean) uses the
+same quantifier pattern. Since the source theory is set theory, the
+[translation](TimeTravelZF/Translation.lean) expresses arithmetic on the
+natural numbers inside set theory. We also quantify explicitly over the
+proof code. For a fixed tuple, let $P(p)$ say that $p$ codes a proof of
+the translated instance, and let $A$ be the arithmetic conclusion. Then
+
+$$
+\bigl((\exists p\,P(p))\to A\bigr)
+\quad\Longleftrightarrow\quad
+\forall p\,(P(p)\to A).
+$$
+
+This explains the two presentations of an individual reflection instance.
+The [uniform PRA certificate](TimeTravelZF/UniformReflection.lean) goes
+one step further by verifying a program that produces proofs of all
+these instances.
+
+### Primitive recursive arithmetic
+
+[PRA-Prover’s first-order calculus](https://github.com/staroperator/pra-prover/blob/1d45c4fd3bce7ffe2f2a9b33bb6b14c6def1ff77/PRAProver/Metatheory/PRA/Defs.lean)
+and [our calculus](TimeTravelZF/Arithmetic.lean) both allow classical
+first-order logic, defining equations for primitive recursive functions
+and induction restricted to quantifier-free formulas. This restriction
+matters because the correctness statement quantifies over all formula
+codes. Proving a quantified statement does not require taking that
+statement as an induction formula.
+
+PRA-Prover uses a Hilbert calculus. Our proofs are natural deduction
+trees. A [Lean pilot](pilot/PRAProver.lean) translates PRA-Prover’s
+primitive recursive programs and terms into our syntax, proves that
+translation commutes with substitution and reconstructs selected
+equations. The [pilot notes](pilot/README.md) explain its scope.
+
+### Zermelo–Fraenkel set theory
+
+For a comparison of proof systems, we need an explicit list of
+first-order axioms. FormalizedFormalLogic [defines ZF](https://github.com/FormalizedFormalLogic/Foundation/blob/9167f2d0e383d5ab6bd2ff4af6d00a4eca893de5/Foundation/FirstOrder/SetTheory/ZF/Basic.lean)
+by adding Replacement to Zermelo set theory. Mathlib’s
+[ZFSet](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/SetTheory/ZFC/Basic.lean)
+addresses a different question by constructing a model of sets within Lean.
+
+One difference concerns where a relation must define a function.
+FormalizedFormalLogic’s [Replacement schema](https://github.com/FormalizedFormalLogic/Foundation/blob/9167f2d0e383d5ab6bd2ff4af6d00a4eca893de5/Foundation/FirstOrder/SetTheory/Schemata.lean)
+requires a unique output for every set. Our
+[replacementTemplate](TimeTravelZF/SetAxioms.lean) requires a unique
+output only on the set whose image we want. To use the global schema
+for a function on a set $a$, assign the empty set to every input outside
+$a$. This gives a total function with the same image on $a$. Conversely,
+a globally defined function satisfies the local requirement on every
+set. Neither direction needs Choice.
+
+**Scope of the comparison.** The comparisons above concern the definitions
+and the mathematical statements. Beyond the pilot, this repository has
+no Lean proof translating arbitrary community ZF deductions into
+[our scripts](TimeTravelZF/SetProof.lean), translating our PRA certificates
+into PRA-Prover, or identifying the two libraries’ reflection formulas
+under a common coding. The verified reduction uses this repository’s
+proof checkers.
+
 ## Reproducing the checks
 
 ```sh
