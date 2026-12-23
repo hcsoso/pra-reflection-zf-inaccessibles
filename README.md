@@ -1,58 +1,152 @@
-# Drawing games for ZF with finitely many inaccessible universes
+# Drawing games and arithmetic reflection for ZF
 
-Fix a natural number $n$. What can we deduce from stopping principles
-for the game with $n$ permanent boundaries?
+## A step in Gentzen’s program
 
-| Assumption added to PRA | Conclusion | Lean entry point |
-| --- | --- | --- |
-| Primitive recursive stopping | Consistency of $T_n$ and each $\Pi^0_1$ reflection instance | [Finitary.consistency and Finitary.universal](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectBranchComplete.lean) |
-| Arithmetic induction on legal histories | Reflection for every arithmetic formula, with number parameters | [Certificate.uniformReflection](TimeTravelZF/UniformReflection.lean) |
+Suppose a proof uses the power set axiom, or even inaccessible universes,
+to settle a question about natural numbers. How much of that set theory
+must we accept to trust the arithmetic conclusion?
 
-The uniform statement concerns **proof production**. For each fixed $n$,
-PRA itself proves the correctness of a primitive recursive program that
-writes proofs in $U_n=\mathrm{PRA}+\mathrm{TI}_{\mathrm{arith}}(H_n)$.
-The induction principle belongs to the proof system checked by the
-program's specification. The outer correctness proof uses PRA alone.
+Gentzen’s consistency proof for arithmetic separated a finitary analysis
+of proofs from a principle of descent up to $\varepsilon_0$, the least ordinal fixed by exponentiation with base $\omega$, the first infinite ordinal. This project
+pursues the same question for set theory. Here the objects of descent are
+finite histories of a game played with dots, arrows and saved boards.
 
-## Which set theory and which histories?
+**The reduction itself is proved in primitive recursive arithmetic (PRA).**
+For full arithmetic reflection, PRA proves that a single primitive recursive
+program produces valid proofs of every reflection instance. Those proofs
+use arithmetic induction on the game histories. This distinction tells us
+exactly where the additional trust enters.
 
-Here $T_0$ is ZF. The [axiom checker](TimeTravelZF/SetAxioms.lean) includes
-Infinity, Power Set, full Separation and functional Replacement with
-parameters. For $n>0$ the [additional sentence](TimeTravelZF/BoundaryUniverse.lean)
-requires $W_0\in\cdots\in W_{n-1}$, where each set is transitive,
-contains an inductive set and contains the full ambient power set of
-each of its elements. If $a\in W_i$ and $f$ is any ambient relation,
-one transitive $Q\in W_i$ must collect a witness for each $x\in a$
-that has an $f$-witness in $W_i$. The relation itself can lie outside
-the universe. The theorem **holds_positive** gives the exact interpretation.
+The long-term aim is to understand how much trust in Zermelo–Fraenkel set theory with Choice (ZFC) can be replaced
+by finitary reasoning and a combinatorial well-foundedness principle.
+The verified results cover ZF and its extensions by any fixed finite
+number of inaccessible universes in a choice-free formulation. The
+transfer to ZFC remains outside this verification.
 
-This is the choice-free universe formulation of inaccessibility. The
-comparison with a cardinal formulation under Choice and the HOD
-interpretation of ZFC are outside this verification. The
-[game](TimeTravelZF/InaccessibleGame.lean) is the finite-boundary game
-also when $n=0$. No identification with the earlier ZF game's
-history tree is assumed. Neither reduction proves that the histories
-are well-founded or determines their ordinal ranks.
+## Which game histories do we use?
 
-## What does the generator certify?
+Fix a nonnegative integer $n$. Write $T_n$ for Zermelo–Fraenkel set
+theory (ZF) with a chain of $n$ inaccessible universes, defined below.
+In particular, $T_0$ is ZF. The [drawing game](TimeTravelZF/InaccessibleGame.lean)
+has $n$ permanent boundaries. Choose a positive integer $N$ as the
+initial budget. A move may draw new dots, descend to a dot or return
+to an earlier board.
 
-Let $e$ encode a signed arithmetic formula and let $m$ be a number of
-parameter slots large enough for it. The [reflection instance](TimeTravelZF/BoundaryTheoryReflection.lean)
-quantifies over all such tuples and all alleged set-theoretic proofs.
-It asserts that a checked proof of the translated numerical instance
-implies the arithmetic instance. The [binary law](TimeTravelZF/CertificateUniform.lean)
-has the form
+A **history** is a finite list of moves. It is legal if we can start
+from the initial board for $n$ and $N$ and carry out every move in
+order. Write
 
 $$
-\mathrm{PRA}\vdash \forall e\,\forall m\,
-\bigl(\mathrm{Form}_m(e)\to
-\mathrm{Proof}_{U_n}(F_n(m,e),\mathrm{Refl}_{T_n}(m,e))\bigr).
+H_{n,N}=\{h\mid h\text{ is a legal history for }n\text{ and }N\},
+\qquad H_n=(H_{n,N})_{N\ge 1}.
 $$
 
-The same program works with unused parameter slots. For a single input
-the [unary law](TimeTravelZF/CertificateGoal.lean) computes the least arity
-from $e$, using zero for a sentence. The domain test is exact by
-`allCodes`. There is no output requirement for a malformed code.
+Each $H_{n,N}$ is a tree rooted at the empty history. Its children
+are obtained by appending one legal move. A **proper extension** adds
+one or more moves. Even a return to an earlier board lengthens the
+history. Well-foundedness here means that no tree in the family has
+an infinite branch.
+
+## What does the game have to do with consistency?
+
+Given a purported proof of contradiction in $T_n$, a primitive recursive
+procedure computes a budget and proposes successive moves. **PRA proves
+that if the proof is valid, every finite prefix of this play is legal.**
+
+The [stopping scheme](TimeTravelZF/InaccessibleStopping.lean)
+$\mathrm{Stop}_{\mathrm{pr}}(H_n)$ has one assertion for each primitive
+recursive function $f$ of three natural numbers. For every budget
+$N\ge 1$ and input $a$, the proposed move codes $f(N,a,i)$ at steps
+$i=0,1,2,\ldots$ must eventually yield an illegal prefix.
+
+Write $\vdash$ for formal derivability and $\mathrm{Con}(T_n)$ for the
+assertion that no natural number codes a $T_n$-proof of contradiction.
+The [finitary reduction](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectBranchComplete.lean)
+gives
+
+$$
+\mathrm{PRA}+\mathrm{Stop}_{\mathrm{pr}}(H_n)
+\vdash \mathrm{Con}(T_n).
+$$
+
+PRA proves the implication from just the stopping instance for the
+constructed schedule. That same instance gives $\Pi^0_1$ reflection,
+meaning that every theorem of $T_n$ consisting of universal number
+quantifiers followed by a bounded arithmetic formula holds for the
+indicated numbers. A counterexample would give a finite calculation
+refuting the theorem and hence a contradiction.
+
+## What does full reflection add?
+
+Consider the claim that a program halts on every input. For each input
+there must exist a halting time. If the program runs forever on one
+input, no finite stretch of that run alone establishes the failure.
+
+For arbitrary arithmetic formulas we use
+$\mathrm{TI}_{\mathrm{arith}}(H_n)$, the [scheme of arithmetic induction
+on histories](TimeTravelZF/InaccessibleInduction.lean). For each budget
+and each arithmetic property of histories, with number parameters
+allowed, the scheme says that if some legal history has the property,
+then one has it with no proper legal extension having it. Applied to
+counterexamples, this gives induction from longer histories to shorter ones.
+
+Let $\varphi(\vec x)$ be an arithmetic formula with a finite tuple of
+number variables $\vec x$. Write $\mathrm{Prov}_{T_n,\varphi}(\vec x)$
+for the arithmetic assertion that there exists a $T_n$-proof of the
+set-theoretic translation of $\varphi$ with the given numbers substituted
+as numerals. Define its [reflection sentence](TimeTravelZF/BoundaryTheoryReflection.lean) by
+
+$$
+\mathrm{Refl}_{T_n}(\varphi)
+=
+\forall\vec x\,
+\bigl(\mathrm{Prov}_{T_n,\varphi}(\vec x)\to\varphi(\vec x)\bigr).
+$$
+
+For every such formula the construction gives
+
+$$
+\mathrm{PRA}+\mathrm{TI}_{\mathrm{arith}}(H_n)
+\vdash \mathrm{Refl}_{T_n}(\varphi).
+$$
+
+For a sentence, a concrete $T_n$-proof supplies the premise by finite
+verification. Applying reflection gives the sentence in
+$\mathrm{PRA}+\mathrm{TI}_{\mathrm{arith}}(H_n)$.
+
+## Exactly what is proved in PRA?
+
+We can express the entire proof construction as a statement about numbers.
+
+* $\mathrm{Form}_{\mathrm{arith}}(e)$ says that the natural number $e$
+  codes a well-formed arithmetic formula.
+* For such a code $e$, $R_n(e)$ computes the code of the reflection
+  sentence for that formula, using its least required number of parameter slots.
+* $\mathrm{Proof}_{S}(p,r)$ says that $p$ codes a deduction in the
+  indicated system $S$ of the sentence with code $r$.
+
+For each fixed $n$ there is a primitive recursive function $F_n$ that
+takes a formula code and returns a proof code. **PRA alone proves the
+following uniform correctness statement.**
+
+$$
+\mathrm{PRA}\vdash
+\forall e\,\bigl(\mathrm{Form}_{\mathrm{arith}}(e)
+\to \mathrm{Proof}_{\mathrm{PRA}+\mathrm{TI}_{\mathrm{arith}}(H_n)}
+(F_n(e),R_n(e))\bigr).
+$$
+
+PRA checks that each use of history induction has the prescribed
+syntactic form. This explains how one finitary proof can cover every
+arithmetic formula. To accept the conclusions of the generated proofs,
+we still need to justify arithmetic induction on the game histories.
+
+## Where to find the proofs
+
+Lean verifies both the [object-level PRA deductions](TimeTravelZF/UniformReflection.lean)
+and the [meaning of the proof checker](TimeTravelZF/CertificateSessionMinimumSeedProposalBookNumeric.lean).
+The unary generator reads the least parameter count from the formula.
+A binary version also accepts extra unused parameter slots.
 
 The [exported theorems](TimeTravelZF/UniformReflection.lean) are in
 `TimeTravelZF.Arithmetic.Certificate`.
@@ -67,47 +161,38 @@ The [exported theorems](TimeTravelZF/UniformReflection.lean) are in
 * [PRAEvidence.checkerIff](TimeTravelZF/CertificateSessionMinimumSeedProposalBookNumeric.lean)
   identifies acceptance of the outer certificate with a closed PRA
   deduction. [Checked.checkerIff](TimeTravelZF/CertificateChecked.lean)
-  identifies acceptance of an output with a closed deduction in $U_n$.
+  identifies acceptance of an output with a closed deduction in $\mathrm{PRA}+\mathrm{TI}_{\mathrm{arith}}(H_n)$.
   [Target.statementEq](TimeTravelZF/CertificateTarget.lean) identifies
   its conclusion for every permitted parameter count.
-
 * [reflectionAtCount and reflectionOutput](TimeTravelZF/ReflectionConsequences.lean)
   specialize the PRA law to a prescribed number of slots and identify
   the generated numbers as codes of actual history-induction deductions.
   Taking one slot also covers a formula in which the parameter never occurs.
 
-## How the controller closes the proof
+## Which set theory and which histories?
 
-The comparison rule needs representations at both comparison sites.
-In the variable case only one representation is initially available.
-Two [variable derivations](TimeTravelZF/CertificateSessionMinimumSeedProposalBookTermsVariable.lean)
-supply the missing directions. They occupy positions 13 and 14 of the
-[transfer catalogue](TimeTravelZF/BoundaryTITransferTraces.lean), counted from zero.
-The [controller reduction](TimeTravelZF/CertificateSessionMinimumSeedProposalBookClosure.lean)
-uses the two entry equalities and proves the width bounds for the
-atomic and quantified cases. The final theorem discharges both
-equalities by computation.
+Here $T_0$ is ZF. The [axiom checker](TimeTravelZF/SetAxioms.lean) includes
+Infinity, Power Set, full Separation and functional Replacement with
+parameters. For $n>0$ the [additional sentence](TimeTravelZF/BoundaryUniverse.lean)
+requires $W_0\in\cdots\in W_{n-1}$, where each set is transitive,
+contains an inductive set and contains the full ambient power set of
+each of its elements. If $a\in W_i$ and $f$ is any ambient relation,
+one transitive $Q\in W_i$ must collect a witness for each $x\in a$
+that has an $f$-witness in $W_i$. The relation itself can lie outside
+the universe. The theorem **holds_positive** gives the exact interpretation.
 
-## Finitary reduction for each boundary count
-
-The [combined proof](TimeTravelZF/BoundaryTableNestedLinkedBookCollectCrossOuterSetLoadedCollectBranchComplete.lean)
-exports the following results in `TimeTravelZF.Inaccessible.Finitary`.
-For each fixed natural number `n`, including zero, `legalPlays n` is a
-closed PRA deduction quantified over the proof code and play length.
-The budget is one plus the output of `budgetPred n`. The schedule is
-`strategy n`. The proof uses the manuscript game and the project's
-`Theory.refute n` checker.
-
-`sound n` derives consistency in PRA from the single stopping instance
-for that schedule. `consistency n` applies the stopping scheme.
-`universalInPRA` and `universal` give the corresponding deductions for
-each universally quantified bounded matrix with number parameters.
+This is the choice-free universe formulation of inaccessibility. The
+comparison with a cardinal formulation under Choice and the interpretation of ZFC via hereditarily ordinal-definable sets are outside this verification. The
+[game](TimeTravelZF/InaccessibleGame.lean) is the finite-boundary game
+also when $n=0$. No identification with the earlier ZF game's
+history tree is assumed. Neither reduction proves that the histories
+are well-founded or determines their ordinal ranks.
 
 ## Reproducing the checks
 
 ```sh
-git clone --recurse-submodules https://github.com/hcsoso/time-travel-zf-lean.git
-cd time-travel-zf-lean
+git clone --recurse-submodules https://github.com/hcsoso/pra-reflection-zf-inaccessibles.git
+cd pra-reflection-zf-inaccessibles
 lake build
 lake env lean Audit.lean
 lake env lean AuditAll.lean
@@ -129,7 +214,7 @@ is pinned as a Git submodule. This build uses its `Dots.Graph` directly.
 Upstream `Dots.zf_pto_dots` concerns a different game and a Lean ordinal equality.
 Its seed is empty, its writes are homogeneous, and its fold uses three credit
 bounds. [Budget](TimeTravelZF/Budget.lean) checks the numerical part of a
-possible comparison with initial control 3N+2. The direct replay uses no
+possible comparison with initial control $3N+2$ for budget $N$. The direct replay uses no
 transfer of termination from that game.
 
 [Development notes](DEVELOPMENT.md) preserve the earlier proof stages,
