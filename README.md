@@ -94,11 +94,10 @@ Let $\varphi(\vec x)$ be an arithmetic formula with a finite tuple of
 number variables $\vec x$. Write $\mathrm{Prov}_{T_n,\varphi}(\vec x)$
 for the arithmetic assertion that there exists a $T_n$-proof of the
 set-theoretic translation of $\varphi$ with the given numbers substituted
-as numerals. Define its [reflection sentence](TimeTravelZF/BoundaryTheoryReflection.lean) by
+as numerals. Define its [reflection sentence](TimeTravelZF/BoundaryTheoryReflection.lean) by 
 
 $$
-\mathrm{Refl}_{T_n}(\varphi)
-=
+\mathrm{Refl}_{T_n}(\varphi)=
 \forall\vec x\,
 \bigl(\mathrm{Prov}_{T_n,\varphi}(\vec x)\to\varphi(\vec x)\bigr).
 $$
